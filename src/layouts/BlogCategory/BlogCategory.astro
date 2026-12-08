@@ -9,6 +9,7 @@ interface Post {
   title: string;
   description: string;
   date: string;
+  rawDate: Date;
   href: string;
   tags: string[];
   imageUrl: string;
@@ -41,8 +42,10 @@ const toPost = (article: any): Post => ({
         year: "numeric",
         month: "long",
         day: "numeric",
+        timeZone: "UTC",
       })
     : "",
+  rawDate: article?.data?.date,
   href: article?.slug ? `/blog/${article.slug}` : "#",
   tags: article?.data?.tags ?? [],
   imageUrl: article?.data?.image ?? "/images/default-blog.png",
@@ -90,7 +93,7 @@ const allPosts: Post[] = articles
             <BlogPreview
               title={featuredPost.title}
               description={featuredPost.description}
-              date={new Date(featuredPost.date)}
+              date={featuredPost.rawDate}
               image={featuredPost.imageUrl}
             />
           </a>
@@ -103,7 +106,7 @@ const allPosts: Post[] = articles
             <BlogPreview
               title={post.title}
               description={post.description}
-              date={new Date(post.date)}
+              date={post.rawDate}
               image={post.imageUrl}
             />
           </a>
