@@ -4,7 +4,7 @@
   --border: rgba(15, 23, 42, 0.12);
   --card: #ffffff;
   --shadow: 0 1px 0 rgba(15, 23, 42, 0.05);
-  --accent: #ec4899;
+  --accent: #d01f6d;
 
   display: flex;
   flex-direction: column;
@@ -611,8 +611,8 @@
     border-color 0.2s ease;
 
   &:hover {
-    background: #db2777;
-    border-color: #db2777;
+    background: #b01a5c;
+    border-color: #b01a5c;
   }
 }
 

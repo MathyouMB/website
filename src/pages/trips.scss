@@ -4,7 +4,7 @@
   --border: rgba(15, 23, 42, 0.12);
   --card: #ffffff;
   --shadow: 0 1px 0 rgba(15, 23, 42, 0.05);
-  --pin: #517aff;
+  --pin: var(--theme);
 
   display: flex;
   flex-direction: column;

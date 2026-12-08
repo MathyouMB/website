@@ -705,7 +705,7 @@
   }
 
   &--engineer::before {
-    background: #517aff;
+    background: var(--theme);
   }
   &--writer::before {
     background: #a855f7;
@@ -949,7 +949,6 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--muted);
-  opacity: 0.7;
   margin-bottom: 1.25rem;
 }
 
