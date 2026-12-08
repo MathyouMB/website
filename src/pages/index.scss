@@ -455,6 +455,7 @@
 }
 
 .Hub__bentoGrid {
+  scroll-margin-top: 5.5rem; /* clears the fixed nav */
   width: var(--page-width);
   margin: 0 auto;
   display: grid;
@@ -1246,8 +1247,15 @@
   .Hub__role {
     display: none;
   }
+  /* All roles show at once, so let them wrap at a smaller size */
+  .Hub__roleReel {
+    height: auto;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.5;
+  }
   .Hub__roleStatic {
     display: block;
+    max-width: 46rem;
   }
 
   .Hub__ring {

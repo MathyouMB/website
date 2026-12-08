@@ -158,7 +158,7 @@ const fmtFullDate = (d: Date) =>
     </section>
 
     <!-- Facets -->
-    <section class="Hub__facets" id="work">
+    <section class="Hub__facets">
       <!-- About -->
       <div class="Hub__about">
         <div class="Hub__aboutGlows" aria-hidden="true">
@@ -244,7 +244,7 @@ const fmtFullDate = (d: Date) =>
         </div>
       </section>
 
-      <div class="Hub__bentoGrid">
+      <div class="Hub__bentoGrid" id="work">
         <!-- Software Engineer — wide card -->
         <a class="Hub__card Hub__card--engineer" href="/software-engineer">
           <div class="Hub__cardGlow" aria-hidden="true"></div>
@@ -445,6 +445,8 @@ const fmtFullDate = (d: Date) =>
     .querySelector<HTMLAnchorElement>('a[href="#work"]')
     ?.addEventListener("click", (e) => {
       e.preventDefault();
-      document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("work")?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
     });
 </script>
