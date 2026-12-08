@@ -212,6 +212,11 @@
   }
 }
 
+/* Mutes the map colours so the pins stand out */
+.Trips__map .leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.8) brightness(1.15);
+}
+
 .leaflet-control-attribution {
   font-family: GeistMonovf, "Geist Mono", monospace;
   font-size: 0.65rem !important;
