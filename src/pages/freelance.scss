@@ -1166,65 +1166,6 @@
   z-index: 1;
 }
 
-/* ── Footer ── */
-
-.Hire__footer {
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  padding: 2rem 0;
-}
-
-.Hire__footerInner {
-  width: var(--page-width);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.Hire__footerBottom {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.Hire__footerName {
-  font-family: Geistvf, "Geist", sans-serif;
-  font-variation-settings: "wght" 600;
-  font-size: 0.9rem;
-  color: var(--text);
-  letter-spacing: -0.01em;
-  margin-right: auto;
-}
-
-.Hire__footerNav {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-
-  a {
-    font-family: Geistvf, "Geist", sans-serif;
-    font-variation-settings: "wght" 400;
-    font-size: 0.875rem;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.18s ease;
-
-    &:hover {
-      color: var(--text);
-    }
-  }
-}
-
-.Hire__footerCopy {
-  font-family: GeistMonovf, "Geist Mono", monospace;
-  font-size: 0.8rem;
-  color: var(--muted);
-  opacity: 0.7;
-}
-
 /* ── Reduced motion ── */
 
 @media (prefers-reduced-motion: reduce) {

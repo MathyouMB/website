@@ -1,0 +1,82 @@
+.Footer {
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: rgba(15, 23, 42, 0.12);
+  --card: #ffffff;
+
+  /* Sits at the bottom of the window on pages shorter than it */
+  position: sticky;
+  top: 100vh;
+
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+}
+
+.Footer__inner {
+  width: var(--page-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.Footer__subscribe {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.Footer__subscribeLabel {
+  font-family: Geistvf, "Geist", sans-serif;
+  font-variation-settings: "wght" 500;
+  font-size: 0.875rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.Footer__bottom {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.Footer__name {
+  font-family: Geistvf, "Geist", sans-serif;
+  font-variation-settings: "wght" 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  margin-right: auto;
+}
+
+.Footer__nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+
+  a {
+    font-family: Geistvf, "Geist", sans-serif;
+    font-variation-settings: "wght" 400;
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.18s ease;
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+}
+
+.Footer__copy {
+  font-family: GeistMonovf, "Geist Mono", monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  opacity: 0.7;
+}

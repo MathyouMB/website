@@ -1,6 +1,7 @@
 ---
 import Layout from "../Layout.astro";
 import Navbar from "../../components/Navbar/Navbar.astro";
+import Footer from "../../components/Footer/Footer.astro";
 
 interface Props {
   title: string;
@@ -9,10 +10,18 @@ interface Props {
   styleOverride?: string;
   hideNav?: boolean;
   overlayNav?: boolean;
+  minimalFooter?: boolean;
 }
 
-const { title, description, imageUrl, styleOverride, hideNav, overlayNav } =
-  Astro.props;
+const {
+  title,
+  description,
+  imageUrl,
+  styleOverride,
+  hideNav,
+  overlayNav,
+  minimalFooter,
+} = Astro.props;
 ---
 
 <Layout
@@ -23,4 +32,5 @@ const { title, description, imageUrl, styleOverride, hideNav, overlayNav } =
 >
   {!hideNav && <Navbar overlay={overlayNav} />}
   <slot />
+  <Footer minimal={minimalFooter} />
 </Layout>
