@@ -3,45 +3,7 @@
 @font-face{font-family:Geist Sans;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/geist-sans-latin-400-normal.gapTbOY8.woff2) format("woff2"),url(/_astro/geist-sans-latin-400-normal.BOaIZNA2.woff) format("woff")}:root{--blue-grey-bg: rgba(11, 53, 81, .03);--black-4: rgba(0, 0, 0, .1);--black-2: rgba(0, 0, 0, .5);--black: black;--white: white;--medium-sea-green: #008d3e;--black-3: rgba(0, 0, 0, .4);--black-5: rgba(0, 0, 0, .8);--white-smoke: #f7f7f7;--red: #e91a03;--theme: #517aff;--theme-darker: #3a5fda}html{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;font-family:sans-serif}@font-face{font-family:Geistvf;src:url(https://matthewmacraebovell.com/fonts/GeistVF.woff)}@font-face{font-family:GeistMonovf;src:url(https://matthewmacraebovell.com/fonts/GeistMonoVF.woff)}body{color:var(--black);cursor:default;background-image:none;background-position:0 0;font-family:Geistvf,sans-serif;font-size:16px;line-height:24px;padding:0;margin:0}.Navbar{position:sticky;top:0;z-index:100;font-family:Geistvf,sans-serif}.Navbar--overlay{position:fixed;left:0;right:0}.Navbar:before{content:"";position:absolute;inset:0;background:#ffffffb8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(15,23,42,.08);opacity:0;transition:opacity .25s ease}.Navbar.is-scrolled:before{opacity:1}.Navbar__inner{position:relative;display:flex;align-items:center;justify-content:flex-end;width:min(65rem,92%);margin:0 auto;padding:1rem 0}.Navbar__links{display:flex;align-items:center;gap:1.5rem}.Navbar__link{text-decoration:none;color:#64748b;font-size:.9rem;letter-spacing:-.01em;transition:color .15s ease}.Navbar__link:hover{color:#0f172a}.Navbar__link.is-active{color:#0f172a;font-weight:600}@media (max-width: 640px){.Navbar__inner{padding:.85rem 0}.Navbar__links{gap:1.1rem}.Navbar__link{font-size:.85rem}}
 .BlogPreview{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;background-color:#fff;padding:1rem;border-radius:.5rem;border:1px solid #e6e6e6;transition:all .25s cubic-bezier(.23,1,.32,1)}@media screen and (max-width: 500px){.BlogPreview .BlogPreview__date{font-size:.6rem}.BlogPreview .BlogPreview__title{font-size:.9rem;line-height:.9rem;margin-top:0rem;margin-bottom:.75rem}.BlogPreview .BlogPreview__description{font-size:.7rem;line-height:.7rem}}.BlogPreview__image img{width:100%;width:10rem;object-fit:cover}.BlogPreview__date{color:#2e3233ab;font-size:.75rem;font-variation-settings:"wght" 500;margin-bottom:.5rem;font-variation-settings:"wght" 400;letter-spacing:-.1px;font-family:GeistMonovf}.BlogPreview__title{font-weight:900;margin:1rem 0;font-family:sohne,Helvetica Neue,Helvetica,Arial,sans-serif;line-height:1.4rem;font-size:1.18rem}.BlogPreview__description{font-size:.8rem;color:#6b6b6b;font-family:sohne,Helvetica Neue,Helvetica,Arial,sans-serif;margin-bottom:1.4rem;line-height:1rem}.BlogPreview:hover{box-shadow:0 0 0 8px #70887a1f,0 0 0 1px #0000001a}@media screen and (max-width: 500px){.BlogPreview{gap:.5rem}}
 .Blog__items{display:grid;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:1.5rem}a{color:inherit;text-decoration:none}
-</style><script type="module" src="/_astro/hoisted.CWma4JOd.js"></script></head> </html> <body> <header class="Navbar"> <nav class="Navbar__inner" aria-label="Primary"> <div class="Navbar__links"> <a class="Navbar__link" href="/"> Home </a><a class="Navbar__link" href="/blog"> Blog </a><a class="Navbar__link" href="/presentations"> Talks </a><a class="Navbar__link" href="/projects"> Projects </a> </div> </nav> </header>  <div class="Thin">  <h1>Blog</h1> <div style="margin-top: 0.5rem"></div> <div class="EmailSubscribe__container"> <form class="EmailSubscribe" action="https://formspree.io/f/mldnoazl" method="POST"> <input type="email" name="email" placeholder="Receive blog updates..." required> <button type="submit">Subscribe</button> </form> </div> <!-- <script>
-  const form = document.querySelector(".EmailSubscribe");
-
-  if (!form) {
-    throw new Error("Form not found.");
-  }
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const emailInput = document.querySelector(
-      "input[name=email]",
-    ) as HTMLInputElement;
-    const email = emailInput.value;
-
-    const response = await fetch(
-      "https://mailing-list-service.onrender.com/api/v1/submissions",
-      {
-        method: "POST",
-        headers: {
-          "X-API-Key":
-            "e826f9e5d15c9f5407c57f2dad7fdbaad78417ac303bca09710ef0c817d696a1",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email,
-        }),
-      },
-    );
-
-    const responseJson = await response.json();
-
-    if (response.ok) {
-      alert("Succesfully subcribed to the mailing list!");
-    } else {
-      alert(responseJson.error);
-    }
-  });
-</script> --> <div style="margin-top: 1.5rem"></div> <div class="Blog__items"> <a href="/blog/beginners-guide-to-observability"> <div class="BlogPreview"> <div> <div class="BlogPreview__date"> February 21, 2026 </div> <div class="BlogPreview__title" data-preview-font-size="1.1rem"> A Beginner&#39;s Guide to Observability: Logs, Metrics, and Traces Explained </div> <script>
+</style><script type="module" src="/_astro/hoisted.CWma4JOd.js"></script></head> </html> <body> <header class="Navbar"> <nav class="Navbar__inner" aria-label="Primary"> <div class="Navbar__links"> <a class="Navbar__link" href="/"> Home </a><a class="Navbar__link" href="/blog"> Blog </a><a class="Navbar__link" href="/presentations"> Talks </a><a class="Navbar__link" href="/projects"> Projects </a> </div> </nav> </header>  <div class="Thin">  <h1>Blog</h1> <div style="margin-top: 0.5rem"></div> <div class="EmailSubscribe__container"> <form class="EmailSubscribe" action="https://formspree.io/f/mldnoazl" method="POST"> <input type="email" name="email" placeholder="Receive blog updates..." required> <button type="submit">Subscribe</button> </form> </div> <div style="margin-top: 1.5rem"></div> <div class="Blog__items"> <a href="/blog/beginners-guide-to-observability"> <div class="BlogPreview"> <div> <div class="BlogPreview__date"> February 21, 2026 </div> <div class="BlogPreview__title" data-preview-font-size="1.1rem"> A Beginner&#39;s Guide to Observability: Logs, Metrics, and Traces Explained </div> <script>
       (function () {
         if (!window.matchMedia("(min-width: 768px)").matches) return;
         document
