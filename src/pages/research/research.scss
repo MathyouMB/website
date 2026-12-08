@@ -215,6 +215,7 @@
 /* ── Affiliation box ── */
 
 .Research__affiliation {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 1.5rem;

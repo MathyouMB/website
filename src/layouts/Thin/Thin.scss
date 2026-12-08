@@ -4,6 +4,7 @@
   overflow: hidden;
   margin: auto;
   width: 33rem;
+  max-width: calc(100% - 2rem); /* leave room for the padding on phones */
   padding: 1rem;
   min-height: 80vh;
   padding-top: 0.25rem;
