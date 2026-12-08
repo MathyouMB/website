@@ -300,7 +300,7 @@
 .Hub__heroContent {
   position: relative;
   z-index: 1;
-  width: min(65rem, 92%);
+  width: var(--page-width);
   margin: 0 auto;
 }
 
@@ -455,7 +455,7 @@
 }
 
 .Hub__bentoGrid {
-  width: min(72rem, 92%);
+  width: var(--page-width);
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -729,6 +729,7 @@
 }
 
 .Hub__cardDesc {
+  text-wrap: balance;
   font-size: 0.95rem;
   color: var(--muted);
   line-height: 1.5;
@@ -917,7 +918,7 @@
 
 .Hub__recent {
   box-sizing: border-box;
-  width: min(72rem, 92%);
+  width: var(--page-width);
   margin: 0 auto 4rem;
 }
 
@@ -1242,7 +1243,7 @@
 }
 
 .Hub__footerInner {
-  width: min(72rem, 92%);
+  width: var(--page-width);
   margin: 0 auto;
   display: flex;
   flex-direction: column;

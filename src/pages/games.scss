@@ -291,7 +291,7 @@
 .Games__heroContent {
   position: relative;
   z-index: 1;
-  width: min(65rem, 92%);
+  width: var(--page-width);
   margin: 0 auto;
 }
 
@@ -379,7 +379,7 @@
 /* ── Section shared ── */
 
 .Games__section {
-  width: min(72rem, 92%);
+  width: var(--page-width);
   margin: 0 auto;
 }
 

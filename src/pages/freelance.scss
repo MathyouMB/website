@@ -326,7 +326,7 @@
 .Hire__heroContent {
   position: relative;
   z-index: 1;
-  width: min(65rem, 92%);
+  width: var(--page-width);
   margin: 0 auto;
 }
 
@@ -493,7 +493,7 @@
 /* ── Section shared ── */
 
 .Hire__section {
-  width: min(72rem, 92%);
+  width: var(--page-width);
   margin: 0 auto;
   padding: 4rem 0;
 
@@ -590,7 +590,7 @@
   padding: 2rem;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   cursor: default;
   opacity: 0;
   transition:
@@ -701,7 +701,7 @@
 }
 
 .Hire__cardHeading {
-  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
   font-variation-settings: "wght" 700;
   letter-spacing: -0.03em;
   line-height: 1.2;
@@ -1175,7 +1175,7 @@
 }
 
 .Hire__footerInner {
-  width: min(72rem, 92%);
+  width: var(--page-width);
   margin: 0 auto;
   display: flex;
   flex-direction: column;

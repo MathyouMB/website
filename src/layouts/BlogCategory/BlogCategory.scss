@@ -27,16 +27,13 @@
   flex-direction: column;
   gap: 1.5rem;
   margin: auto;
-  width: 65rem;
-  max-width: calc(100% - 2rem); /* leave room for the padding on phones */
-  padding: 1rem;
+  width: var(--page-width);
+  padding: 1rem 0;
   min-height: 80vh;
 
   @media (max-width: 1200px) {
     flex-direction: column;
     gap: 1rem;
-    width: 95%;
-    padding: 1rem;
   }
   //   background-color: lab(98.2539% -0.108749 -0.74997);
   //   background-color: lab(98 -0.11 -0.75 / 0.6);
@@ -195,7 +192,7 @@
 
 .FeaturedCard__title {
   margin: 0;
-  font-size: clamp(1.4rem, 2.9vw, 2.15rem);
+  font-size: clamp(1.4rem, 2.7vw, 2.15rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
   font-weight: 700;
