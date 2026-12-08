@@ -1,0 +1,105 @@
+---
+import "./YearList.scss";
+
+interface Item {
+  title: string;
+  description: string;
+  date: Date;
+  link: string;
+  location?: string;
+}
+
+interface Props {
+  title: string;
+  subtitle: string;
+  items: Item[];
+}
+
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+const { title, subtitle, items } = Astro.props;
+
+const sorted = [...items].sort((a, b) => b.date.getTime() - a.date.getTime());
+
+const byYear = sorted.reduce(
+  (acc, item) => {
+    const year = item.date.getUTCFullYear();
+    if (!acc[year]) acc[year] = [];
+    acc[year].push(item);
+    return acc;
+  },
+  {} as Record<number, Item[]>,
+);
+
+const years = Object.keys(byYear)
+  .map(Number)
+  .sort((a, b) => b - a);
+---
+
+<div class="YearList">
+  <header class="YearList__header">
+    <h1 class="YearList__title">{title}</h1>
+    <p class="YearList__subtitle">{subtitle}</p>
+  </header>
+
+  {
+    years.map((year) => (
+      <section class="YearList__yearGroup">
+        <div class="YearList__yearLabel">{year}</div>
+        <div class="YearList__list">
+          {byYear[year].map((item) => {
+            const d = item.date;
+            const month = MONTHS[d.getUTCMonth()];
+            const day = d.getUTCDate();
+            return (
+              <a
+                class="YearList__row"
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="YearList__rowDate">
+                  <span class="YearList__rowDateMonth">{month}</span>
+                  <span class="YearList__rowDateDay">{day}</span>
+                </div>
+                <div class="YearList__rowBody">
+                  {item.location && (
+                    <div class="YearList__rowLocation">{item.location}</div>
+                  )}
+                  <h3 class="YearList__rowTitle">{item.title}</h3>
+                  <p class="YearList__rowDesc">{item.description}</p>
+                </div>
+                <svg
+                  class="YearList__rowArrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    ))
+  }
+</div>

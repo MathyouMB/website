@@ -1,18 +1,19 @@
 ---
+import Main from "../layouts/Main/Main.astro";
+import YearList from "../components/YearList/YearList.astro";
 import { getCollection } from "astro:content";
-import ContentCollection from "../components/ContentCollection/ContentCollection.astro";
-import { default as Layout } from "../layouts/Thin/Thin.astro";
-import "./index.scss";
 
 const projects = await getCollection("projects");
-const orderedProjects = projects.sort((a, b) => {
-  return new Date(b.data.date).getTime() - new Date(a.data.date).getTime();
-});
 ---
 
-<Layout title="Projects">
-  <h1>Projects</h1>
-  <p>Various personal and professional projects I've worked on.</p>
-  <div style="margin-bottom: 1rem;"></div>
-  <ContentCollection items={orderedProjects} />
-</Layout>
+<Main
+  title="Projects | Matthew MacRae-Bovell"
+  description="Personal and professional projects by Matthew MacRae-Bovell."
+  styleOverride="background-color: lab(98.2539% -.108749 -.74997);"
+>
+  <YearList
+    title="Projects"
+    subtitle="Various personal and professional projects I've worked on."
+    items={projects.map(({ data }) => data)}
+  />
+</Main>
