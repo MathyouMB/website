@@ -14,6 +14,7 @@ const defaultDescription =
 
 const defaultImgUrl = imageUrl || "/images/headshot.png";
 const img = `https://matthewmacraebovell.com${defaultImgUrl}`;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 // Analytics are on unless .env explicitly sets ENABLE_ANALYTICS=false,
 // so production needs no env configuration
 const production = import.meta.env.ENABLE_ANALYTICS !== "false";
@@ -23,7 +24,6 @@ const production = import.meta.env.ENABLE_ANALYTICS !== "false";
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Astro description" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
@@ -37,14 +37,14 @@ const production = import.meta.env.ENABLE_ANALYTICS !== "false";
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={img} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={defaultDescription} />
     <meta property="og:image" content={img} />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={img} />
+    <meta property="twitter:url" content={pageUrl} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={defaultDescription} />
     <meta property="twitter:image" content={img} />
