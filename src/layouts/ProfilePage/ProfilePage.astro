@@ -21,6 +21,7 @@ export interface ProfileProject {
   title: string;
   description: string;
   href: string;
+  external?: boolean;
 }
 
 export interface ProfileCompany {
@@ -585,7 +586,14 @@ const textLinks = links.filter((l) => !l.iconSvgInner);
                   <div class="CompanyBlock__projects">
                     <div class="ProjectList">
                       {company.projects.map((project) => (
-                        <a class="ProjectRow" href={project.href}>
+                        <a
+                          class="ProjectRow"
+                          href={project.href}
+                          target={project.external ? "_blank" : undefined}
+                          rel={
+                            project.external ? "noopener noreferrer" : undefined
+                          }
+                        >
                           <div class="ProjectRow__body">
                             <span class="ProjectRow__title">
                               {project.title}
@@ -595,7 +603,7 @@ const textLinks = links.filter((l) => !l.iconSvgInner);
                             </span>
                           </div>
                           <span class="ProjectRow__arrow" aria-hidden="true">
-                            →
+                            {project.external ? "↗\uFE0E" : "→"}
                           </span>
                         </a>
                       ))}

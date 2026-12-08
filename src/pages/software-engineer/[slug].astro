@@ -3,7 +3,10 @@ import { getCollection } from "astro:content";
 import ArticleV2 from "../../layouts/ArticleV2/ArticleV2.astro";
 
 export async function getStaticPaths() {
-  const projects = await getCollection("engineeringProjects");
+  // Projects without a write-up only link out, so they don't get a page
+  const projects = await getCollection("engineeringProjects", ({ body }) =>
+    Boolean(body.trim()),
+  );
   return projects.map((project) => ({
     params: { slug: project.slug },
     props: { project },

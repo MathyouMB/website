@@ -53,7 +53,8 @@ const companies: ProfileSection<ProfileCompany> = {
       .map((p) => ({
         title: p.data.title,
         description: p.data.description,
-        href: p.data.externalHref ?? `/engineering/${p.slug}`,
+        href: p.data.externalHref ?? `/software-engineer/${p.slug}`,
+        external: Boolean(p.data.externalHref),
       })),
   })),
 };
