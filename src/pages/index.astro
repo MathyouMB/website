@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import Main from "../layouts/Main/Main.astro";
-import EmailSubscribe from "../components/EmailSubscribe/EmailSubscribe.astro";
 import "./index.scss";
 
 const [articles, presentations, projects, research] = await Promise.all([
@@ -396,35 +395,6 @@ const fmtFullDate = (d: Date) =>
         </div>
       </div>
     </section>
-
-    <footer class="Hub__footer">
-      <div class="Hub__footerInner">
-        <div class="Hub__footerSubscribe">
-          <span class="Hub__footerSubscribeLabel">Stay in the loop</span>
-          <EmailSubscribe placeholder="Your email" />
-        </div>
-        <div class="Hub__footerBottom">
-          <span class="Hub__footerName">Matthew MacRae-Bovell</span>
-          <nav class="Hub__footerNav" aria-label="Footer navigation">
-            <a href="/software-engineer">Work</a>
-            <a href="/blog">Blog</a>
-            <a href="/presentations">Talks</a>
-            <a href="/projects">Projects</a>
-            <a
-              href="https://github.com/MathyouMB"
-              target="_blank"
-              rel="noopener noreferrer">GitHub</a
-            >
-            <a
-              href="https://www.linkedin.com/in/matthewmacraebovell/"
-              target="_blank"
-              rel="noopener noreferrer">LinkedIn</a
-            >
-          </nav>
-          <span class="Hub__footerCopy">© {new Date().getFullYear()}</span>
-        </div>
-      </div>
-    </footer>
   </div>
 </Main>
 

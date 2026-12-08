@@ -1,0 +1,44 @@
+---
+import EmailSubscribe from "../EmailSubscribe/EmailSubscribe.astro";
+import "./Footer.scss";
+
+interface Props {
+  /** Leaves out the subscribe form and most page links */
+  minimal?: boolean;
+}
+
+const { minimal } = Astro.props;
+---
+
+<footer class="Footer">
+  <div class="Footer__inner">
+    {
+      !minimal && (
+        <div class="Footer__subscribe">
+          <span class="Footer__subscribeLabel">Stay in the loop</span>
+          <EmailSubscribe placeholder="Your email" />
+        </div>
+      )
+    }
+    <div class="Footer__bottom">
+      <span class="Footer__name">Matthew MacRae-Bovell</span>
+      <nav class="Footer__nav" aria-label="Footer navigation">
+        {!minimal && <a href="/software-engineer">Work</a>}
+        <a href="/blog">Blog</a>
+        {!minimal && <a href="/presentations">Talks</a>}
+        {!minimal && <a href="/projects">Projects</a>}
+        <a
+          href="https://github.com/MathyouMB"
+          target="_blank"
+          rel="noopener noreferrer">GitHub</a
+        >
+        <a
+          href="https://www.linkedin.com/in/matthewmacraebovell/"
+          target="_blank"
+          rel="noopener noreferrer">LinkedIn</a
+        >
+      </nav>
+      <span class="Footer__copy">© {new Date().getFullYear()}</span>
+    </div>
+  </div>
+</footer>
