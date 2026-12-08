@@ -1,7 +1,6 @@
 ---
 import Layout from "../Layout.astro";
 import Navbar from "../../components/Navbar/Navbar.astro";
-import "./Main.scss";
 
 interface Props {
   title: string;
@@ -24,7 +23,4 @@ const { title, description, imageUrl, styleOverride, hideNav, overlayNav } =
 >
   {!hideNav && <Navbar overlay={overlayNav} />}
   <slot />
-  <!-- <footer class="Footer">
-    <p>© {currentYear} Matthew MacRae Bovell</p>
-  </footer> -->
 </Layout>
