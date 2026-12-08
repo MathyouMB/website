@@ -114,6 +114,21 @@
   }
 }
 
+/* Same timing as hubRoleIn, for visitors who prefer reduced motion */
+@keyframes hubRoleFade {
+  0% {
+    opacity: 0;
+  }
+  2%,
+  12% {
+    opacity: 1;
+  }
+  14%,
+  100% {
+    opacity: 0;
+  }
+}
+
 @keyframes hubCardIn {
   from {
     opacity: 0;
@@ -369,14 +384,6 @@
   }
 }
 
-.Hub__roleStatic {
-  display: none;
-  font-family: GeistMonovf, "Geist Mono", monospace;
-  font-variation-settings: "wght" 400;
-  letter-spacing: 0.01em;
-  color: var(--muted);
-}
-
 .Hub__bio {
   font-size: 1.1rem;
   color: var(--muted);
@@ -455,6 +462,7 @@
 }
 
 .Hub__bentoGrid {
+  scroll-margin-top: 5.5rem; /* clears the fixed nav */
   width: var(--page-width);
   margin: 0 auto;
   display: grid;
@@ -1243,11 +1251,9 @@
   .Hub__scrollHint {
     animation: none !important;
   }
+  /* Still one role at a time, but fading without the sliding */
   .Hub__role {
-    display: none;
-  }
-  .Hub__roleStatic {
-    display: block;
+    animation-name: hubRoleFade;
   }
 
   .Hub__ring {
