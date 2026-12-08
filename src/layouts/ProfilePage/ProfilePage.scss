@@ -8,6 +8,7 @@
   gap: 0;
   margin: 0 auto;
   width: min(77rem, 92%);
+  max-width: calc(100% - 2rem); /* leave room for the padding on phones */
   padding: 1rem;
   min-height: 80vh;
   overflow-x: clip;
@@ -194,9 +195,14 @@
   padding-bottom: 3rem;
   min-height: 58vh;
 
-  @media (max-width: 768px) {
+  @media (max-width: 1024px) {
     position: static;
-    grid-template-columns: 1fr;
+    /* minmax(0, …) stops long content from pushing the columns off screen */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
     min-height: unset;
     padding-bottom: 4rem;
   }
@@ -414,6 +420,10 @@
   gap: 1rem;
   align-items: start;
 
+  @media (max-width: 480px), (min-width: 769px) and (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+
   .Highlight__section {
     display: flex;
     flex-direction: column;
@@ -452,6 +462,10 @@
 .Highlight--article .Highlight__body {
   align-items: center;
   gap: 1.6rem;
+
+  @media (max-width: 480px), (min-width: 769px) and (max-width: 1024px) {
+    gap: 1rem;
+  }
 }
 
 .Highlight__logo {
@@ -483,6 +497,11 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+  }
+
+  @media (max-width: 480px), (min-width: 769px) and (max-width: 1024px) {
+    width: 6rem;
+    height: 6rem;
   }
 }
 
@@ -665,6 +684,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
+
+  @media (max-width: 1024px) {
+    white-space: normal;
+  }
 }
 
 .UpdatesLog__date {
