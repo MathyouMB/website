@@ -27,6 +27,9 @@ const sortedArticles = articles
 const featured =
   sortedArticles.find((a) => a.data.featured) ?? sortedArticles[0];
 
+// A talk about a paper shares its title, so only the paper is listed
+const researchTitles = new Set(research.map((item) => item.data.title));
+
 const timelineItems: TimelineItem[] = [
   ...sortedArticles
     .filter((a) => a.slug !== featured?.slug)
@@ -37,13 +40,15 @@ const timelineItems: TimelineItem[] = [
       href: `/blog/${a.slug}`,
       external: false,
     })),
-  ...presentations.map((p) => ({
-    type: "Talk" as const,
-    title: p.data.title,
-    date: new Date(p.data.date),
-    href: p.data.link,
-    external: true,
-  })),
+  ...presentations
+    .filter((p) => !researchTitles.has(p.data.title))
+    .map((p) => ({
+      type: "Talk" as const,
+      title: p.data.title,
+      date: new Date(p.data.date),
+      href: p.data.link,
+      external: true,
+    })),
   ...projects.map((p) => ({
     type: "Project" as const,
     title: p.data.title,
