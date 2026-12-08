@@ -113,6 +113,8 @@ const production = import.meta.env.ENABLE_ANALYTICS !== "false";
     --red: #e91a03;
     --theme: #517aff;
     --theme-darker: #3a5fda;
+    /* Shared by the nav and page content so their edges line up */
+    --page-width: min(65rem, 92%);
   }
   html {
     -webkit-text-size-adjust: 100%;

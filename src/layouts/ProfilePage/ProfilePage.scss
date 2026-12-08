@@ -188,15 +188,18 @@
   clip-path: inset(-200px -100vw 0 -100vw);
 
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, …) stops long content from pushing the columns off screen */
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
   gap: 2rem;
+  box-sizing: border-box;
+  width: min(65rem, 100%); /* lines up with the nav */
+  margin: 0 auto;
   padding-top: 4rem;
   padding-bottom: 3rem;
   min-height: 58vh;
 
-  @media (max-width: 1024px) {
+  @media (max-width: 1130px) {
     position: static;
-    /* minmax(0, …) stops long content from pushing the columns off screen */
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -308,7 +311,7 @@
 }
 
 .ProfilePage__name {
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
   line-height: 1.05;
   margin: 0 0 0.5rem 0;
   letter-spacing: -0.03em;
@@ -419,7 +422,7 @@
   gap: 1rem;
   align-items: start;
 
-  @media (max-width: 480px), (min-width: 769px) and (max-width: 1024px) {
+  @media (max-width: 480px), (min-width: 769px) and (max-width: 1130px) {
     grid-template-columns: 1fr;
   }
 
@@ -460,11 +463,7 @@
 
 .Highlight--article .Highlight__body {
   align-items: center;
-  gap: 1.6rem;
-
-  @media (max-width: 480px), (min-width: 769px) and (max-width: 1024px) {
-    gap: 1rem;
-  }
+  gap: 1rem;
 }
 
 .Highlight__logo {
@@ -485,8 +484,8 @@
 }
 
 .Highlight__articleThumb {
-  width: 10rem;
-  height: 10rem;
+  width: 8rem;
+  height: 8rem;
   border-radius: 12px;
   overflow: hidden;
   flex-shrink: 0;
@@ -498,7 +497,7 @@
     object-position: center;
   }
 
-  @media (max-width: 480px), (min-width: 769px) and (max-width: 1024px) {
+  @media (max-width: 480px), (min-width: 769px) and (max-width: 1130px) {
     width: 6rem;
     height: 6rem;
   }
@@ -679,14 +678,7 @@
   line-height: 1.4;
   flex: 1;
   transition: color 0.15s ease;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   min-width: 0;
-
-  @media (max-width: 1024px) {
-    white-space: normal;
-  }
 }
 
 .UpdatesLog__date {

@@ -134,7 +134,7 @@
 .Trips__heroContent {
   position: relative;
   z-index: 1;
-  width: min(65rem, 92%);
+  width: var(--page-width);
   margin: 0 auto;
 }
 
@@ -195,7 +195,7 @@
 /* ── Map ── */
 
 .Trips__mapWrap {
-  width: min(72rem, 92%);
+  width: var(--page-width);
   margin: 0 auto 3rem;
   border-radius: 16px;
   overflow: hidden;
@@ -269,7 +269,7 @@
 /* ── Card Grid ── */
 
 .Trips__grid {
-  width: min(72rem, 92%);
+  width: var(--page-width);
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
