@@ -1,5 +1,12 @@
 .Article {
-  font-family: sohne, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: Geistvf, sans-serif;
+
+  /* Thin sets a lighter weight on headings; articles keep them bold */
+  .Thin & h1,
+  .Thin & h3 {
+    font-variation-settings: normal;
+  }
+
   hr {
     border-color: #f5f5f52a;
     margin-top: 0.4rem;
@@ -34,15 +41,15 @@
   }
 
   &__title {
-    font-weight: 900;
+    font-weight: 700;
     margin: 1rem 0;
-    font-family: sohne, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: Geistvf, sans-serif;
   }
 
   &__description {
     font-size: 1.2rem;
     color: #6b6b6b;
-    font-family: sohne, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: Geistvf, sans-serif;
     margin-bottom: 1.4rem;
   }
 
