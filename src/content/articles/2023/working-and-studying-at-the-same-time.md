@@ -21,7 +21,7 @@ By working and studying, I was able to obtain 4+ years of work experience before
 
 This article is everything I learned along the way in case you want to try something similar.
 
-# Background
+## Background
 
 I started Carleton University’s computer science program in fall 2018.
 
@@ -71,7 +71,7 @@ I kept working for them for the fall and winter of my 5th year, bringing me up t
 
 Over the course of this journey, I definitely learned a lot, but also have regrets. So let's go over all the pros and cons I know now in highsight.
 
-# The Negatives
+## The Negatives
 
 ### 1. “Years of experience” is a Superficial Metric
 
@@ -127,7 +127,7 @@ You might have some courses where you do nothing for the first month, but have c
 
 I personally am not one to focus heavily on grades and am very content not getting perfect "A"s. But if you do care, understand that this may affect your academic performance.
 
-# The Benefits
+## The Benefits
 
 ### 1. Income, Experience, etc.
 
@@ -159,7 +159,7 @@ With that much cognitive load and constant work, I often felt like I was just do
 
 With 1-2 courses instead of 5, I had less context switching and felt like I could more easily focus.
 
-# Conclusion
+## Conclusion
 
 Althought your university likely has a recommended path, always think ahead and see if there is something that works better for you.
 
