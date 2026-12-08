@@ -28,6 +28,7 @@
   gap: 1.5rem;
   margin: auto;
   width: 65rem;
+  max-width: calc(100% - 2rem); /* leave room for the padding on phones */
   padding: 1rem;
   min-height: 80vh;
 

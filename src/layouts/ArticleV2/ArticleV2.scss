@@ -242,6 +242,13 @@
     //box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   }
 
+  /* YouTube embeds have a fixed width, so let them shrink on phones */
+  iframe {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
   /* Tables */
   table {
     width: 100%;
