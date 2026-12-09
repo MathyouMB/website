@@ -1,0 +1,1277 @@
+---
+import Shell from "../../components/Games/Shell.astro";
+import { games, clipUrl, type Game } from "../../components/Games/games";
+
+export function getStaticPaths() {
+  return games
+    .filter((g) => g.page)
+    .map((game) => ({ params: { id: game.id }, props: { game } }));
+}
+
+const { game } = Astro.props as { game: Game };
+const page = game.page!;
+const hero = page.clips.find((c) => c.file === page.hero)!;
+const tall = hero.aspect < 1;
+const allTall = page.clips.every((c) => c.aspect < 1);
+const others = games.filter((g) => g.page && g.id !== game.id);
+const ticker = [
+  ...page.facts.map(([k, v]) => `${v} ${k.toLowerCase()}`),
+  ...page.platforms,
+];
+const [featured, ...rest] = page.clips;
+const host = game.play ? new URL(game.play).host : null;
+---
+
+<Shell
+  title={`${game.title} | Matthew MacRae-Bovell`}
+  description={`${page.tagline} ${game.desc}`}
+  imageUrl={game.img}
+  accent={page.accent}
+  nav={[
+    ["Gameplay", "#gameplay"],
+    ["Features", "#features"],
+    ["How to play", "#controls"],
+    ["All games", "/games#library"],
+  ]}
+>
+  <!-- Hero -->
+  <section class="hero" data-hero>
+    <video
+      class="heroBg"
+      src={clipUrl(game.id, hero.file, "mp4")}
+      poster={clipUrl(game.id, hero.file, "jpg")}
+      muted
+      loop
+      playsinline
+      autoplay
+      aria-hidden="true"
+      tabindex="-1"></video>
+    <div class="heroShade" aria-hidden="true"></div>
+
+    <div class="heroIn wrap">
+      <div class="heroText">
+        <a class="crumb" href="/games#library" data-sfx>← All games</a>
+        <p class="kicker">
+          <span class="dot"></span>
+          {
+            game.status === "Play now"
+              ? "Out now · free to play"
+              : "Now in development"
+          }
+        </p>
+        <h1 class="title" aria-label={game.title}>
+          {
+            game.title.split(" ").map((word) => (
+              <span class="word" aria-hidden="true">
+                {word.split("").map((ch) => (
+                  <span class="ch">{ch}</span>
+                ))}
+              </span>
+            ))
+          }
+        </h1>
+        <p class="tagline">{page.tagline}</p>
+        <p class="pitch">{page.pitch}</p>
+        <div class="ctas" data-cta>
+          {
+            game.play ? (
+              <a
+                class="btn btn--hot btn--mega"
+                href={game.play}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-sfx="start"
+                data-play
+                data-magnet
+              >
+                <span class="megaIn">
+                  <span class="megaIcon" aria-hidden="true">
+                    ▶
+                  </span>
+                  <span>
+                    Play now
+                    <small>Free · in your browser · no install</small>
+                  </span>
+                </span>
+              </a>
+            ) : (
+              <span class="soon">
+                <span class="dot" />
+                Coming soon to web + Android
+              </span>
+            )
+          }
+          <a class="btn" href="#gameplay" data-sfx
+            ><span>Watch gameplay ↓</span></a
+          >
+        </div>
+        <ul class="platforms">
+          {page.platforms.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+
+      <div class:list={["screen", { tall }]} data-tilt>
+        <video
+          src={clipUrl(game.id, hero.file, "mp4")}
+          poster={clipUrl(game.id, hero.file, "jpg")}
+          muted
+          loop
+          playsinline
+          autoplay
+          aria-label={`${game.title} gameplay`}></video>
+        <span class="screenGlare" aria-hidden="true"></span>
+        <span class="rec" aria-hidden="true"><i></i> Live gameplay</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="tickerTrack">
+      {
+        [0, 1, 2].map(() => (
+          <div class="tickerRow">
+            {ticker.map((t) => (
+              <span>
+                {t} <b>★</b>
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Gameplay -->
+  <section class="gallery wrap" id="gameplay">
+    <div class="secHead">
+      <span class="eyebrow">Recorded in-game · no mock-ups</span>
+      <h2>Gameplay</h2>
+    </div>
+
+    <div class:list={["clips", { tallClips: allTall }]}>
+      {
+        [featured, ...rest].map((clip, i) => (
+          <button
+            type="button"
+            class:list={[
+              "clip",
+              { featured: i === 0, isTall: clip.aspect < 1 },
+            ]}
+            style={`--aspect:${clip.aspect}`}
+            data-clip={i}
+            data-tilt
+            data-sfx
+            aria-label={`Watch ${clip.title} full size`}
+          >
+            <span class="clipMedia">
+              <video
+                src={clipUrl(game.id, clip.file, "mp4")}
+                poster={clipUrl(game.id, clip.file, "jpg")}
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-autoplay
+                tabindex="-1"
+              />
+              <span class="clipPlay" aria-hidden="true">
+                ⤢
+              </span>
+            </span>
+            <span class="clipText">
+              <span class="clipNum">{String(i + 1).padStart(2, "0")}</span>
+              <strong>{clip.title}</strong>
+              <span>{clip.caption}</span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features wrap" id="features">
+    <div class="secHead">
+      <span class="eyebrow">Why it hits</span>
+      <h2>Features</h2>
+    </div>
+    <div class="featGrid">
+      {
+        page.features.map(([title, body], i) => (
+          <article class="feat" data-tilt>
+            <span class="featNum">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </article>
+        ))
+      }
+    </div>
+    <dl class="facts">
+      {
+        page.facts.map(([k, v]) => (
+          <div>
+            <dd>{v}</dd>
+            <dt>{k}</dt>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- Controls -->
+  <section class="controls wrap" id="controls">
+    <div class="secHead">
+      <span class="eyebrow">Tutorial skipped</span>
+      <h2>How to play</h2>
+    </div>
+    <ul class="ctrlList">
+      {
+        page.controls.map(([keys, what]) => (
+          <li>
+            <span class="ctrlKeys">
+              {keys.map((k) => (
+                <kbd>{k}</kbd>
+              ))}
+            </span>
+            <span>{what}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Final call -->
+  <section class="final">
+    <div class="wrap finalIn">
+      <h2 class="finalTitle">{game.play ? "Your turn." : "Soon."}</h2>
+      {
+        game.play ? (
+          <>
+            <a
+              class="btn btn--hot btn--mega"
+              href={game.play}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-sfx="start"
+              data-play
+              data-magnet
+            >
+              <span class="megaIn">
+                <span class="megaIcon" aria-hidden="true">
+                  ▶
+                </span>
+                <span>
+                  Go play {game.title}
+                  <small>{host}</small>
+                </span>
+              </span>
+            </a>
+            <p class="finalNote">
+              Takes about two seconds to load. Probably less.
+            </p>
+          </>
+        ) : (
+          <p class="finalNote">
+            Ninefold is still in the forge. Until then, there are games you can
+            play right now.
+          </p>
+        )
+      }
+
+      <div class="more">
+        <span class="eyebrow">More from the studio</span>
+        <div class="moreGrid">
+          {
+            others.map((g) => (
+              <a
+                class="moreCard"
+                href={`/games/${g.id}`}
+                style={`--c:${g.page!.accent}`}
+                data-sfx
+              >
+                <video
+                  src={clipUrl(g.id, g.page!.hero, "mp4")}
+                  poster={clipUrl(g.id, g.page!.hero, "jpg")}
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  data-autoplay
+                  class:list={[{ tall: g.page!.clips[0].aspect < 1 }]}
+                  tabindex="-1"
+                />
+                <span class="moreText">
+                  <strong>{g.title}</strong>
+                  <span>
+                    {g.status === "Play now" ? "▶ Play now" : "In development"}
+                  </span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky play bar -->
+  {
+    game.play && (
+      <div class="bar" data-bar>
+        <div class="barIn">
+          <span class="barTitle">{game.title}</span>
+          <span class="barTag">Free · plays in your browser</span>
+          <a
+            class="btn btn--hot barBtn"
+            href={game.play}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-sfx="start"
+            data-play
+          >
+            <span>▶ Play now</span>
+          </a>
+        </div>
+      </div>
+    )
+  }
+
+  <!-- Full-size player -->
+  <dialog class="lightbox" data-lightbox aria-label="Gameplay">
+    <div class="lbIn">
+      <video muted loop playsinline controls></video>
+      <div class="lbBar">
+        <button
+          type="button"
+          class="lbNav"
+          data-dir="-1"
+          aria-label="Previous clip"
+          data-sfx>←</button
+        >
+        <div class="lbText">
+          <strong></strong>
+          <span></span>
+        </div>
+        <button
+          type="button"
+          class="lbNav"
+          data-dir="1"
+          aria-label="Next clip"
+          data-sfx>→</button
+        >
+      </div>
+      <button type="button" class="lbClose" aria-label="Close" data-sfx
+        >✕</button
+      >
+    </div>
+  </dialog>
+
+  <script
+    is:inline
+    type="application/json"
+    id="clips"
+    set:html={JSON.stringify(
+      page.clips.map((c) => ({
+        src: clipUrl(game.id, c.file, "mp4"),
+        poster: clipUrl(game.id, c.file, "jpg"),
+        title: c.title,
+        caption: c.caption,
+      })),
+    )}
+  />
+</Shell>
+
+<script>
+  import "../../components/Games/game";
+</script>
+
+<style>
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .heroBg {
+    position: absolute;
+    inset: -10%;
+    width: 120%;
+    height: 120%;
+    object-fit: cover;
+    filter: blur(28px) saturate(1.5) brightness(0.55);
+    transform: scale(1.1);
+    z-index: -2;
+  }
+  .heroShade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+        ellipse 60% 70% at 75% 50%,
+        transparent,
+        #07060c 85%
+      ),
+      linear-gradient(
+        90deg,
+        #07060c 0%,
+        rgba(7, 6, 12, 0.75) 45%,
+        rgba(7, 6, 12, 0.3) 100%
+      ),
+      linear-gradient(transparent 70%, #07060c);
+  }
+  .heroIn {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding: 7rem 0 5rem;
+  }
+  .crumb {
+    display: table;
+    margin-bottom: 1.6rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .crumb:hover {
+    color: var(--accent);
+  }
+  .title {
+    margin: 1rem 0 0.8rem;
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: clamp(4.6rem, 10.5vw, 9.5rem);
+    line-height: 0.8;
+    letter-spacing: 0.01em;
+    color: var(--accent);
+    text-shadow:
+      0 0.04em 0 color-mix(in srgb, var(--accent) 60%, black),
+      0 0.08em 0 color-mix(in srgb, var(--accent) 30%, black),
+      0 0.11em 0 #07060c,
+      0 0 0.5em color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .word {
+    display: inline-block;
+    white-space: nowrap;
+    margin-right: 0.22em;
+  }
+  .word:last-child {
+    margin-right: 0;
+  }
+  .ch {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1);
+  }
+  .ch.pop {
+    animation: chPop 0.5s cubic-bezier(0.2, 1.8, 0.4, 1);
+  }
+  @keyframes chPop {
+    40% {
+      transform: translateY(-0.18em) scale(1.15) rotate(5deg);
+      color: white;
+    }
+  }
+  .tagline {
+    margin: 0 0 1rem;
+    font-family: var(--px);
+    font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+    line-height: 1.05;
+  }
+  .pitch {
+    max-width: 34rem;
+    margin: 0 0 2rem;
+    line-height: 1.6;
+    color: var(--soft);
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .btn--mega {
+    padding: 1.05rem 1.7rem 1rem 1.2rem;
+    font-size: 2.2rem;
+    box-shadow:
+      6px 6px 0 0 var(--hot),
+      0 0 50px color-mix(in srgb, var(--accent) 45%, transparent);
+    animation: megaGlow 1.6s ease-in-out infinite;
+    transition:
+      transform 0.15s cubic-bezier(0.2, 1.4, 0.4, 1),
+      box-shadow 0.15s;
+    translate: var(--mx, 0) var(--my, 0);
+  }
+  .btn--mega::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.75) 50%,
+      transparent 65%
+    );
+    background-size: 250% 100%;
+    animation: sheen 2.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes sheen {
+    0%,
+    55% {
+      background-position: 130% 0;
+    }
+    100% {
+      background-position: -40% 0;
+    }
+  }
+  @keyframes megaGlow {
+    50% {
+      box-shadow:
+        6px 6px 0 0 var(--hot),
+        0 0 80px color-mix(in srgb, var(--accent) 70%, transparent);
+    }
+  }
+  .megaIn {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-align: left;
+  }
+  .megaIcon {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    background: #07060c;
+    color: var(--accent);
+    font-size: 1.3rem;
+    transition: transform 0.2s;
+  }
+  .btn--mega:hover .megaIcon {
+    transform: scale(1.15) rotate(-8deg);
+  }
+  .megaIn small {
+    display: block;
+    margin-top: 0.15rem;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    opacity: 0.75;
+  }
+  .soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1rem 1.3rem;
+    border: 2px dashed var(--accent);
+    color: var(--accent);
+    font-family: var(--px);
+    font-size: 1.6rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .platforms {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1.6rem 0 0;
+    padding: 0;
+  }
+  .platforms li {
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* The game's screen */
+  .screen {
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    padding: 10px;
+    background: #15111f;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 0 0 6px #0d0a14,
+      14px 14px 0 6px color-mix(in srgb, var(--accent) 55%, transparent),
+      0 40px 100px rgba(0, 0, 0, 0.7);
+    transform: perspective(1100px) rotateY(calc(-8deg + var(--ry, 0deg)))
+      rotateX(var(--rx, 0deg));
+    transition: transform 0.2s;
+  }
+  .screen.tall {
+    width: min(100%, 30rem);
+  }
+  .screen video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #000;
+  }
+  .screenGlare {
+    position: absolute;
+    inset: 10px;
+    background: linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.14),
+      transparent 40%
+    );
+    pointer-events: none;
+  }
+  .rec {
+    position: absolute;
+    top: -0.9rem;
+    left: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.6rem;
+    background: #07060c;
+    border: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .rec i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff3b3b;
+    box-shadow: 0 0 8px #ff3b3b;
+    animation: blink 1s steps(2) infinite;
+  }
+
+  /* Entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    .heroText > * {
+      animation: rise 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+    }
+    .heroText > :nth-child(2) {
+      animation-delay: 0.05s;
+    }
+    .heroText > .title {
+      animation: slam 0.7s cubic-bezier(0.2, 1.4, 0.3, 1) 0.1s both;
+    }
+    .heroText > :nth-child(4) {
+      animation-delay: 0.3s;
+    }
+    .heroText > :nth-child(5) {
+      animation-delay: 0.4s;
+    }
+    .heroText > :nth-child(6) {
+      animation-delay: 0.5s;
+    }
+    .heroText > :nth-child(7) {
+      animation-delay: 0.6s;
+    }
+    .screen {
+      animation: screenIn 1s cubic-bezier(0.2, 1, 0.3, 1) 0.25s both;
+    }
+  }
+  @keyframes slam {
+    0% {
+      opacity: 0;
+      transform: scale(1.7) translateY(-10%);
+      filter: blur(12px);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(0.97);
+      filter: blur(0);
+    }
+  }
+  @keyframes screenIn {
+    from {
+      opacity: 0;
+      transform: perspective(1100px) rotateY(-35deg) translateX(15%) scale(0.85);
+    }
+  }
+
+  /* ── Ticker ── */
+  .ticker {
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+    background: var(--accent);
+    color: #07060c;
+    transform: rotate(-1.5deg) scale(1.04);
+    border-block: 3px solid #07060c;
+    box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .tickerTrack {
+    display: flex;
+    width: max-content;
+    animation: ticker 30s linear infinite;
+  }
+  .tickerRow {
+    display: flex;
+  }
+  .tickerRow span {
+    padding: 0.55rem 0 0.4rem 1.4rem;
+    font-family: var(--px);
+    font-size: 1.8rem;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .tickerRow b {
+    margin-left: 1.4rem;
+    font-weight: 400;
+    color: var(--hot);
+  }
+
+  /* ── Gallery ── */
+  .gallery {
+    padding: 8rem 0 4rem;
+  }
+  .clips {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+  .clips.tallClips {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .clip {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    text-align: left;
+    background: linear-gradient(160deg, #1a1428, #0e0b17);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    transform: perspective(900px) rotateX(var(--rx, 0deg))
+      rotateY(var(--ry, 0deg));
+    transition:
+      transform 0.15s,
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .clip:hover,
+  .clip:focus-visible {
+    border-color: var(--accent);
+    box-shadow:
+      8px 8px 0 color-mix(in srgb, var(--accent) 45%, transparent),
+      0 20px 60px rgba(0, 0, 0, 0.5);
+    outline: none;
+  }
+  .clip.featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .clip.featured.isTall .clipMedia {
+    flex: 0 0 min(28rem, 46%);
+  }
+  .clipMedia {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #000;
+  }
+  .featured .clipMedia {
+    flex: 1.7;
+  }
+  .clipMedia video {
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--aspect);
+  }
+  /* Mixed galleries keep every small card the same shape */
+  .clips:not(.tallClips) .clip:not(.featured) video {
+    aspect-ratio: 16 / 10;
+  }
+  .clips:not(.tallClips) .clip.isTall:not(.featured) video {
+    object-fit: contain;
+    background: #0d0a12;
+  }
+  .clipMedia video {
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  .clip:hover video {
+    transform: scale(1.04);
+  }
+  .clipPlay {
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    background: var(--accent);
+    color: #07060c;
+    font-size: 1.3rem;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: 0.2s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .clip:hover .clipPlay,
+  .clip:focus-visible .clipPlay {
+    opacity: 1;
+    transform: none;
+  }
+  .clipText {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem 1.2rem 1.3rem;
+    align-content: start;
+  }
+  .featured .clipText {
+    flex: 1;
+    align-content: center;
+    padding: 2rem;
+  }
+  .clipNum {
+    font-family: var(--px);
+    font-size: 1.1rem;
+    color: var(--hot);
+  }
+  .clipText strong {
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .featured .clipText strong {
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    color: var(--accent);
+  }
+  .clipText span:last-child {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .featured .clipText span:last-child {
+    font-size: 1.02rem;
+    color: var(--soft);
+  }
+
+  /* ── Features ── */
+  .features {
+    padding: 5rem 0;
+  }
+  .featGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+  .feat {
+    padding: 1.4rem 1.3rem 1.5rem;
+    background: linear-gradient(160deg, #1d1730, #110d1d);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    transform: perspective(900px) rotateX(var(--rx, 0deg))
+      rotateY(var(--ry, 0deg));
+    transition:
+      transform 0.15s,
+      border-color 0.2s;
+  }
+  .feat:hover {
+    border-color: var(--accent);
+  }
+  .featNum {
+    font-family: var(--px);
+    font-size: 1.1rem;
+    color: var(--hot);
+  }
+  .feat h3 {
+    margin: 0.4rem 0 0.6rem;
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: 1.9rem;
+    line-height: 1;
+  }
+  .feat p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.75rem;
+    margin: 0.75rem 0 0;
+  }
+  .facts div {
+    padding: 1.1rem 1rem 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    transition:
+      transform 0.2s,
+      border-color 0.2s;
+  }
+  .facts div:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+  .facts dd {
+    margin: 0;
+    font-family: var(--px);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 0.9;
+    color: var(--accent);
+  }
+  .facts dt {
+    margin-top: 0.45rem;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── Controls ── */
+  .controls {
+    padding: 4rem 0 6rem;
+  }
+  .ctrlList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+  .ctrlList li {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1rem 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 4px solid var(--accent);
+    color: var(--soft);
+  }
+  .ctrlKeys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    min-width: 7.5rem;
+  }
+  kbd {
+    display: inline-block;
+    padding: 0.35rem 0.6rem 0.25rem;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-bottom-width: 5px;
+    background: #1a1428;
+    font-family: var(--px);
+    font-size: 1.15rem;
+    line-height: 1;
+    color: var(--ink);
+    transition: transform 0.1s;
+  }
+  .ctrlList li:hover kbd {
+    transform: translateY(2px);
+    border-bottom-width: 3px;
+    border-color: var(--accent);
+  }
+
+  /* ── Final ── */
+  .final {
+    padding: 6rem 0 7rem;
+    text-align: center;
+    background: radial-gradient(
+      ellipse 55% 60% at 50% 30%,
+      color-mix(in srgb, var(--accent) 22%, transparent),
+      transparent
+    );
+    border-top: 1px solid var(--line);
+  }
+  .finalIn {
+    display: grid;
+    justify-items: center;
+    gap: 1.8rem;
+  }
+  .finalTitle {
+    margin: 0;
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: clamp(5rem, 16vw, 12rem);
+    line-height: 0.8;
+    color: var(--accent);
+    text-shadow:
+      0 0.06em 0 #07060c,
+      0 0 0.4em color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .finalNote {
+    max-width: 30rem;
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+  }
+  .more {
+    width: 100%;
+    margin-top: 3rem;
+    display: grid;
+    justify-items: center;
+    gap: 1.2rem;
+  }
+  .moreGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 20rem));
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  .moreCard {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    text-decoration: none;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: #000;
+    transition:
+      transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1),
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .moreCard:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    border-color: var(--c);
+    box-shadow: 8px 8px 0 color-mix(in srgb, var(--c) 50%, transparent);
+  }
+  .moreCard video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  .moreCard video.tall {
+    object-position: center 40%;
+  }
+  .moreCard:hover video {
+    opacity: 1;
+  }
+  .moreText {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding: 2rem 1rem 0.8rem;
+    background: linear-gradient(transparent, rgba(7, 6, 12, 0.95));
+    text-align: left;
+  }
+  .moreText strong {
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--c);
+  }
+  .moreText span {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* ── Sticky bar ── */
+  .bar {
+    position: fixed;
+    left: 50%;
+    bottom: 1rem;
+    z-index: 110;
+    translate: -50% 160%;
+    transition: translate 0.4s cubic-bezier(0.2, 1.2, 0.3, 1);
+    width: min(40rem, calc(100% - 1.5rem));
+  }
+  .bar.show {
+    translate: -50% 0;
+  }
+  .barIn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 0.6rem 0.6rem 1.2rem;
+    background: rgba(13, 10, 20, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 2px solid var(--accent);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+  .barTitle {
+    font-family: var(--px);
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .barTag {
+    flex: 1;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .barBtn {
+    padding: 0.7rem 1.1rem;
+    font-size: 1.3rem;
+  }
+
+  /* ── Lightbox ── */
+  .lightbox {
+    width: min(78rem, 94vw);
+    max-width: none;
+    max-height: 94vh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    overflow: visible;
+  }
+  .lightbox::backdrop {
+    background: rgba(5, 4, 9, 0.88);
+    backdrop-filter: blur(8px);
+  }
+  .lightbox[open] {
+    animation: lbIn 0.35s cubic-bezier(0.2, 1.2, 0.3, 1);
+  }
+  @keyframes lbIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9) translateY(20px);
+    }
+  }
+  .lbIn {
+    position: relative;
+    display: grid;
+    gap: 0;
+    border: 2px solid var(--accent);
+    background: #0d0a14;
+    box-shadow: 12px 12px 0 color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .lbIn video {
+    display: block;
+    width: 100%;
+    max-height: calc(94vh - 6rem);
+    background: #000;
+  }
+  .lbBar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+  }
+  .lbText {
+    flex: 1;
+    display: grid;
+    gap: 0.2rem;
+  }
+  .lbText strong {
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .lbText span {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .lbNav,
+  .lbClose {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    background: transparent;
+    border: 2px solid var(--line);
+    font-family: var(--px);
+    font-size: 1.4rem;
+    transition: 0.15s;
+  }
+  .lbNav:hover,
+  .lbClose:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .lbClose {
+    position: absolute;
+    top: -1.2rem;
+    right: -1.2rem;
+    background: #0d0a14;
+    border-color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tickerTrack,
+    .btn--mega,
+    .btn--mega::after,
+    .rec i {
+      animation: none !important;
+    }
+  }
+  @media (max-width: 1000px) {
+    .heroIn {
+      grid-template-columns: 1fr;
+      padding-top: 6rem;
+    }
+    .screen {
+      transform: none;
+      max-width: 40rem;
+    }
+    .clip.featured {
+      flex-direction: column;
+    }
+    .featured .clipText {
+      padding: 1.2rem 1.2rem 1.4rem;
+    }
+    .clips.tallClips {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .clip.featured.isTall .clipMedia {
+      flex: none;
+    }
+    .featGrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 720px) {
+    .clips {
+      grid-template-columns: 1fr;
+    }
+    .clips.tallClips .clip:not(.featured) {
+      grid-column: auto;
+    }
+    .featGrid,
+    .ctrlList {
+      grid-template-columns: 1fr;
+    }
+    .btn--mega {
+      font-size: 1.7rem;
+    }
+    .gallery {
+      padding-top: 6rem;
+    }
+    .barTag {
+      display: none;
+    }
+    .barTitle {
+      flex: 1;
+    }
+    .lbClose {
+      top: -3.2rem;
+      right: 0;
+    }
+  }
+</style>

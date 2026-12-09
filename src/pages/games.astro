@@ -1,177 +1,1690 @@
 ---
-import Main from "../layouts/Main/Main.astro";
-import "./games.scss";
+import Shell from "../components/Games/Shell.astro";
+import { games, clipUrl, STUDIO } from "../components/Games/games";
 
-const games = [
-  {
-    id: "project-22",
-    title: "Project 22",
-    tags: ["Arcade", "Web"],
-    desc: "Steer a never-stopping square into the coin. Every turn costs HP, and every coin makes you faster. A TypeScript rebuild of my 24-hour GameMaker game.",
-    gif: "/images/games/project-22.png",
-    play: "https://project22.matthewmacraebovell.com",
-  },
-  {
-    id: "connect-fources",
-    title: "Connect Fources",
-    tags: ["Strategy", "Web"],
-    desc: "Four in a row, except on your turn you can bend gravity and send every disc on the board sliding. Play a friend or the computer.",
-    gif: "/images/games/connect-fources.png",
-    play: "https://connectfources.matthewmacraebovell.com",
-  },
-  {
-    id: "hello",
-    title: "hello.",
-    tags: ["Bullet Hell", "Action"],
-    desc: "A fast-paced bullet hell where reflexes are everything and every second counts.",
-    gif: "/images/hello.gif",
-  },
-  {
-    id: "last-light",
-    title: "Last Light",
-    tags: ["Narrative", "Platformer"],
-    desc: "A narrative platformer following a journey through light and darkness.",
-    gif: "/images/lastlight.gif",
-  },
+const nf = games.find((g) => g.id === "ninefold")!;
+
+const ninefoldStats = nf.page!.facts.map(([k, v]) => [v, k]);
+
+const features = [
+  [
+    "A grid, not a row",
+    "Your warband is 3×3. Each column is a lane, the front row takes the hits, and empty lanes get ganged up on. Where a hero stands matters as much as who they are.",
+  ],
+  [
+    "A new island every run",
+    "Every run lands on a freshly generated island with its own coast, biomes, roads and two to four bosses. The road you take decides who you fight and who you can recruit.",
+  ],
+  [
+    "The land fights back",
+    "Volcanoes erupt, the sea draws back, a hill gets up and walks away. Cataclysms reshape the map while you're off fighting, and a road to a boss is always kept open.",
+  ],
+  [
+    "Heroes that react",
+    "Synergies fire on what allies do: getting hurt, healed, summoned, slain or frozen. Stack the right chain reaction and a Tier I peasant can topple a dragon.",
+  ],
+];
+
+const ticker = [
+  "Ninefold now in development",
+  "559 heroes",
+  "47 biomes",
+  "45 bosses",
+  "94 dungeons",
+  "18 cataclysms",
+  "1 daily island",
+  "0 microtransactions",
 ];
 ---
 
-<Main
+<Shell
   title="Games | Matthew MacRae-Bovell"
-  description="Games designed and built by Matthew MacRae-Bovell."
-  styleOverride="background-color: lab(98.2539% -.108749 -.74997);"
+  description="Games designed and built by Matthew MacRae-Bovell, including Ninefold, a fantasy auto-battler on a 3×3 grid."
+  imageUrl="/images/games/ninefold.png"
+  boot
+  nav={[
+    ["Ninefold", "#ninefold"],
+    ["Library", "#library"],
+    ["Studio", "#studio"],
+  ]}
 >
-  <div class="Games">
-    <!-- ── Hero ── -->
-    <section class="Games__hero">
-      <div class="Games__vortex" aria-hidden="true">
-        <div class="Games__ring Games__ring--1"></div>
-        <div class="Games__ring Games__ring--2"></div>
-        <div class="Games__ring Games__ring--3"></div>
-        <div class="Games__ring Games__ring--4"></div>
-        <div class="Games__ring Games__ring--5"></div>
-        <div class="Games__ring Games__ring--6"></div>
+  <!-- Hero -->
+  <section class="hero">
+    <canvas class="heroCanvas" aria-hidden="true"></canvas>
+    <div class="heroIn">
+      <p class="kicker">
+        <span class="dot"></span> Independent games · Ottawa, Canada
+      </p>
+      <h1 class="title" aria-label="Play louder.">
+        <span class="line" aria-hidden="true">
+          {"PLAY".split("").map((ch) => <span class="ch">{ch}</span>)}
+        </span>
+        <span class="line glitch" aria-hidden="true" data-text="LOUDER.">
+          {"LOUDER.".split("").map((ch) => <span class="ch">{ch}</span>)}
+        </span>
+      </h1>
+      <p class="lede">
+        Small games with enormous feel. Twitchy arcade runs, a board game that
+        bends gravity, and a fantasy auto-battler with 559 heroes. Designed and
+        built by Matthew MacRae-Bovell.
+      </p>
+      <div class="ctas">
+        <a class="btn btn--hot" href="#ninefold" data-sfx="start"
+          ><span>▶ Meet Ninefold</span></a
+        >
+        <a class="btn" href="#library" data-sfx><span>Select a game</span></a>
       </div>
+    </div>
+    <a class="scrollCue" href="#ninefold" aria-label="Scroll to Ninefold">
+      <span>Scroll</span><i></i>
+    </a>
+  </section>
 
-      <div class="Games__heroGlows" aria-hidden="true">
-        <div class="Games__glow Games__glow--a"></div>
-        <div class="Games__glow Games__glow--b"></div>
-      </div>
+  <!-- Ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="tickerTrack">
+      {
+        [0, 1].map(() => (
+          <div class="tickerRow">
+            {ticker.map((t) => (
+              <span>
+                {t} <b>★</b>
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
 
-      <div class="Games__heroContent">
-        <div class="Games__heroMeta">Game Designer</div>
-        <h1 class="Games__heading">
-          Crafting worlds<br /><span class="Games__headingAccent"
-            >and experiences.</span
-          >
-        </h1>
-        <p class="Games__subtext">
-          Designing games that are playful, surprising, and worth your time.
+  <!-- Ninefold -->
+  <section class="nf" id="ninefold">
+    <div class="nfGlow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="nfHead">
+        <div class="badge">
+          <span class="dot"></span> Now in development · Web + Android
+        </div>
+        <h2 class="nfLogo" data-text="NINEFOLD">NINEFOLD</h2>
+        <p class="nfTag">
+          Recruit nine heroes. Arrange the grid. Watch them fight.
         </p>
       </div>
 
-      <div class="Games__scrollHint" aria-hidden="true">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </div>
-    </section>
-
-    <!-- ── Body ── -->
-    <div class="Games__body">
-      <section class="Games__section">
-        <div class="Games__sectionIntro">
-          <span class="Games__sectionLabel">What I've built</span>
-          <h2 class="Games__sectionHeading">Games</h2>
-          <p class="Games__sectionDesc">
-            A selection of games designed and built from scratch.
-          </p>
+      <div class="arena" data-arena>
+        <div class="arenaTop">
+          <span class="arenaLabel arenaLabel--you">Your warband</span>
+          <span class="round">Round <b>1</b></span>
+          <span class="arenaLabel arenaLabel--foe">Rival warband</span>
         </div>
+        <div class="arenaField">
+          <div class="board board--you" data-side="0"></div>
+          <div class="vs" aria-hidden="true">VS</div>
+          <div class="board board--foe" data-side="1"></div>
+          <div class="banner" aria-hidden="true"></div>
+        </div>
+        <p class="arenaHint">
+          <span class="key">Click</span> your heroes to rally them (+2/+2) · each
+          row is a lane · front line takes the hits
+        </p>
+      </div>
 
-        <div class="Games__grid">
+      <div class="stats">
+        {
+          ninefoldStats.map(([n, label]) => (
+            <div class="stat">
+              <b data-count={n}>{n}</b>
+              <span>{label}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="features">
+        {
+          features.map(([title, body], i) => (
+            <article class="feature" data-tilt>
+              <span class="featureNum">0{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="wrap nfMore">
+      <a class="btn btn--hot" href="/games/ninefold" data-sfx="start"
+        ><span>Watch gameplay →</span></a
+      >
+    </div>
+
+    <div class="roster" aria-label="Some of Ninefold's heroes">
+      <div class="rosterHead wrap">
+        <h3>The roster</h3>
+        <p>A few of the 559. Hover to inspect.</p>
+      </div>
+      <div class="rosterRow" data-row="0"></div>
+      <div class="rosterRow rosterRow--rev" data-row="1"></div>
+    </div>
+  </section>
+
+  <!-- Library -->
+  <section class="lib" id="library">
+    <div class="wrap">
+      <div class="secHead">
+        <span class="eyebrow">Player 1 · Select a game</span>
+        <h2>The library</h2>
+        <p class="libKeys">
+          <span class="key">↑</span><span class="key">↓</span> to browse ·
+          <span class="key">Enter</span> to play
+        </p>
+      </div>
+
+      <div class="select">
+        <ol class="selList" role="tablist" aria-label="Games">
           {
-            games.map((game) => (
-              <article class="Games__card" id={`game-${game.id}`}>
-                <div class="Games__cardPreview">
-                  <img class="Games__cardGif" src={game.gif} alt={game.title} />
+            games.map((g, i) => (
+              <li>
+                <button
+                  class:list={["selItem", { on: i === 0 }]}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === 0 ? "true" : "false"}
+                  aria-controls={`panel-${g.id}`}
+                  data-i={i}
+                >
+                  <span class="selNum">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="selTitle">{g.title}</span>
+                  <span
+                    class:list={[
+                      "selStatus",
+                      g.status.toLowerCase().replace(/\s+/g, "-"),
+                    ]}
+                  >
+                    {g.status}
+                  </span>
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="selPanels">
+          {
+            games.map((g, i) => (
+              <article
+                class:list={["panel", { on: i === 0 }]}
+                id={`panel-${g.id}`}
+                role="tabpanel"
+                hidden={i !== 0}
+              >
+                <div class="panelArt">
+                  {g.page ? (
+                    <video
+                      src={clipUrl(g.id, g.page.hero, "mp4")}
+                      poster={clipUrl(g.id, g.page.hero, "jpg")}
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                      aria-label={`${g.title} gameplay`}
+                      class:list={[{ tall: g.page.clips[0].aspect < 1 }]}
+                    />
+                  ) : (
+                    <img
+                      src={g.img}
+                      alt={`${g.title} screenshot`}
+                      loading="lazy"
+                    />
+                  )}
+                  <span class="panelScan" aria-hidden="true" />
                 </div>
-                <div class="Games__cardBody">
-                  <div class="Games__cardMeta">
-                    <ul class="Games__cardTags" aria-label="Tags">
-                      {game.tags.map((tag) => (
-                        <li class="Games__cardTag">{tag}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <h3 class="Games__cardTitle">{game.title}</h3>
-                  <p class="Games__cardDesc">{game.desc}</p>
-                  {game.play && (
-                    <div class="Games__cardLinks">
+                <div class="panelBody">
+                  <ul class="tags">
+                    {g.tags.map((t) => (
+                      <li>{t}</li>
+                    ))}
+                  </ul>
+                  <h3>{g.title}</h3>
+                  <p>{g.desc}</p>
+                  <dl class="panelStats">
+                    {g.stats.map(([k, v]) => (
+                      <div>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div class="panelActions">
+                    {g.play && (
                       <a
-                        class="Games__cardLink"
-                        href={game.play}
+                        class="btn btn--hot panelPlay"
+                        href={g.play}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-sfx="start"
+                        data-play
                       >
-                        Play
+                        <span>▶ Play now</span>
                       </a>
-                    </div>
-                  )}
+                    )}
+                    {g.page && (
+                      <a class="btn panelPage" href={`/games/${g.id}`} data-sfx>
+                        <span>Game page →</span>
+                      </a>
+                    )}
+                    {!g.play && !g.page && (
+                      <span class="archived">From the archive</span>
+                    )}
+                  </div>
                 </div>
               </article>
             ))
           }
         </div>
-      </section>
+      </div>
     </div>
-  </div>
-</Main>
+  </section>
+
+  <!-- Studio -->
+  <section class="about" id="studio">
+    <div class="wrap aboutGrid">
+      <div>
+        <span class="eyebrow">The studio</span>
+        <h2>Feel first.<br />Everything else second.</h2>
+      </div>
+      <div class="aboutBody">
+        <p>
+          {STUDIO.join(" ")} is where Matthew MacRae-Bovell makes games. The rule
+          is simple: if it doesn't feel good in the first ten seconds, it isn't done.
+          Every hit should land, every button should answer back, and every run should
+          make you want one more.
+        </p>
+        <ul class="pillars">
+          <li><b>Easy to pick up</b> One key, one click, one rule to learn.</li>
+          <li><b>Hard to put down</b> Depth shows up the longer you play.</li>
+          <li>
+            <b>Plays anywhere</b> Built for the browser, no install needed.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insert coin -->
+  <section class="coin">
+    <div class="wrap coinIn">
+      <p class="credits">Credits <b>0</b></p>
+      <h2 class="coinTitle">Insert coin</h2>
+      <button class="coinBtn" type="button" data-sfx="none">
+        <span class="coinSlot" aria-hidden="true"><i></i></span>
+        <span class="coinLabel">Insert coin</span>
+      </button>
+      <a
+        class="btn btn--hot pressStart"
+        href="https://project22.matthewmacraebovell.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-sfx="start"
+        data-play
+        hidden><span>▶ Press start</span></a
+      >
+      <p class="secret">psst. ↑ ↑ ↓ ↓ ← → ← → B A</p>
+    </div>
+  </section>
+</Shell>
 
 <script>
-  // Entrance animations
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  const cards = document.querySelectorAll<HTMLElement>(".Games__card");
-
-  if (prefersReducedMotion) {
-    cards.forEach((card) => card.classList.add("is-visible"));
-  } else {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
-    );
-    cards.forEach((card) => observer.observe(card));
-  }
-
-  // 3D tilt on cards
-  if (!prefersReducedMotion) {
-    cards.forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -12;
-        const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
-        card.style.setProperty("--rx", `${rx}deg`);
-        card.style.setProperty("--ry", `${ry}deg`);
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.removeProperty("--rx");
-        card.style.removeProperty("--ry");
-      });
-    });
-  }
+  import "../components/Games/hub";
 </script>
+
+<style>
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .heroCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .heroIn {
+    position: relative;
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 6rem 0 5rem;
+    pointer-events: none;
+  }
+  .heroIn > * {
+    pointer-events: auto;
+  }
+  .kicker,
+  .eyebrow,
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--hot);
+    box-shadow: 0 0 10px var(--hot);
+    animation: blink 1.1s steps(2) infinite;
+  }
+  .title {
+    margin: 1.2rem 0 1.4rem;
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: clamp(5.5rem, 19vw, 15.5rem);
+    line-height: 0.78;
+    letter-spacing: 0.01em;
+  }
+  .line {
+    display: block;
+    position: relative;
+    width: fit-content;
+  }
+  .line:first-child {
+    color: var(--ink);
+  }
+  .line.glitch {
+    color: var(--gold);
+    text-shadow:
+      0.05em 0.05em 0 var(--gold2),
+      0.1em 0.1em 0 var(--hot);
+  }
+  .ch {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1);
+  }
+  .ch:hover {
+    transform: translateY(-0.12em) rotate(-6deg) scale(1.08);
+  }
+  .ch.pop {
+    animation: chPop 0.5s cubic-bezier(0.2, 1.8, 0.4, 1);
+  }
+  @keyframes chPop {
+    40% {
+      transform: translateY(-0.2em) scale(1.15) rotate(5deg);
+      color: var(--cyan);
+    }
+  }
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .glitch::before {
+    color: var(--cyan);
+    text-shadow: none;
+    animation: glitchA 3.6s steps(1) infinite;
+  }
+  .glitch::after {
+    color: var(--hot);
+    text-shadow: none;
+    animation: glitchB 3.6s steps(1) infinite;
+  }
+  @keyframes glitchA {
+    0%,
+    91%,
+    100% {
+      opacity: 0;
+    }
+    92% {
+      opacity: 0.85;
+      transform: translate(-0.04em, 0.02em);
+      clip-path: inset(10% 0 60% 0);
+    }
+    94% {
+      opacity: 0.85;
+      transform: translate(0.05em, -0.02em);
+      clip-path: inset(55% 0 10% 0);
+    }
+    96% {
+      opacity: 0.85;
+      transform: translate(-0.02em, 0);
+      clip-path: inset(30% 0 40% 0);
+    }
+  }
+  @keyframes glitchB {
+    0%,
+    91%,
+    100% {
+      opacity: 0;
+    }
+    93% {
+      opacity: 0.8;
+      transform: translate(0.05em, 0.01em);
+      clip-path: inset(70% 0 5% 0);
+    }
+    95% {
+      opacity: 0.8;
+      transform: translate(-0.05em, 0);
+      clip-path: inset(5% 0 75% 0);
+    }
+  }
+  .lede {
+    max-width: 34rem;
+    margin: 0 0 2.2rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.55;
+    color: #cfc8e2;
+    text-shadow: 0 2px 12px #07060c;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .scrollCue {
+    position: absolute;
+    left: 50%;
+    bottom: 1.6rem;
+    translate: -50% 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .scrollCue i {
+    width: 2px;
+    height: 2.2rem;
+    background: linear-gradient(var(--hot), transparent);
+    animation: cue 1.6s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes cue {
+    0% {
+      transform: scaleY(0);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+  /* Hero entrance after the boot screen */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.booted)) .heroIn > * {
+      opacity: 0;
+    }
+    :global(html.booted) .heroIn > * {
+      animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+    }
+    :global(html.booted) .heroIn > :nth-child(2) {
+      animation:
+        slam 0.7s cubic-bezier(0.2, 1.4, 0.3, 1) 0.12s both,
+        none;
+    }
+    :global(html.booted) .heroIn > :nth-child(3) {
+      animation-delay: 0.35s;
+    }
+    :global(html.booted) .heroIn > :nth-child(4) {
+      animation-delay: 0.5s;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @keyframes slam {
+    0% {
+      opacity: 0;
+      transform: scale(1.8) translateY(-10%);
+      filter: blur(12px);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(0.97);
+      filter: blur(0);
+    }
+  }
+
+  /* ── Ticker ── */
+  .ticker {
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+    background: var(--hot);
+    color: #07060c;
+    transform: rotate(-2deg) scale(1.04);
+    margin: -1.5rem 0 0;
+    border-block: 3px solid #07060c;
+    box-shadow: 0 0 60px rgba(236, 72, 153, 0.45);
+  }
+  .tickerTrack {
+    display: flex;
+    width: max-content;
+    animation: ticker 32s linear infinite;
+  }
+  .tickerRow {
+    display: flex;
+  }
+  .tickerRow span {
+    padding: 0.55rem 0 0.4rem 1.4rem;
+    font-family: var(--px);
+    font-size: 1.9rem;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .tickerRow b {
+    margin-left: 1.4rem;
+    color: var(--gold);
+    font-weight: 400;
+    -webkit-text-stroke: 1px #07060c;
+  }
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ── Ninefold ── */
+  .nf {
+    position: relative;
+    padding: 9rem 0 6rem;
+    background: radial-gradient(
+        ellipse 60% 50% at 20% 30%,
+        rgba(74, 127, 240, 0.16),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 80% 40%,
+        rgba(224, 72, 72, 0.14),
+        transparent 70%
+      ),
+      linear-gradient(#07060c, #14101f 30%, #14101f 70%, #07060c);
+    overflow: hidden;
+  }
+  .nfGlow {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+        rgba(255, 255, 255, 0.035) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 30%, black, transparent 70%);
+    pointer-events: none;
+  }
+  .nfHead {
+    position: relative;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+  }
+  .badge {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid rgba(236, 72, 153, 0.5);
+    background: rgba(236, 72, 153, 0.08);
+    color: #ffc2e1;
+  }
+  .nfLogo {
+    position: relative;
+    margin: 1.4rem 0 0.4rem;
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: clamp(5rem, 17vw, 13rem);
+    line-height: 0.85;
+    letter-spacing: 0.03em;
+    color: var(--gold);
+    text-shadow:
+      0 0.04em 0 var(--gold2),
+      0 0.08em 0 #7a520c,
+      0 0.12em 0 #07060c,
+      0 0.25em 0.4em rgba(0, 0, 0, 0.6),
+      0 0 0.6em rgba(255, 210, 63, 0.25);
+  }
+  .nfLogo.shine::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.9) 48%,
+      transparent 56%
+    );
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    text-shadow: none;
+    animation: shine 1.4s ease-out forwards;
+  }
+  @keyframes shine {
+    from {
+      background-position: 120% 0;
+    }
+    to {
+      background-position: -60% 0;
+    }
+  }
+  .nfTag {
+    margin: 1.4rem 0 0;
+    font-family: var(--px);
+    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+    line-height: 1.1;
+    color: #d8d0c0;
+  }
+
+  /* Arena */
+  .arena {
+    position: relative;
+    margin: 4rem auto 0;
+    max-width: 58rem;
+    padding: 1.2rem 1.4rem 1.1rem;
+    background: rgba(13, 10, 18, 0.7);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 0 0 6px rgba(13, 10, 18, 0.6),
+      0 40px 80px rgba(0, 0, 0, 0.5);
+  }
+  .arena.shake {
+    animation: shake 0.28s linear;
+  }
+  @keyframes shake {
+    20% {
+      transform: translate(-6px, 3px);
+    }
+    40% {
+      transform: translate(5px, -4px);
+    }
+    60% {
+      transform: translate(-3px, -2px);
+    }
+    80% {
+      transform: translate(3px, 3px);
+    }
+  }
+  .arenaTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-family: var(--px);
+    font-size: 1.3rem;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .arenaLabel--you {
+    color: #8fb3ff;
+  }
+  .arenaLabel--foe {
+    color: #ff8a8a;
+  }
+  .round {
+    padding: 0.3rem 0.7rem;
+    background: #07060c;
+    border: 1px solid var(--line);
+  }
+  .round b {
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .arenaField {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: clamp(0.6rem, 3vw, 2.4rem);
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(4px, 0.8vw, 8px);
+    padding: clamp(4px, 0.8vw, 8px);
+    background: #0d0a12;
+  }
+  .board :global(.slot) {
+    position: relative;
+    aspect-ratio: 1;
+    background: #3a3646;
+    box-shadow:
+      inset 0 0 0 3px #4a4558,
+      inset 0 -6px 0 #2c2938;
+  }
+  .board--foe :global(.slot) {
+    background: #4a3540;
+    box-shadow:
+      inset 0 0 0 3px #5c4250,
+      inset 0 -6px 0 #3a2832;
+  }
+  .board :global(.unit) {
+    position: absolute;
+    inset: 6%;
+    display: grid;
+    place-items: center;
+    will-change: transform;
+    animation: idle 1.4s steps(2) infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .board--you :global(.unit) {
+    cursor: pointer;
+  }
+  .board :global(.unit img) {
+    width: 86%;
+    height: 86%;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35));
+  }
+  .board--foe :global(.unit img) {
+    transform: scaleX(-1);
+  }
+  @keyframes idle {
+    50% {
+      translate: 0 -4%;
+    }
+  }
+  .board :global(.unit.hit) {
+    filter: brightness(3) saturate(0);
+  }
+  .board :global(.unit.buffed) {
+    filter: drop-shadow(0 0 8px var(--gold));
+  }
+  .board :global(.pips) {
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    bottom: -6%;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--px);
+    font-size: clamp(0.85rem, 1.6vw, 1.15rem);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .board :global(.pips b) {
+    min-width: 1.35em;
+    padding: 0.1em 0.2em 0;
+    text-align: center;
+    font-weight: 400;
+    color: #07060c;
+    box-shadow: 0 0 0 2px #0d0a12;
+  }
+  .board :global(.pips .atk) {
+    background: var(--gold);
+  }
+  .board :global(.pips .hp) {
+    background: #e04848;
+    color: white;
+  }
+  .board :global(.pips b.bump) {
+    animation: bump 0.35s cubic-bezier(0.2, 1.8, 0.4, 1);
+  }
+  @keyframes bump {
+    50% {
+      transform: scale(1.6);
+    }
+  }
+  .board :global(.dmg) {
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    z-index: 5;
+    font-family: var(--px);
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    line-height: 1;
+    color: white;
+    -webkit-text-stroke: 1px #07060c;
+    text-shadow: 2px 2px 0 #07060c;
+    pointer-events: none;
+    animation: dmg 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+  }
+  .board :global(.dmg.heal) {
+    color: var(--gold);
+  }
+  @keyframes dmg {
+    0% {
+      transform: translate(-50%, 0) scale(0.4);
+      opacity: 1;
+    }
+    25% {
+      transform: translate(-50%, -60%) scale(1.3);
+    }
+    100% {
+      transform: translate(-50%, -140%) scale(1);
+      opacity: 0;
+    }
+  }
+  .vs {
+    font-family: var(--px);
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1;
+    color: #f4ead8;
+    text-shadow:
+      0 3px 0 #e04848,
+      0 6px 0 #07060c;
+    animation: vs 1.2s ease-in-out infinite;
+  }
+  @keyframes vs {
+    50% {
+      transform: scale(1.12) rotate(-4deg);
+    }
+  }
+  .banner {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 6;
+    padding: 0.5rem 1.6rem 0.3rem;
+    font-family: var(--px);
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    line-height: 1;
+    white-space: nowrap;
+    background: #07060c;
+    border: 3px solid currentColor;
+    box-shadow: 8px 8px 0 currentColor;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(-8deg);
+    pointer-events: none;
+  }
+  .banner.show {
+    animation: banner 1.9s cubic-bezier(0.2, 1.4, 0.3, 1) forwards;
+  }
+  .banner.win {
+    color: var(--gold);
+  }
+  .banner.lose {
+    color: #ff6b6b;
+  }
+  @keyframes banner {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.3) rotate(-8deg);
+    }
+    18%,
+    82% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(-3deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.3) rotate(-3deg);
+    }
+  }
+  .arenaHint {
+    margin: 1.1rem 0 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .key {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    margin: 0 0.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-bottom-width: 3px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink);
+  }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.75rem;
+    margin: 4rem 0 0;
+  }
+  .stat {
+    position: relative;
+    padding: 1.1rem 1rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    transition:
+      transform 0.2s,
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .stat:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    background: rgba(255, 210, 63, 0.06);
+  }
+  .stat b {
+    display: block;
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+    line-height: 0.9;
+    color: var(--gold);
+  }
+  .stat span {
+    display: block;
+    margin-top: 0.45rem;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Features */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    perspective: 900px;
+  }
+  .feature {
+    position: relative;
+    padding: 1.4rem 1.3rem 1.5rem;
+    background: linear-gradient(160deg, #1d1730, #110d1d);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 0.15s,
+      border-color 0.2s;
+    overflow: hidden;
+  }
+  .feature::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 210, 63, 0.18),
+      transparent 50%
+    );
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .feature:hover {
+    border-color: rgba(255, 210, 63, 0.6);
+  }
+  .feature:hover::after {
+    opacity: 1;
+  }
+  .featureNum {
+    font-family: var(--px);
+    font-size: 1.2rem;
+    color: var(--hot);
+  }
+  .feature h3 {
+    margin: 0.4rem 0 0.6rem;
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: 1.9rem;
+    line-height: 1;
+  }
+  .feature p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* Roster */
+  .roster {
+    margin-top: 6rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .rosterHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .rosterHead h3 {
+    margin: 0;
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: 2.4rem;
+    line-height: 1;
+  }
+  .rosterHead p {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .rosterRow {
+    display: flex;
+    width: max-content;
+    gap: 0.75rem;
+    animation: ticker 60s linear infinite;
+  }
+  .rosterRow--rev {
+    animation-direction: reverse;
+    animation-duration: 70s;
+  }
+  .roster:hover .rosterRow {
+    animation-play-state: paused;
+  }
+  .rosterRow :global(.hero-card) {
+    position: relative;
+    flex: none;
+    width: 5.5rem;
+    height: 5.5rem;
+    display: grid;
+    place-items: center;
+    background: #2a2635;
+    box-shadow:
+      inset 0 0 0 3px #3a3646,
+      inset 0 -6px 0 #1f1c28;
+    transition:
+      transform 0.2s cubic-bezier(0.2, 1.6, 0.4, 1),
+      background 0.2s;
+  }
+  .rosterRow :global(.hero-card img) {
+    width: 72%;
+    image-rendering: pixelated;
+  }
+  .rosterRow :global(.hero-card:hover) {
+    z-index: 2;
+    transform: scale(1.35) translateY(-6px);
+    background: #3d3555;
+    box-shadow:
+      inset 0 0 0 3px var(--gold),
+      0 12px 30px rgba(0, 0, 0, 0.6);
+  }
+  .rosterRow :global(.hero-card span) {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    translate: -50% 4px;
+    padding: 0.2rem 0.45rem 0.05rem;
+    background: var(--gold);
+    color: #07060c;
+    font-family: var(--px);
+    font-size: 0.9rem;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: capitalize;
+    opacity: 0;
+    transition: 0.15s;
+    pointer-events: none;
+  }
+  .rosterRow :global(.hero-card:hover span) {
+    opacity: 1;
+    translate: -50% 0;
+  }
+
+  /* ── Library ── */
+  .lib {
+    position: relative;
+    padding: 8rem 0 7rem;
+  }
+  .secHead {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 2.6rem;
+  }
+  .secHead h2,
+  .about h2 {
+    margin: 0;
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: clamp(3.4rem, 8vw, 6rem);
+    line-height: 0.85;
+  }
+  .eyebrow {
+    color: var(--hot);
+  }
+  .libKeys {
+    margin: 0.6rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .select {
+    display: grid;
+    grid-template-columns: minmax(15rem, 22rem) 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .selList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .selItem {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.95rem 1rem 0.8rem;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.025);
+    border: 2px solid transparent;
+    transition:
+      background 0.15s,
+      border-color 0.15s,
+      transform 0.15s;
+  }
+  .selItem:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .selItem.on {
+    background: linear-gradient(90deg, rgba(236, 72, 153, 0.22), transparent);
+    border-color: var(--hot);
+    transform: translateX(10px);
+  }
+  .selItem.on::before {
+    content: "▶";
+    position: absolute;
+    left: -1.4rem;
+    color: var(--hot);
+    font-size: 0.9rem;
+    animation: nudge 0.6s ease-in-out infinite alternate;
+  }
+  @keyframes nudge {
+    to {
+      transform: translateX(4px);
+    }
+  }
+  .selNum {
+    font-family: var(--px);
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .selTitle {
+    font-family: var(--px);
+    font-size: 1.85rem;
+    line-height: 1;
+  }
+  .selItem.on .selTitle {
+    color: var(--gold);
+  }
+  .selStatus {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.45rem;
+    border: 1px solid currentColor;
+    color: var(--muted);
+  }
+  .selStatus.play-now {
+    color: #5eea8b;
+  }
+  .selStatus.in-development {
+    color: var(--hot);
+  }
+  .selPanels {
+    position: relative;
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    background: linear-gradient(160deg, #1a1428, #0e0b17);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 10px 10px 0 rgba(236, 72, 153, 0.25);
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  .panel.on {
+    animation: panelIn 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  @keyframes panelIn {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .panelArt {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    min-height: 100%;
+  }
+  .panelArt img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 16 / 10;
+    transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  .panel:hover .panelArt img {
+    transform: scale(1.05);
+  }
+  .panelScan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      transparent 45%,
+      rgba(255, 255, 255, 0.14) 50%,
+      transparent 55%
+    );
+    background-size: 100% 300%;
+    animation: scan 3s linear infinite;
+    mix-blend-mode: overlay;
+  }
+  @keyframes scan {
+    from {
+      background-position: 0 -100%;
+    }
+    to {
+      background-position: 0 200%;
+    }
+  }
+  .panelBody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.6rem 1.6rem 1.7rem;
+  }
+  .tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .tags li {
+    padding: 0.2rem 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+  }
+  .panelBody h3 {
+    margin: 0;
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 4vw, 3.6rem);
+    line-height: 0.85;
+    color: var(--gold);
+  }
+  .panelBody p {
+    margin: 0;
+    line-height: 1.55;
+    color: #cfc8e2;
+  }
+  .panelStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+    margin: 0.2rem 0 0.4rem;
+  }
+  .panelStats div {
+    padding: 0.5rem 0.6rem 0.4rem;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--line);
+  }
+  .panelStats dt {
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .panelStats dd {
+    margin: 0.15rem 0 0;
+    font-family: var(--px);
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .archived {
+    margin-top: auto;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .nfMore {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+  .panelActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: auto;
+  }
+  .panelArt video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 16 / 10;
+    background: #000;
+  }
+  .panelArt video.tall {
+    object-fit: contain;
+    background: #f4f1ea;
+  }
+
+  /* ── Studio ── */
+  .about {
+    padding: 6rem 0;
+    border-top: 1px solid var(--line);
+    background: radial-gradient(
+        ellipse 50% 60% at 100% 50%,
+        rgba(81, 122, 255, 0.12),
+        transparent
+      ),
+      var(--bg);
+  }
+  .aboutGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .about h2 {
+    margin-top: 0.8rem;
+  }
+  .aboutBody p {
+    margin: 0 0 2rem;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: #cfc8e2;
+  }
+  .pillars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .pillars li {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.9rem 1.1rem;
+    border-left: 4px solid var(--hot);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+    transition:
+      transform 0.15s,
+      border-color 0.15s;
+  }
+  .pillars li:hover {
+    transform: translateX(8px);
+    border-color: var(--gold);
+  }
+  .pillars b {
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  /* ── Insert coin ── */
+  .coin {
+    position: relative;
+    padding: 7rem 0 8rem;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(
+      ellipse 50% 70% at 50% 100%,
+      rgba(236, 72, 153, 0.22),
+      transparent
+    );
+  }
+  .coinIn {
+    display: grid;
+    justify-items: center;
+    gap: 1.6rem;
+  }
+  .credits {
+    margin: 0;
+    font-family: var(--px);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .credits b {
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .coinTitle {
+    margin: 0;
+    font-family: var(--px);
+    font-weight: 400;
+    font-size: clamp(4rem, 13vw, 10rem);
+    line-height: 0.8;
+    text-transform: uppercase;
+    animation: blink 1.2s steps(2) infinite;
+  }
+  .coinBtn {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    padding: 1.4rem 2.4rem 1.2rem;
+    background: #1a1428;
+    border: 3px solid var(--gold);
+    box-shadow:
+      0 8px 0 var(--gold2),
+      0 0 50px rgba(255, 210, 63, 0.25);
+    transition:
+      transform 0.08s,
+      box-shadow 0.08s;
+  }
+  .coinBtn:hover {
+    background: #241b38;
+  }
+  .coinBtn:active {
+    transform: translateY(6px);
+    box-shadow:
+      0 2px 0 var(--gold2),
+      0 0 50px rgba(255, 210, 63, 0.4);
+  }
+  .coinSlot {
+    position: relative;
+    width: 3.4rem;
+    height: 4.4rem;
+    background: #07060c;
+    border: 3px solid #4a4558;
+    display: grid;
+    place-items: center;
+  }
+  .coinSlot i {
+    width: 6px;
+    height: 70%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    animation: slot 1s steps(2) infinite;
+  }
+  @keyframes slot {
+    50% {
+      opacity: 0.3;
+    }
+  }
+  .coinLabel {
+    font-family: var(--px);
+    font-size: 1.6rem;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .pressStart {
+    animation: pulse 0.9s ease-in-out infinite;
+  }
+  .pressStart[hidden] {
+    display: none;
+  }
+  @keyframes pulse {
+    50% {
+      transform: scale(1.06);
+    }
+  }
+  .secret {
+    margin: 2rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.25em;
+    color: rgba(255, 255, 255, 0.18);
+  }
+
+  /* ── Reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    .tickerTrack,
+    .rosterRow,
+    .glitch::before,
+    .glitch::after,
+    .board :global(.unit),
+    .vs,
+    .coinTitle,
+    .panelScan,
+    .pressStart,
+    .dot,
+    .scrollCue i,
+    .selItem.on::before {
+      animation: none !important;
+    }
+    .rosterRow {
+      width: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0 1rem;
+    }
+    .rosterRow--rev {
+      display: none;
+    }
+  }
+
+  /* ── Smaller screens ── */
+  @media (max-width: 1000px) {
+    .stats {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .features {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .select {
+      grid-template-columns: 1fr;
+    }
+    .selList {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(12rem, 1fr);
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      scrollbar-width: none;
+    }
+    .selItem.on {
+      transform: none;
+    }
+    .selItem.on::before {
+      display: none;
+    }
+    .panel {
+      grid-template-columns: 1fr;
+    }
+    .aboutGrid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+  @media (max-width: 720px) {
+    .lede {
+      width: auto;
+      margin-left: -0.75rem;
+      margin-right: -0.75rem;
+      padding: 0.7rem 0.75rem;
+      background: rgba(7, 6, 12, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .hudNav,
+    .xp,
+    .home {
+      display: none;
+    }
+    .hudLogo {
+      font-size: 1.45rem;
+    }
+    .title {
+      font-size: min(31vw, 9rem);
+    }
+    .nf {
+      padding-top: 6rem;
+    }
+    .arena {
+      padding: 0.8rem 0.7rem;
+    }
+    .arenaTop {
+      font-size: 1rem;
+    }
+    .arenaField {
+      gap: 0.4rem;
+    }
+    .vs {
+      font-size: 1.6rem;
+    }
+    .board :global(.pips) {
+      font-size: 0.72rem;
+    }
+    .features {
+      grid-template-columns: 1fr;
+    }
+    .rosterHead {
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .rosterRow :global(.hero-card) {
+      width: 4.2rem;
+      height: 4.2rem;
+    }
+    .selTitle {
+      font-size: 1.5rem;
+    }
+    .panelBody {
+      padding: 1.2rem;
+    }
+    .lib {
+      padding: 6rem 0 5rem;
+    }
+    .btn {
+      font-size: 1.3rem;
+      padding: 0.85rem 1.3rem;
+    }
+    .toasts {
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.75rem;
+    }
+  }
+</style>

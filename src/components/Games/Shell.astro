@@ -1,0 +1,82 @@
+---
+import Main from "../../layouts/Main/Main.astro";
+import { STUDIO } from "./games";
+import "./studio.css";
+
+interface Props {
+  title: string;
+  description: string;
+  imageUrl?: string;
+  /** Plays the short loading screen before the page shows */
+  boot?: boolean;
+  nav: [string, string][];
+  /** The page's accent colour */
+  accent?: string;
+}
+const { title, description, imageUrl, boot = false, nav, accent } = Astro.props;
+---
+
+<Main
+  title={title}
+  description={description}
+  imageUrl={imageUrl}
+  hideNav
+  minimalFooter
+  styleOverride="background:#07060c;color:#f4f1ea"
+>
+  <div
+    class="studio"
+    id="top"
+    style={accent ? `--accent:${accent}` : undefined}
+  >
+    <canvas class="fx" aria-hidden="true"></canvas>
+    <div class="crt" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span></span></div>
+    <div class="ring" aria-hidden="true"></div>
+    <div class="toasts" aria-live="polite"></div>
+
+    {
+      boot && (
+        <div class="boot" aria-hidden="true">
+          <div class="logo bootLogo">
+            <span>{STUDIO[0]}</span>
+            <b>★</b>
+            <span>{STUDIO[1]}</span>
+          </div>
+          <div class="bootBar">
+            <i />
+          </div>
+          <div class="bootText">Loading worlds…</div>
+        </div>
+      )
+    }
+
+    <header class="hud">
+      <a class="logo hudLogo" href="/games" data-sfx>
+        <span>{STUDIO[0]}</span><b>★</b><span>{STUDIO[1]}</span>
+      </a>
+      <nav class="hudNav" aria-label="Games">
+        {
+          nav.map(([label, href]) => (
+            <a href={href} data-sfx>
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="hudRight">
+        <div class="xp" title="Scroll to level up">
+          <span class="lvl">LVL <b>1</b></span>
+          <span class="xpBar"><i></i></span>
+        </div>
+        <button class="sound" type="button" aria-pressed="false" data-sfx>
+          <span class="soundIcon" aria-hidden="true"></span>
+          <span class="soundLabel">Sound off</span>
+        </button>
+        <a class="home" href="/" data-sfx>← Main site</a>
+      </div>
+    </header>
+
+    <slot />
+  </div>
+</Main>
