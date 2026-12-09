@@ -1065,6 +1065,8 @@ const host = game.play ? new URL(game.play).host : null;
     position: absolute;
     inset: auto 0 0;
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.8rem;
     justify-content: space-between;
     align-items: end;
     padding: 2rem 1rem 0.8rem;
@@ -1249,6 +1251,14 @@ const host = game.play ? new URL(game.play).host : null;
   @media (max-width: 720px) {
     .clips {
       grid-template-columns: 1fr;
+    }
+    .clips.tallClips {
+      grid-template-columns: 1fr;
+    }
+    .clips.tallClips .clipMedia {
+      max-width: 22rem;
+      margin: 0 auto;
+      width: 100%;
     }
     .clips.tallClips .clip:not(.featured) {
       grid-column: auto;

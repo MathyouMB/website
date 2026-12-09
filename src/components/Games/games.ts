@@ -23,6 +23,8 @@ export interface Game {
   /** Only games with a page of their own have these */
   page?: {
     accent: string;
+    /** Fills the bars around a portrait clip, matching the game's own background */
+    backdrop: string;
     tagline: string;
     pitch: string;
     hero: string;
@@ -54,6 +56,7 @@ export const games: Game[] = [
     ],
     page: {
       accent: "#ffd23f",
+      backdrop: "#24232c",
       tagline: "Recruit nine heroes. Arrange the grid. Watch them fight.",
       pitch:
         "Ninefold is a fantasy auto-battler where your warband is a 3×3 grid instead of a row. Every column is a lane, the front row takes the hits, and where a hero stands matters as much as who they are. Land on a new island every run, march inland toward its bosses, and watch the map itself change while you're off fighting.",
@@ -160,6 +163,7 @@ export const games: Game[] = [
     ],
     page: {
       accent: "#6ee8ff",
+      backdrop: "#0b1630",
       tagline: "Every turn costs. Every coin is faster.",
       pitch:
         "Steer a square that never stops into a spinning coin. Every turn costs 10 HP, HP drains while you play, and each coin makes you a little faster. Each coin has a par, the cheapest way to reach it, so it's not about luck: it's about when you tap. Started life as a 24-hour GameMaker jam game, rebuilt from scratch in TypeScript.",
@@ -257,6 +261,7 @@ export const games: Game[] = [
     ],
     page: {
       accent: "#ff6b57",
+      backdrop: "#f4f1ea",
       tagline: "Four in a row. Gravity is optional.",
       pitch:
         "On your turn, either drop a disc or tip the whole board sideways so every disc slides somewhere new. A shift can win you the game, hand it to your opponent, or finish four for both of you at once. Look before you tilt.",

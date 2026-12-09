@@ -124,8 +124,13 @@ const ticker = [
           <div class="banner" aria-hidden="true"></div>
         </div>
         <p class="arenaHint">
-          <span class="key">Click</span> your heroes to rally them (+2/+2) · each
-          row is a lane · front line takes the hits
+          <span class="key"
+            ><span class="mouseOnly">Click</span><span class="touchOnly"
+              >Tap</span
+            ></span
+          > your heroes to rally them (+2/+2)<span class="extra">
+            · each row is a lane · front line takes the hits</span
+          >
         </p>
       </div>
 
@@ -175,7 +180,7 @@ const ticker = [
       <div class="secHead">
         <span class="eyebrow">Player 1 · Select a game</span>
         <h2>The library</h2>
-        <p class="libKeys">
+        <p class="libKeys mouseOnly">
           <span class="key">↑</span><span class="key">↓</span> to browse ·
           <span class="key">Enter</span> to play
         </p>
@@ -229,7 +234,14 @@ const ticker = [
                       playsinline
                       preload="none"
                       aria-label={`${g.title} gameplay`}
-                      class:list={[{ tall: g.page.clips[0].aspect < 1 }]}
+                      class:list={[
+                        {
+                          tall:
+                            g.page.clips.find((c) => c.file === g.page!.hero)!
+                              .aspect < 1,
+                        },
+                      ]}
+                      style={`background:${g.page.backdrop}`}
                     />
                   ) : (
                     <img
@@ -1394,7 +1406,6 @@ const ticker = [
   }
   .panelArt video.tall {
     object-fit: contain;
-    background: #f4f1ea;
   }
 
   /* ── Studio ── */
@@ -1587,6 +1598,18 @@ const ticker = [
     }
   }
 
+  .touchOnly {
+    display: none;
+  }
+  @media (hover: none) {
+    .mouseOnly {
+      display: none;
+    }
+    .touchOnly {
+      display: inline;
+    }
+  }
+
   /* ── Smaller screens ── */
   @media (max-width: 1000px) {
     .stats {
@@ -1620,6 +1643,36 @@ const ticker = [
     }
   }
   @media (max-width: 720px) {
+    .arenaHint .extra {
+      display: none;
+    }
+    .arenaHint {
+      font-size: 0.7rem;
+    }
+    /* Library tabs: a compact strip of titles, status shown in the panel */
+    .selList {
+      grid-auto-columns: max-content;
+      gap: 0.4rem;
+    }
+    .selItem {
+      grid-template-columns: auto auto;
+      gap: 0.5rem;
+      padding: 0.7rem 0.85rem 0.55rem;
+    }
+    .selStatus {
+      display: none;
+    }
+    .selTitle {
+      font-size: 1.35rem;
+      white-space: nowrap;
+    }
+    .panelStats dd {
+      font-size: 1.05rem;
+    }
+    .kicker {
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+    }
     .lede {
       width: auto;
       margin-left: -0.75rem;
