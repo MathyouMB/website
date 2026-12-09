@@ -1,5 +1,10 @@
 import type { APIRoute } from "astro";
-import { CARD_HEIGHT, CARD_WIDTH, renderShareCard } from "../../lib/shareCard";
+import {
+  CARD_HEIGHT,
+  CARD_WIDTH,
+  PHOTO,
+  renderShareCard,
+} from "../../lib/shareCard";
 import { snapshot } from "../../components/Home/galaxy";
 
 /**
@@ -20,10 +25,16 @@ const galaxy = () => {
           <stop offset="0.45" stop-color="#f9fafc" stop-opacity="0.88"/>
           <stop offset="1" stop-color="#f9fafc" stop-opacity="0"/>
         </radialGradient>
+        <radialGradient id="corner" cx="0.12" cy="0.9" r="0.3">
+          <stop offset="0.4" stop-color="#f9fafc" stop-opacity="1"/>
+          <stop offset="1" stop-color="#f9fafc" stop-opacity="0"/>
+        </radialGradient>
       </defs>
       <rect width="100%" height="100%" fill="#f9fafc"/>
       ${stars}
       <rect width="100%" height="100%" fill="url(#calm)"/>
+      <!-- Keeps the logo and the address clear -->
+      <rect width="100%" height="100%" fill="url(#corner)"/>
     </svg>`;
 };
 
@@ -38,6 +49,9 @@ export const GET: APIRoute = async () =>
       },
       accent: "#517aff",
       backdrop: galaxy(),
+      // The photo sits over the middle of the spiral
+      art: [PHOTO],
+      circle: { cx: 996, cy: 353, r: 150 },
       titleWeight: 500,
       logo: true,
     }),

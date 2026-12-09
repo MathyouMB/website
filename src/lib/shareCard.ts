@@ -38,6 +38,8 @@ export interface ShareCard {
   titleWeight?: 500 | 700;
   /** Shows the logo's symbol beside the domain */
   logo?: boolean;
+  /** Where a single image's circle goes, when not in the usual place */
+  circle?: Circle;
 }
 
 const AUTHOR = "Matthew MacRae-Bovell";
@@ -49,7 +51,7 @@ const PADDING = 72;
 const TEXT_WIDTH = 590;
 const ART_CENTER = { x: 930, y: 315 };
 
-interface Circle {
+export interface Circle {
   cx: number;
   cy: number;
   r: number;
@@ -186,11 +188,12 @@ const flagImage = async (src: string) => {
 const LOGO = "brand/svg/mark/mark-blue.svg";
 
 const logoImage = async () => {
-  const png = await sharp(fromRoot(LOGO))
-    .resize({ height: 64 })
+  // Four times the size it's shown, so it stays sharp
+  const png = await sharp(fromRoot(LOGO), { density: 600 })
+    .resize({ height: 112 })
     .png()
     .toBuffer();
-  const { width = 64, height = 64 } = await sharp(png).metadata();
+  const { width = 112, height = 112 } = await sharp(png).metadata();
   return {
     type: "img",
     props: {
@@ -300,9 +303,14 @@ export const renderShareCard = async ({
   backdrop,
   titleWeight,
   logo,
+  circle,
 }: ShareCard) => {
   const images: CardArt[] = art ?? [];
-  const circles = images.length === 1 ? SINGLE_CIRCLE : CIRCLE_CLUSTER;
+  const circles = circle
+    ? [circle]
+    : images.length === 1
+      ? SINGLE_CIRCLE
+      : CIRCLE_CLUSTER;
   const showAvatar = images.length > 0 && images[0].src !== PHOTO.src;
   const avatar = { cx: PADDING + 28, cy: CARD_HEIGHT - PADDING - 28, r: 28 };
 
@@ -318,8 +326,25 @@ export const renderShareCard = async ({
   );
 
   // JPEG keeps cards small enough for apps that skip large preview images
+  // A backdrop has no plates of its own, so they go on top of it
+  const plates = backdrop
+    ? [
+        {
+          input: Buffer.from(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}">${images
+              .map(
+                (_, i) =>
+                  `<circle cx="${circles[i].cx}" cy="${circles[i].cy}" r="${circles[i].r + 8}" fill="#fff"/>`,
+              )
+              .join("")}</svg>`,
+          ),
+        },
+      ]
+    : [];
+
   return sharp(backdrop ? Buffer.from(backdrop) : background(accent, circles))
     .composite([
+      ...plates,
       ...layers,
       {
         input: await textLayer(text, accent, showAvatar, { titleWeight, logo }),
