@@ -1,0 +1,1647 @@
+---
+import Main from "../layouts/Main/Main.astro";
+import Header from "../components/Home/Header.astro";
+
+// Every file in brand/, so the page always links to the real files
+const all = import.meta.glob<string>("../../brand/**/*", {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+const file = (p: string) => {
+  const url = all[`../../brand/${p}`];
+  if (!url) throw new Error(`Missing brand file: ${p}`);
+  return url;
+};
+const logo = file("svg/logo-horizontal/logo-horizontal-blue.svg");
+
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--blue:#517aff;--navy:#131c46;--tint:#d6dffb;--panel:#f1f4fc;--page-width:min(80rem,92%)";
+
+// The symbol's three pieces, from brand/svg/mark
+const pieces = [
+  "M0 0A39 35 0 0 1 39 35V60A20 20 0 0 0 19 80H0Z",
+  "M43 43V35A39 35 0 0 1 82 0V29A14 14 0 0 1 68 43Z",
+  "M43 47H65.5A16.5 16.5 0 0 1 65.5 80H43Z",
+];
+const mark = pieces.join("");
+
+const meanings = [
+  ["M for Matthew", "The tall piece on the left, with the leg and the arch."],
+  ["M for MacRae", "The upper right piece. Its curve mirrors the first M."],
+  ["B for Bovell", "The round lobe at the lower right."],
+];
+
+const colours = [
+  { name: "Blue", hex: "#517AFF", rgb: "81, 122, 255", on: "#fff" },
+  { name: "Navy", hex: "#131C46", rgb: "19, 28, 70", on: "#fff" },
+  { name: "White", hex: "#FFFFFF", rgb: "255, 255, 255", on: "#131c46" },
+];
+
+const grounds = [
+  {
+    id: "light",
+    label: "Light",
+    ink: "blue",
+    note: "First choice: blue symbol and navy name, on white or a very pale background.",
+  },
+  { id: "navy", label: "Navy", ink: "white", note: "On navy, all white." },
+  {
+    id: "blue",
+    label: "Blue",
+    ink: "white",
+    note: "On blue, all white. Keep it large, because the contrast is 3.8 to 1.",
+  },
+  {
+    id: "ink",
+    label: "One ink",
+    ink: "navy",
+    note: "One ink: all navy, or the black files for stamps and single-colour print.",
+  },
+];
+
+const versions = [
+  {
+    id: "logo-horizontal",
+    name: "One line",
+    use: "The main version. Website header, documents, email.",
+    wide: true,
+  },
+  {
+    id: "logo-two-line",
+    name: "Two lines",
+    use: "Slides, cards and anywhere narrower.",
+  },
+  {
+    id: "logo-stacked",
+    name: "Stacked",
+    use: "Centred layouts, posters and event pages.",
+  },
+  {
+    id: "mark",
+    name: "Symbol",
+    use: "Next to the name, or as a small sign-off.",
+  },
+];
+const inks = ["blue", "navy", "white", "black"];
+const versionFiles = Object.fromEntries(
+  versions.flatMap((v) =>
+    inks.map((ink) => [
+      `${v.id}-${ink}`,
+      {
+        svg: file(`svg/${v.id}/${v.id}-${ink}.svg`),
+        png: file(`png/${v.id}/${v.id}-${ink}.png`),
+      },
+    ]),
+  ),
+);
+
+const regular = [64, 40, 28, 20];
+const small = [19, 16, 14, 12];
+
+const fileTable = [
+  ["Website header", "svg/logo-horizontal/logo-horizontal-blue.svg"],
+  ["Browser tab", "favicon/favicon.svg", "favicon/favicon.ico"],
+  ["Phone home screen", "favicon/apple-touch-icon.png"],
+  ["GitHub, LinkedIn and other profiles", "png/icon/profile-picture-1024.png"],
+  ["Slides and documents on white", "png/logo-two-line/logo-two-line-blue.png"],
+  [
+    "Slides and documents on navy or blue",
+    "png/logo-two-line/logo-two-line-white.png",
+  ],
+  ["Posters and event pages", "svg/logo-stacked/logo-stacked-blue.svg"],
+  ["Symbol on its own", "svg/mark/mark-blue.svg"],
+  ["Symbol under 20 px tall", "svg/mark-small/mark-small-blue.svg"],
+  ["Stamps, engraving, one-colour print", "svg/mark/mark-black.svg"],
+];
+
+const sections = [
+  ["logo", "The logo"],
+  ["construction", "Construction"],
+  ["versions", "Versions"],
+  ["space", "Space"],
+  ["sizes", "Small sizes"],
+  ["colour", "Colour"],
+  ["avoid", "What to avoid"],
+  ["in-use", "In use"],
+  ["files", "Files"],
+];
+---
+
+<Main
+  title="Brand | Matthew MacRae-Bovell"
+  description="The MMB logo, its colours and how to use them."
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
+>
+  <Header />
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">Brand</div>
+      <h1>Matthew MacRae&#8209;Bovell<br /><span>Logo and identity</span></h1>
+      <p>
+        MMB, for Matthew MacRae-Bovell. Three names, three solid pieces, one
+        colour. Everything here links to the real files.
+      </p>
+      <div class="cta">
+        <a class="solid" href={file("logo-guide.pdf")} download
+          >Download the guide (PDF)</a
+        >
+        <a href="#files">All files</a>
+      </div>
+    </div>
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 82 80">
+        {pieces.map((d) => <path d={d} />)}
+      </svg>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="On this page">
+    {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+  </nav>
+
+  <main>
+    <!-- The logo -->
+    <section id="logo">
+      <div class="head">
+        <h2>The logo</h2>
+        <p>
+          The top two pieces form the dip of an M, and the right two form a B.
+          Point at a piece to see which name it stands for.
+        </p>
+      </div>
+      <div class="pieces">
+        <div class="panel big">
+          <svg viewBox="0 0 82 80" class="explain" data-on="-1">
+            {pieces.map((d, i) => <path d={d} data-i={i} />)}
+          </svg>
+        </div>
+        <div class="meanings">
+          {
+            meanings.map(([t, d], i) => (
+              <button class="panel meaning" data-i={i} type="button">
+                <svg viewBox="0 0 82 80" aria-hidden="true">
+                  {pieces.map((p, j) => (
+                    <path d={p} class:list={{ off: i !== j }} />
+                  ))}
+                </svg>
+                <span>
+                  <strong>{t}</strong>
+                  {d}
+                </span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <p class="note">
+        The pale pieces are only to explain this. The real logo is always one
+        colour.
+      </p>
+    </section>
+
+    <!-- Construction -->
+    <section id="construction">
+      <div class="head">
+        <h2>Construction</h2>
+        <p>
+          The gap is the basic unit. Every size is in units where the gap is 4
+          and the logo is 82 wide and 80 tall.
+        </p>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <svg
+            class="build"
+            viewBox="-8 -16 114 114"
+            role="img"
+            aria-label="The symbol on a grid, with its measurements"
+          >
+            <defs>
+              <clipPath id="box"><rect width="82" height="80"></rect></clipPath>
+            </defs>
+            <g class="grid">
+              {
+                Array.from({ length: 21 }, (_, i) => (
+                  <line x1={i * 4} y1="0" x2={i * 4} y2="80" />
+                ))
+              }
+              <line x1="82" y1="0" x2="82" y2="80"></line>
+              {
+                Array.from({ length: 21 }, (_, i) => (
+                  <line x1="0" y1={i * 4} x2="82" y2={i * 4} />
+                ))
+              }
+            </g>
+            <path class="fill" d={mark}></path>
+            <g class="guides" clip-path="url(#box)">
+              <ellipse cx="0" cy="35" rx="39" ry="35"></ellipse>
+              <ellipse cx="82" cy="35" rx="39" ry="35"></ellipse>
+              <path d="M39 60A20 20 0 0 0 19 80"></path>
+              <circle cx="68" cy="29" r="14"></circle>
+              <circle cx="65.5" cy="63.5" r="16.5"></circle>
+            </g>
+            <g class="dims">
+              <path d="M0 -8H39M0 -10V-6M39 -10V-6"></path>
+              <path d="M43 -8H82M43 -10V-6M82 -10V-6"></path>
+              <path d="M0 87H19M0 85V89M19 85V89"></path>
+              <path d="M89 0V43M87 0H91M87 43H91"></path>
+              <path d="M89 47V80M87 47H91M87 80H91"></path>
+              <text x="19.5" y="-11">39</text>
+              <text x="41" y="-11">4</text>
+              <text x="62.5" y="-11">39</text>
+              <text x="9.5" y="93.5">19</text>
+              <text x="95" y="23" class="side">43</text>
+              <text x="95" y="65" class="side">33</text>
+            </g>
+          </svg>
+        </div>
+        <dl class="rules">
+          <div>
+            <dt>The dip</dt>
+            <dd>
+              Two identical curves, 39 wide and 35 tall, mirrored either side of
+              the gap.
+            </dd>
+          </div>
+          <div>
+            <dt>The gaps</dt>
+            <dd>4 wide everywhere, between the two sides and inside the B.</dd>
+          </div>
+          <div>
+            <dt>The arch</dt>
+            <dd>
+              A quarter circle with a radius of 20. It leaves a leg 19 wide.
+            </dd>
+          </div>
+          <div>
+            <dt>The B</dt>
+            <dd>
+              The upper piece turns in with a radius of 14. The lower lobe is a
+              half circle with a radius of 16.5.
+            </dd>
+          </div>
+          <div>
+            <dt>Redrawing</dt>
+            <dd>
+              Don't. Use the files, which already have these exact shapes.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Versions -->
+    <section id="versions">
+      <div class="head">
+        <h2>Versions</h2>
+        <p>
+          Use the symbol with the name wherever people may not know it yet. Use
+          the symbol alone once the name is already nearby.
+        </p>
+      </div>
+      <div class="switch" role="radiogroup" aria-label="Background">
+        {
+          grounds.map((g, i) => (
+            <button
+              type="button"
+              role="radio"
+              aria-checked={i === 0 ? "true" : "false"}
+              data-ground={g.id}
+              data-ink={g.ink}
+              data-note={g.note}
+            >
+              <i class={`dot ${g.id}`} />
+              {g.label}
+            </button>
+          ))
+        }
+      </div>
+      <p class="ground-note" aria-live="polite">{grounds[0].note}</p>
+      <div class="versions" data-ground="light">
+        {
+          versions.map((v) => (
+            <figure class:list={["panel", "version", { wide: v.wide }]}>
+              <div class="art">
+                <img
+                  class={v.id}
+                  src={versionFiles[`${v.id}-blue`].svg}
+                  data-id={v.id}
+                  alt={`${v.name} version of the logo`}
+                />
+              </div>
+              <figcaption>
+                <span>
+                  <strong>{v.name}</strong>
+                  {v.use}
+                </span>
+                <span class="get" data-id={v.id}>
+                  <a href={versionFiles[`${v.id}-blue`].svg} download>
+                    SVG
+                  </a>
+                  <a href={versionFiles[`${v.id}-blue`].png} download>
+                    PNG
+                  </a>
+                </span>
+              </figcaption>
+            </figure>
+          ))
+        }
+        <figure class="panel version icon">
+          <div class="art">
+            <img src={file("svg/icon/icon-rounded.svg")} alt="App icon" />
+          </div>
+          <figcaption>
+            <span>
+              <strong>Icon</strong>
+              Browser tab, app icon and profile pictures.
+            </span>
+            <span class="get">
+              <a href={file("svg/icon/icon-rounded.svg")} download>SVG</a>
+              <a href={file("png/icon/icon-rounded-1024.png")} download>PNG</a>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="note">
+        The name is set in Geist Medium. It's already converted to shapes in the
+        files, so it looks right without the font installed.
+      </p>
+    </section>
+
+    <!-- Space around it -->
+    <section id="space">
+      <div class="head">
+        <h2>Space around it</h2>
+        <p>
+          Leave at least a quarter of the symbol's height empty on every side.
+          More is better.
+        </p>
+      </div>
+      <div class="split even">
+        <figure>
+          <div class="panel">
+            <svg class="space" viewBox="-28 -28 138 136" aria-hidden="true">
+              <rect class="zone" x="-20" y="-20" width="122" height="120"
+              ></rect>
+              <rect class="clear" width="82" height="80"></rect>
+              <rect class="unit" x="-20" y="-20" width="20" height="20"></rect>
+              <rect class="unit" x="82" y="80" width="20" height="20"></rect>
+              <path class="fill" d={mark}></path>
+            </svg>
+          </div>
+          <figcaption>
+            <strong>What counts</strong>
+            Keep text, photos, other logos and page edges out of the shaded area.
+            In the lockups, measure from the symbol's height as well.
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="panel lockup-space">
+            <div class="zone-box">
+              <img
+                src={versionFiles["logo-horizontal-blue"].svg}
+                alt="One-line logo with its clear space"
+              />
+            </div>
+          </div>
+          <figcaption>
+            <strong>Beside other logos</strong>
+            Match the height of the symbol to the other logos, and leave at least
+            half its height between them.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Small sizes -->
+    <section id="sizes">
+      <div class="head">
+        <h2>Small sizes</h2>
+        <p>
+          At small sizes the gaps fill in, so there's a second drawing with
+          wider gaps. Switch to it when the symbol is under 20 px tall.
+        </p>
+      </div>
+      <div class="split even">
+        <figure>
+          <div class="panel sizes">
+            <img
+              class="hero-size"
+              src={file("svg/mark/mark-blue.svg")}
+              alt="Regular symbol"
+            />
+            <div class="row">
+              {
+                regular.map((s) => (
+                  <span>
+                    <img
+                      src={file("svg/mark/mark-blue.svg")}
+                      style={`height:${s}px`}
+                      alt=""
+                    />
+                    {s} px
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+          <figcaption>
+            <strong>Regular</strong>
+            20 px and taller on screen, 6 mm and taller in print.
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="panel sizes">
+            <img
+              class="hero-size"
+              src={file("svg/mark-small/mark-small-blue.svg")}
+              alt="Small symbol, with wider gaps"
+            />
+            <div class="row">
+              {
+                small.map((s) => (
+                  <span>
+                    <img
+                      src={file("svg/mark-small/mark-small-blue.svg")}
+                      style={`height:${s}px`}
+                      alt=""
+                    />
+                    {s} px
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+          <figcaption>
+            <strong>Small</strong>
+            12 to 19 px on screen, 4 to 6 mm in print. Every icon uses this one too.
+          </figcaption>
+        </figure>
+      </div>
+      <div class="facts">
+        <p>
+          <strong>Icon</strong> Can go down to 16 px, the size of a browser tab.
+        </p>
+        <p>
+          <strong>With the name</strong> Keep the one-line version at least 200 px
+          or 60 mm wide, and the others at least 115 px or 35 mm wide.
+        </p>
+      </div>
+    </section>
+
+    <!-- Colour -->
+    <section id="colour">
+      <div class="head">
+        <h2>Colour</h2>
+        <p>
+          Three colours, plus black for one-ink print. The symbol is always a
+          single colour, never a mix. Click a colour to copy it.
+        </p>
+      </div>
+      <div class="swatches">
+        {
+          colours.map((c) => (
+            <button
+              type="button"
+              class="swatch"
+              data-hex={c.hex}
+              style={`background:${c.hex};color:${c.on}`}
+            >
+              <span class="name">{c.name}</span>
+              <span class="codes">
+                <span class="hex">{c.hex}</span>
+                RGB {c.rgb}
+              </span>
+              <span class="copied" aria-live="polite" />
+            </button>
+          ))
+        }
+      </div>
+      <div class="pairs">
+        {
+          grounds.map((g) => (
+            <figure>
+              <div class={`panel pair ${g.id}`}>
+                <img
+                  src={versionFiles[`logo-two-line-${g.ink}`].svg}
+                  alt={`Two-line logo, ${g.ink}`}
+                />
+              </div>
+              <figcaption>{g.note}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="note">
+        This blue is brighter than standard print inks can reach. Ask the
+        printer for a proof, or print in navy when the colour has to be exact.
+      </p>
+    </section>
+
+    <!-- What to avoid -->
+    <section id="avoid">
+      <div class="head">
+        <h2>What to avoid</h2>
+        <p>
+          The outline is what makes it recognisable, so leave the shapes and
+          their spacing alone.
+        </p>
+      </div>
+      <div class="donts">
+        <figure>
+          <div class="panel">
+            <svg viewBox="0 0 82 80" aria-hidden="true">
+              <path d={pieces[0]} fill="var(--blue)"></path>
+              <path d={pieces[1] + pieces[2]} fill="var(--navy)"></path>
+            </svg>
+          </div>
+          <figcaption>Don't use more than one colour in the symbol</figcaption>
+        </figure>
+        <figure>
+          <div class="panel">
+            <svg viewBox="0 0 82 80" class="squash" aria-hidden="true">
+              <path d={mark} fill="var(--blue)"></path>
+            </svg>
+          </div>
+          <figcaption>Don't stretch or squash it</figcaption>
+        </figure>
+        <figure>
+          <div class="panel">
+            <svg viewBox="0 0 82 80" class="tilt" aria-hidden="true">
+              <path d={mark} fill="var(--blue)"></path>
+            </svg>
+          </div>
+          <figcaption>Don't tilt it</figcaption>
+        </figure>
+        <figure>
+          <div class="panel">
+            <svg viewBox="-1 -1 84 82" aria-hidden="true">
+              <path
+                d={mark}
+                fill="none"
+                stroke="var(--blue)"
+                stroke-width="1.6"
+                stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <figcaption>Don't turn it into an outline</figcaption>
+        </figure>
+        <figure>
+          <div class="panel">
+            <svg viewBox="0 -4 92 88" aria-hidden="true">
+              <path d={pieces[0]} fill="var(--blue)"></path>
+              <path d={pieces[1]} fill="var(--blue)" transform="translate(6 -3)"
+              ></path>
+              <path d={pieces[2]} fill="var(--blue)" transform="translate(6 3)"
+              ></path>
+            </svg>
+          </div>
+          <figcaption>Don't move the pieces or change the gaps</figcaption>
+        </figure>
+        <figure>
+          <div class="panel">
+            <svg viewBox="-6 -6 96 96" aria-hidden="true">
+              <defs>
+                <linearGradient id="bad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7dd3fc"></stop>
+                  <stop offset="1" stop-color="#7c3aed"></stop>
+                </linearGradient>
+                <filter id="drop" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow
+                    dx="2"
+                    dy="4"
+                    stdDeviation="3"
+                    flood-opacity=".35"></feDropShadow>
+                </filter>
+              </defs>
+              <path d={mark} fill="url(#bad)" filter="url(#drop)"></path>
+            </svg>
+          </div>
+          <figcaption>Don't add gradients, shadows or glows</figcaption>
+        </figure>
+        <figure>
+          <div class="panel murky">
+            <svg viewBox="0 0 82 80" aria-hidden="true">
+              <path d={mark} fill="var(--blue)"></path>
+            </svg>
+          </div>
+          <figcaption>Don't put it where it's hard to see</figcaption>
+        </figure>
+        <figure>
+          <div class="panel retyped">
+            <svg viewBox="0 0 82 80" aria-hidden="true">
+              <path d={mark} fill="var(--blue)"></path>
+            </svg>
+            <span>Matthew<br />MacRae-Bovell</span>
+          </div>
+          <figcaption>Don't retype the name in another font</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- In use -->
+    <section id="in-use">
+      <div class="head">
+        <h2>In use</h2>
+        <p>
+          How it looks in a browser, on a card, on a slide and as a profile
+          picture.
+        </p>
+      </div>
+      <div class="uses">
+        <div class="panel browser">
+          <div class="tab">
+            <img src={file("favicon/favicon.svg")} alt="" />
+            Matthew MacRae-Bovell
+          </div>
+          <div class="page">
+            <img
+              src={versionFiles["logo-horizontal-blue"].svg}
+              alt="One-line logo in a website header"
+            />
+          </div>
+        </div>
+        <div class="panel cards">
+          <div class="card front">
+            <img
+              src={versionFiles["logo-two-line-blue"].svg}
+              alt="Two-line logo on a business card"
+            />
+            <small>matthewmacraebovell.com</small>
+          </div>
+          <div class="card back">
+            <img src={file("svg/mark/mark-white.svg")} alt="" />
+          </div>
+        </div>
+        <div class="panel slide">
+          <p>Can AI Agents Identify What State Their Actions Depend On?</p>
+          <img
+            src={versionFiles["logo-horizontal-white"].svg}
+            alt="White one-line logo on a navy slide"
+          />
+        </div>
+        <div class="panel avatars">
+          <img
+            class="round"
+            src={file("png/icon/profile-picture-512.png")}
+            alt="Round profile picture"
+          />
+          <img src={file("svg/icon/icon-rounded.svg")} alt="Rounded app icon" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Files -->
+    <section id="files">
+      <div class="head">
+        <h2>Which file to use</h2>
+        <p>
+          Use SVG where you can, because it stays sharp at any size. Every
+          symbol and logo version comes in blue, navy, white and black.
+        </p>
+      </div>
+      <table>
+        <thead>
+          <tr><th>For</th><th>File</th></tr>
+        </thead>
+        <tbody>
+          {
+            fileTable.map(([use, ...paths]) => (
+              <tr>
+                <td>{use}</td>
+                <td>
+                  {paths.map((p, i) => (
+                    <>
+                      {i > 0 && " and "}
+                      <a href={file(p)} download>
+                        {p}
+                      </a>
+                    </>
+                  ))}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="note">
+        The PNGs have transparent backgrounds, except the icons.
+        <a href={file("logo-guide.pdf")} download>Download the full guide →</a>
+      </p>
+    </section>
+  </main>
+</Main>
+
+<script>
+  // The logo: point at a meaning to light up its piece
+  const big = document.querySelector<SVGElement>(".explain")!;
+  document.querySelectorAll<HTMLElement>(".meaning").forEach((b) => {
+    const on = () => {
+      big.dataset.on = b.dataset.i;
+      document
+        .querySelectorAll(".meaning")
+        .forEach((m) => m.classList.toggle("active", m === b));
+    };
+    b.addEventListener("mouseenter", on);
+    b.addEventListener("focus", on);
+    b.addEventListener("click", on);
+  });
+  document.querySelector(".meanings")!.addEventListener("mouseleave", () => {
+    big.dataset.on = "-1";
+    document
+      .querySelectorAll(".meaning")
+      .forEach((m) => m.classList.remove("active"));
+  });
+
+  // Versions: swap the background and the matching files
+  const files = JSON.parse(
+    document.getElementById("version-files")!.textContent!,
+  ) as Record<string, { svg: string; png: string }>;
+  const wall = document.querySelector<HTMLElement>(".versions")!;
+  const note = document.querySelector<HTMLElement>(".ground-note")!;
+  document
+    .querySelectorAll<HTMLButtonElement>(".switch button")
+    .forEach((b) => {
+      b.addEventListener("click", () => {
+        const ink = b.dataset.ink!;
+        wall.dataset.ground = b.dataset.ground;
+        note.textContent = b.dataset.note!;
+        document
+          .querySelectorAll(".switch button")
+          .forEach((o) => o.setAttribute("aria-checked", String(o === b)));
+        wall
+          .querySelectorAll<HTMLImageElement>("img[data-id]")
+          .forEach((img) => {
+            img.src = files[`${img.dataset.id}-${ink}`].svg;
+          });
+        wall.querySelectorAll<HTMLElement>(".get[data-id]").forEach((g) => {
+          const f = files[`${g.dataset.id}-${ink}`];
+          const [svg, png] = g.querySelectorAll("a");
+          svg.href = f.svg;
+          png.href = f.png;
+        });
+      });
+    });
+
+  // Colour: copy the hex code
+  document.querySelectorAll<HTMLButtonElement>(".swatch").forEach((s) => {
+    s.addEventListener("click", async () => {
+      const tag = s.querySelector<HTMLElement>(".copied")!;
+      try {
+        await navigator.clipboard.writeText(s.dataset.hex!);
+        tag.textContent = "Copied";
+      } catch {
+        tag.textContent = s.dataset.hex!;
+      }
+      clearTimeout(Number(s.dataset.t));
+      s.dataset.t = String(setTimeout(() => (tag.textContent = ""), 1400));
+    });
+  });
+</script>
+<script
+  is:inline
+  type="application/json"
+  id="version-files"
+  set:html={JSON.stringify(versionFiles)}
+/>
+
+<style>
+  .hero {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 5rem 0 4rem;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .eyebrow {
+    margin-bottom: 1.2rem;
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-weight: 450;
+    color: var(--navy);
+  }
+  h1 span {
+    color: var(--blue);
+  }
+  .hero p {
+    max-width: 34rem;
+    margin: 1.6rem 0 2rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .cta a {
+    padding: 0.6rem 1.25rem;
+    border-radius: 99px;
+    border: 1px solid #0f172a33;
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .cta a:hover {
+    border-color: var(--ink);
+  }
+  .cta .solid {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .cta .solid:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .hero-mark {
+    aspect-ratio: 1;
+    border-radius: 1.5rem;
+    background: var(--blue);
+    display: grid;
+    place-items: center;
+  }
+  .hero-mark svg {
+    width: 52%;
+    fill: #fff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-mark path {
+      animation: piece 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .hero-mark path:nth-child(2) {
+      animation-delay: 0.12s;
+    }
+    .hero-mark path:nth-child(3) {
+      animation-delay: 0.24s;
+    }
+  }
+  @keyframes piece {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  .toc {
+    position: sticky;
+    top: 4.3rem;
+    z-index: 50;
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 0.75rem 0;
+    display: flex;
+    gap: 1.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: 0.85rem;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc a {
+    flex: none;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--ink);
+  }
+
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 4rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  main > section {
+    min-width: 0;
+    scroll-margin-top: 7.5rem;
+  }
+  .head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 2rem;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    letter-spacing: -0.04em;
+    font-weight: 450;
+    color: var(--navy);
+  }
+  .head p {
+    margin: 0.3rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .note {
+    margin: 1.2rem 0 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .note a,
+  td a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .note a:hover,
+  td a:hover {
+    text-decoration: underline;
+  }
+  .panel {
+    border-radius: 0.9rem;
+    background: var(--panel);
+  }
+  figure {
+    margin: 0;
+  }
+  figcaption {
+    margin-top: 0.9rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  figcaption strong {
+    display: block;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .split.even {
+    align-items: start;
+  }
+
+  /* The logo */
+  .pieces {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.25rem;
+  }
+  .big {
+    display: grid;
+    place-items: center;
+    padding: 4rem 2rem;
+  }
+  .explain {
+    width: min(62%, 22rem);
+  }
+  .explain path {
+    fill: var(--blue);
+    transition: fill 0.25s;
+  }
+  .explain:not([data-on="-1"]) path {
+    fill: var(--tint);
+  }
+  .explain[data-on="0"] path[data-i="0"],
+  .explain[data-on="1"] path[data-i="1"],
+  .explain[data-on="2"] path[data-i="2"] {
+    fill: var(--blue);
+  }
+  .meanings {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .meaning {
+    display: flex;
+    gap: 1.6rem;
+    align-items: center;
+    padding: 1.6rem 1.8rem;
+    border: 1px solid transparent;
+    font: inherit;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .meaning.active {
+    border-color: var(--blue);
+  }
+  .meaning svg {
+    flex: none;
+    width: 4.2rem;
+  }
+  .meaning path {
+    fill: var(--blue);
+  }
+  .meaning path.off {
+    fill: var(--tint);
+  }
+  .meaning strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .meaning span {
+    line-height: 1.5;
+  }
+
+  /* Construction */
+  .build {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+  .grid line {
+    stroke: var(--tint);
+    stroke-width: 0.2;
+  }
+  .build .fill {
+    fill: var(--blue);
+    opacity: 0.32;
+  }
+  .guides * {
+    fill: none;
+    stroke: var(--navy);
+    stroke-width: 0.35;
+  }
+  .dims path {
+    fill: none;
+    stroke: var(--navy);
+    stroke-width: 0.35;
+  }
+  .dims text {
+    font-size: 3.6px;
+    fill: var(--navy);
+    text-anchor: middle;
+  }
+  .dims .side {
+    text-anchor: start;
+  }
+  .rules {
+    margin: 0;
+    display: grid;
+    gap: 1.4rem;
+  }
+  .rules dt {
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .rules dd {
+    margin: 0.2rem 0 0;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* Versions */
+  .switch {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 99px;
+    background: var(--panel);
+  }
+  .switch button {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.95rem;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    font: inherit;
+    font-size: 0.88rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .switch button[aria-checked="true"] {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+  }
+  .dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .dot.light {
+    background: #fff;
+  }
+  .dot.navy {
+    background: var(--navy);
+  }
+  .dot.blue {
+    background: var(--blue);
+  }
+  .dot.ink {
+    background: linear-gradient(135deg, var(--navy) 50%, #fff 50%);
+  }
+  .ground-note {
+    margin: 0.8rem 0 1.4rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .versions {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.25rem;
+  }
+  .version {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .version.wide {
+    grid-column: span 4;
+  }
+  .version .art {
+    flex: 1;
+    min-height: 13rem;
+    display: grid;
+    place-items: center;
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+  }
+  .versions[data-ground="navy"] .art {
+    background: var(--navy);
+  }
+  .versions[data-ground="blue"] .art {
+    background: var(--blue);
+  }
+  .versions[data-ground="ink"] .art {
+    background: #fff;
+  }
+  .version.icon .art {
+    background: var(--panel) !important;
+  }
+  .art img {
+    display: block;
+    max-width: 100%;
+  }
+  .art .logo-horizontal {
+    width: min(30rem, 100%);
+  }
+  .art .logo-two-line {
+    width: min(15rem, 100%);
+  }
+  .art .logo-stacked {
+    width: min(14rem, 100%);
+  }
+  .art .mark,
+  .icon .art img {
+    height: 7rem;
+  }
+  .version figcaption {
+    margin: 0;
+    padding: 1.1rem 1.3rem 1.3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+  }
+  .get {
+    flex: none;
+    display: flex;
+    gap: 0.4rem;
+  }
+  .get a {
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--ink);
+    text-decoration: none;
+    background: #fff;
+  }
+  .get a:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  /* Space */
+  .space {
+    display: block;
+    width: min(75%, 24rem);
+    margin: 0 auto;
+    padding: 2.5rem 0;
+  }
+  .space .zone {
+    fill: var(--tint);
+  }
+  .space .clear {
+    fill: var(--panel);
+  }
+  .space .unit {
+    fill: #9db4fd;
+  }
+  .space .fill {
+    fill: var(--blue);
+  }
+  .lockup-space {
+    min-height: 18rem;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    box-sizing: border-box;
+  }
+  /* The one-line logo is 10 symbol heights wide; a quarter-height border */
+  .zone-box {
+    --h: min(2.4rem, 5vw);
+    padding: calc(var(--h) / 4);
+    background: var(--tint);
+  }
+  .zone-box img {
+    display: block;
+    height: var(--h);
+    background: var(--panel);
+  }
+
+  /* Sizes */
+  .sizes {
+    padding: 2.5rem 1.5rem;
+    display: grid;
+    justify-items: center;
+    gap: 2.5rem;
+  }
+  .hero-size {
+    height: 9rem;
+  }
+  .sizes .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: end;
+    gap: 1.8rem;
+  }
+  .sizes .row span {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .facts {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .facts p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .facts strong {
+    display: block;
+    color: var(--navy);
+  }
+
+  /* Colour */
+  .swatches {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 0.8fr;
+    gap: 1.25rem;
+  }
+  .swatch {
+    position: relative;
+    min-height: 12rem;
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .swatch .name {
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+  }
+  .swatch .codes {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .swatch .hex {
+    display: block;
+    font-family: GeistMonovf, "Geist Mono", monospace;
+  }
+  .copied {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+  .pairs {
+    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .pair {
+    aspect-ratio: 1.15;
+    display: grid;
+    place-items: center;
+  }
+  .pair img {
+    width: 66%;
+  }
+  .pair.navy {
+    background: var(--navy);
+  }
+  .pair.blue {
+    background: var(--blue);
+  }
+
+  /* What to avoid */
+  .donts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .donts .panel {
+    aspect-ratio: 1.3;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .donts svg {
+    width: 34%;
+    overflow: visible;
+  }
+  .donts .squash {
+    width: 46%;
+    transform: scaleY(0.62);
+  }
+  .donts .tilt {
+    transform: rotate(-16deg);
+  }
+  .donts .murky {
+    background: #6e87d8;
+  }
+  .retyped {
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 0.7rem;
+  }
+  .retyped svg {
+    width: 3rem;
+  }
+  .retyped span {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.1;
+    color: var(--navy);
+  }
+  .donts figcaption {
+    position: relative;
+    padding-left: 1.4rem;
+    color: var(--ink);
+  }
+  .donts figcaption::before {
+    content: "✕";
+    position: absolute;
+    left: 0;
+    color: #d14b4b;
+    font-weight: 600;
+  }
+
+  /* In use */
+  .uses {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 1.25rem;
+  }
+  .browser {
+    overflow: hidden;
+    min-height: 16rem;
+  }
+  .browser .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.8rem 0 0 1rem;
+    padding: 0.55rem 1.4rem 0.55rem 0.8rem;
+    border-radius: 0.6rem 0.6rem 0 0;
+    background: var(--panel);
+    font-size: 0.85rem;
+  }
+  .browser {
+    background: var(--tint);
+  }
+  .browser .tab img {
+    width: 16px;
+  }
+  .browser .page {
+    height: 100%;
+    padding: 2rem 2.2rem;
+    background: var(--panel);
+  }
+  .browser .page img {
+    width: min(26rem, 100%);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.5rem;
+    background: #e6ebf7;
+  }
+  .card {
+    aspect-ratio: 1.75;
+    border-radius: 0.35rem;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  }
+  .card.front {
+    background: #fff;
+    padding: 9% 9% 7%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card.front img {
+    width: 75%;
+  }
+  .card.front small {
+    font-size: clamp(0.45rem, 0.75vw, 0.65rem);
+    color: var(--navy);
+  }
+  .card.back {
+    background: var(--blue);
+    display: grid;
+    place-items: center;
+  }
+  .card.back img {
+    width: 28%;
+  }
+  .slide {
+    min-height: 16rem;
+    padding: 2.2rem;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+  .slide p {
+    margin: 0;
+    max-width: 30rem;
+    font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .slide img {
+    width: 13rem;
+  }
+  .avatars {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+  }
+  .avatars img {
+    width: 8rem;
+  }
+  .avatars .round {
+    border-radius: 50%;
+    width: 9rem;
+  }
+
+  /* Files */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--navy);
+    padding: 0 0 0.8rem;
+  }
+  td {
+    padding: 0.85rem 1rem 0.85rem 0;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+  td:last-child {
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 900px) {
+    .hero,
+    .head,
+    .split,
+    .pieces,
+    .uses,
+    .facts {
+      grid-template-columns: 1fr;
+    }
+    .head {
+      gap: 0.6rem;
+    }
+    .hero {
+      padding-top: 2.5rem;
+      gap: 2.5rem;
+    }
+    .hero-mark {
+      max-width: 22rem;
+      aspect-ratio: 1.3;
+    }
+    .hero-mark svg {
+      width: 38%;
+    }
+    .versions {
+      grid-template-columns: 1fr 1fr;
+    }
+    .version,
+    .version.wide {
+      grid-column: span 1;
+    }
+    .version.wide {
+      grid-column: 1 / -1;
+    }
+    .pairs,
+    .donts {
+      grid-template-columns: 1fr 1fr;
+    }
+    .swatches {
+      grid-template-columns: 1fr 1fr;
+    }
+    .swatch:first-child {
+      grid-column: 1 / -1;
+    }
+    .toc {
+      top: 3.75rem;
+    }
+    main > section {
+      scroll-margin-top: 7rem;
+    }
+  }
+  @media (max-width: 560px) {
+    main {
+      gap: 4.5rem;
+      padding-top: 2.5rem;
+    }
+    .versions {
+      grid-template-columns: 1fr;
+    }
+    .version figcaption {
+      flex-direction: column;
+      align-items: start;
+    }
+    .meaning {
+      padding: 1.2rem;
+      gap: 1.1rem;
+    }
+    .meaning svg {
+      width: 3.2rem;
+    }
+    .big {
+      padding: 2.5rem 1rem;
+    }
+    .switch {
+      display: flex;
+      flex-wrap: wrap;
+      border-radius: 1rem;
+    }
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    td:first-child {
+      width: 42%;
+    }
+  }
+</style>
