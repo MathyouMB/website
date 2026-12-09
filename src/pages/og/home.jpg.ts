@@ -1,5 +1,31 @@
 import type { APIRoute } from "astro";
-import { PHOTO, renderShareCard } from "../../lib/shareCard";
+import { CARD_HEIGHT, CARD_WIDTH, renderShareCard } from "../../lib/shareCard";
+import { snapshot } from "../../components/Home/galaxy";
+
+/**
+ * The home page's galaxy, as it looks a while after the page opens, with the
+ * stars thinned out behind the words as they are on the page.
+ */
+const galaxy = () => {
+  const stars = snapshot("Close up", CARD_WIDTH, CARD_HEIGHT, 30)
+    .map(
+      (s) =>
+        `<rect x="${s.x.toFixed(1)}" y="${s.y.toFixed(1)}" width="${s.size.toFixed(2)}" height="${s.size.toFixed(2)}" fill="${s.colour}" fill-opacity="${s.alpha.toFixed(2)}"/>`,
+    )
+    .join("");
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}">
+      <defs>
+        <radialGradient id="calm" cx="0.3" cy="0.5" r="0.55">
+          <stop offset="0.45" stop-color="#f9fafc" stop-opacity="0.88"/>
+          <stop offset="1" stop-color="#f9fafc" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="100%" height="100%" fill="#f9fafc"/>
+      ${stars}
+      <rect width="100%" height="100%" fill="url(#calm)"/>
+    </svg>`;
+};
 
 export const GET: APIRoute = async () =>
   new Response(
@@ -11,7 +37,9 @@ export const GET: APIRoute = async () =>
         subtitle: "Building things, sharing ideas, and exploring what's next.",
       },
       accent: "#517aff",
-      art: [PHOTO],
+      backdrop: galaxy(),
+      titleWeight: 500,
+      logo: true,
     }),
     { headers: { "Content-Type": "image/jpeg" } },
   );

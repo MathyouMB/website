@@ -31,7 +31,13 @@ export interface ShareCard {
   /** Hex color for the label, rings, and glow */
   accent: string;
   /** One image fills a single large circle, three form a cluster */
-  art: [CardArt] | [CardArt, CardArt, CardArt];
+  art?: [CardArt] | [CardArt, CardArt, CardArt];
+  /** An SVG that fills the card in place of the usual rings, as on the home page */
+  backdrop?: string;
+  /** The title's weight. Bold unless set */
+  titleWeight?: 500 | 700;
+  /** Shows the logo's symbol beside the domain */
+  logo?: boolean;
 }
 
 const AUTHOR = "Matthew MacRae-Bovell";
@@ -73,6 +79,7 @@ const loadFont = async (
 
 const fonts = Promise.all([
   loadFont("geist-sans/Geist-Regular.ttf", "Geist", 400),
+  loadFont("geist-sans/Geist-Medium.ttf", "Geist", 500),
   loadFont("geist-sans/Geist-SemiBold.ttf", "Geist", 600),
   loadFont("geist-sans/Geist-Bold.ttf", "Geist", 700),
   loadFont("geist-mono/GeistMono-Medium.ttf", "Geist Mono", 500),
@@ -176,7 +183,31 @@ const flagImage = async (src: string) => {
   };
 };
 
-const textLayer = async (text: CardText, accent: string, avatar: boolean) => {
+const LOGO = "brand/svg/mark/mark-blue.svg";
+
+const logoImage = async () => {
+  const png = await sharp(fromRoot(LOGO))
+    .resize({ height: 64 })
+    .png()
+    .toBuffer();
+  const { width = 64, height = 64 } = await sharp(png).metadata();
+  return {
+    type: "img",
+    props: {
+      src: `data:image/png;base64,${png.toString("base64")}`,
+      width: (width / height) * 28,
+      height: 28,
+      style: { marginRight: 14 },
+    },
+  };
+};
+
+const textLayer = async (
+  text: CardText,
+  accent: string,
+  avatar: boolean,
+  { titleWeight = 700, logo = false }: Pick<ShareCard, "titleWeight" | "logo">,
+) => {
   const { label, flag, title, subtitle } = text;
   const layout = box(
     {
@@ -206,8 +237,9 @@ const textLayer = async (text: CardText, accent: string, avatar: boolean) => {
       box(
         {
           fontSize: titleSize(text),
-          fontWeight: 700,
-          letterSpacing: "-0.04em",
+          fontWeight: titleWeight,
+          // Lighter type is set tighter, as on the home page
+          letterSpacing: titleWeight < 700 ? "-0.055em" : "-0.04em",
           lineHeight: 1.06,
           textWrap: "balance",
         },
@@ -240,7 +272,16 @@ const textLayer = async (text: CardText, accent: string, avatar: boolean) => {
       ...(title === AUTHOR
         ? []
         : [box({ fontSize: 24, fontWeight: 600, lineHeight: 1.2 }, AUTHOR)]),
-      box({ fontSize: 20, lineHeight: 1.3, color: "#64748b" }, DOMAIN),
+      box(
+        {
+          alignItems: "center",
+          fontSize: 20,
+          lineHeight: 1.3,
+          color: "#64748b",
+        },
+        ...(logo ? [await logoImage()] : []),
+        DOMAIN,
+      ),
     ),
   );
 
@@ -252,14 +293,22 @@ const textLayer = async (text: CardText, accent: string, avatar: boolean) => {
   return Buffer.from(svg);
 };
 
-export const renderShareCard = async ({ text, accent, art }: ShareCard) => {
-  const circles = art.length === 1 ? SINGLE_CIRCLE : CIRCLE_CLUSTER;
-  const showAvatar = art[0].src !== PHOTO.src;
+export const renderShareCard = async ({
+  text,
+  accent,
+  art,
+  backdrop,
+  titleWeight,
+  logo,
+}: ShareCard) => {
+  const images: CardArt[] = art ?? [];
+  const circles = images.length === 1 ? SINGLE_CIRCLE : CIRCLE_CLUSTER;
+  const showAvatar = images.length > 0 && images[0].src !== PHOTO.src;
   const avatar = { cx: PADDING + 28, cy: CARD_HEIGHT - PADDING - 28, r: 28 };
 
   const layers = await Promise.all(
     [
-      ...art.map((image, i) => ({ image, circle: circles[i] })),
+      ...images.map((image, i) => ({ image, circle: circles[i] })),
       ...(showAvatar ? [{ image: PHOTO, circle: avatar }] : []),
     ].map(async ({ image, circle }) => ({
       input: await circleImage(image, circle.r),
@@ -269,10 +318,12 @@ export const renderShareCard = async ({ text, accent, art }: ShareCard) => {
   );
 
   // JPEG keeps cards small enough for apps that skip large preview images
-  return sharp(background(accent, circles))
+  return sharp(backdrop ? Buffer.from(backdrop) : background(accent, circles))
     .composite([
       ...layers,
-      { input: await textLayer(text, accent, showAvatar) },
+      {
+        input: await textLayer(text, accent, showAvatar, { titleWeight, logo }),
+      },
     ])
     .flatten({ background: "#f9fafc" })
     .jpeg({ quality: 90, chromaSubsampling: "4:4:4", mozjpeg: true })

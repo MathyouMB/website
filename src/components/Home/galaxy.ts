@@ -268,6 +268,104 @@ galaxies["Code spiral loose, in and out"] = {
   wait: 12,
 };
 
+// On phones the galaxy runs off both sides, behind the text. One that's off
+// centre is a close-up, so it's larger still.
+/** How big a look is on a w by h screen, and where its middle is */
+const placeOn = (l: Look, w: number, h: number) => {
+  const narrow = w < 800;
+  const close = l.x !== undefined;
+  const s = l.scale ?? 1;
+  return [
+    narrow
+      ? Math.min(w * 0.74, h * 0.54) * (close ? 1.55 : Math.min(1, s))
+      : Math.min(w * 0.283, h * 0.48) * s,
+    // On wide screens it stays beside the text, not out at the window's edge
+    narrow
+      ? w * (close ? 0.82 : 0.56)
+      : w / 2 + ((l.x ?? 0.71) - 0.5) * Math.min(w, 1600),
+    h * (narrow ? l.phoneY ?? (close ? 0.42 : 0.48) : l.y ?? 0.5),
+  ];
+};
+
+/** Spins the galaxy, tips it back and rolls it, then puts it on screen */
+const projector = (
+  cx: number,
+  cy: number,
+  R: number,
+  spin: number,
+  tip: number,
+  roll: number,
+): Project => {
+  const [cs, ss] = [Math.cos(spin), Math.sin(spin)];
+  const [ct, st] = [Math.cos(tip), Math.sin(tip)];
+  const [cr, sr] = [Math.cos(roll), Math.sin(roll)];
+  return (x, y, z) => {
+    const x1 = x * cs + z * ss;
+    const z1 = -x * ss + z * cs;
+    const y2 = y * ct - z1 * st;
+    const z2 = y * st + z1 * ct;
+    const f = 3.8 / (3.8 - z2);
+    return [
+      cx + (x1 * cr - y2 * sr) * f * R,
+      cy - (x1 * sr + y2 * cr) * f * R,
+      Math.min(1, Math.max(0, (z2 + 1.2) / 2.4)),
+      f,
+    ];
+  };
+};
+
+/** How solid a star is, from how strong it is and how near */
+const strength = (v: number, near: number, solid: number) =>
+  Math.min(
+    1,
+    v * 8,
+    solid + (1 - solid) * (0.12 + (0.2 + 0.8 * v) * (0.4 + 0.6 * near)),
+  );
+
+/** Stars are larger on big screens, up to a point */
+const boldness = (R: number, phone: boolean) =>
+  Math.min(phone ? 1.05 : 1.5, Math.max(1, R / 250));
+
+/**
+ * The stars of a galaxy made of dots, as they are at one moment, for drawing
+ * somewhere that can't run the page's script, like the share card.
+ */
+export function snapshot(name: string, w: number, h: number, t: number) {
+  const look = galaxies[name];
+  const { stars = 7200, place, ink = usual, speed = 1, size = 1 } = look;
+  const [R, cx, cy] = placeOn(look, w, h);
+  const view = projector(
+    cx,
+    cy,
+    R,
+    -t * 0.075 * speed,
+    (look.tip ?? 0.72) + (speed ? Math.sin(t * 0.12) * 0.07 : 0),
+    look.roll ?? -0.35,
+  );
+  const bold = boldness(R, false) * size;
+  const dots: {
+    x: number;
+    y: number;
+    size: number;
+    alpha: number;
+    colour: string;
+  }[] = [];
+  for (let i = 0; i < stars; i++) {
+    const s = place(i, t, stars);
+    if (s[3] < 0.02) continue;
+    const [x, y, near] = view(s[0], s[1], s[2]);
+    if (x < -5 || y < -5 || x > w + 5 || y > h + 5) continue;
+    dots.push({
+      x,
+      y,
+      size: (0.9 + near * 1.35) * bold,
+      alpha: strength(s[3], near, look.solid ?? 0),
+      colour: ink(s[3], i, Math.hypot(s[0], s[2])),
+    });
+  }
+  return dots;
+}
+
 /** Only the first galaxy on the page opens with a spin */
 let opening = true;
 
@@ -311,24 +409,8 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
             : Math.min(1, Math.max(0, (t - 11) / (look.over ?? 40)));
       const k = done * done * (3 - 2 * done);
       const mix = (a: number, b: number) => a + (b - a) * k;
-      // On phones the galaxy runs off both sides, behind the text. One that's
-      // off centre is a close-up, so it's larger still.
-      const where = (l: Look) => {
-        const close = l.x !== undefined;
-        const s = l.scale ?? 1;
-        return [
-          narrow
-            ? Math.min(w * 0.74, h * 0.54) * (close ? 1.55 : Math.min(1, s))
-            : Math.min(w * 0.283, h * 0.48) * s,
-          // On wide screens it stays beside the text, not out at the window's edge
-          narrow
-            ? w * (close ? 0.82 : 0.56)
-            : w / 2 + ((l.x ?? 0.71) - 0.5) * Math.min(w, 1600),
-          h * (narrow ? l.phoneY ?? (close ? 0.42 : 0.48) : l.y ?? 0.5),
-        ];
-      };
-      const [r0, x0, y0] = where(first);
-      const [r1, x1, y1] = where(look);
+      const [r0, x0, y0] = placeOn(first, w, h);
+      const [r1, x1, y1] = placeOn(look, w, h);
       const e = intro ? Math.min(1, (performance.now() - born) / 2800) : 1;
       const open = 1 - (1 - e) ** 3;
       const R = mix(r0, r1) * (0.8 + 0.2 * open);
@@ -337,24 +419,18 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
       step(t);
       const turnBy = mix(first.speed ?? 1, speed);
       const sway = speed ? Math.sin(t * 0.12) * 0.07 : 0;
-      const [cs, ss] = [
-        Math.cos(-t * 0.075 * turnBy - (1 - open) * 1.6),
-        Math.sin(-t * 0.075 * turnBy - (1 - open) * 1.6),
-      ];
-      const lean = mix(first.tip ?? 0.72, tip) + sway;
-      const [ct, st] = [Math.cos(lean), Math.sin(lean)];
-      const [cr, sr] = [Math.cos(roll), Math.sin(roll)];
+      const view = projector(
+        cx,
+        cy,
+        R,
+        -t * 0.075 * turnBy - (1 - open) * 1.6,
+        mix(first.tip ?? 0.72, tip) + sway,
+        roll,
+      );
       const p: Project = (x, y, z) => {
-        const x1 = x * cs + z * ss;
-        const z1 = -x * ss + z * cs;
-        const y2 = y * ct - z1 * st;
-        const z2 = y * st + z1 * ct;
-        const [x3, z3] = [x1, z2];
-        const f = 3.8 / (3.8 - z3);
-        const sx = cx + (x3 * cr - y2 * sr) * f * R;
-        const sy = cy - (x3 * sr + y2 * cr) * f * R;
+        const [sx, sy, near, f] = view(x, y, z);
         const [mx, my] = move(sx, sy, x, z);
-        return [mx, my, Math.min(1, Math.max(0, (z3 + 1.2) / 2.4)), f];
+        return [mx, my, near, f];
       };
       g.clearRect(0, 0, w, h);
       g.globalAlpha = 1;
@@ -362,8 +438,7 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
       else {
         const phone = w < 560;
         const bold =
-          Math.min(phone ? 1.05 : 1.5, Math.max(1, R / 250)) *
-          (phone ? 1 : mix(first.size ?? 1, size));
+          boldness(R, phone) * (phone ? 1 : mix(first.size ?? 1, size));
         // Phones need fewer stars to look as full
         const many = (l: Look) => {
           const n = l.stars ?? 7200;
@@ -393,14 +468,7 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
                 )
               : 1;
           if (!reached) continue;
-          g.globalAlpha =
-            reached *
-            Math.min(
-              1,
-              s[3] * 8,
-              solid +
-                (1 - solid) * (0.12 + (0.2 + 0.8 * s[3]) * (0.4 + 0.6 * near)),
-            );
+          g.globalAlpha = reached * strength(s[3], near, solid);
           const q = (0.9 + near * 1.35) * bold;
           g.fillRect(x, y, q, q);
         }
