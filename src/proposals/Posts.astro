@@ -1,0 +1,92 @@
+---
+import { month, type Item } from "./data";
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+---
+
+<section>
+  <div class="head">
+    <h2>Thoughts on craft and career.</h2>
+    <a href="/blog">Read the blog →</a>
+  </div>
+  <div class="posts">
+    {
+      items.map((p) => (
+        <a href={p.href}>
+          <small>{month(p.date)}</small>
+          <h3>{p.title}</h3>
+          <p>{p.desc}</p>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.8rem 2rem;
+    margin-bottom: 2.2rem;
+  }
+  h2 {
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+  .head a {
+    font-weight: 500;
+  }
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .posts a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-height: 15rem;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: #edf1fc;
+    transition: background 0.25s;
+  }
+  .posts a:hover {
+    background: #dfe7ff;
+  }
+  .posts p {
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  h3 {
+    font-size: 1.2rem;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    margin-top: auto;
+  }
+  small {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  @media (max-width: 800px) {
+    .posts {
+      grid-template-columns: 1fr;
+    }
+    .posts a {
+      min-height: 11rem;
+    }
+  }
+</style>

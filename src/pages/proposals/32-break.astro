@@ -1,0 +1,458 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import Cta from "../../proposals/Cta.astro";
+import { load, month, ext } from "../../proposals/data";
+const { papers, work, writing, talks } = await load();
+const cards = [
+  ["Engineering", work[0]],
+  ["Writing", writing[0]],
+  ["Talk", talks[0]],
+] as const;
+---
+
+<Shell
+  name="Break"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)"
+>
+  <main>
+    <div class="part name" data-part="Name">
+      <div class="in"><h1>Matthew<br />MacRae-Bovell</h1></div>
+    </div>
+
+    <section class="rig">
+      <h2>Go on, break this page.</h2>
+      <p>I research how software fails. This site puts itself back together.</p>
+      <div class="faults">
+        <button type="button" data-f="crash">Crash it</button>
+        <button type="button" data-f="scramble">Scramble it</button>
+        <button type="button" data-f="slow">Slow it down</button>
+        <button type="button" data-f="flood">Flood it</button>
+      </div>
+      <button type="button" class="all">Break everything</button>
+      <div class="state">
+        <div class="lamps" aria-hidden="true"></div>
+        <span role="status"></span>
+      </div>
+    </section>
+
+    <div class="part photo" data-part="Photo">
+      <div class="in">
+        <img src="/images/me2.jpeg" alt="Matthew MacRae-Bovell" />
+      </div>
+    </div>
+    <div class="part bio" data-part="Intro">
+      <div class="in">
+        <p>
+          I build systems that stay resilient at scale. In my own research, I
+          study how AI agents reshape the way people build, trust, and interact
+          with software.
+        </p>
+      </div>
+    </div>
+    <div class="part cta" data-part="Buttons">
+      <div class="in"><Cta /></div>
+    </div>
+
+    <div class="part paper" data-part="Research" id="work">
+      <a class="in" href={papers[1].href} {...ext(papers[1])}>
+        <small
+          >The paper behind this, {
+            papers[1].venue?.replace("In Proceedings of ", "")
+          }</small
+        >
+        <h2>{papers[1].title}</h2>
+        <p>{papers[1].desc}</p>
+      </a>
+    </div>
+    <div class="part paper new" data-part="New research">
+      <a class="in" href={papers[0].href} {...ext(papers[0])}>
+        <small>New research, {month(papers[0].date)}</small>
+        <h2>{papers[0].title}</h2>
+        <p>{papers[0].desc}</p>
+      </a>
+    </div>
+    {
+      cards.map(([l, i]) => (
+        <div class="part card" data-part={l}>
+          <a class="in" href={i.href} {...ext(i)}>
+            <small>
+              {l}, {month(i.date)}
+            </small>
+            <h3>{i.title}</h3>
+          </a>
+        </div>
+      ))
+    }
+  </main>
+</Shell>
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const parts = [...document.querySelectorAll<HTMLElement>(".part")];
+  const status = document.querySelector(".state span")!;
+  const lampBox = document.querySelector(".lamps")!;
+  const lamps = parts.map(() =>
+    lampBox.appendChild(document.createElement("i")),
+  );
+  const broken = new Set<HTMLElement>();
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const inner = (p: HTMLElement) => p.querySelector<HTMLElement>(".in")!;
+
+  const faults: Record<string, (el: HTMLElement) => Promise<unknown>> = {
+    // Falls off the page, then drops back into its slot
+    async crash(el) {
+      const down = innerHeight - el.getBoundingClientRect().top + 200;
+      const spin = (Math.random() - 0.5) * 70;
+      const away = `translate(${spin * 2}px, ${down}px) rotate(${spin}deg)`;
+      await el.animate(
+        [
+          { transform: "none" },
+          { transform: `rotate(${spin / 9}deg)`, offset: 0.25 },
+          { transform: away },
+        ],
+        { duration: 900, easing: "cubic-bezier(.5,0,.9,.6)", fill: "forwards" },
+      ).finished;
+      await wait(500 + Math.random() * 900);
+      const back = el.animate(
+        [
+          { transform: "translateY(-40px) scale(.96)", opacity: 0 },
+          { transform: "none", opacity: 1 },
+        ],
+        {
+          duration: 600,
+          easing: "cubic-bezier(.2,1.5,.4,1)",
+          fill: "forwards",
+        },
+      );
+      await back.finished;
+    },
+    // Swaps every letter for a wrong one, then repairs them in order
+    async scramble(el) {
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const texts: [Text, string][] = [];
+      while (walk.nextNode()) {
+        const n = walk.currentNode as Text;
+        if (n.data.trim()) texts.push([n, n.data]);
+      }
+      const glyphs = "#%&/=+*<>?01{}[]~^";
+      const total = texts.reduce((a, [, s]) => a + s.length, 0);
+      const img = el.querySelector("img");
+      img?.animate(
+        [
+          { filter: "none" },
+          { filter: "hue-rotate(160deg) saturate(4) contrast(3)", offset: 0.1 },
+          { filter: "hue-rotate(160deg) saturate(4) contrast(3)", offset: 0.7 },
+          { filter: "none" },
+        ],
+        2000,
+      );
+      for (let f = 0; f <= 44; f++) {
+        let left = Math.max(0, (f - 16) / 28) * total;
+        for (const [n, s] of texts) {
+          const ok = Math.max(0, Math.floor(left));
+          left -= s.length;
+          n.data = [...s]
+            .map((ch, i) =>
+              i < ok || /\s/.test(ch)
+                ? ch
+                : glyphs[Math.floor(Math.random() * glyphs.length)],
+            )
+            .join("");
+        }
+        await wait(45);
+      }
+      texts.forEach(([n, s]) => (n.data = s));
+    },
+    // Loads in bands, as if over a terrible connection
+    async slow(el) {
+      await el.animate(
+        [
+          { clipPath: "inset(0 0 100% 0)", filter: "blur(5px)" },
+          { clipPath: "inset(0 0 0 0)", filter: "blur(5px)", offset: 0.8 },
+          { clipPath: "inset(0 0 0 0)", filter: "blur(0)" },
+        ],
+        { duration: 3000, easing: "steps(9)" },
+      ).finished;
+    },
+    // Far too many copies arrive at once
+    async flood(el) {
+      const copies = Array.from({ length: 14 }, (_, i) => {
+        const c = el.cloneNode(true) as HTMLElement;
+        c.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+        c.classList.add("copy");
+        c.inert = true;
+        el.parentElement!.append(c);
+        const a = i * 2.4;
+        const r = 26 + i * 15;
+        const to = `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r * 0.7}px) rotate(${(Math.random() - 0.5) * 14}deg)`;
+        return c.animate(
+          [
+            { transform: "none", opacity: 0 },
+            { transform: to, opacity: 1, offset: 0.25, easing: "ease-in-out" },
+            { transform: to, opacity: 1, offset: 0.65, easing: "ease-in" },
+            { transform: "none", opacity: 0 },
+          ],
+          { duration: 2600, delay: i * 35, easing: "ease-out", fill: "both" },
+        );
+      });
+      await Promise.all(copies.map((c) => c.finished));
+      el.parentElement!.querySelectorAll(".copy").forEach((c) => c.remove());
+    },
+  };
+  const did: Record<string, string> = {
+    crash: "crashed",
+    scramble: "got scrambled",
+    slow: "slowed down",
+    flood: "got flooded",
+  };
+
+  const count = () => {
+    parts.forEach((p, i) => lamps[i].classList.toggle("off", broken.has(p)));
+    return `${parts.length - broken.size} of ${parts.length} parts working`;
+  };
+  const hit = async (part: HTMLElement, kind: string) => {
+    if (broken.has(part)) return;
+    broken.add(part);
+    part.classList.add("broken");
+    count();
+    status.textContent = `${part.dataset.part} ${did[kind]}`;
+    const t = performance.now();
+    if (still) await wait(1200);
+    else await faults[kind](inner(part));
+    inner(part)
+      .getAnimations()
+      .forEach((a) => a.cancel());
+    broken.delete(part);
+    part.classList.remove("broken");
+    const s = ((performance.now() - t) / 1000).toFixed(1);
+    const left = count();
+    status.textContent = broken.size
+      ? left
+      : `${part.dataset.part} fixed in ${s} seconds`;
+  };
+
+  const inView = () =>
+    parts.filter((p) => {
+      const b = p.getBoundingClientRect();
+      return !broken.has(p) && b.bottom > 60 && b.top < innerHeight - 60;
+    });
+  const some = (n: number) =>
+    inView()
+      .sort(() => Math.random() - 0.5)
+      .slice(0, n);
+  let touched = false;
+  document.querySelectorAll<HTMLElement>(".faults button").forEach((b) =>
+    b.addEventListener("click", () => {
+      touched = true;
+      some(b.dataset.f === "flood" ? 1 : 3).forEach((p, i) =>
+        setTimeout(() => hit(p, b.dataset.f!), i * 140),
+      );
+    }),
+  );
+  document.querySelector(".all")!.addEventListener("click", () => {
+    touched = true;
+    const kinds = ["crash", "scramble", "crash", "slow"];
+    inView().forEach((p, i) =>
+      setTimeout(() => hit(p, kinds[i % kinds.length]), i * 90),
+    );
+  });
+  status.textContent = count();
+  // One small failure on arrival, so it's clear what this page does
+  if (!still)
+    setTimeout(() => {
+      if (!touched) hit(parts[0], "scramble");
+    }, 1400);
+</script>
+
+<style>
+  main {
+    /* Full width, so parts can fly past the column without adding scroll */
+    overflow: clip;
+    padding: 1.5rem calc((100% - var(--page-width)) / 2) 7rem;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+  .part {
+    position: relative;
+    border-radius: 16px;
+    outline: 1.5px dashed transparent;
+    outline-offset: 5px;
+    transition: outline-color 0.2s;
+  }
+  .part.broken {
+    z-index: 5;
+    outline-color: #517aff;
+  }
+  .in {
+    display: block;
+    position: relative;
+    height: 100%;
+    box-sizing: border-box;
+    color: inherit;
+    text-decoration: none;
+  }
+  .part :global(.copy) {
+    position: absolute;
+    inset: 0;
+  }
+  .name {
+    grid-column: span 8;
+    align-self: center;
+  }
+  h1 {
+    font-size: clamp(2.7rem, 7.3vw, 6.3rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+  .rig {
+    grid-column: span 4;
+    position: relative;
+    z-index: 6;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: #517aff;
+    color: #fff;
+  }
+  .rig h2 {
+    font-size: 1.6rem;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+  .rig p {
+    margin: 0.6rem 0 1.2rem;
+    line-height: 1.45;
+  }
+  .faults {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  button {
+    padding: 0.65rem 0.6rem;
+    border: 0;
+    border-radius: 10px;
+    background: #fff;
+    color: #14226b;
+    font: inherit;
+    font-size: 0.93rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  button:active {
+    transform: scale(0.95);
+  }
+  button:hover {
+    background: #e3eaff;
+  }
+  .all {
+    width: 100%;
+    background: #14226b;
+    color: #fff;
+  }
+  .all:hover {
+    background: #0c1650;
+  }
+  .state {
+    margin-top: 1.1rem;
+    font-size: 0.9rem;
+    min-height: 2.9rem;
+  }
+  .lamps {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 0.5rem;
+  }
+  .lamps :global(i) {
+    flex: 1;
+    height: 5px;
+    border-radius: 3px;
+    background: #fff;
+    transition: background 0.2s;
+  }
+  .lamps :global(i.off) {
+    background: #14226b;
+  }
+  .photo {
+    grid-column: span 2;
+  }
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+  .bio {
+    grid-column: span 7;
+    align-self: center;
+  }
+  .bio p {
+    font-size: clamp(1.15rem, 1.75vw, 1.45rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .cta {
+    grid-column: span 3;
+    align-self: center;
+    justify-self: end;
+  }
+  .paper {
+    grid-column: span 6;
+  }
+  .paper .in,
+  .card .in {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-height: 14rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: #dfe7ff;
+  }
+  .new .in {
+    background: #e9e5ff;
+  }
+  .card {
+    grid-column: span 4;
+  }
+  .card .in {
+    min-height: 11rem;
+    background: #edf1fb;
+  }
+  .paper h2 {
+    margin-top: auto;
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  h3 {
+    margin-top: auto;
+    font-size: 1.25rem;
+    line-height: 1.22;
+    letter-spacing: -0.03em;
+  }
+  small,
+  .paper p {
+    color: #4c5a7c;
+  }
+  small {
+    font-size: 0.88rem;
+  }
+  @media (max-width: 900px) {
+    .name,
+    .rig,
+    .bio,
+    .paper,
+    .card,
+    .cta {
+      grid-column: 1 / -1;
+      justify-self: stretch;
+    }
+    .photo {
+      grid-column: span 5;
+    }
+  }
+</style>

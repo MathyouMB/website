@@ -1,0 +1,76 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import Hero from "../../proposals/Hero.astro";
+import About from "../../proposals/About.astro";
+import Lead from "../../proposals/Lead.astro";
+import Posts from "../../proposals/Posts.astro";
+import Rows from "../../proposals/Rows.astro";
+import { load } from "../../proposals/data";
+const { writing, papers, work, talks } = await load();
+---
+
+<Shell
+  name="Donut"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)"
+>
+  <Hero><canvas class="art" aria-hidden="true"></canvas></Hero>
+  <main id="work">
+    <Lead item={papers[0]} /><About /><Posts
+      items={writing.slice(0, 3)}
+    /><section class="two">
+      <Rows
+        title="Engineering"
+        items={work.slice(0, 4)}
+        href="/software-engineer"
+      /><Rows title="Research" items={papers} href="/research" />
+    </section>
+  </main>
+</Shell>
+
+<script>
+  import { donut } from "../../proposals/donut";
+  donut(document.querySelector<HTMLCanvasElement>(".art")!);
+</script>
+
+<style>
+  .art {
+    position: absolute;
+    top: 50%;
+    right: max(1%, calc(50% - 44rem));
+    width: min(52%, 48rem, 86vh);
+    aspect-ratio: 1;
+    transform: translateY(-48%);
+  }
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 4rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  main > :global(*) {
+    min-width: 0;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem 3.5rem;
+  }
+  @media (max-width: 800px) {
+    main {
+      gap: 4.5rem;
+    }
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .art {
+      top: 6rem;
+      right: calc(50% - 11.5rem);
+      width: 23rem;
+      transform: none;
+    }
+  }
+</style>

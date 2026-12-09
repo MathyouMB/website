@@ -1,0 +1,280 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import Roles from "../../proposals/Roles.astro";
+import Cta from "../../proposals/Cta.astro";
+import About from "../../proposals/About.astro";
+import Rows from "../../proposals/Rows.astro";
+import { load, month, ext } from "../../proposals/data";
+const { writing, papers, work, talks } = await load();
+const dials = [
+  { r: 60, n: 24, len: 8, arc: 22, time: 30 },
+  { r: 105, n: 60, len: 11, arc: 12, time: 55 },
+  { r: 150, n: 36, len: 8, arc: 30, time: 80 },
+  { r: 195, n: 120, len: 13, arc: 9, time: 120 },
+  { r: 236, n: 180, len: 8, arc: 18, time: 170 },
+];
+const ticks = (d: (typeof dials)[number]) =>
+  Array.from({ length: d.n }, (_, i) => {
+    const a = (i / d.n) * Math.PI * 2;
+    const at = (r: number) =>
+      `${(Math.cos(a) * r).toFixed(2)} ${(Math.sin(a) * r).toFixed(2)}`;
+    return `M${at(d.r)}L${at(d.r - d.len * (i % 5 ? 0.6 : 1.2))}`;
+  }).join("");
+const picks = [
+  [papers[0], "Research"],
+  [work[0], "Engineering"],
+  [writing[0], "Writing"],
+] as const;
+---
+
+<Shell
+  name="Frame"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%);--btn:4px;--photo:4px"
+>
+  <main class="frame">
+    <section class="hero">
+      <div class="words">
+        <h1>Matthew<br />MacRae-Bovell</h1>
+        <Roles />
+        <p>Building things, sharing ideas, and exploring what's next.</p>
+        <Cta />
+      </div>
+      <div class="dial">
+        <svg viewBox="-260 -260 520 520" aria-hidden="true">
+          <path class="axis" d="M-260 0H260M0 -260V260"></path>
+          {
+            dials.map((d, i) => (
+              <g
+                class="turn"
+                style={`animation-duration:${d.time}s;animation-direction:${i % 2 ? "reverse" : "normal"}`}
+              >
+                <circle r={d.r} />
+                <path class="ticks" d={ticks(d)} />
+                <circle
+                  class="arc"
+                  r={d.r}
+                  pathLength="100"
+                  stroke-dasharray={`${d.arc} 100`}
+                />
+                <circle class="knob" cx={d.r} r="5.5" />
+              </g>
+            ))
+          }
+          <circle class="core" r="9"></circle>
+        </svg>
+      </div>
+    </section>
+    <section class="three" id="work">
+      {
+        picks.map(([i, name]) => (
+          <a href={i.href} {...ext(i)}>
+            <small>{name}</small>
+            <h2>{i.title}</h2>
+            <p>{i.desc}</p>
+            <span>{[i.venue, month(i.date)].filter(Boolean).join(", ")}</span>
+          </a>
+        ))
+      }
+    </section>
+    <section class="pad"><About /></section>
+    <section class="half">
+      <div>
+        <Rows
+          title="Engineering"
+          items={work.slice(0, 4)}
+          href="/software-engineer"
+        />
+      </div><div>
+        <Rows title="Writing" items={writing.slice(0, 4)} href="/blog" />
+      </div>
+    </section>
+    <section class="half">
+      <div>
+        <Rows title="Talks" items={talks.slice(0, 4)} href="/presentations" />
+      </div><div><Rows title="Research" items={papers} href="/research" /></div>
+    </section>
+  </main>
+</Shell>
+
+<style>
+  .frame {
+    width: var(--page-width);
+    margin: 0 auto;
+    border: solid var(--line);
+    border-width: 0 1px;
+  }
+  section {
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+  /* Lines run on to the edge of the window, with a cross where they meet */
+  section::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    width: 100vw;
+    border-top: 1px solid var(--line);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  section::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: -7px;
+    right: -7px;
+    height: 13px;
+    background:
+      linear-gradient(#517aff, #517aff) 0 50% / 13px 1.5px,
+      linear-gradient(#517aff, #517aff) 5.75px 0 / 1.5px 13px,
+      linear-gradient(#517aff, #517aff) 100% 50% / 13px 1.5px,
+      linear-gradient(#517aff, #517aff) calc(100% - 5.75px) 0 / 1.5px 13px;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+  }
+  .words {
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    align-self: center;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 5.5vw, 4.9rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    margin: 0 0 1rem -0.05em;
+  }
+  .words p {
+    margin: 1.4rem 0 2rem;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  .dial {
+    min-width: 0;
+    border-left: 1px solid var(--line);
+    background:
+      linear-gradient(to right, #517aff17 1px, transparent 1px) 0 0 / 26px 26px,
+      linear-gradient(#517aff17 1px, transparent 1px) 0 0 / 26px 26px,
+      #fff;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-height: min(68vh, 38rem);
+  }
+  svg :is(circle, path) {
+    fill: none;
+    stroke: #517aff;
+  }
+  .axis {
+    stroke-opacity: 0.35;
+    stroke-dasharray: 5 5;
+  }
+  .turn {
+    animation: turn linear infinite;
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .ticks {
+    stroke-opacity: 0.75;
+  }
+  svg .arc {
+    stroke: #14226b;
+    stroke-width: 4;
+  }
+  svg .knob {
+    fill: #fff;
+    stroke: #14226b;
+    stroke-width: 2.5;
+  }
+  svg .core {
+    fill: #517aff;
+  }
+  .three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .three a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 0;
+    min-height: 16rem;
+    box-sizing: border-box;
+    padding: 1.6rem;
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .three a + a {
+    border-left: 1px solid var(--line);
+  }
+  .three a:hover {
+    background: #edf2ff;
+  }
+  .three span {
+    margin-top: auto;
+  }
+  .three h2 {
+    margin-top: 2.4rem;
+    font-size: 1.45rem;
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+  }
+  .three :is(p, small, span) {
+    color: var(--muted);
+  }
+  .three :is(small, span) {
+    font-size: 0.88rem;
+  }
+  .three small {
+    color: #3f66ea;
+  }
+  .pad {
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .half {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .half > div {
+    min-width: 0;
+    padding: 1.8rem 1.6rem 1rem;
+  }
+  .half > div + div {
+    border-left: 1px solid var(--line);
+  }
+  @media (max-width: 800px) {
+    .hero,
+    .three,
+    .half {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .dial {
+      order: -1;
+      border-left: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .three a {
+      min-height: 12rem;
+    }
+    .three a + a,
+    .half > div + div {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .turn {
+      animation: none;
+    }
+  }
+</style>

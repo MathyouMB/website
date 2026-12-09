@@ -1,0 +1,357 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import Roles from "../../proposals/Roles.astro";
+import Cta from "../../proposals/Cta.astro";
+import About from "../../proposals/About.astro";
+import Posts from "../../proposals/Posts.astro";
+import { load, month } from "../../proposals/data";
+const { all, writing } = await load();
+const types = [
+  ["All", "Everything"],
+  ["Research", "Research"],
+  ["Work", "Engineering"],
+  ["Writing", "Writing"],
+  ["Talk", "Talks"],
+  ["Project", "Projects"],
+];
+const count = (t: string) =>
+  all.filter((i) => t === "All" || i.type === t).length;
+---
+
+<Shell
+  name="Workspace"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)"
+>
+  <section class="hero">
+    <div class="words">
+      <div>
+        <h1>Matthew MacRae-Bovell</h1>
+        <Roles />
+      </div>
+      <Cta />
+    </div>
+    <div class="app" id="work">
+      <div class="side" role="group" aria-label="Show">
+        {
+          types.map(([t, l], i) => (
+            <button
+              type="button"
+              data-t={t}
+              aria-pressed={i ? "false" : "true"}
+            >
+              <i class={t} />
+              {l}
+              <small>{count(t)}</small>
+            </button>
+          ))
+        }
+      </div>
+      <div class="list" aria-label="Items">
+        {
+          all.map((i) => (
+            <button
+              type="button"
+              data-t={i.type}
+              data-title={i.title}
+              data-desc={i.desc}
+              data-meta={[i.venue, month(i.date)].filter(Boolean).join(", ")}
+              data-href={i.href}
+              data-ext={i.external ? "1" : undefined}
+            >
+              <i class={i.type} />
+              <span>{i.title}</span>
+              <small>{month(i.date)}</small>
+            </button>
+          ))
+        }
+      </div>
+      <article aria-live="polite">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          {
+            [18, 36, 54, 72, 90].map((r, i) => (
+              <circle
+                cx="100"
+                cy="100"
+                r={r}
+                style={`animation-duration:${9 + i * 5}s`}
+                pathLength="100"
+              />
+            ))
+          }
+        </svg>
+        <small></small>
+        <h2></h2>
+        <p></p>
+        <a>Open →</a>
+      </article>
+    </div>
+  </section>
+  <main>
+    <About />
+    <Posts items={writing.slice(0, 3)} />
+  </main>
+</Shell>
+
+<script>
+  const app = document.querySelector<HTMLElement>(".app")!;
+  const tabs = [...app.querySelectorAll<HTMLButtonElement>(".side button")];
+  const rows = [...app.querySelectorAll<HTMLButtonElement>(".list button")];
+  const view = app.querySelector("article")!;
+  const $ = <T extends Element>(s: string) => view.querySelector<T>(s)!;
+
+  const open = (row: HTMLButtonElement) => {
+    rows.forEach((r) => r.classList.toggle("on", r === row));
+    const d = row.dataset;
+    $("small").textContent = d.meta!;
+    $("h2").textContent = d.title!;
+    $("p").textContent = d.desc!;
+    const a = $<HTMLAnchorElement>("a");
+    a.href = d.href!;
+    a.target = d.ext ? "_blank" : "";
+    a.rel = d.ext ? "noopener noreferrer" : "";
+    $("svg").setAttribute("class", d.t!);
+  };
+  rows.forEach((r) => {
+    r.addEventListener("click", () => open(r));
+    r.addEventListener("focus", () => open(r));
+  });
+  tabs.forEach((t) =>
+    t.addEventListener("click", () => {
+      tabs.forEach((o) => o.setAttribute("aria-pressed", String(o === t)));
+      rows.forEach(
+        (r) =>
+          (r.hidden = t.dataset.t !== "All" && r.dataset.t !== t.dataset.t),
+      );
+      app.querySelector(".list")!.scrollTop = 0;
+      open(rows.find((r) => !r.hidden)!);
+    }),
+  );
+  // Up and down move through the list
+  app.querySelector(".list")!.addEventListener("keydown", (e) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[(e as KeyboardEvent).key];
+    if (!step) return;
+    e.preventDefault();
+    const shown = rows.filter((r) => !r.hidden);
+    shown[
+      shown.indexOf(document.activeElement as HTMLButtonElement) + step
+    ]?.focus();
+  });
+  open(rows[0]);
+</script>
+
+<style>
+  .hero {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vh, 3rem) 0 2rem;
+  }
+  .words {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: 2.2rem;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 5.4vw, 4.6rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    margin: 0 0 0.6rem -0.04em;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr) minmax(0, 1fr);
+    height: min(60vh, 36rem);
+    min-height: 29rem;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 24px 70px #1b2d7d1c;
+  }
+  .side {
+    padding: 0.8rem;
+    background: #f2f5fd;
+    border-right: 1px solid var(--line);
+  }
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.65rem;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.93rem;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+  }
+  button[hidden] {
+    display: none;
+  }
+  button small {
+    flex: none;
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  small {
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+  .side button:hover {
+    background: #e6ecfb;
+  }
+  .side [aria-pressed="true"] {
+    background: #dbe5ff;
+    font-weight: 500;
+  }
+  i {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    background: var(--c, #0f172a);
+  }
+  .Research {
+    --c: #14226b;
+  }
+  .Work {
+    --c: #517aff;
+  }
+  .Writing {
+    --c: #9a7cff;
+  }
+  .Talk {
+    --c: #7fb2ff;
+  }
+  .Project {
+    --c: #b3c2ea;
+  }
+  .list {
+    padding: 0.8rem;
+    overflow-y: auto;
+    border-right: 1px solid var(--line);
+  }
+  .list button:hover {
+    background: #f2f5fd;
+  }
+  .list .on {
+    background: #e6edff;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 1.8rem;
+    overflow-y: auto;
+  }
+  article svg {
+    flex: 1 1 8rem;
+    min-height: 8rem;
+    max-height: 18rem;
+    max-width: 100%;
+    object-fit: contain;
+    margin-bottom: 0.8rem;
+  }
+  circle {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 68 32;
+    transform-origin: center;
+    animation: turn linear infinite;
+  }
+  circle:nth-child(even) {
+    animation-direction: reverse;
+    stroke-opacity: 0.45;
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    circle {
+      animation: none;
+    }
+  }
+  h2 {
+    font-size: 1.6rem;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+  article p {
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  article a {
+    margin-top: 0.3rem;
+    font-weight: 500;
+    color: #3f66ea;
+    text-decoration: none;
+  }
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 4rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  main > :global(*) {
+    min-width: 0;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem 3.5rem;
+  }
+  @media (max-width: 800px) {
+    main {
+      gap: 4.5rem;
+    }
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .app {
+      grid-template-columns: minmax(0, 1fr);
+      height: auto;
+    }
+    .side {
+      display: flex;
+      overflow-x: auto;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .side button {
+      width: auto;
+      flex: none;
+    }
+    article {
+      order: 1;
+      min-height: 22rem;
+      box-sizing: border-box;
+    }
+    article svg {
+      flex: none;
+      height: 11rem;
+    }
+    .list {
+      order: 2;
+      height: 17rem;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

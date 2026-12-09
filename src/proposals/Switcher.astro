@@ -1,0 +1,94 @@
+---
+const pages = [
+  ["Now", "/"],
+  ["1 Quiet", "/proposals/1-quiet"],
+  ["3 Ripple", "/proposals/3-ripple"],
+  ["5 Orbit", "/proposals/5-orbit"],
+  ["7 Blend", "/proposals/7-blend"],
+  ["9 Glass", "/proposals/9-glass"],
+  ["11 Cells", "/proposals/11-cells"],
+  ["12 Map", "/proposals/12-map"],
+  ["13 Trace", "/proposals/13-trace"],
+  ["14 Stack", "/proposals/14-stack"],
+  ["15 Descent", "/proposals/15-descent"],
+  ["17 Donut", "/proposals/17-donut"],
+  ["18 Flow", "/proposals/18-flow"],
+  ["19 Attention", "/proposals/19-attention"],
+  ["23 Signal", "/proposals/23-signal"],
+  ["25 Workspace", "/proposals/25-workspace"],
+  ["26 Horizon", "/proposals/26-horizon"],
+  ["27 Dither", "/proposals/27-dither"],
+  ["29 Frame", "/proposals/29-frame"],
+  ["30 Skyline", "/proposals/30-skyline"],
+  ["31 Ribbon", "/proposals/31-ribbon"],
+  ["32 Break", "/proposals/32-break"],
+  ["33 Access", "/proposals/33-access"],
+  ["34 Record", "/proposals/34-record"],
+  ["35 Growth", "/proposals/35-growth"],
+  ["37 Layers", "/proposals/37-layers"],
+];
+const here = Astro.url.pathname.replace(/\/+$/, "") || "/";
+---
+
+<nav class="sw" aria-label="Design proposals">
+  {
+    pages.map(([l, h]) => (
+      <a
+        href={h}
+        title={l}
+        aria-label={l}
+        aria-current={h === here ? "page" : undefined}
+      >
+        {h === here ? l : l.split(" ")[0]}
+      </a>
+    ))
+  }
+</nav>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".sw a")];
+  const at = links.findIndex((a) => a.hasAttribute("aria-current"));
+  // Centre the current page in the bar, by hand so the window doesn't move
+  const bar = document.querySelector<HTMLElement>(".sw")!;
+  const on = links[at];
+  if (on)
+    bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.clientWidth) / 2;
+  addEventListener("keydown", (e) => {
+    if (e.target instanceof HTMLInputElement) return;
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) links[(at + step + links.length) % links.length].click();
+  });
+</script>
+<style>
+  .sw {
+    position: fixed;
+    z-index: 200;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    max-width: calc(100vw - 2rem);
+    box-sizing: border-box;
+    overflow-x: auto;
+    padding: 0.25rem;
+    border-radius: 99px;
+    background: #10162b;
+    box-shadow:
+      0 0 0 1px #ffffff2e,
+      0 8px 30px #0003;
+  }
+  a {
+    white-space: nowrap;
+    padding: 0.2rem 0.65rem;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    color: #b6bfd8;
+    text-decoration: none;
+  }
+  a:hover {
+    color: #fff;
+  }
+  a[aria-current] {
+    background: #fff;
+    color: #10162b;
+  }
+</style>

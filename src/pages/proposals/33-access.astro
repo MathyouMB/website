@@ -1,0 +1,367 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import { load, month, ext, type Item } from "../../proposals/data";
+const { papers, work, writing, talks } = await load();
+const scopes = [
+  ["about", "Who I am", true],
+  ["work", "Where I work", false],
+  ["research", "What I research", true],
+  ["writing", "What I write", false],
+  ["talks", "Where I speak", false],
+  ["contact", "How to reach me", false],
+] as const;
+const lists: [string, string, Item[]][] = [
+  ["research", "Research", papers],
+  ["work", "Engineering", work.slice(0, 3)],
+  ["writing", "Writing", writing.slice(0, 3)],
+  ["talks", "Talks", talks.slice(0, 3)],
+];
+---
+
+<Shell
+  name="Access"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)"
+>
+  <main>
+    <aside>
+      <svg viewBox="-120 -120 240 240" aria-hidden="true">
+        {
+          scopes.map(([k], i) => (
+            <circle
+              data-ring={k}
+              r={26 + i * 16}
+              pathLength="100"
+              transform={`rotate(${i * 67})`}
+            />
+          ))
+        }
+        <circle class="core" r="12"></circle>
+      </svg>
+      <h2>What can this page tell you?</h2>
+      <p>I built permissions at GitLab, so you decide.</p>
+      <div class="scopes">
+        {
+          scopes.map(([k, l, on]) => (
+            <label>
+              <span>{l}</span>
+              <input
+                type="checkbox"
+                id={`s-${k}`}
+                data-scope={k}
+                checked={on}
+              />
+            </label>
+          ))
+        }
+      </div>
+      <button type="button">Allow everything</button>
+    </aside>
+
+    <article>
+      <h1>
+        I'm Matthew MacRae-Bovell,
+        <span data-k="about">a software engineer from Ottawa, Canada.</span>
+        I'm a <span data-k="work">Member of Technical Staff at Cohere</span>,
+        and before that I worked at <span data-k="work"
+          >GitLab, Jobber and Shopify</span
+        >. I study <span data-k="research"
+          >how AI agents change the way people build software</span
+        >, write about <span data-k="writing">craft and career</span>, and speak
+        at
+        <span data-k="talks">universities, conferences and meetups</span>. You
+        can
+        <span data-k="contact"
+          ><a href="https://calendly.com/matthewmacraebovell/chats"
+            >book a coffee chat</a
+          ></span
+        > with me.
+      </h1>
+      <div class="lists" id="work">
+        {
+          lists.map(([k, l, items]) => (
+            <section>
+              <h2>{l}</h2>
+              {items.map((i) => (
+                <p>
+                  <span data-k={k}>
+                    <a href={i.href} {...ext(i)}>
+                      {i.title}
+                    </a>
+                  </span>
+                  <small>{month(i.date)}</small>
+                </p>
+              ))}
+            </section>
+          ))
+        }
+      </div>
+    </article>
+  </main>
+</Shell>
+
+<script>
+  const boxes = [
+    ...document.querySelectorAll<HTMLInputElement>("[data-scope]"),
+  ];
+  const all = document.querySelector<HTMLButtonElement>("aside button")!;
+  const bits = [...document.querySelectorAll<HTMLElement>("[data-k]")];
+
+  // Each word gets its own bar, so hidden text still wraps like text
+  bits.forEach((bit) => {
+    const walk = document.createTreeWalker(bit, NodeFilter.SHOW_TEXT);
+    const texts: Text[] = [];
+    while (walk.nextNode()) texts.push(walk.currentNode as Text);
+    let n = 0;
+    texts.forEach((t) => {
+      const words = t.data.trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return;
+      t.replaceWith(
+        ...words.flatMap((w, i) => {
+          const s = document.createElement("span");
+          s.className = "w";
+          s.textContent = w;
+          s.style.setProperty("--i", String(n++));
+          return i < words.length - 1 ? [s, " "] : [s];
+        }),
+      );
+    });
+  });
+
+  const apply = () => {
+    const on = new Set(
+      boxes.filter((b) => b.checked).map((b) => b.dataset.scope),
+    );
+    bits.forEach((b) => {
+      const open = on.has(b.dataset.k);
+      b.classList.toggle("shut", !open);
+      // Hidden means hidden from keyboards and screen readers too
+      b.inert = !open;
+    });
+    document
+      .querySelectorAll<SVGElement>("[data-ring]")
+      .forEach((r) => r.classList.toggle("on", on.has(r.dataset.ring)));
+    const full = on.size === boxes.length;
+    document.querySelector("aside")!.classList.toggle("full", full);
+    all.textContent = full ? "Hide everything" : "Allow everything";
+  };
+  boxes.forEach((b) => b.addEventListener("change", apply));
+  all.addEventListener("click", () => {
+    const to = boxes.some((b) => !b.checked);
+    boxes.forEach((b, i) =>
+      setTimeout(() => {
+        b.checked = to;
+        apply();
+      }, i * 130),
+    );
+  });
+  apply();
+</script>
+
+<style>
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 1.5rem 0 7rem;
+    display: grid;
+    grid-template-columns: 19rem minmax(0, 1fr);
+    gap: 4.5rem;
+    align-items: start;
+  }
+  aside {
+    position: sticky;
+    top: 5.2rem;
+    padding: 1.5rem;
+    border-radius: 22px;
+    background: #e6edff;
+  }
+  svg {
+    display: block;
+    width: 10.5rem;
+    margin: 0 auto 1.2rem;
+    transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .full svg {
+    transform: rotate(180deg);
+  }
+  circle {
+    fill: none;
+    stroke: #517aff;
+    stroke-width: 7;
+    stroke-dasharray: 22 78;
+    stroke-opacity: 0.4;
+    transition:
+      stroke-dasharray 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+      stroke-opacity 0.4s;
+  }
+  circle.on {
+    stroke-dasharray: 100 0;
+    stroke-opacity: 1;
+  }
+  .core {
+    fill: #a9beff;
+    stroke: none;
+    transition: fill 0.5s;
+  }
+  .full .core {
+    fill: #14226b;
+  }
+  aside h2 {
+    font-size: 1.35rem;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+  aside p {
+    margin: 0.4rem 0 0.9rem;
+    color: #4c5a7c;
+    line-height: 1.45;
+  }
+  label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-top: 1px solid #517aff38;
+    cursor: pointer;
+  }
+  input {
+    appearance: none;
+    position: relative;
+    width: 2.5rem;
+    height: 1.45rem;
+    margin: 0;
+    border-radius: 99px;
+    background: #a9b9e4;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  input::after {
+    content: "";
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  input:checked {
+    background: #517aff;
+  }
+  input:checked::after {
+    transform: translateX(1.05rem);
+  }
+  button {
+    width: 100%;
+    margin-top: 0.8rem;
+    padding: 0.65rem;
+    border: 0;
+    border-radius: 12px;
+    background: #14226b;
+    color: #fff;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #517aff;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 3.55vw, 3.1rem);
+    line-height: 1.3;
+    letter-spacing: -0.042em;
+    text-wrap: wrap;
+  }
+  article a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h1 a {
+    border-bottom: 2px solid #517aff;
+  }
+  article a:hover {
+    color: #3f66ea;
+  }
+  article :global(.w) {
+    position: relative;
+    display: inline-block;
+  }
+  article :global(.w::after) {
+    content: "";
+    position: absolute;
+    inset: 0.16em -0.14em 0.1em;
+    border-radius: 0.16em;
+    background: #517aff;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+    transition-delay: calc(var(--i) * 35ms);
+  }
+  article .shut :global(.w::after) {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .shut {
+    user-select: none;
+  }
+  .lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 4.5rem;
+  }
+  .lists section {
+    min-width: 0;
+  }
+  .lists h2 {
+    padding-bottom: 0.9rem;
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+  }
+  .lists p {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.2rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--line);
+    line-height: 1.4;
+  }
+  small {
+    flex: none;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    main,
+    .lists {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+    aside {
+      position: static;
+    }
+    aside svg,
+    aside p {
+      display: none;
+    }
+    aside {
+      padding: 1.1rem;
+    }
+    .scopes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 1.2rem;
+      margin-top: 0.8rem;
+    }
+    label {
+      font-size: 0.88rem;
+      line-height: 1.25;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg,
+    circle,
+    article :global(.w::after) {
+      transition: none;
+    }
+  }
+</style>

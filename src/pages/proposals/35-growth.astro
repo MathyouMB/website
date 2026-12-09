@@ -1,0 +1,323 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import Cta from "../../proposals/Cta.astro";
+import About from "../../proposals/About.astro";
+import Lead from "../../proposals/Lead.astro";
+import Posts from "../../proposals/Posts.astro";
+import { load, ext } from "../../proposals/data";
+const { all, papers, writing } = await load();
+const index = (d: Date) => (d.getUTCFullYear() - 2020) * 12 + d.getUTCMonth();
+const LAST = index(new Date());
+const counts = Array.from(
+  { length: LAST + 1 },
+  (_, m) => all.filter((i) => index(i.date) === m).length,
+);
+---
+
+<Shell
+  name="Growth"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)"
+>
+  <section class="hero">
+    <div class="words">
+      <h1>Matthew<br />MacRae-Bovell</h1>
+      <p class="when"><b></b><span></span></p>
+      <ol>
+        {
+          all.map((i) => (
+            <li data-m={index(i.date)} data-t={i.type}>
+              <a href={i.href} {...ext(i)}>
+                {i.title}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <Cta />
+    </div>
+    <canvas data-counts={JSON.stringify(counts)} aria-hidden="true"></canvas>
+    <div class="time">
+      <input
+        id="month"
+        type="range"
+        min="3"
+        max={LAST}
+        value={LAST}
+        aria-label="Go back in time"
+      />
+      <div aria-hidden="true">
+        {
+          [2020, 2021, 2022, 2023, 2024, 2025, 2026].map((y) => (
+            <span
+              style={`left:${Math.max(0, (((y - 2020) * 12 - 3) / (LAST - 3)) * 100)}%`}
+            >
+              {y}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <main id="work">
+    <Lead item={papers[0]} />
+    <About />
+    <Posts items={writing.slice(0, 3)} />
+  </main>
+</Shell>
+
+<script>
+  import { stage, still, pointer } from "../../proposals/stage";
+  const c = document.querySelector<HTMLCanvasElement>(".hero canvas")!;
+  const input = document.querySelector<HTMLInputElement>("#month")!;
+  const when = document.querySelector(".when b")!;
+  const doing = document.querySelector(".when span")!;
+  const items = [...document.querySelectorAll<HTMLLIElement>(".hero li")];
+  const counts: number[] = JSON.parse(c.dataset.counts!);
+  const LAST = counts.length - 1;
+
+  const job = (m: number) => {
+    const y = 2020 + Math.floor(m / 12);
+    if (y === 2020) return "I was studying computer science at Carleton.";
+    if (y === 2021)
+      return "I was studying at Carleton, and joined Shopify that year.";
+    if (y === 2022) return "I was studying at Carleton and working at Shopify.";
+    if (y === 2023)
+      return "I finished at Carleton, and moved from Shopify to Jobber that year.";
+    if (m < 64) return "I was working at Jobber.";
+    return m === LAST
+      ? "I'm a Member of Technical Staff at Cohere."
+      : "I was working on authorization at GitLab.";
+  };
+  const tell = (m: number) => {
+    const d = new Date(Date.UTC(2020, m, 1));
+    when.textContent = d.toLocaleDateString("en-US", {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+    const made = items.filter((i) => Number(i.dataset.m) <= m);
+    doing.textContent = `${job(m)} I'd made ${made.length} thing${made.length === 1 ? "" : "s"} to share. The latest:`;
+    if (m === LAST)
+      doing.textContent = `${job(m)} I've made ${made.length} things to share. The latest:`;
+    const latest = new Set(made.slice(0, 3));
+    items.forEach((i) => (i.hidden = !latest.has(i)));
+  };
+
+  // Each month adds a ring, wider when I made more, like a tree
+  const width = counts.map((n) => 1.15 + n * 2.5);
+  const edge: number[] = [];
+  width.reduce((a, w, i) => (edge[i] = a + w), 7);
+  const FULL = edge[LAST];
+  let goal = LAST;
+  let shown = still() ? LAST : 3;
+  const mouse = pointer(c);
+  stage(c, (g) => ({
+    draw(t, w, h) {
+      shown = still() ? goal : shown + (goal - shown) * 0.09;
+      g.clearRect(0, 0, w, h);
+      const S = (Math.min(w, h) * 0.47) / FULL;
+      const [cx, cy] = [w / 2, h / 2];
+      const mr = Math.hypot(mouse.x - cx, mouse.y - cy) / S;
+      const ma = Math.atan2(mouse.y - cy, mouse.x - cx);
+      const top = Math.min(LAST, Math.floor(shown));
+      const trace = (r: number) => {
+        const p = new Path2D();
+        const k = r / FULL;
+        for (let i = 0; i <= 150; i++) {
+          const a = (i / 150) * Math.PI * 2;
+          // Wobbles more further out, with a knot on one side
+          let q =
+            1 +
+            k *
+              (0.035 * Math.sin(a * 3 + 1) +
+                0.022 * Math.sin(a * 5 + k * 3) +
+                0.012 * Math.sin(a * 9 - k * 5 + t * 0.12));
+          const knot = Math.atan2(Math.sin(a - 0.75), Math.cos(a - 0.75));
+          q -=
+            0.1 *
+            Math.exp(-knot * knot * 16) *
+            Math.exp(-((k - 0.62) ** 2) * 18);
+          const near = Math.atan2(Math.sin(a - ma), Math.cos(a - ma));
+          if (mr < FULL * 1.1)
+            q +=
+              0.035 *
+              Math.exp(-near * near * 14) *
+              Math.exp(-(((r - mr) / 30) ** 2));
+          p.lineTo(
+            cx + Math.cos(a) * r * q * S,
+            cy + Math.sin(a) * r * q * 0.97 * S,
+          );
+        }
+        p.closePath();
+        return p;
+      };
+      for (let m = Math.min(LAST, top + 1); m >= 0; m--) {
+        const part = m > top ? shown - top : 1;
+        const inner = m ? edge[m - 1] : 0;
+        const p = trace(inner + (edge[m] - inner) * part);
+        const n = counts[m];
+        g.fillStyle = n
+          ? ["#dfe7ff", "#c3d2ff", "#a3baff", "#7d9cff", "#517aff"][
+              Math.min(4, n)
+            ]
+          : "#f1f4fd";
+        g.fill(p);
+        const last = m % 12 === 11;
+        g.strokeStyle = last ? "#14226b" : "#517aff";
+        g.globalAlpha = last ? 1 : 0.5;
+        g.lineWidth = last ? 2.2 : 0.9;
+        g.stroke(p);
+        g.globalAlpha = 1;
+      }
+      g.fillStyle = "#14226b";
+      g.beginPath();
+      g.arc(cx, cy, 3.5 * S, 0, 7);
+      g.fill();
+    },
+  }));
+
+  const go = (m: number) => {
+    goal = m;
+    tell(m);
+  };
+  let mine = false;
+  input.addEventListener("input", () => {
+    mine = true;
+    go(Number(input.value));
+  });
+  go(LAST);
+  if (!still()) {
+    // Grows from the start once, unless the slider is touched first
+    let m = 3;
+    goal = m;
+    input.value = String(m);
+    tell(m);
+    const timer = setInterval(() => {
+      if (mine || m >= LAST) return clearInterval(timer);
+      m++;
+      input.value = String(m);
+      go(m);
+    }, 70);
+  }
+</script>
+
+<style>
+  .hero {
+    width: var(--page-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 1.5rem 3rem;
+    align-items: center;
+  }
+  .words {
+    min-width: 0;
+  }
+  h1 {
+    font-size: clamp(2.7rem, 5.4vw, 4.8rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    margin: 0 0 1.7rem -0.05em;
+  }
+  .when b {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    color: #517aff;
+  }
+  .when span {
+    display: block;
+    max-width: 27rem;
+    min-height: 3rem;
+    font-size: 1.08rem;
+    line-height: 1.5;
+  }
+  ol {
+    list-style: none;
+    height: 10.6rem;
+    margin: 1rem 0 1.4rem;
+    padding: 0;
+    overflow: hidden;
+  }
+  li {
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--line);
+    line-height: 1.35;
+  }
+  li[hidden] {
+    display: none;
+  }
+  li a {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+  }
+  li a:hover {
+    color: #3f66ea;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: min(66vh, 40rem);
+  }
+  .time {
+    grid-column: 1 / -1;
+    padding-bottom: 4rem;
+  }
+  input {
+    display: block;
+    width: 100%;
+    margin: 0;
+    accent-color: #517aff;
+    cursor: grab;
+  }
+  .time div {
+    position: relative;
+    height: 1.5rem;
+    margin: 0.4rem 1.6rem 0 0;
+  }
+  .time span {
+    position: absolute;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 3rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  main > :global(*) {
+    min-width: 0;
+  }
+  @media (max-width: 800px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    canvas {
+      order: -1;
+      height: 21rem;
+    }
+    .time {
+      order: -1;
+      padding-bottom: 1rem;
+    }
+    .time span:first-child {
+      display: none;
+    }
+    .when span {
+      min-height: 4.8rem;
+    }
+    main {
+      gap: 4.5rem;
+    }
+  }
+</style>

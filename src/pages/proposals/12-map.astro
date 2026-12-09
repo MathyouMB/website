@@ -1,0 +1,278 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import Hero from "../../proposals/Hero.astro";
+import About from "../../proposals/About.astro";
+import Posts from "../../proposals/Posts.astro";
+import Rows from "../../proposals/Rows.astro";
+import { load, month, ext } from "../../proposals/data";
+import { layout } from "../../proposals/similar";
+const { writing, papers, work, all } = await load();
+const nodes = layout(all);
+const W = 1000;
+const H = 860;
+const at = nodes.map((n) => [40 + n.x * (W - 80), 40 + n.y * (H - 80)]);
+const pairs = new Set(
+  nodes.flatMap((n, i) =>
+    n.near.map((j) => [i, j].sort((a, b) => a - b).join()),
+  ),
+);
+const links = [...pairs].map((s) => s.split(",").map(Number));
+const types = ["Research", "Work", "Writing", "Talk", "Project"];
+const names = ["Research", "Engineering", "Writing", "Talks", "Projects"];
+---
+
+<Shell
+  name="Map"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)"
+>
+  <Hero>
+    <div class="map">
+      <svg viewBox={`0 0 ${W} ${H}`} aria-label="Map of everything I've made">
+        {
+          links.map(([a, b]) => (
+            <line
+              data-a={a}
+              data-b={b}
+              x1={at[a][0]}
+              y1={at[a][1]}
+              x2={at[b][0]}
+              y2={at[b][1]}
+            />
+          ))
+        }
+        {
+          nodes.map(({ item }, i) => (
+            <a
+              href={item.href}
+              {...ext(item)}
+              class={item.type}
+              data-i={i}
+              data-title={item.title}
+              data-meta={`${item.type}, ${month(item.date)}`}
+              aria-label={item.title}
+            >
+              <circle class="hit" cx={at[i][0]} cy={at[i][1]} r="26" />
+              <circle
+                class="dot"
+                cx={at[i][0]}
+                cy={at[i][1]}
+                r={item.type === "Research" ? 13 : 9}
+              />
+            </a>
+          ))
+        }
+      </svg>
+      <div class="tip" aria-hidden="true"><b></b><span></span></div>
+      <p class="key">
+        {types.map((t, i) => <span class={t}>{names[i]}</span>)}
+      </p>
+    </div>
+  </Hero>
+
+  <main id="work">
+    <About />
+    <section class="two">
+      <Rows title="Research" items={papers} href="/research" />
+      <Rows
+        title="Engineering"
+        items={work.slice(0, 4)}
+        href="/software-engineer"
+      />
+    </section>
+    <Posts items={writing.slice(0, 3)} />
+  </main>
+</Shell>
+
+<script>
+  const map = document.querySelector<HTMLElement>(".map")!;
+  const tip = map.querySelector<HTMLElement>(".tip")!;
+  const nodes = [...map.querySelectorAll<SVGAElement>("svg a")];
+  const lines = [...map.querySelectorAll<SVGLineElement>("line")];
+  let timer = 0;
+
+  // Lights up one item and the items most like it
+  const show = (i: number) => {
+    const el = nodes[i];
+    const kin = new Set([i]);
+    lines.forEach((l) => {
+      const [a, b] = [Number(l.dataset.a), Number(l.dataset.b)];
+      const on = a === i || b === i;
+      l.classList.toggle("on", on);
+      if (on) kin.add(a).add(b);
+    });
+    nodes.forEach((n, k) => {
+      n.classList.toggle("kin", kin.has(k));
+      n.classList.toggle("on", k === i);
+    });
+    tip.querySelector("b")!.textContent = el.dataset.title!;
+    tip.querySelector("span")!.textContent = el.dataset.meta!;
+    const box = map.getBoundingClientRect();
+    const d = el.querySelector(".dot")!.getBoundingClientRect();
+    const x = d.left + d.width / 2 - box.left;
+    const half = tip.offsetWidth / 2;
+    tip.style.left = `${Math.min(box.width - half - 8, Math.max(half + 8, x))}px`;
+    tip.style.top = `${d.top - box.top}px`;
+    tip.classList.add("show");
+  };
+
+  const tour = nodes
+    .map((n, i) => ({ n, i }))
+    .filter(({ n }) => n.matches(".Research, .Work"))
+    .map(({ i }) => i);
+  let step = 0;
+  const play = () => {
+    clearInterval(timer);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    timer = window.setInterval(() => show(tour[++step % tour.length]), 3200);
+  };
+  nodes.forEach((n, i) => {
+    const stop = () => {
+      clearInterval(timer);
+      show(i);
+    };
+    n.addEventListener("pointerenter", stop);
+    n.addEventListener("focus", stop);
+  });
+  map.addEventListener("pointerleave", play);
+  map.addEventListener("focusout", play);
+  addEventListener("resize", () => show(tour[step % tour.length]));
+  document.fonts.ready.then(() => show(tour[0]));
+  play();
+</script>
+
+<style>
+  .map {
+    position: absolute;
+    top: 5rem;
+    right: max(2%, calc(50% - 43rem));
+    width: min(50%, 46rem);
+    height: calc(100% - 7rem);
+    display: flex;
+    flex-direction: column;
+  }
+  svg {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: visible;
+  }
+  line {
+    stroke: #517aff;
+    stroke-opacity: 0.2;
+    stroke-width: 1.3;
+    transition: stroke-opacity 0.3s;
+  }
+  line.on {
+    stroke-opacity: 1;
+    stroke-width: 2;
+  }
+  .hit {
+    fill: transparent;
+  }
+  .dot {
+    fill: var(--c);
+    stroke: var(--bg);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.3s;
+  }
+  a.kin .dot {
+    transform: scale(1.3);
+  }
+  a.on .dot {
+    transform: scale(1.75);
+  }
+  .Research {
+    --c: #14226b;
+  }
+  .Work {
+    --c: #517aff;
+  }
+  .Writing {
+    --c: #9a7cff;
+  }
+  .Talk {
+    --c: #8fb0ff;
+  }
+  .Project {
+    --c: #c2cfee;
+  }
+  .tip {
+    position: absolute;
+    z-index: 2;
+    width: max-content;
+    max-width: min(19rem, 80%);
+    box-sizing: border-box;
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 8px 24px #1b2d7d1f;
+    transform: translate(-50%, calc(-100% - 12px));
+    font-size: 0.9rem;
+    line-height: 1.35;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .tip.show {
+    opacity: 1;
+  }
+  .tip b {
+    display: block;
+    font-weight: 500;
+  }
+  .tip span {
+    color: var(--muted);
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem 1.2rem;
+    padding-top: 1rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .key span::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 4rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  main > :global(*) {
+    min-width: 0;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem 3.5rem;
+  }
+  @media (max-width: 800px) {
+    main {
+      gap: 4.5rem;
+    }
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 800px) {
+    .map {
+      top: 6rem;
+      right: 4%;
+      width: 92%;
+      height: 23.5rem;
+    }
+  }
+</style>

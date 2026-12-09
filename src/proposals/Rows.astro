@@ -1,0 +1,62 @@
+---
+import { ext, month, type Item } from "./data";
+interface Props {
+  title: string;
+  items: Item[];
+  /** Where the title links */
+  href?: string;
+}
+const { title, items, href } = Astro.props;
+---
+
+<div>
+  <h2>{href ? <a href={href}>{title}</a> : title}</h2>
+  {
+    items.map((i) => (
+      <a class="row" href={i.href} {...ext(i)}>
+        <span>{i.title}</span>
+        <small>
+          {i.type === "Work" ? i.venue : i.type}, {month(i.date)}
+        </small>
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  div {
+    min-width: 0;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h2 {
+    font-size: 1.4rem;
+    letter-spacing: -0.03em;
+    padding-bottom: 1.1rem;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem 2rem;
+    padding: 1.05rem 0;
+    border-top: 1px solid var(--line);
+    letter-spacing: -0.01em;
+  }
+  a:hover,
+  .row:hover span {
+    color: var(--accent);
+  }
+  small {
+    flex-shrink: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  @media (max-width: 800px) {
+    .row {
+      flex-direction: column;
+    }
+  }
+</style>

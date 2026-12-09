@@ -1,0 +1,249 @@
+---
+import { ext, load, month, type Item } from "./data";
+import type { Scene } from "./subjects";
+interface Props {
+  /** An illustration of each piece, or plain layers */
+  art?: "subject" | "abstract";
+}
+const { art = "subject" } = Astro.props;
+const { all } = await load();
+// A talk about a paper has the paper's title, so only the newer one is kept,
+// and the paper wins when both are from the same month
+const seen = new Map<string, (typeof all)[number]>();
+for (const i of all) {
+  const had = seen.get(i.title);
+  if (!had) seen.set(i.title, i);
+  else if (i.type === "Research" && month(i.date) === month(had.date))
+    seen.set(i.title, i);
+}
+const latest = [...seen.values()]
+  .sort((a, b) => b.date.getTime() - a.date.getTime())
+  .slice(0, 8);
+// What each card shows. Anything new gets a picture for its type until it's
+// given its own here.
+const pictures: Record<string, Scene> = {
+  "Can AI Agents Identify What State Their Actions Depend On?": "agent",
+  "Fields in Computer Science: What Is Software Engineering?": "code",
+  "Declarative Test-Native Software Fault Injection": "fault",
+  "Fine-Grained Personal Access Tokens": "key",
+  "Evaluating Emoji Semantics: A Comparison of Computational Embeddings and Human Valence Judgements":
+    "emoji",
+  "A Beginner's Guide to Observability: Logs, Metrics, and Traces Explained":
+    "telemetry",
+  "Carleton Computer Science: Maximizing Your Honours Project": "cap",
+  "Code Review Strategies Every Team Should Be Using": "review",
+};
+const usual: Record<Item["type"], Scene> = {
+  Research: "agent",
+  Work: "code",
+  Writing: "review",
+  Talk: "review",
+  Project: "code",
+};
+const kind = (type: string) => (type === "Work" ? "Engineering" : type);
+// Each number gives a different picture
+const seeds = [8.2, 5.3, 13.6, 2.4, 9.1, 16.8, 3.7, 6.4];
+---
+
+<section class="latest" data-art={art}>
+  <div class="head">
+    <h2>Latest</h2>
+    <div class="arrows">
+      <button type="button" data-by="-1" aria-label="Newer" disabled>←</button>
+      <button type="button" data-by="1" aria-label="Older">→</button>
+    </div>
+  </div>
+  <div class="cards">
+    {
+      latest.map((i, n) => (
+        <a href={i.href} {...ext(i)}>
+          <div class="art">
+            <canvas
+              data-seed={seeds[n]}
+              data-scene={pictures[i.title] ?? usual[i.type]}
+              aria-hidden="true"
+            />
+          </div>
+          <small>
+            {kind(i.type)}, {month(i.date)}
+          </small>
+          <h3>{i.title}</h3>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { ripple } from "./art";
+  import { subject } from "./subjects";
+
+  const section = document.querySelector<HTMLElement>(".latest")!;
+  // ?art=calm, fine, inky, soft or deep in the address shows the other versions
+  const tone = new URLSearchParams(location.search).get("art");
+  if (tone)
+    section
+      .querySelectorAll<HTMLCanvasElement>("canvas")
+      .forEach((c) => (c.dataset.tone = tone));
+  const draw = section.dataset.art === "subject" ? subject : ripple;
+  section.querySelectorAll<HTMLCanvasElement>("canvas").forEach((c) => draw(c));
+
+  const row = section.querySelector<HTMLElement>(".cards")!;
+  const arrows = [
+    ...section.querySelectorAll<HTMLButtonElement>(".arrows button"),
+  ];
+  // Slides by as many whole cards as fit
+  const slide = (by: number) => {
+    const [a, b] = row.children as unknown as HTMLElement[];
+    const step = b.offsetLeft - a.offsetLeft;
+    const gap = step - a.offsetWidth;
+    const room = row.clientWidth - 2 * a.offsetLeft;
+    const fit = Math.max(1, Math.floor((room + gap + 2) / step));
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollBy({
+      left: by * step * fit,
+      behavior: still ? "auto" : "smooth",
+    });
+  };
+  const update = () => {
+    arrows[0].disabled = row.scrollLeft < 8;
+    arrows[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8;
+  };
+  arrows.forEach((b) =>
+    b.addEventListener("click", () => slide(Number(b.dataset.by))),
+  );
+  row.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(row);
+</script>
+
+<style>
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.1rem;
+  }
+  .arrows {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .arrows button {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border: 1px solid #0f172a33;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .arrows button:hover:enabled {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+  .arrows button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+  .cards {
+    --show: 4;
+    --gap: 1.25rem;
+    /* Room for the focus outline, which the row would otherwise cut off */
+    --room: 6px;
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(
+      (100% - (var(--show) - 1) * var(--gap)) / var(--show)
+    );
+    gap: var(--gap);
+    margin: calc(-1 * var(--room));
+    padding: var(--room);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: var(--room);
+    scrollbar-width: none;
+  }
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+  .cards a {
+    scroll-snap-align: start;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .art {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+    margin-bottom: 0.6rem;
+    border-radius: 14px;
+    /* Keeps the corners round while the art grows on hover */
+    isolation: isolate;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #517aff;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  a:hover canvas {
+    transform: scale(1.05);
+  }
+  small {
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  h3 {
+    font-size: 1.1rem;
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+    transition: color 0.15s ease;
+  }
+  a:hover h3 {
+    color: var(--accent);
+  }
+  @media (max-width: 1000px) {
+    .cards {
+      --show: 2.4;
+    }
+  }
+  @media (max-width: 560px) {
+    /* Runs to the edge of the screen, so it's clear there's more to swipe */
+    .cards {
+      --show: 1.55;
+      --gap: 0.9rem;
+      margin-right: -4vw;
+    }
+    h3 {
+      font-size: 1rem;
+    }
+    small {
+      font-size: 0.8rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    canvas {
+      transition: none;
+    }
+  }
+</style>

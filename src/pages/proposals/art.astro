@@ -1,0 +1,148 @@
+---
+// Shows every illustration as blog header art, a list preview and a square
+import Shell from "../../proposals/Shell.astro";
+import { scenes } from "../../proposals/subjects";
+const titles = [
+  "Can AI Agents Identify What State Their Actions Depend On?",
+  "Fields in Computer Science: What Is Software Engineering?",
+  "Declarative Test-Native Software Fault Injection",
+  "Fine-Grained Personal Access Tokens",
+  "Evaluating Emoji Semantics",
+  "A Beginner's Guide to Observability: Logs, Metrics, and Traces Explained",
+  "Carleton Computer Science: Maximizing Your Honours Project",
+  "Code Review Strategies Every Team Should Be Using",
+];
+const seeds = [8.2, 5.3, 13.6, 2.4, 9.1, 16.8, 3.7, 6.4];
+---
+
+<Shell
+  name="Art"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(70rem,92%)"
+>
+  <main>
+    {
+      scenes.map((scene, i) => (
+        <article>
+          <h2>{titles[i]}</h2>
+          <div class="header">
+            <canvas
+              data-scene={scene}
+              data-seed={seeds[i]}
+              aria-hidden="true"
+            />
+          </div>
+          <div class="small">
+            <div class="preview">
+              <canvas
+                data-scene={scene}
+                data-seed={seeds[i]}
+                aria-hidden="true"
+              />
+            </div>
+            <div class="preview">
+              <canvas
+                data-scene={scene}
+                data-seed={seeds[i]}
+                data-tone="calm"
+                aria-hidden="true"
+              />
+            </div>
+            <div class="square">
+              <canvas
+                data-scene={scene}
+                data-seed={seeds[i]}
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </main>
+</Shell>
+
+<script>
+  import { subject } from "../../proposals/subjects";
+  const tone = new URLSearchParams(location.search).get("art");
+  if (tone)
+    document
+      .querySelectorAll<HTMLCanvasElement>("canvas:not([data-tone])")
+      .forEach((c) => (c.dataset.tone = tone));
+  // Browsers only allow about 16 of these at once, so each is drawn when it's
+  // near the screen and let go when it isn't
+  const seen = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        const box = e.target;
+        const old = box.querySelector("canvas")!;
+        if (e.isIntersecting && !old.dataset.on) {
+          old.dataset.on = "1";
+          subject(old);
+        } else if (!e.isIntersecting && old.dataset.on) {
+          const fresh = old.cloneNode() as HTMLCanvasElement;
+          delete fresh.dataset.on;
+          old
+            .getContext("webgl")
+            ?.getExtension("WEBGL_lose_context")
+            ?.loseContext();
+          old.replaceWith(fresh);
+        }
+      }),
+    { rootMargin: "300px" },
+  );
+  document
+    .querySelectorAll(".header, .preview, .square")
+    .forEach((b) => seen.observe(b));
+</script>
+
+<style>
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 3rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  article {
+    min-width: 0;
+  }
+  h2 {
+    max-width: 18em;
+    margin-bottom: 1.8rem;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+  }
+  .header,
+  .preview,
+  .square {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+  }
+  .header {
+    aspect-ratio: 2 / 1;
+  }
+  .small {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .preview,
+  .square {
+    height: clamp(6rem, 18vw, 12rem);
+  }
+  .preview {
+    aspect-ratio: 16/10;
+  }
+  .square {
+    aspect-ratio: 1;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #517aff;
+  }
+</style>

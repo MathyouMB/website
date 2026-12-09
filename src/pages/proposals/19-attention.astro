@@ -1,0 +1,266 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import Cta from "../../proposals/Cta.astro";
+import Lead from "../../proposals/Lead.astro";
+import Posts from "../../proposals/Posts.astro";
+import Rows from "../../proposals/Rows.astro";
+import { load, month, ext, type Item } from "../../proposals/data";
+const { writing, papers, work, talks, projects, all } = await load();
+const find = (type: Item["type"], text: string) => {
+  const hit = all.find((i) => i.type === type && i.title.includes(text));
+  if (!hit) throw new Error(`No ${type} called "${text}"`);
+  return hit;
+};
+// Each item, and the words in the intro it belongs to
+const items: [Item, string][] = [
+  [papers[0], "agents research"],
+  [papers[1], "research systems"],
+  [find("Work", "Fine-Grained"), "auth systems"],
+  [find("Work", "Flow OpenAI"), "systems agents"],
+  [find("Writing", "Observability"), "write systems"],
+  [find("Writing", "Code Review"), "write"],
+  [find("Talk", "Fields in Computer Science"), "speak students agents"],
+  [find("Project", "Student to Software Engineer"), "write students"],
+];
+---
+
+<Shell
+  name="Attention"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)"
+>
+  <section class="hero">
+    <svg aria-hidden="true"></svg>
+    <div class="words">
+      <h1>
+        I'm Matthew <span>MacRae-Bovell.</span> I work at Cohere, built <b
+          data-k="auth">authorization</b
+        > at GitLab, <b data-k="research">research</b> how <b data-k="agents"
+          >AI agents</b
+        > act, <b data-k="write">write</b> about <b data-k="systems">software</b
+        >, and <b data-k="speak">speak</b> to <b data-k="students">students</b>.
+      </h1>
+      <Cta />
+    </div>
+    <div class="items">
+      {
+        items.map(([i, k]) => (
+          <a href={i.href} {...ext(i)} data-k={k}>
+            <span>{i.title}</span>
+            <small>
+              {i.type}, {month(i.date)}
+            </small>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <main id="work">
+    <Posts items={writing.slice(0, 3)} />
+    <Lead item={papers[0]} />
+    <section class="two">
+      <Rows
+        title="Engineering"
+        items={work.slice(0, 4)}
+        href="/software-engineer"
+      />
+      <Rows title="Talks" items={talks.slice(0, 4)} href="/presentations" />
+      <Rows title="Projects" items={projects.slice(0, 4)} href="/projects" />
+      <Rows title="Research" items={papers} href="/research" />
+    </section>
+  </main>
+</Shell>
+
+<script>
+  const hero = document.querySelector<HTMLElement>(".hero")!;
+  const svg = hero.querySelector("svg")!;
+  const words = [...hero.querySelectorAll<HTMLElement>("b")];
+  const items = [...hero.querySelectorAll<HTMLElement>(".items a")];
+  const links = words.flatMap((word) =>
+    items
+      .filter((i) => i.dataset.k!.split(" ").includes(word.dataset.k!))
+      .map((item) => {
+        const path = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "path",
+        );
+        svg.append(path);
+        return { word, item, path };
+      }),
+  );
+
+  const place = () => {
+    const o = hero.getBoundingClientRect();
+    const beside =
+      items[0].getBoundingClientRect().left - o.left > o.width * 0.4;
+    links.forEach(({ word, item, path }) => {
+      const a = word.getBoundingClientRect();
+      const b = item.getBoundingClientRect();
+      const [ax, ay] = [a.left + a.width / 2 - o.left, a.bottom - o.top + 1];
+      const [bx, by] = [b.left - o.left, b.top + b.height / 2 - o.top];
+      // Leaves downwards from the word, arrives sideways at the item
+      path.setAttribute(
+        "d",
+        beside
+          ? `M${ax} ${ay}C${ax} ${ay + 46} ${bx - 190} ${by} ${bx - 8} ${by}`
+          : `M${ax} ${ay}C${ax} ${ay + 120} ${bx - 30} ${by - 90} ${bx} ${by}`,
+      );
+    });
+  };
+
+  const focus = (el: HTMLElement) => {
+    const lit = new Set<HTMLElement>([el]);
+    links.forEach((l) => {
+      const on = l.word === el || l.item === el;
+      l.path.classList.toggle("on", on);
+      if (on) lit.add(l.word).add(l.item);
+    });
+    [...words, ...items].forEach((e) => e.classList.toggle("on", lit.has(e)));
+  };
+
+  let step = 0;
+  let timer = 0;
+  const play = () => {
+    clearInterval(timer);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    timer = window.setInterval(() => focus(words[++step % words.length]), 2600);
+  };
+  [...words, ...items].forEach((e) => {
+    const hold = () => {
+      clearInterval(timer);
+      focus(e);
+    };
+    e.addEventListener("pointerenter", hold);
+    e.addEventListener("focus", hold);
+  });
+  hero.addEventListener("pointerleave", play);
+  hero.addEventListener("focusout", play);
+  new ResizeObserver(place).observe(hero);
+  document.fonts.ready.then(place);
+  focus(words[0]);
+  play();
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    width: var(--page-width);
+    margin: 0 auto;
+    min-height: min(82vh, 50rem);
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem 7rem;
+    align-items: center;
+    padding: 2rem 0 4rem;
+    box-sizing: border-box;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  svg :global(path) {
+    fill: none;
+    stroke: #517aff;
+    stroke-width: 1.2;
+    stroke-opacity: 0.17;
+    transition: stroke-opacity 0.35s;
+  }
+  svg :global(path.on) {
+    stroke-width: 2.2;
+    stroke-opacity: 1;
+  }
+  .words,
+  .items {
+    position: relative;
+    min-width: 0;
+  }
+  h1 {
+    margin-bottom: 2.4rem;
+    font-size: clamp(2rem, 4.1vw, 3.6rem);
+    line-height: 1.22;
+    letter-spacing: -0.045em;
+    text-wrap: wrap;
+  }
+  h1 span {
+    white-space: nowrap;
+  }
+  b {
+    padding: 0 0.14em 0.04em;
+    margin: 0 -0.04em;
+    border-radius: 0.18em;
+    background: #dfe7ff;
+    font-weight: inherit;
+    white-space: nowrap;
+    cursor: default;
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  b.on {
+    background: #517aff;
+    color: #fff;
+  }
+  .items a {
+    display: block;
+    margin: 0.3rem 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--line);
+    transition:
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+  .items a.on {
+    background: #eaf0ff;
+    box-shadow: 0 0 0 1.5px #517aff;
+  }
+  .items span {
+    display: block;
+  }
+  small {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 4rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  main > :global(*) {
+    min-width: 0;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem 3.5rem;
+  }
+  @media (max-width: 800px) {
+    main {
+      gap: 4.5rem;
+    }
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4rem;
+    }
+    .items {
+      margin-left: 1.6rem;
+    }
+  }
+</style>

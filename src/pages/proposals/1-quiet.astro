@@ -1,0 +1,342 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import { load, month, ext, roles } from "../../proposals/data";
+const { writing, papers, all } = await load();
+const featured = writing[0];
+const activity = all.filter((i) => i !== featured).slice(0, 6);
+const facets = [
+  [
+    "Software Engineer",
+    "Building systems that scale.",
+    "Shipping software used by millions of users and businesses worldwide.",
+    "/software-engineer",
+  ],
+  [
+    "Writer",
+    "Thoughts on craft and career.",
+    "Writing on engineering, developer growth, and lessons learned the hard way.",
+    "/blog",
+  ],
+  ["Researcher", "Advancing the discipline.", papers[0].desc, "/research"],
+  [
+    "Speaker",
+    "Presenting ideas to audiences.",
+    "Talks and workshops across universities, conferences, and meetups.",
+    "/presentations",
+  ],
+  [
+    "Game Designer",
+    "Crafting worlds and experiences.",
+    "Designing games that are playful, surprising, and worth your time.",
+    "/games",
+  ],
+];
+---
+
+<Shell
+  name="Quiet"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.12);--accent:#517aff;--page-width:min(72rem,92%)"
+>
+  <section class="hero">
+    <canvas aria-hidden="true"></canvas>
+    <div class="in">
+      <h1>Matthew<br />MacRae-Bovell</h1>
+      <div class="reel" aria-label={roles.join(", ")}>
+        {
+          roles.map((r, i) => (
+            <span style={`animation-delay:${i * 2.5}s`}>{r}</span>
+          ))
+        }
+      </div>
+      <p>Building things, sharing ideas, and exploring what's next.</p>
+      <div class="cta">
+        <a class="solid" href="#work">See my work</a>
+        <a href="https://calendly.com/matthewmacraebovell/chats">Coffee chat</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="work">
+    <section class="about">
+      <img src="/images/me2.jpeg" alt="Matthew MacRae-Bovell" />
+      <p>
+        I build systems that stay resilient at scale. In my own research, I
+        study how AI agents reshape the way people build, trust, and interact
+        with software.
+        <span>
+          Outside of work you'll find me writing, speaking, researching,
+          designing games, and exploring whatever's next.
+        </span>
+      </p>
+    </section>
+
+    <section class="recent">
+      <a class="feat" href={featured.href}>
+        <small>{month(featured.date)}</small>
+        <h2>{featured.title}</h2>
+        <p>{featured.desc}</p>
+      </a>
+      <div>
+        <h2 class="label">Activity</h2>
+        {
+          activity.map((i) => (
+            <a class="row" href={i.href} {...ext(i)}>
+              <span>{i.title}</span>
+              <small>
+                {i.type}, {month(i.date)}
+              </small>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="facets">
+      {
+        facets.map(([l, h, d, href]) => (
+          <a href={href}>
+            <small>{l}</small>
+            <h2>{h}</h2>
+            <p>{d}</p>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </section>
+  </main>
+</Shell>
+
+<script>
+  import { each, lines } from "../../proposals/art";
+  each(".hero canvas", (c) => lines(c, { x: 0.73, y: 0.5, a: 0.95 }));
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    margin-top: -4.8rem;
+    min-height: min(90vh, 54rem);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .in {
+    position: relative;
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 7rem 0 4rem;
+  }
+  h1 {
+    font-size: clamp(2.7rem, 7.6vw, 6.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    margin-left: -0.05em;
+  }
+  .reel {
+    position: relative;
+    height: 1.3em;
+    margin: 1.1rem 0 2.2rem;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+  .reel span {
+    position: absolute;
+    opacity: 0;
+    animation: swap 17.5s infinite backwards;
+  }
+  @keyframes swap {
+    0% {
+      opacity: 0;
+      filter: blur(6px);
+    }
+    2.5%,
+    12% {
+      opacity: 1;
+      filter: none;
+    }
+    14.3%,
+    100% {
+      opacity: 0;
+      filter: blur(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reel span {
+      animation: none;
+    }
+    .reel span:first-child {
+      opacity: 1;
+    }
+  }
+  .in p {
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .cta {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+  .cta a {
+    padding: 0.6rem 1.25rem;
+    border-radius: 99px;
+    color: var(--ink);
+    background: #0f172a0f;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .cta a:hover {
+    background: #0f172a1c;
+  }
+  .cta .solid {
+    background: var(--ink);
+    color: #fff;
+  }
+  .cta .solid:hover {
+    background: var(--accent);
+  }
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 2rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  main > * {
+    min-width: 0;
+  }
+  main a {
+    color: inherit;
+    text-decoration: none;
+  }
+  small {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .about {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+  }
+  .about img {
+    width: 11rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+  .about p {
+    font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+  }
+  .about span {
+    color: var(--muted);
+  }
+  .recent {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+  }
+  .feat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-height: 17rem;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    border-radius: 18px;
+    background: #e0e7fd;
+  }
+  .feat h2 {
+    margin-top: auto;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .feat:hover h2,
+  .row:hover span {
+    color: var(--accent);
+  }
+  .feat p,
+  .facets p {
+    color: var(--muted);
+  }
+  .label {
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    padding-bottom: 1.1rem;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2rem;
+    padding: 1.05rem 0;
+    border-top: 1px solid var(--line);
+    letter-spacing: -0.01em;
+  }
+  .row small {
+    flex-shrink: 0;
+  }
+  .facets {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+  }
+  .facets a {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 15rem;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    border-radius: 18px;
+    background: #eef1f8;
+    transition: background 0.25s;
+  }
+  .facets a:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .facets a:hover {
+    background: #e0e7fd;
+  }
+  .facets h2 {
+    font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    margin-top: auto;
+  }
+  .facets a > span {
+    display: none;
+  }
+  @media (max-width: 800px) {
+    main {
+      gap: 4.5rem;
+    }
+    .about,
+    .recent {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .facets a,
+    .facets a:nth-child(-n + 2) {
+      grid-column: 1 / -1;
+      min-height: 11rem;
+    }
+    .row {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+  }
+</style>

@@ -1,0 +1,249 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import Hero from "../../proposals/Hero.astro";
+import About from "../../proposals/About.astro";
+import Lead from "../../proposals/Lead.astro";
+import Rows from "../../proposals/Rows.astro";
+import { load, month } from "../../proposals/data";
+const { writing, papers, work, talks, all } = await load();
+const years = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
+const [A, B] = [40, 22];
+// Months run down to the right and years down to the left
+const at = (m: number, y: number, up = 0) => [
+  330 + (m - y) * A,
+  225 + (m + y) * B - up,
+];
+const label = (i: number) => {
+  const [x, y] = at(12, i + 0.5);
+  return [x + 12, y + 14];
+};
+const bars = years.flatMap((year, y) =>
+  Array.from({ length: 12 }, (_, m) => {
+    const made = all.filter(
+      (i) => i.date.getUTCFullYear() === year && i.date.getUTCMonth() === m,
+    );
+    const up = made.length ? 16 + made.length * 34 : 4;
+    const g = 0.1;
+    const [x0, x1, y0, y1] = [m + g, m + 1 - g, y + g, y + 1 - g];
+    const face = (...p: number[][]) =>
+      "M" + p.map((q) => q.join(" ")).join("L") + "Z";
+    return {
+      n: made.length,
+      when: made.length ? month(made[0].date) : "",
+      what: made.map((i) => i.title).join("\n"),
+      top: at(m + 0.5, y + 0.5, up),
+      faces: [
+        face(at(x0, y1), at(x1, y1), at(x1, y1, up), at(x0, y1, up)),
+        face(at(x1, y1), at(x1, y0), at(x1, y0, up), at(x1, y1, up)),
+        face(at(x0, y0, up), at(x1, y0, up), at(x1, y1, up), at(x0, y1, up)),
+      ],
+    };
+  }),
+);
+---
+
+<Shell
+  name="Skyline"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)"
+>
+  <Hero>
+    <div class="city">
+      <svg
+        viewBox="0 0 860 740"
+        role="img"
+        aria-label="What I made each month since 2020"
+      >
+        {
+          bars.map((b) => (
+            <g
+              class:list={["bar", { none: !b.n }]}
+              data-when={b.when}
+              data-what={b.what}
+              data-x={b.top[0]}
+              data-y={b.top[1]}
+            >
+              {b.faces.map((d, i) => (
+                <path d={d} class={`f${i} c${Math.min(4, b.n)}`} />
+              ))}
+            </g>
+          ))
+        }
+        {
+          years.map((y, i) => (
+            <text x={label(i)[0]} y={label(i)[1]}>
+              {y}
+            </text>
+          ))
+        }
+      </svg>
+      <div class="tip" aria-hidden="true"><b></b><span></span></div>
+    </div>
+  </Hero>
+  <main id="work">
+    <About /><Lead item={papers[0]} /><section class="two">
+      <Rows
+        title="Engineering"
+        items={work.slice(0, 4)}
+        href="/software-engineer"
+      /><Rows title="Writing" items={writing.slice(0, 4)} href="/blog" /><Rows
+        title="Talks"
+        items={talks.slice(0, 4)}
+        href="/presentations"
+      /><Rows title="Research" items={papers} href="/research" />
+    </section>
+  </main>
+</Shell>
+
+<script>
+  const city = document.querySelector<HTMLElement>(".city")!;
+  const tip = city.querySelector<HTMLElement>(".tip")!;
+  const bars = [...city.querySelectorAll<SVGGElement>(".bar:not(.none)")];
+  const show = (b: SVGGElement) => {
+    bars.forEach((o) => o.classList.toggle("on", o === b));
+    tip.querySelector("b")!.textContent = b.dataset.when!;
+    tip.querySelector("span")!.textContent = b.dataset.what!;
+    const k = city.clientWidth / 860;
+    const half = tip.offsetWidth / 2;
+    const x = Number(b.dataset.x) * k;
+    tip.style.left = `${Math.min(city.clientWidth - half, Math.max(half, x))}px`;
+    tip.style.top = `${Number(b.dataset.y) * k}px`;
+    tip.classList.add("show");
+  };
+  const hide = () => {
+    tip.classList.remove("show");
+    bars.forEach((o) => o.classList.remove("on"));
+  };
+  bars.forEach((b) => b.addEventListener("pointerenter", () => show(b)));
+  city.addEventListener("pointerleave", hide);
+</script>
+
+<style>
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 4rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  main > :global(*) {
+    min-width: 0;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem 3.5rem;
+  }
+  @media (max-width: 800px) {
+    main {
+      gap: 4.5rem;
+    }
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .city {
+    position: absolute;
+    top: 50%;
+    right: max(1%, calc(50% - 42rem));
+    width: min(51%, 49rem, 96vh);
+    transform: translateY(-47%);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  path {
+    stroke: #fff;
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+  .c0 {
+    --t: #e9eefb;
+    --l: #dde4f6;
+    --r: #d3dbf1;
+  }
+  .c1 {
+    --t: #c6d4ff;
+    --l: #a9bdfa;
+    --r: #93abf3;
+  }
+  .c2 {
+    --t: #8fabff;
+    --l: #6f91fb;
+    --r: #5a7ff0;
+  }
+  .c3 {
+    --t: #517aff;
+    --l: #3c62dd;
+    --r: #3152c2;
+  }
+  .c4 {
+    --t: #2a43a8;
+    --l: #1c2f82;
+    --r: #14226b;
+  }
+  .f0 {
+    fill: var(--l);
+  }
+  .f1 {
+    fill: var(--r);
+  }
+  .f2 {
+    fill: var(--t);
+  }
+  .bar.on .f2 {
+    fill: #b79dff;
+  }
+  .bar.on .f0 {
+    fill: #9a7cff;
+  }
+  .bar.on .f1 {
+    fill: #7f60ea;
+  }
+  text {
+    font-size: 17px;
+    fill: var(--muted);
+    text-anchor: start;
+  }
+  .tip {
+    position: absolute;
+    width: max-content;
+    max-width: min(17rem, 80%);
+    box-sizing: border-box;
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 8px 24px #1b2d7d1f;
+    transform: translate(-50%, calc(-100% - 10px));
+    font-size: 0.88rem;
+    line-height: 1.4;
+    white-space: pre-line;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .tip.show {
+    opacity: 1;
+  }
+  .tip b {
+    display: block;
+    font-weight: 500;
+  }
+  .tip span {
+    color: var(--muted);
+  }
+  @media (max-width: 800px) {
+    .city {
+      top: 6.5rem;
+      right: 2%;
+      width: 96%;
+      transform: none;
+    }
+    text {
+      font-size: 24px;
+    }
+  }
+</style>

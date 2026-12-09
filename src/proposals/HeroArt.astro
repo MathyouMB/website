@@ -1,0 +1,363 @@
+---
+import { arts, label, COUNT, FINALISTS } from "./arts";
+import { load, month } from "./data";
+const { all } = await load();
+const first = all[all.length - 1].date.getTime();
+const span = all[0].date.getTime() - first;
+const made = all.map((i) => ({
+  title: i.title,
+  meta: `${i.type}, ${month(i.date)}`,
+  href: i.href,
+  type: i.type,
+  age: 1 - (i.date.getTime() - first) / span,
+}));
+const named = arts.map(([name], i) => ({ name, i }));
+const groups = [
+  { title: "Finalists", list: FINALISTS.map((i) => named[i]) },
+  {
+    title: "Other galaxies",
+    list: named.filter(({ i }) => i < COUNT && !FINALISTS.includes(i)),
+  },
+  { title: "Other art", list: named.slice(COUNT) },
+];
+---
+
+<div class="art" aria-hidden="true" data-made={JSON.stringify(made)}></div>
+<div class="tip" aria-hidden="true"><b></b><span></span></div>
+<div class="pick">
+  <div class="all" id="all-art" hidden>
+    {
+      groups.map(({ title, list }) => (
+        <section>
+          <h2>{title}</h2>
+          <div>
+            {list.map(({ name, i }) => (
+              <button type="button" data-art={i}>
+                <b>{label(i)}</b>
+                {name}
+              </button>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+  <div class="bars">
+    <div class="bar" data-kind="art">
+      <button type="button" data-by="-1" aria-label="Previous art">←</button>
+      <button
+        type="button"
+        class="name"
+        aria-expanded="false"
+        aria-controls="all-art"></button>
+      <button type="button" data-by="1" aria-label="Next art">→</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { arts, FINALISTS, label, play } from "./arts";
+  import { setMade, type Made } from "./galaxy";
+  const box = document.querySelector<HTMLElement>(".art")!;
+  const hero = box.closest<HTMLElement>(".hero")!;
+  const tip = document.querySelector<HTMLElement>(".tip")!;
+  const pick = document.querySelector<HTMLElement>(".pick")!;
+  const find = <T extends HTMLElement>(q: string) => [
+    ...pick.querySelectorAll<T>(q),
+  ];
+  const slug = (s: string) => s.toLowerCase().replace(/\W+/g, "-");
+  let at = 0;
+  let star: Made | null = null;
+  setMade(JSON.parse(box.dataset.made!));
+
+  // In "My work", shows what the star under the pointer is
+  const point = (p: { m: Made; x: number; y: number } | null) => {
+    hero.style.cursor = p ? "pointer" : "";
+    tip.classList.toggle("show", Boolean(p));
+    if (p) {
+      if (p.m !== star) {
+        tip.querySelector("b")!.textContent = p.m.title;
+        tip.querySelector("span")!.textContent = p.m.meta;
+      }
+      const half = tip.offsetWidth / 2 + 8;
+      tip.style.left = `${Math.min(hero.clientWidth - half, Math.max(half, p.x))}px`;
+      tip.style.top = `${p.y}px`;
+    }
+    star = p?.m ?? null;
+  };
+  hero.addEventListener("click", (e) => {
+    if (!star || (e.target as Element).closest("a, button")) return;
+    if (star.href.startsWith("/")) location.href = star.href;
+    else window.open(star.href, "_blank", "noopener");
+  });
+
+  const name = pick.querySelector<HTMLElement>(".name")!;
+  const list = pick.querySelector<HTMLElement>(".all")!;
+  const show = (i: number) => {
+    at = i;
+    point(null);
+    play(box, at);
+    box
+      .querySelector(".work")
+      ?.addEventListener("pick", (e) => point((e as CustomEvent).detail));
+    name.textContent = `${label(at)}  ${arts[at][0]}`;
+    find("[data-art]").forEach((b) =>
+      b.toggleAttribute("aria-current", Number(b.dataset.art) === at),
+    );
+  };
+  const go = (i: number) => {
+    show(i);
+    // Makes the link point at this art, without adding to the history
+    history.replaceState(null, "", `#${slug(arts[at][0])}`);
+  };
+  const step = (by: number) => {
+    const n = FINALISTS.length;
+    const here = FINALISTS.indexOf(at);
+    go(FINALISTS[here < 0 ? 0 : (here + by + n) % n]);
+  };
+  const open = (on: boolean) => {
+    list.hidden = !on;
+    name.setAttribute("aria-expanded", String(on));
+  };
+  find("[data-by]").forEach((b) =>
+    b.addEventListener("click", () => step(Number(b.dataset.by))),
+  );
+  find("[data-art]").forEach((b) =>
+    b.addEventListener("click", () => go(Number(b.dataset.art))),
+  );
+  name.addEventListener("click", () => open(list.hidden));
+  addEventListener("keydown", (e) => {
+    if (e.target instanceof HTMLInputElement) return;
+    if (e.key === "Escape") open(false);
+    if (e.key === "[") step(-1);
+    if (e.key === "]") step(1);
+  });
+  const read = () => {
+    // Phones open on Close up light, and wider screens on the first one
+    const phone = matchMedia("(max-width: 640px)").matches;
+    const wanted =
+      location.hash.slice(1).split(".")[0] || (phone ? "close-up-light" : "");
+    show(
+      Math.max(
+        0,
+        arts.findIndex(([n]) => slug(n) === wanted),
+      ),
+    );
+  };
+  addEventListener("hashchange", read);
+  read();
+</script>
+
+<style>
+  .art {
+    position: absolute;
+    inset: 0;
+  }
+  .art :global(canvas) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    animation: arrive 0.6s;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+  .art :global(canvas.side) {
+    width: 66%;
+    mask: linear-gradient(to right, #0000, #000 24%);
+  }
+  .art :global(canvas.square) {
+    top: 48%;
+    right: max(2%, calc(50% - 42rem));
+    width: min(50%, 46rem, 82vh);
+    height: auto;
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+  }
+  .art :global(canvas.cells) {
+    top: 4rem;
+    width: 58%;
+    height: calc(100% - 4rem);
+  }
+  .art :global(canvas.glass) {
+    mask: linear-gradient(#0003, #000 22%, #000 82%, #0000);
+  }
+  /* Fades out before the header ends, so nothing is cut off in a line */
+  .art :global(canvas.galaxy) {
+    --fade: linear-gradient(#000 calc(100% - 8rem), #0000 calc(100% - 1rem));
+    mask: var(--fade);
+  }
+  /* Also thins out behind the text and the navbar */
+  .art :global(canvas.close) {
+    mask: radial-gradient(
+        38rem 19rem at calc((100% - var(--page-width)) / 2 + 17rem) 51%,
+        #0003 55%,
+        #000
+      ),
+      linear-gradient(#0003 3rem, #000 7.5rem), var(--fade);
+    mask-composite: intersect;
+  }
+  .tip {
+    position: absolute;
+    z-index: 3;
+    width: max-content;
+    max-width: min(18rem, 80%);
+    box-sizing: border-box;
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 8px 24px #1b2d7d1f;
+    transform: translate(-50%, calc(-100% - 16px));
+    font-size: 0.9rem;
+    line-height: 1.35;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .tip.show {
+    opacity: 1;
+  }
+  .tip b {
+    display: block;
+    font-weight: 500;
+  }
+  .tip span {
+    color: var(--muted);
+  }
+  .pick {
+    position: fixed;
+    z-index: 190;
+    right: 1rem;
+    bottom: 4.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+  }
+  .bar,
+  .all {
+    border-radius: 14px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 10px 34px #1b2d7d26;
+  }
+  .bar {
+    display: flex;
+    padding: 0.25rem;
+  }
+  .all {
+    width: min(28rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 13rem);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 0.6rem;
+  }
+  .all[hidden] {
+    display: none;
+  }
+  .all section > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .all section + section {
+    margin-top: 0.6rem;
+  }
+  h2 {
+    padding: 0.2rem 0.6rem 0.3rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  button {
+    padding: 0.4rem 0.6rem;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #eaf0ff;
+  }
+  .bars {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .name {
+    min-width: 8.5rem;
+    text-align: center;
+    font-weight: 500;
+    white-space: pre;
+  }
+  button b {
+    display: inline-block;
+    width: 1.25rem;
+    font-weight: 500;
+    color: #517aff;
+  }
+  .all [aria-current] {
+    background: #517aff;
+    color: #fff;
+  }
+  .all [aria-current] b {
+    color: #fff;
+  }
+  @media (max-width: 800px) {
+    .art :global(canvas.side),
+    .art :global(canvas.cells),
+    .art :global(canvas.glass) {
+      top: 5rem;
+      width: 100%;
+      height: 23rem;
+      mask: none;
+    }
+    .art :global(canvas.glass) {
+      mask: linear-gradient(#0000, #000 12%, #000 80%, #0000);
+    }
+    /* Strong above and below the text, soft behind it */
+    .art :global(canvas.galaxy) {
+      mask: linear-gradient(
+        #0005 3rem,
+        #000 7rem,
+        #000 calc(50% - 10.5rem),
+        #0006 calc(50% - 6.5rem),
+        #0005 calc(50% + 5rem),
+        #000 calc(50% + 11rem),
+        #000 calc(100% - 6rem),
+        #0000
+      );
+    }
+    .art :global(canvas.square) {
+      top: 6rem;
+      right: calc(50% - 10.5rem);
+      width: 21rem;
+      transform: none;
+    }
+  }
+  @media (max-width: 480px) {
+    .pick {
+      top: 4.2rem;
+      bottom: auto;
+      flex-direction: column-reverse;
+    }
+    .bars {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .name {
+      min-width: 7rem;
+    }
+    .all section > div {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

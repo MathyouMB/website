@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Main from "../layouts/Main/Main.astro";
+import Switcher from "../proposals/Switcher.astro";
 import "./index.scss";
 
 const [articles, presentations, projects, research] = await Promise.all([
@@ -397,6 +398,7 @@ const fmtFullDate = (d: Date) =>
       </div>
     </section>
   </div>
+  <Switcher />
 </Main>
 
 <script>

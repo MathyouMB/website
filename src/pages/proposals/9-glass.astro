@@ -1,0 +1,176 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import Roles from "../../proposals/Roles.astro";
+import Cta from "../../proposals/Cta.astro";
+import About from "../../proposals/About.astro";
+import Rows from "../../proposals/Rows.astro";
+import { load, month, ext } from "../../proposals/data";
+const { writing, papers, work, talks } = await load();
+const [lead, ...rest] = papers;
+---
+
+<Shell
+  name="Glass"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#3f66ea;--page-width:min(80rem,92%)"
+>
+  <section class="hero">
+    <canvas aria-hidden="true"></canvas>
+    <div class="in">
+      <h1>Matthew<br />MacRae-Bovell</h1>
+      <Roles />
+      <p>Building things, sharing ideas, and exploring what's next.</p>
+      <Cta />
+    </div>
+  </section>
+
+  <main id="work">
+    <a class="lead" href={lead.href} {...ext(lead)}>
+      <small>New research, {month(lead.date)}</small>
+      <h2>{lead.title}</h2>
+      <p>{lead.desc}</p>
+    </a>
+    <About />
+    <section class="posts">
+      {
+        writing.slice(0, 3).map((p) => (
+          <a href={p.href}>
+            <small>{month(p.date)}</small>
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+          </a>
+        ))
+      }
+    </section>
+    <section class="two">
+      <Rows
+        title="Engineering"
+        items={work.slice(0, 5)}
+        href="/software-engineer"
+      />
+      <Rows
+        title="Papers and talks"
+        items={[...rest, ...talks.slice(0, 3)]}
+        href="/research"
+      />
+    </section>
+  </main>
+</Shell>
+
+<script>
+  import { each, glass } from "../../proposals/art";
+  each(".hero canvas", glass);
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    margin-top: -4.8rem;
+    min-height: min(92vh, 54rem);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    mask: linear-gradient(#0003, #000 22%, #000 82%, transparent);
+  }
+  .in {
+    position: relative;
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 21rem 0 6rem;
+  }
+  h1 {
+    font-size: clamp(2.7rem, 7vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    margin: 0 0 1rem -0.05em;
+  }
+  .in p {
+    margin: 1.4rem 0 2rem;
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 3rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  main > :global(*) {
+    min-width: 0;
+  }
+  main a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .lead {
+    display: grid;
+    gap: 1rem;
+  }
+  .lead h2 {
+    max-width: 17em;
+    font-size: clamp(2rem, 4.6vw, 3.9rem);
+    line-height: 1.04;
+    letter-spacing: -0.05em;
+  }
+  .lead p {
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  a:hover :is(h2, h3) {
+    color: var(--accent);
+  }
+  small {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .posts a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-height: 16rem;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    border-radius: 18px;
+    background: #eef1f8;
+  }
+  .posts a:hover {
+    background: #e0e7fd;
+  }
+  .posts p {
+    color: var(--muted);
+  }
+  h3 {
+    font-size: 1.2rem;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    margin-top: auto;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem 3.5rem;
+  }
+  @media (max-width: 800px) {
+    .hero canvas {
+      mask: linear-gradient(#0000 9%, #000 18%, #000 36%, #0000 50%);
+    }
+    main {
+      gap: 4.5rem;
+    }
+    .posts,
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

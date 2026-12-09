@@ -1,0 +1,369 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import Roles from "../../proposals/Roles.astro";
+import Cta from "../../proposals/Cta.astro";
+import About from "../../proposals/About.astro";
+import Lead from "../../proposals/Lead.astro";
+import Posts from "../../proposals/Posts.astro";
+import { load, month, ext } from "../../proposals/data";
+const { writing, papers, work, talks, projects } = await load();
+
+const START = 2018.5;
+const END = 2027;
+const pct = (y: number) => ((y - START) / (END - START)) * 100;
+const year = (d: Date) =>
+  d.getUTCFullYear() + (d.getUTCMonth() + d.getUTCDate() / 31) / 12;
+// Shopify and Jobber are only listed by year, so those bars meet mid-year
+const spans = [
+  {
+    name: "Carleton University",
+    note: "Computer Science, 2018 – 2023",
+    from: 2018.67,
+    to: 2023.33,
+    tone: "pale",
+  },
+  {
+    name: "Shopify",
+    note: "2021 – 2023",
+    from: 2021.5,
+    to: 2023.45,
+    tone: "mid",
+  },
+  {
+    name: "Jobber",
+    note: "2023 – 2025",
+    from: 2023.45,
+    to: 2025.33,
+    tone: "mid",
+  },
+  {
+    name: "GitLab",
+    note: "From May 2025",
+    from: 2025.33,
+    // The exact changeover date isn't known yet
+    to: year(new Date()) - 0.12,
+    tone: "mid",
+  },
+  {
+    name: "Cohere",
+    note: "",
+    from: year(new Date()) - 0.12,
+    to: year(new Date()) + 0.06,
+    tone: "full",
+  },
+];
+const lanes = [
+  ["Shipped", work],
+  ["Projects", projects],
+  ["Talks", talks],
+  ["Writing", writing],
+  ["Research", papers],
+] as const;
+const years = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+---
+
+<Shell
+  name="Trace"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)"
+>
+  <section class="hero">
+    <div class="words">
+      <div>
+        <h1>Matthew<br />MacRae-Bovell</h1>
+        <Roles />
+      </div>
+      <div>
+        <p>Building things, sharing ideas, and exploring what's next.</p>
+        <Cta />
+      </div>
+    </div>
+
+    <div class="trace">
+      <div class="years" aria-hidden="true">
+        {years.map((y) => <span style={`left:${pct(y)}%`}>{y}</span>)}
+      </div>
+      <div class="lanes">
+        {
+          spans.map((s, i) => (
+            <div class="lane">
+              <span class="name">{s.name}</span>
+              <div class="track">
+                <div
+                  class:list={["span", s.tone]}
+                  style={`left:${pct(s.from)}%;width:${pct(s.to) - pct(s.from)}%;animation-delay:${i * 0.18}s`}
+                >
+                  <span>{s.note}</span>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+        {
+          lanes.map(([name, items], i) => (
+            <div class="lane">
+              <span class="name">{name}</span>
+              <div class="track">
+                {items.map((item) => (
+                  <a
+                    class:list={["tick", name]}
+                    href={item.href}
+                    {...ext(item)}
+                    aria-label={item.title}
+                    data-title={item.title}
+                    data-meta={month(item.date)}
+                    style={`left:${pct(year(item.date))}%;animation-delay:${0.7 + i * 0.12}s`}
+                  />
+                ))}
+              </div>
+            </div>
+          ))
+        }
+        <div class="grid" aria-hidden="true">
+          {years.map((y) => <i style={`left:${pct(y)}%`} />)}
+        </div>
+      </div>
+      <div class="read">
+        <b>{papers[0].title}</b>
+        <span>{month(papers[0].date)}</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="work">
+    <About />
+    <Lead item={papers[0]} />
+    <Posts items={writing.slice(0, 3)} />
+  </main>
+</Shell>
+
+<script>
+  const title = document.querySelector(".read b")!;
+  const meta = document.querySelector(".read span")!;
+  const ticks = document.querySelectorAll<HTMLElement>(".tick");
+  const pick = (t: HTMLElement) => {
+    ticks.forEach((o) => o.classList.toggle("on", o === t));
+    title.textContent = t.dataset.title!;
+    meta.textContent = t.dataset.meta!;
+  };
+  ticks.forEach((t) => {
+    t.addEventListener("pointerenter", () => pick(t));
+    t.addEventListener("focus", () => pick(t));
+  });
+  pick(document.querySelector<HTMLElement>(".tick.Research")!);
+</script>
+
+<style>
+  .hero {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(2rem, 5vh, 4rem) 0 2rem;
+  }
+  .words {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem 3rem;
+    margin-bottom: 3rem;
+  }
+  h1 {
+    font-size: clamp(2.7rem, 6vw, 5.2rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    margin: 0 0 0.8rem -0.05em;
+  }
+  .words p {
+    max-width: 20rem;
+    margin-bottom: 1.4rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .trace {
+    --label: 10.5rem;
+    position: relative;
+    padding: 0 1.4rem 0.4rem;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 20px 60px #1b2d7d14;
+  }
+  .years {
+    position: relative;
+    height: 2.8rem;
+    margin-left: var(--label);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .years span {
+    position: absolute;
+    top: 0;
+    padding: 0.6rem 0 0 0.4rem;
+  }
+  .lanes {
+    position: relative;
+  }
+  .grid {
+    position: absolute;
+    inset: 0 0 0 var(--label);
+    pointer-events: none;
+  }
+  .grid i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #0f172a14;
+  }
+  .lane {
+    display: grid;
+    grid-template-columns: var(--label) minmax(0, 1fr);
+    align-items: center;
+    border-top: 1px solid #0f172a0f;
+  }
+  .name {
+    font-size: 0.9rem;
+  }
+  .track {
+    position: relative;
+    height: 2.45rem;
+  }
+  .span {
+    position: absolute;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    box-sizing: border-box;
+    padding: 0 0.7rem;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    animation: grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .pale {
+    background: #dde6ff;
+  }
+  .mid {
+    background: #b4c7ff;
+  }
+  .full {
+    background: #14226b;
+    color: #fff;
+  }
+  @keyframes grow {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .tick {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 13px;
+    transform: translateX(-50%);
+    animation: pop 0.5s backwards;
+  }
+  .tick::after {
+    content: "";
+    position: absolute;
+    inset: 0.6rem 4px;
+    border-radius: 3px;
+    background: #517aff;
+    transition: inset 0.15s;
+  }
+  .Projects::after {
+    background: #a3bbff;
+  }
+  .Writing::after {
+    background: #9a7cff;
+  }
+  .Research::after {
+    background: #14226b;
+  }
+  .tick:hover,
+  .tick.on {
+    z-index: 1;
+  }
+  .tick:hover::after,
+  .tick.on::after {
+    inset: 0.3rem 2.5px;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+    }
+  }
+  .read {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 2rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .read b {
+    font-weight: 500;
+  }
+  .read span {
+    color: var(--muted);
+  }
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 4rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  main > :global(*) {
+    min-width: 0;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem 3.5rem;
+  }
+  @media (max-width: 800px) {
+    main {
+      gap: 4.5rem;
+    }
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 800px) {
+    .trace {
+      --label: 0rem;
+      padding-inline: 0.9rem;
+    }
+    .lane {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: 0.4rem;
+    }
+    .years span {
+      padding-left: 0;
+      font-size: 0.72rem;
+    }
+    .track {
+      height: 2rem;
+    }
+    .span span {
+      display: none;
+    }
+    .read b {
+      min-height: 3rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .span,
+    .tick {
+      animation: none;
+    }
+  }
+</style>

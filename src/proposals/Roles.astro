@@ -1,0 +1,48 @@
+---
+import { roles } from "./data";
+---
+
+<div class="reel" role="img" aria-label={roles.join(", ")}>
+  {roles.map((r, i) => <span style={`animation-delay:${i * 2.5}s`}>{r}</span>)}
+</div>
+
+<style>
+  .reel {
+    position: relative;
+    height: 1.3em;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+  span {
+    position: absolute;
+    white-space: nowrap;
+    opacity: 0;
+    animation: swap 17.5s infinite backwards;
+  }
+  @keyframes swap {
+    0% {
+      opacity: 0;
+      filter: blur(6px);
+    }
+    2.5%,
+    12% {
+      opacity: 1;
+      filter: none;
+    }
+    14.3%,
+    100% {
+      opacity: 0;
+      filter: blur(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    span {
+      animation: none;
+    }
+    span:first-child {
+      opacity: 1;
+    }
+  }
+</style>

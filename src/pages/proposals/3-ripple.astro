@@ -1,0 +1,252 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import { load, month, ext } from "../../proposals/data";
+const { writing, papers, work, talks } = await load();
+const tiles = [
+  papers[1],
+  work[0],
+  work.find((w) => w.title.includes("OpenAI"))!,
+];
+---
+
+<Shell
+  name="Ripple"
+  theme="--bg:#fff;--ink:#0b1020;--muted:#66708a;--line:rgba(11,16,32,.12);--accent:#517aff;--page-width:min(84rem,92%)"
+>
+  <main>
+    <div class="hi">
+      <h1>Matthew MacRae-Bovell</h1>
+      <p>
+        Software engineer and researcher in Ottawa. Building things, sharing
+        ideas, and exploring what's next.
+      </p>
+    </div>
+
+    <a class="big" href={papers[0].href} {...ext(papers[0])}>
+      <canvas data-seed="2" aria-hidden="true"></canvas>
+      <h2>{papers[0].title}</h2>
+      <p>Research, {month(papers[0].date)}</p>
+    </a>
+
+    <section class="three">
+      {
+        tiles.map((i, n) => (
+          <a href={i.href} {...ext(i)}>
+            <div class="art">
+              <canvas data-seed={[5.3, 8.2, 13.6][n]} aria-hidden="true" />
+            </div>
+            <h3>{i.title}</h3>
+            <small>
+              {i.venue}, {month(i.date)}
+            </small>
+          </a>
+        ))
+      }
+    </section>
+
+    <section>
+      <div class="head">
+        <h2>Writing</h2>
+        <a href="/blog">All posts</a>
+      </div>
+      <div class="four">
+        {
+          writing.slice(0, 4).map((i, n) => (
+            <a href={i.href}>
+              <div class="art">
+                <canvas
+                  data-seed={[3.7, 6.4, 9.1, 16.8][n]}
+                  aria-hidden="true"
+                />
+              </div>
+              <h3>{i.title}</h3>
+              <small>{month(i.date)}</small>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <div class="head">
+        <h2>Talks</h2>
+        <a href="/presentations">All talks</a>
+      </div>
+      {
+        talks.slice(0, 4).map((i) => (
+          <a class="row" href={i.href} {...ext(i)}>
+            <span>{i.title}</span>
+            <small>{i.venue}</small>
+            <small>{month(i.date)}</small>
+          </a>
+        ))
+      }
+    </section>
+  </main>
+</Shell>
+
+<script>
+  import { each, ripple } from "../../proposals/art";
+  each("main canvas", (c) => ripple(c));
+</script>
+
+<style>
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 4rem 0 7rem;
+    display: grid;
+    gap: 5.5rem;
+  }
+  main > * {
+    min-width: 0;
+  }
+  main a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .hi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: -3rem;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 5.6vw, 4.8rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+  .hi p {
+    max-width: 25rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #517aff;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .big {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 14px;
+    min-height: min(68vh, 40rem);
+    box-sizing: border-box;
+    padding: clamp(1.4rem, 3vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.8rem;
+  }
+  main .big {
+    color: #fff;
+  }
+  .big::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to top right,
+      #0a123ad9,
+      #0a123a80 35%,
+      #0a123a00 62%
+    );
+  }
+  .big canvas {
+    z-index: -2;
+  }
+  .big h2 {
+    max-width: 15em;
+    font-size: clamp(1.9rem, 4.4vw, 3.7rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+  }
+  .three,
+  .four {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 1.25rem;
+  }
+  .three {
+    margin-top: -4.2rem;
+  }
+  .four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .art {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    aspect-ratio: 5/4;
+    margin-bottom: 1rem;
+  }
+  .four .art {
+    aspect-ratio: 1;
+  }
+  a:hover canvas {
+    transform: scale(1.04);
+  }
+  h3 {
+    font-size: 1.1rem;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+  }
+  small {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+  }
+  .head h2 {
+    font-size: 1.9rem;
+    letter-spacing: -0.04em;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 6rem;
+    gap: 1.5rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .row small:last-child {
+    text-align: right;
+  }
+  .row:hover span {
+    color: var(--accent);
+  }
+  @media (max-width: 800px) {
+    main {
+      padding-top: 2rem;
+      gap: 4rem;
+    }
+    .three {
+      grid-template-columns: 1fr;
+      margin-top: -2.5rem;
+    }
+    .hi {
+      margin-bottom: -1.8rem;
+    }
+    .four {
+      grid-template-columns: 1fr 1fr;
+    }
+    .row {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+    .row small:last-child {
+      text-align: left;
+    }
+  }
+</style>

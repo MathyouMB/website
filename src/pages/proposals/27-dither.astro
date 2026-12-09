@@ -1,0 +1,77 @@
+---
+import Shell from "../../proposals/Shell.astro";
+import Hero from "../../proposals/Hero.astro";
+import About from "../../proposals/About.astro";
+import Lead from "../../proposals/Lead.astro";
+import Rows from "../../proposals/Rows.astro";
+import { load } from "../../proposals/data";
+const { writing, papers, work, talks } = await load();
+---
+
+<Shell
+  name="Dither"
+  theme="--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)"
+>
+  <Hero><canvas class="art" aria-hidden="true"></canvas></Hero>
+  <main id="work">
+    <Lead item={papers[0]} /><About /><section class="two">
+      <Rows
+        title="Engineering"
+        items={work.slice(0, 4)}
+        href="/software-engineer"
+      /><Rows title="Writing" items={writing.slice(0, 4)} href="/blog" /><Rows
+        title="Talks"
+        items={talks.slice(0, 4)}
+        href="/presentations"
+      /><Rows title="Research" items={papers} href="/research" />
+    </section>
+  </main>
+</Shell>
+
+<script>
+  import { dither } from "../../proposals/dither";
+  dither(document.querySelector<HTMLCanvasElement>(".art")!);
+</script>
+
+<style>
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 4rem 0 7rem;
+    display: grid;
+    gap: 7rem;
+  }
+  main > :global(*) {
+    min-width: 0;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem 3.5rem;
+  }
+  @media (max-width: 800px) {
+    main {
+      gap: 4.5rem;
+    }
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .art {
+    position: absolute;
+    top: 50%;
+    right: max(0%, calc(50% - 43rem));
+    width: min(50%, 47rem, 88vh);
+    aspect-ratio: 1;
+    transform: translateY(-48%);
+  }
+  @media (max-width: 800px) {
+    .art {
+      top: 5.6rem;
+      right: calc(50% - 12rem);
+      width: 24rem;
+      transform: none;
+    }
+  }
+</style>
