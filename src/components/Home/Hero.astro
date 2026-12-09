@@ -1,0 +1,72 @@
+---
+// The header shows the Close up galaxy, and Close up light on phones. Setting
+// CODE_GALAXY to spiral, loose or in-and-out when building shows one of the
+// galaxies written in code instead.
+const code = {
+  spiral: "Code spiral",
+  loose: "Code spiral loose",
+  "in-and-out": "Code spiral loose, in and out",
+}[import.meta.env.CODE_GALAXY as string];
+---
+
+<div class="art" aria-hidden="true" data-code={code}></div>
+
+<script>
+  import { galaxy } from "./galaxy";
+
+  const box = document.querySelector<HTMLElement>(".art")!;
+  const phone = matchMedia("(max-width: 640px)").matches;
+  const name = box.dataset.code ?? (phone ? "Close up light" : "Close up");
+  const c = document.createElement("canvas");
+  // Close-ups sit off centre, so they thin out behind the text
+  c.className =
+    name.startsWith("Close up") || name.endsWith("in and out")
+      ? "galaxy close"
+      : "galaxy";
+  box.append(c);
+  galaxy(c, name);
+</script>
+
+<style>
+  .art {
+    position: absolute;
+    inset: 0;
+  }
+  .art :global(canvas) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Fades out before the header ends, so nothing is cut off in a line */
+  .art :global(canvas.galaxy) {
+    --fade: linear-gradient(#000 calc(100% - 8rem), #0000 calc(100% - 1rem));
+    mask: var(--fade);
+  }
+  /* Also thins out behind the text and the navbar */
+  .art :global(canvas.close) {
+    mask: radial-gradient(
+        38rem 19rem at calc((100% - var(--page-width)) / 2 + 17rem) 51%,
+        #0003 55%,
+        #000
+      ),
+      linear-gradient(#0003 3rem, #000 7.5rem), var(--fade);
+    mask-composite: intersect;
+  }
+  @media (max-width: 800px) {
+    /* Strong above and below the text, soft behind it */
+    .art :global(canvas.galaxy) {
+      mask: linear-gradient(
+        #0005 3rem,
+        #000 7rem,
+        #000 calc(50% - 10.5rem),
+        #0006 calc(50% - 6.5rem),
+        #0005 calc(50% + 5rem),
+        #000 calc(50% + 11rem),
+        #000 calc(100% - 6rem),
+        #0000
+      );
+    }
+  }
+</style>
