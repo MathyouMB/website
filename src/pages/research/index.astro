@@ -1,6 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import Main from "../../layouts/Main/Main.astro";
+import Header from "../../components/Home/Header.astro";
+import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 import "./research.scss";
 
 const researchItems = (await getCollection("research")).sort(
@@ -17,13 +19,19 @@ const researchSections = [
     items: researchItems.filter((item) => item.data.kind !== "Publication"),
   },
 ];
+
+// The header's colours and width, as on the engineering page
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
 ---
 
 <Main
   title="Research | Matthew MacRae-Bovell"
   description="CS researcher at Carleton University's School of Computer Science, working on software usability, human-centered design, and agentic systems."
-  styleOverride="background-color: lab(98.2539% -.108749 -.74997);"
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg)`}
 >
+  <Header />
   <div class="Research">
     <!-- ── Hero ── -->
     <section class="Research__hero">
