@@ -1,453 +1,234 @@
 ---
-import { getCollection } from "astro:content";
 import Main from "../layouts/Main/Main.astro";
-import "./index.scss";
+import Header from "../components/Home/Header.astro";
+import Hero from "../components/Home/Hero.astro";
+import About from "../components/Home/About.astro";
+import Stack from "../components/Home/Stack.astro";
+import Latest from "../components/Home/Latest.astro";
+import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
-const [articles, presentations, projects, research] = await Promise.all([
-  getCollection("articles"),
-  getCollection("presentations"),
-  getCollection("projects"),
-  getCollection("research"),
-]);
-
-type TimelineItem = {
-  type: "Article" | "Talk" | "Project" | "Research";
-  title: string;
-  date: Date;
-  href: string;
-  external: boolean;
-};
-
-const sortedArticles = articles
-  .filter((a) => !a.data.draft)
-  .sort(
-    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
-  );
-
-const featured =
-  sortedArticles.find((a) => a.data.featured) ?? sortedArticles[0];
-
-// A talk about a paper shares its title, so only the paper is listed
-const researchTitles = new Set(research.map((item) => item.data.title));
-
-const timelineItems: TimelineItem[] = [
-  ...sortedArticles
-    .filter((a) => a.slug !== featured?.slug)
-    .map((a) => ({
-      type: "Article" as const,
-      title: a.data.title,
-      date: new Date(a.data.date),
-      href: `/blog/${a.slug}`,
-      external: false,
-    })),
-  ...presentations
-    .filter((p) => !researchTitles.has(p.data.title))
-    .map((p) => ({
-      type: "Talk" as const,
-      title: p.data.title,
-      date: new Date(p.data.date),
-      href: p.data.link,
-      external: true,
-    })),
-  ...projects.map((p) => ({
-    type: "Project" as const,
-    title: p.data.title,
-    date: new Date(p.data.date),
-    href: p.data.link,
-    external: true,
-  })),
-  ...research.map((item) => ({
-    type: "Research" as const,
-    title: item.data.title,
-    date: new Date(item.data.date),
-    href: item.data.link,
-    external: true,
-  })),
-]
-  .sort((a, b) => b.date.getTime() - a.date.getTime())
-  .slice(0, 6);
-
-const fmtMonthYear = (d: Date) =>
-  d.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
-
-const fmtFullDate = (d: Date) =>
-  d.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
 ---
 
 <Main
   title="Matthew MacRae-Bovell"
   description="Building things, sharing ideas, and exploring what's next."
   imageUrl="/og/home.jpg"
-  styleOverride="background-color: lab(98.2539% -.108749 -.74997);"
-  overlayNav
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
 >
-  <div class="Hub">
-    <!-- Hero -->
-    <section class="Hub__hero">
-      <div class="Hub__vortex" aria-hidden="true">
-        <div class="Hub__ring Hub__ring--1"></div>
-        <div class="Hub__ring Hub__ring--2"></div>
-        <div class="Hub__ring Hub__ring--3"></div>
-        <div class="Hub__ring Hub__ring--4"></div>
-        <div class="Hub__ring Hub__ring--5"></div>
-        <div class="Hub__ring Hub__ring--6"></div>
+  <Header late />
+  <script is:inline>
+    // Coming back to the page lands part way down, so what's below the header
+    // shows straight away instead of still fading in. The same goes for anyone
+    // who scrolls down while the page is opening.
+    {
+      const html = document.documentElement;
+      const skip = () => (html.dataset.back = "");
+      if (
+        performance.getEntriesByType("navigation")[0]?.type ===
+          "back_forward" ||
+        location.hash
+      )
+        skip();
+      const check = () => scrollY > 40 && skip();
+      addEventListener("scroll", check, { passive: true });
+      addEventListener("load", check);
+      setTimeout(() => removeEventListener("scroll", check), 3000);
+    }
+  </script>
+  <section class="hero">
+    <Hero />
+    <div class="in">
+      <div class="place">🇨🇦 Ottawa, Canada</div>
+      <h1>Matthew<br />MacRae-Bovell</h1>
+      <p>Building things, sharing ideas, and exploring what's next.</p>
+      <div class="cta">
+        <a class="solid" href="#work">See my work</a>
+        <a href="https://calendly.com/matthewmacraebovell/chats">Coffee chat</a>
       </div>
+    </div>
+  </section>
 
-      <div class="Hub__heroGlows" aria-hidden="true">
-        <div class="Hub__glow Hub__glow--a"></div>
-        <div class="Hub__glow Hub__glow--b"></div>
-        <div class="Hub__glow Hub__glow--c"></div>
-      </div>
-
-      <div class="Hub__heroContent">
-        <div class="Hub__heroMeta">🇨🇦 Ottawa, Canada</div>
-        <h1 class="Hub__name">
-          Matthew<br />MacRae-Bovell
-        </h1>
-
-        <div
-          class="Hub__roleReel"
-          aria-label="Software Engineer, Writer, Speaker, Researcher, Community Builder, Game Designer, Adventurer"
-        >
-          <span class="Hub__role">Software Engineer</span>
-          <span class="Hub__role">Writer</span>
-          <span class="Hub__role">Speaker</span>
-          <span class="Hub__role">Researcher</span>
-          <span class="Hub__role">Community Builder</span>
-          <span class="Hub__role">Game Designer</span>
-          <span class="Hub__role">Adventurer</span>
-        </div>
-
-        <p class="Hub__bio">
-          Building things, sharing ideas, and exploring what's next.
-        </p>
-
-        <div class="Hub__heroLinks">
-          <a class="Hub__heroCta Hub__heroCta--primary" href="#work"
-            >See my work</a
-          >
-          <a
-            class="Hub__heroCta"
-            href="https://calendly.com/matthewmacraebovell/chats"
-            target="_blank"
-            rel="noopener noreferrer">Coffee chat</a
-          >
-        </div>
-      </div>
-
-      <div class="Hub__scrollHint" aria-hidden="true">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </div>
-    </section>
-
-    <!-- Facets -->
-    <section class="Hub__facets">
-      <!-- About -->
-      <div class="Hub__about">
-        <div class="Hub__aboutGlows" aria-hidden="true">
-          <div class="Hub__aboutGlow Hub__aboutGlow--a"></div>
-          <div class="Hub__aboutGlow Hub__aboutGlow--b"></div>
-          <div class="Hub__aboutGlow Hub__aboutGlow--c"></div>
-        </div>
-        <img
-          class="Hub__aboutPhoto"
-          src="/images/me2.jpeg"
-          alt="Matthew MacRae-Bovell"
-        />
-        <div class="Hub__aboutText">
-          <h2 class="Hub__aboutHeading">Hey, I'm Matthew 👋</h2>
-          <p class="Hub__aboutDesc">
-            I'm a software engineer from Ottawa, Canada, currently working on
-            authorization at GitLab, with experience building production systems
-            at companies like Shopify and RBC.
-          </p>
-          <p class="Hub__aboutDesc">
-            Outside of work you'll find me writing, speaking, researching,
-            designing games, and exploring whatever's next.
-          </p>
-        </div>
-      </div>
-
-      <!-- Recent: featured + activity rail -->
-      <section class="Hub__recent">
-        <div class="Hub__recentGrid">
-          {
-            featured && (
-              <a class="Hub__recentFeatured" href={`/blog/${featured.slug}`}>
-                <span class="Hub__recentFeaturedImgWrap">
-                  <img
-                    class="Hub__recentFeaturedImg"
-                    src={featured.data.image}
-                    alt=""
-                    loading="lazy"
-                  />
-                </span>
-                <span class="Hub__recentFeaturedMeta">
-                  {fmtFullDate(new Date(featured.data.date))}
-                </span>
-                <span class="Hub__recentFeaturedTitle">
-                  {featured.data.title}
-                </span>
-                <span class="Hub__recentFeaturedDesc">
-                  {featured.data.description}
-                </span>
-                <span class="Hub__recentFeaturedCta">
-                  Read more <span aria-hidden="true">→</span>
-                </span>
-              </a>
-            )
-          }
-
-          <div class="Hub__recentRail">
-            <div class="Hub__railGlow" aria-hidden="true"></div>
-            <span class="Hub__recentColLabel">Activity</span>
-            <ol class="Hub__timelineList">
-              {
-                timelineItems.map((item) => (
-                  <li class="Hub__timelineItem">
-                    <a
-                      class="Hub__timelineLink"
-                      href={item.href}
-                      target={item.external ? "_blank" : undefined}
-                      rel={item.external ? "noopener noreferrer" : undefined}
-                    >
-                      <span class="Hub__timelineMeta">
-                        <span class="Hub__timelineDate">
-                          {fmtMonthYear(item.date)}
-                        </span>
-                        <span class="Hub__timelineType">{item.type}</span>
-                      </span>
-                      <span class="Hub__timelineTitle">{item.title}</span>
-                    </a>
-                  </li>
-                ))
-              }
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <div class="Hub__bentoGrid" id="work">
-        <!-- Software Engineer — wide card -->
-        <a class="Hub__card Hub__card--engineer" href="/software-engineer">
-          <div class="Hub__cardGlow" aria-hidden="true"></div>
-          <div class="Hub__cardDecor" aria-hidden="true">
-            <pre
-              class="Hub__cardCode">fn authorize(actor, action) {"{"}
-  policy.evaluate(actor, action)
-{"}"}</pre>
-          </div>
-          <div class="Hub__cardInner">
-            <span class="Hub__cardLabel Hub__cardLabel--engineer"
-              >Software Engineer</span
-            >
-            <h2 class="Hub__cardHeading">
-              Building systems<br />that scale.
-            </h2>
-            <p class="Hub__cardDesc">
-              Shipping software used by millions of users and businesses
-              worldwide.
-            </p>
-            <span class="Hub__cardCta"
-              >Explore engineering <span class="Hub__cardArrow">→</span></span
-            >
-          </div>
-        </a>
-
-        <!-- Writer — tall card -->
-        <a class="Hub__card Hub__card--writer" href="/blog">
-          <div class="Hub__cardGlow" aria-hidden="true"></div>
-          <div class="Hub__cardInner">
-            <span class="Hub__cardLabel Hub__cardLabel--writer">Writer</span>
-            <h2 class="Hub__cardHeading">
-              Thoughts on craft<br />and career.
-            </h2>
-            <p class="Hub__cardDesc">
-              Writing on engineering, developer growth, and lessons learned the
-              hard way.
-            </p>
-            <span class="Hub__cardCta"
-              >Read the blog <span class="Hub__cardArrow">→</span></span
-            >
-          </div>
-        </a>
-
-        <!-- Speaker -->
-        <a class="Hub__card Hub__card--speaker" href="/presentations">
-          <div class="Hub__cardGlow" aria-hidden="true"></div>
-          <div class="Hub__cardInner">
-            <span class="Hub__cardLabel Hub__cardLabel--speaker">Speaker</span>
-            <h2 class="Hub__cardHeading">
-              Presenting ideas<br />to audiences.
-            </h2>
-            <p class="Hub__cardDesc">
-              Talks and workshops across universities, conferences, and meetups.
-            </p>
-            <span class="Hub__cardCta"
-              >View talks <span class="Hub__cardArrow">→</span></span
-            >
-          </div>
-        </a>
-
-        <!-- Community Builder — coming soon -->
-        <div class="Hub__card Hub__card--community Hub__card--disabled">
-          <div class="Hub__cardGlow" aria-hidden="true"></div>
-          <div class="Hub__cardInner">
-            <span class="Hub__cardLabel Hub__cardLabel--community"
-              >Community Builder</span
-            >
-            <h2 class="Hub__cardHeading">
-              Giving back,<br />building together.
-            </h2>
-            <p class="Hub__cardDesc">
-              Organizing events, leading communities, and making space for
-              others to grow.
-            </p>
-            <span class="Hub__cardCta Hub__cardCta--soon">Coming soon</span>
-          </div>
-        </div>
-
-        <!-- Researcher -->
-        <a class="Hub__card Hub__card--researcher" href="/research">
-          <div class="Hub__cardGlow" aria-hidden="true"></div>
-          <div class="Hub__cardInner">
-            <span class="Hub__cardLabel Hub__cardLabel--researcher"
-              >Researcher</span
-            >
-            <h2 class="Hub__cardHeading">
-              Advancing the<br />discipline.
-            </h2>
-            <p class="Hub__cardDesc">
-              Paper accepted to FSE 2026 on fault injection in software systems.
-            </p>
-            <span class="Hub__cardCta">See my research →</span>
-          </div>
-        </a>
-
-        <!-- Game Designer -->
-        <a class="Hub__card Hub__card--game" href="/games">
-          <div class="Hub__cardGlow" aria-hidden="true"></div>
-          <div class="Hub__cardInner">
-            <span class="Hub__cardLabel Hub__cardLabel--game"
-              >Game Designer</span
-            >
-            <h2 class="Hub__cardHeading">
-              Crafting worlds<br />and experiences.
-            </h2>
-            <p class="Hub__cardDesc">
-              Designing games that are playful, surprising, and worth your time.
-            </p>
-            <span class="Hub__cardCta"
-              >See my games <span class="Hub__cardArrow">→</span></span
-            >
-          </div>
-        </a>
-
-        <!-- Freelance — coming soon -->
-        <div class="Hub__card Hub__card--freelance Hub__card--disabled">
-          <div class="Hub__cardGlow" aria-hidden="true"></div>
-          <div class="Hub__cardInner">
-            <span class="Hub__cardLabel Hub__cardLabel--freelance"
-              >Freelance</span
-            >
-            <h2 class="Hub__cardHeading">
-              Available for<br />contract work.
-            </h2>
-            <p class="Hub__cardDesc">
-              Bringing senior-level engineering to ambitious projects and teams.
-            </p>
-            <span class="Hub__cardCta Hub__cardCta--soon">Coming soon</span>
-          </div>
-        </div>
-
-        <!-- Adventurer — coming soon -->
-        <div class="Hub__card Hub__card--adventurer Hub__card--disabled">
-          <div class="Hub__cardGlow" aria-hidden="true"></div>
-          <div class="Hub__cardInner">
-            <span class="Hub__cardLabel Hub__cardLabel--adventurer"
-              >Adventurer</span
-            >
-            <h2 class="Hub__cardHeading">
-              Exploring the world,<br />one trip at a time.
-            </h2>
-            <p class="Hub__cardDesc">
-              Travel, hiking, and whatever's around the next corner.
-            </p>
-            <span class="Hub__cardCta Hub__cardCta--soon">Coming soon</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+  <main>
+    <div id="work"><Latest /></div>
+    <About />
+    <section class="layers"><Stack detailed /></section>
+  </main>
 </Main>
 
-<script>
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  const cards = document.querySelectorAll<HTMLElement>(
-    ".Hub__card, .Hub__about, .Hub__recentFeatured, .Hub__recentRail",
-  );
-
-  if (prefersReducedMotion) {
-    cards.forEach((card) => card.classList.add("is-visible"));
-  } else {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
-    );
-    cards.forEach((card) => observer.observe(card));
+<style>
+  /* The page opening: the galaxy spins up, then the words rise in one by one */
+  @media (prefers-reduced-motion: no-preference) {
+    .in > * {
+      animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .place {
+      animation-delay: 0.35s !important;
+    }
+    h1 {
+      animation-name: rise-clear !important;
+      animation-duration: 1.2s !important;
+      animation-delay: 0.5s !important;
+    }
+    .in > p {
+      animation-delay: 0.75s !important;
+    }
+    .cta {
+      animation-delay: 0.9s !important;
+    }
+    :global(html:not([data-back])) main {
+      animation: rise 1.1s 1.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    :global(header.top) {
+      animation: show 0.9s 1s both;
+    }
+    .hero :global(canvas) {
+      animation: show 1.2s both;
+    }
   }
-
-  // Mouse-tracking glow — glow follows cursor within each active card
-  const activeCards = document.querySelectorAll<HTMLElement>(
-    ".Hub__card:not(.Hub__card--disabled), .Hub__recentRail",
-  );
-  activeCards.forEach((card) => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty("--glow-x", `${x}%`);
-      card.style.setProperty("--glow-y", `${y}%`);
-    });
-    card.addEventListener("mouseleave", () => {
-      card.style.removeProperty("--glow-x");
-      card.style.removeProperty("--glow-y");
-    });
-  });
-
-  document
-    .querySelector<HTMLAnchorElement>('a[href="#work"]')
-    ?.addEventListener("click", (e) => {
-      e.preventDefault();
-      document.getElementById("work")?.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-      });
-    });
-</script>
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes rise-clear {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+      filter: blur(8px);
+    }
+  }
+  @keyframes show {
+    from {
+      opacity: 0;
+    }
+  }
+  .hero {
+    position: relative;
+    margin-top: -4.8rem;
+    /* Leaves room for the latest work on the first screen */
+    min-height: min(81vh, 64rem);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .in {
+    position: relative;
+    pointer-events: none;
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 8rem 0 5.5rem;
+  }
+  h1 {
+    font-size: clamp(2.7rem, 6.5vw, 5.6rem);
+    line-height: 0.97;
+    letter-spacing: -0.055em;
+    /* Cancels the blank space inside the M, so it lines up with the logo */
+    margin-left: -0.086em;
+    font-weight: 450;
+  }
+  .in > * {
+    width: fit-content;
+    pointer-events: auto;
+  }
+  /* Clears a little space around the small text where stars pass behind it */
+  .place,
+  .in p {
+    text-shadow:
+      0 0 3px var(--bg),
+      0 0 3px var(--bg),
+      0 0 6px var(--bg),
+      0 0 10px var(--bg);
+  }
+  .place {
+    margin-bottom: 1.4rem;
+    margin-left: -0.05em;
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .in p {
+    margin: 1.6rem 0 2rem -0.07em;
+    font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+  }
+  .cta {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .cta a {
+    padding: 0.6rem 1.25rem;
+    border-radius: 99px;
+    border: 1px solid #0f172a33;
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .cta a:hover {
+    border-color: var(--ink);
+  }
+  .cta .solid {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .cta .solid:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 1.5rem 0 7rem;
+    display: grid;
+    gap: 8rem;
+  }
+  main > :global(*) {
+    min-width: 0;
+  }
+  #work {
+    scroll-margin-top: 1rem;
+  }
+  .layers {
+    --size: min(25rem, 31vw, 44vh);
+    display: flex;
+    justify-content: center;
+  }
+  @media (max-width: 800px) {
+    /* The text sits over the art */
+    .hero {
+      min-height: 79vh;
+      min-height: 79svh;
+    }
+    .in {
+      padding: 6.5rem 0 4rem;
+    }
+    h1 {
+      font-size: min(13.2vw, 5.4rem);
+    }
+    .in p {
+      max-width: 21rem;
+      margin: 1.1rem 0 1.6rem -0.03em;
+      color: #46526b;
+    }
+    .place {
+      margin-bottom: 1rem;
+      color: #3c4861;
+    }
+    main {
+      padding-top: 1.5rem;
+      gap: 4.5rem;
+    }
+    .layers {
+      --size: min(11.4rem, 43vw);
+    }
+  }
+</style>

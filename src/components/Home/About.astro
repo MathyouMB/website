@@ -1,0 +1,83 @@
+<section>
+  <img src="/images/me2.jpeg" alt="Matthew MacRae-Bovell" />
+  <div>
+    <h2>About me</h2>
+    <p>
+      Technical contributor and researcher building reliable solutions for <span
+        >humans and agents.</span
+      >
+    </p>
+    <small
+      >Currently at <a
+        href="https://cohere.com"
+        target="_blank"
+        rel="noopener noreferrer">Cohere</a
+      >. Previously at <a
+        href="https://about.gitlab.com"
+        target="_blank"
+        rel="noopener noreferrer">GitLab</a
+      >, <a
+        href="https://www.getjobber.com"
+        target="_blank"
+        rel="noopener noreferrer">Jobber</a
+      > and <a
+        href="https://www.shopify.com"
+        target="_blank"
+        rel="noopener noreferrer">Shopify</a
+      >.</small
+    >
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.75rem clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+  img {
+    display: block;
+    width: clamp(11rem, 16vw, 13.5rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--photo, 16px);
+  }
+  p {
+    font-size: clamp(1.5rem, 2.75vw, 2.45rem);
+    line-height: 1.22;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  span {
+    color: #3f66ea;
+  }
+  small {
+    display: block;
+    margin-top: 1.1rem;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  h2 {
+    margin-bottom: 0.7rem;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+  small a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: #0f172a40;
+    text-underline-offset: 0.22em;
+  }
+  small a:hover {
+    color: #3f66ea;
+  }
+  @media (max-width: 800px) {
+    section {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
