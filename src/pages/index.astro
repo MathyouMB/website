@@ -203,10 +203,12 @@ const theme =
     justify-content: center;
   }
   @media (max-width: 800px) {
-    /* The text sits over the art */
+    /* The text sits over the art, and the header fills the first screen.
+       It starts at the top of the page, up under the navbar. */
     .hero {
-      min-height: 79vh;
-      min-height: 79svh;
+      margin-top: -4.3rem;
+      min-height: 100vh;
+      min-height: 100svh;
     }
     .in {
       padding: 6.5rem 0 4rem;
@@ -229,6 +231,12 @@ const theme =
     }
     .layers {
       --size: min(11.4rem, 43vw);
+    }
+  }
+  @media (max-width: 640px) {
+    /* The navbar is shorter on phones */
+    .hero {
+      margin-top: -3.75rem;
     }
   }
 </style>
