@@ -51,7 +51,7 @@ export const GET: APIRoute = async () =>
       backdrop: galaxy(),
       // The photo sits over the middle of the spiral
       art: [PHOTO],
-      circle: { cx: 955, cy: 330, r: 210 },
+      circle: { cx: 955, cy: CARD_HEIGHT / 2, r: 210 },
       titleWeight: 500,
       labelScale: 0.75,
       logo: true,
