@@ -40,6 +40,8 @@ export interface ShareCard {
   logo?: boolean;
   /** Where a single image's circle goes, when not in the usual place */
   circle?: Circle;
+  /** Scales the label and its flag, 1 being the usual size */
+  labelScale?: number;
 }
 
 const AUTHOR = "Matthew MacRae-Bovell";
@@ -168,7 +170,7 @@ const dot = (color: string) =>
     backgroundColor: color,
   });
 
-const flagImage = async (src: string) => {
+const flagImage = async (src: string, scale: number) => {
   // Rasterized first because sharp skips SVGs embedded in another SVG
   const png = await sharp(fromRoot("public", src))
     .resize(176, 88)
@@ -178,9 +180,9 @@ const flagImage = async (src: string) => {
     type: "img",
     props: {
       src: `data:image/png;base64,${png.toString("base64")}`,
-      width: 44,
-      height: 22,
-      style: { marginRight: 16, borderRadius: 3 },
+      width: 44 * scale,
+      height: 22 * scale,
+      style: { marginRight: 16 * scale, borderRadius: 3 * scale },
     },
   };
 };
@@ -209,7 +211,11 @@ const textLayer = async (
   text: CardText,
   accent: string,
   avatar: boolean,
-  { titleWeight = 700, logo = false }: Pick<ShareCard, "titleWeight" | "logo">,
+  {
+    titleWeight = 700,
+    logo = false,
+    labelScale = 1,
+  }: Pick<ShareCard, "titleWeight" | "logo" | "labelScale">,
 ) => {
   const { label, flag, title, subtitle } = text;
   const layout = box(
@@ -227,12 +233,12 @@ const textLayer = async (
       {
         alignItems: "center",
         fontFamily: "Geist Mono",
-        fontSize: 22,
+        fontSize: 22 * labelScale,
         letterSpacing: "0.06em",
         textTransform: "uppercase",
         color: "#64748b",
       },
-      flag ? await flagImage(flag) : dot(accent),
+      flag ? await flagImage(flag, labelScale) : dot(accent),
       label,
     ),
     box(
@@ -304,6 +310,7 @@ export const renderShareCard = async ({
   titleWeight,
   logo,
   circle,
+  labelScale,
 }: ShareCard) => {
   const images: CardArt[] = art ?? [];
   const circles = circle
@@ -347,7 +354,11 @@ export const renderShareCard = async ({
       ...plates,
       ...layers,
       {
-        input: await textLayer(text, accent, showAvatar, { titleWeight, logo }),
+        input: await textLayer(text, accent, showAvatar, {
+          titleWeight,
+          logo,
+          labelScale,
+        }),
       },
     ])
     .flatten({ background: "#f9fafc" })

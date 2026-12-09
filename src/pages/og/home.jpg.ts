@@ -53,6 +53,7 @@ export const GET: APIRoute = async () =>
       art: [PHOTO],
       circle: { cx: 955, cy: 330, r: 210 },
       titleWeight: 500,
+      labelScale: 0.75,
       logo: true,
     }),
     { headers: { "Content-Type": "image/jpeg" } },
