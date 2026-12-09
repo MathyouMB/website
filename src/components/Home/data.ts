@@ -82,7 +82,7 @@ export async function load() {
       title: w.data.title,
       desc: w.data.description,
       date: w.data.date,
-      href: w.data.externalHref ?? "/software-engineer",
+      href: w.data.externalHref ?? "/engineering",
       external: Boolean(w.data.externalHref),
       venue: w.data.company,
     }))
