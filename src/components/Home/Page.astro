@@ -1,0 +1,249 @@
+---
+// The home page. It lives here so /test can show it with another galaxy.
+import Main from "../../layouts/Main/Main.astro";
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import About from "./About.astro";
+import Stack from "./Stack.astro";
+import Latest from "./Latest.astro";
+import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+
+interface Props {
+  /** A galaxy to show instead of the usual one, by name */
+  galaxy?: string;
+}
+const { galaxy } = Astro.props;
+
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
+---
+
+<Main
+  title="Matthew MacRae-Bovell"
+  description="Building things, sharing ideas, and exploring what's next."
+  imageUrl="/og/home.jpg"
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
+>
+  <Header late />
+  <script is:inline>
+    // Coming back to the page lands part way down, so what's below the header
+    // shows straight away instead of still fading in. The same goes for anyone
+    // who scrolls down while the page is opening.
+    {
+      const html = document.documentElement;
+      const skip = () => (html.dataset.back = "");
+      if (
+        performance.getEntriesByType("navigation")[0]?.type ===
+          "back_forward" ||
+        location.hash
+      )
+        skip();
+      const check = () => scrollY > 40 && skip();
+      addEventListener("scroll", check, { passive: true });
+      addEventListener("load", check);
+      setTimeout(() => removeEventListener("scroll", check), 3000);
+    }
+  </script>
+  <section class="hero">
+    <Hero galaxy={galaxy} />
+    <div class="in">
+      <div class="place">🇨🇦 Ottawa, Canada</div>
+      <h1>Matthew<br />MacRae-Bovell</h1>
+      <p>Building things, sharing ideas, and exploring what's next.</p>
+      <div class="cta">
+        <a class="solid" href="#work">See my work</a>
+        <a href="https://calendly.com/matthewmacraebovell/chats">Coffee chat</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div id="work"><Latest /></div>
+    <About />
+    <section class="layers"><Stack detailed /></section>
+  </main>
+</Main>
+
+<style>
+  /* The page opening: the galaxy spins up, then the words rise in one by one */
+  @media (prefers-reduced-motion: no-preference) {
+    .in > * {
+      animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .place {
+      animation-delay: 0.35s !important;
+    }
+    h1 {
+      animation-name: rise-clear !important;
+      animation-duration: 1.2s !important;
+      animation-delay: 0.5s !important;
+    }
+    .in > p {
+      animation-delay: 0.75s !important;
+    }
+    .cta {
+      animation-delay: 0.9s !important;
+    }
+    :global(html:not([data-back])) main {
+      animation: rise 1.1s 1.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    :global(header.top) {
+      animation: show 0.9s 1s both;
+    }
+    .hero :global(canvas) {
+      animation: show 1.2s both;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes rise-clear {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+      filter: blur(8px);
+    }
+  }
+  @keyframes show {
+    from {
+      opacity: 0;
+    }
+  }
+  .hero {
+    position: relative;
+    margin-top: -4.8rem;
+    /* Leaves room for the latest work on the first screen */
+    min-height: min(81vh, 64rem);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .in {
+    position: relative;
+    pointer-events: none;
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 8rem 0 5.5rem;
+  }
+  h1 {
+    font-size: clamp(2.7rem, 6.5vw, 5.6rem);
+    line-height: 0.97;
+    letter-spacing: -0.055em;
+    /* Cancels the blank space inside the M, so it lines up with the logo */
+    margin-left: -0.086em;
+    font-weight: 450;
+  }
+  .in > * {
+    width: fit-content;
+    pointer-events: auto;
+  }
+  /* Clears a little space around the small text where stars pass behind it */
+  .place,
+  .in p {
+    text-shadow:
+      0 0 3px var(--bg),
+      0 0 3px var(--bg),
+      0 0 6px var(--bg),
+      0 0 10px var(--bg);
+  }
+  .place {
+    margin-bottom: 1.4rem;
+    margin-left: -0.05em;
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .in p {
+    margin: 1.6rem 0 2rem -0.07em;
+    font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+  }
+  .cta {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .cta a {
+    padding: 0.6rem 1.25rem;
+    border-radius: 99px;
+    border: 1px solid #0f172a33;
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .cta a:hover {
+    border-color: var(--ink);
+  }
+  .cta .solid {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .cta .solid:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 1.5rem 0 7rem;
+    display: grid;
+    gap: 8rem;
+  }
+  main > :global(*) {
+    min-width: 0;
+  }
+  #work {
+    scroll-margin-top: 1rem;
+  }
+  .layers {
+    --size: min(25rem, 31vw, 44vh);
+    display: flex;
+    justify-content: center;
+  }
+  @media (max-width: 800px) {
+    /* The text sits over the art, and the header fills the first screen.
+       It starts at the top of the page, up under the navbar. */
+    .hero {
+      margin-top: -4.3rem;
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+    .in {
+      padding: 6.5rem 0 4rem;
+    }
+    h1 {
+      font-size: min(13.2vw, 5.4rem);
+    }
+    .in p {
+      max-width: 21rem;
+      margin: 1.1rem 0 1.6rem -0.03em;
+      color: #46526b;
+    }
+    .place {
+      margin-bottom: 1rem;
+      color: #3c4861;
+    }
+    main {
+      padding-top: 1.5rem;
+      gap: 4.5rem;
+    }
+    .layers {
+      --size: min(11.4rem, 43vw);
+    }
+  }
+  @media (max-width: 640px) {
+    /* The navbar is shorter on phones */
+    .hero {
+      margin-top: -3.75rem;
+    }
+  }
+</style>

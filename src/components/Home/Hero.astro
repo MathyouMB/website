@@ -1,12 +1,21 @@
 ---
 // The header shows the Close up galaxy, and Close up light on phones. Setting
-// CODE_GALAXY to spiral, loose or in-and-out when building shows one of the
-// galaxies written in code instead.
-const code = {
-  spiral: "Code spiral",
-  loose: "Code spiral loose",
-  "in-and-out": "Code spiral loose, in and out",
-}[import.meta.env.CODE_GALAXY as string];
+// CODE_GALAXY to spiral, loose, in-and-out, shapes, shape-rows or
+// close-up-shapes when building shows one of the other galaxies instead.
+interface Props {
+  /** Shows this galaxy, whatever CODE_GALAXY says */
+  galaxy?: string;
+}
+const code =
+  Astro.props.galaxy ??
+  {
+    spiral: "Code spiral",
+    loose: "Code spiral loose",
+    "in-and-out": "Code spiral loose, in and out",
+    shapes: "Shapes",
+    "shape-rows": "Shape rows",
+    "close-up-shapes": "Close up shapes",
+  }[import.meta.env.CODE_GALAXY as string];
 ---
 
 <div class="art" aria-hidden="true" data-code={code}></div>
@@ -16,11 +25,20 @@ const code = {
 
   const box = document.querySelector<HTMLElement>(".art")!;
   const phone = matchMedia("(max-width: 640px)").matches;
-  const name = box.dataset.code ?? (phone ? "Close up light" : "Close up");
+  // "Close up shapes" stands for both, as the usual header does
+  const code = box.dataset.code;
+  const name =
+    code === "Close up shapes"
+      ? phone
+        ? "Close up light shapes"
+        : code
+      : code ?? (phone ? "Close up light" : "Close up");
   const c = document.createElement("canvas");
   // Close-ups sit off centre, so they thin out behind the text
   c.className =
-    name.startsWith("Close up") || name.endsWith("in and out")
+    name.startsWith("Close up") ||
+    name.endsWith("in and out") ||
+    name === "Shapes"
       ? "galaxy close"
       : "galaxy";
   box.append(c);
