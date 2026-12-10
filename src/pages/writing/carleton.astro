@@ -1,11 +1,19 @@
 ---
 import Shell from "../../components/Writing/Shell.astro";
-import {
-  inSection,
-  pictures,
-  posts,
-  year,
-} from "../../components/Writing/sections";
+import { inSection, posts, year } from "../../components/Writing/sections";
+
+// Each post's own illustration (Carleton's ravens), and the sky it sits in,
+// taken from the edges of the picture so the circle melts into its card
+const covers: Record<string, { img: string; sky: string }> = {
+  "making-the-most-of-honours-project": {
+    img: "/images/writing/carleton/honours.webp",
+    sky: "linear-gradient(160deg, #202642, #3f52a6 70%, #8aa6de)",
+  },
+  "carleton-cs-coop-explained": {
+    img: "/images/writing/carleton/coop.webp",
+    sky: "linear-gradient(180deg, #9fc8f3, #daf0ff)",
+  },
+};
 
 // The posts' titles all start with the program's name, which the page
 // already says
@@ -14,8 +22,8 @@ const guides = (await posts())
   .map((p) => ({
     ...p,
     short: p.data.title.replace(/^Carleton Computer Science:\s*/, ""),
+    cover: covers[p.slug],
   }));
-const seeds = [13.6, 2.4, 9.1, 16.8];
 ---
 
 <Shell
@@ -29,15 +37,13 @@ const seeds = [13.6, 2.4, 9.1, 16.8];
     <h2>Guides</h2>
     <div class="cards">
       {
-        guides.map((g, n) => (
+        guides.map((g) => (
           <a href={`/blog/${g.slug}`}>
-            <div class="art">
-              <canvas
-                data-seed={seeds[n % seeds.length]}
-                data-scene={pictures[g.slug] ?? "review"}
-                aria-hidden="true"
-              />
-            </div>
+            {g.cover && (
+              <div class="art sky" style={`--sky:${g.cover.sky}`}>
+                <img src={g.cover.img} alt="" loading="lazy" />
+              </div>
+            )}
             <small>{year(g.data.date)}</small>
             <h3>{g.short}</h3>
             <p>{g.data.description}</p>
@@ -50,3 +56,41 @@ const seeds = [13.6, 2.4, 9.1, 16.8];
     </div>
   </section>
 </Shell>
+
+<style>
+  /* Each card is the picture's own sky, with the circle in it */
+  .sky {
+    aspect-ratio: 4/3;
+    background: var(--sky);
+  }
+  .sky img {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    height: 84%;
+    width: auto;
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.1rem rgb(255 255 255 / 0.14),
+      0 0 0 2.6rem rgb(255 255 255 / 0.08),
+      0 0 0 4.4rem rgb(255 255 255 / 0.05);
+    transition:
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  a:hover .sky img {
+    transform: scale(1.05) rotate(-3deg);
+    box-shadow:
+      0 0 0 1.6rem rgb(255 255 255 / 0.14),
+      0 0 0 3.6rem rgb(255 255 255 / 0.08),
+      0 0 0 6rem rgb(255 255 255 / 0.05);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sky img {
+      transition: none;
+    }
+  }
+</style>

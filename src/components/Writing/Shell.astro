@@ -77,6 +77,11 @@ const theme =
     }
   }
 
+  /* Art may reach past the page's edges, but never makes it scroll sideways */
+  .writing {
+    overflow-x: clip;
+  }
+
   /* Hero */
   .writing .hero {
     width: var(--page-width);
