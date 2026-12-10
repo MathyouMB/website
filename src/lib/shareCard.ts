@@ -368,8 +368,6 @@ export const renderShareCard = async ({
 
 /* Blog posts */
 
-import { pieces, inks, marks } from "../components/Home/marks";
-
 export interface PostCard {
   title: string;
   /** "Writing / Carleton University" */
@@ -457,19 +455,12 @@ export const renderPostCard = async ({
   meta,
   cover,
 }: PostCard) => {
-  const [piece, ink] = marks.Writing;
   const size = postTitleSize(title);
   const logo = await svgImage(
     await readFile(
       fromRoot("brand/svg/logo-horizontal/logo-horizontal-blue.svg"),
     ),
     40,
-  );
-  const mark = await svgImage(
-    Buffer.from(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" width="64" height="64"><path d="${pieces[piece]}" fill="${inks[ink]}"/></svg>`,
-    ),
-    18,
   );
 
   const layout = box(
@@ -497,7 +488,6 @@ export const renderPostCard = async ({
           textTransform: "uppercase",
           color: "#5b6880",
         },
-        mark,
         crumbs.join("  /  "),
       ),
       // Word by word, so "Co-op" and "Full-Time" never split across lines
