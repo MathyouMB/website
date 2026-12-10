@@ -365,3 +365,177 @@ export const renderShareCard = async ({
     .jpeg({ quality: 90, chromaSubsampling: "4:4:4", mozjpeg: true })
     .toBuffer();
 };
+
+/* Blog posts */
+
+import { pieces, inks, marks } from "../components/Home/marks";
+
+export interface PostCard {
+  title: string;
+  /** "Writing / Carleton University" */
+  crumbs: string[];
+  /** "January 1, 2026 · 17 min read" */
+  meta: string;
+  /** The post's cover in /public, shown in the circle */
+  cover?: string;
+}
+
+const POST_ART = { cx: 912, cy: 315, r: 214 };
+
+/** The page colour, a soft blue glow, and the cover's rings, as on the post */
+const postBackdrop = () => {
+  const { cx, cy, r } = POST_ART;
+  return Buffer.from(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}">
+      <defs>
+        <radialGradient id="glow">
+          <stop offset="0" stop-color="#517aff" stop-opacity="0.13"/>
+          <stop offset="1" stop-color="#517aff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="100%" height="100%" fill="#f9fafc"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="420" ry="400" fill="url(#glow)"/>
+      <circle cx="${cx}" cy="${cy}" r="${r + 26}" fill="none" stroke="#517aff" stroke-opacity="0.09" stroke-width="2"/>
+      <circle cx="${cx}" cy="${cy}" r="${r + 10}" fill="#f9fafc" stroke="#517aff" stroke-opacity="0.2" stroke-width="2"/>
+    </svg>`);
+};
+
+/** An SVG from the repo as a crisp PNG for satori, shown at `height` */
+const svgImage = async (svg: Buffer, height: number) => {
+  const png = await sharp(svg, { density: 600 })
+    .resize({ height: height * 4 })
+    .png()
+    .toBuffer();
+  const { width = 1, height: h = 1 } = await sharp(png).metadata();
+  return {
+    type: "img",
+    props: {
+      src: `data:image/png;base64,${png.toString("base64")}`,
+      width: (width / h) * height,
+      height,
+    },
+  };
+};
+
+/** The cover a post has before it gets its own illustration */
+const PLACEHOLDER_COVER = "/images/articles/default.png";
+
+/** For a post with no illustration yet: the logo's mark on a soft blue circle */
+const brandCircle = async (radius: number) => {
+  const size = radius * 2;
+  const mark = await sharp(fromRoot(LOGO), { density: 600 })
+    .resize({ width: Math.round(size * 0.42) })
+    .png()
+    .toBuffer();
+  return sharp(
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e3eaff"/><stop offset="1" stop-color="#c5d3ff"/>
+        </linearGradient></defs>
+        <circle cx="${radius}" cy="${radius}" r="${radius}" fill="url(#sky)"/>
+      </svg>`,
+    ),
+  )
+    .composite([{ input: mark, gravity: "center" }])
+    .png()
+    .toBuffer();
+};
+
+const postTitleSize = (title: string) =>
+  title.length <= 36
+    ? 64
+    : title.length <= 52
+      ? 56
+      : title.length <= 64
+        ? 50
+        : 44;
+
+export const renderPostCard = async ({
+  title,
+  crumbs,
+  meta,
+  cover,
+}: PostCard) => {
+  const [piece, ink] = marks.Writing;
+  const size = postTitleSize(title);
+  const logo = await svgImage(
+    await readFile(
+      fromRoot("brand/svg/logo-horizontal/logo-horizontal-blue.svg"),
+    ),
+    40,
+  );
+  const mark = await svgImage(
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" width="64" height="64"><path d="${pieces[piece]}" fill="${inks[ink]}"/></svg>`,
+    ),
+    18,
+  );
+
+  const layout = box(
+    {
+      width: "100%",
+      height: "100%",
+      boxSizing: "border-box",
+      flexDirection: "column",
+      justifyContent: "space-between",
+      padding: PADDING,
+      fontFamily: "Geist",
+      color: "#0f172a",
+    },
+    logo,
+    box(
+      { flexDirection: "column", width: 560 },
+      box(
+        {
+          alignItems: "center",
+          gap: 14,
+          marginBottom: 26,
+          fontFamily: "Geist Mono",
+          fontSize: 19,
+          letterSpacing: "0.06em",
+          textTransform: "uppercase",
+          color: "#5b6880",
+        },
+        mark,
+        crumbs.join("  /  "),
+      ),
+      // Word by word, so "Co-op" and "Full-Time" never split across lines
+      box(
+        {
+          flexWrap: "wrap",
+          fontSize: size,
+          fontWeight: 700,
+          letterSpacing: "-0.03em",
+          lineHeight: 1.1,
+        },
+        ...title
+          .split(" ")
+          .map((word, i, all) =>
+            box({ marginRight: i < all.length - 1 ? size * 0.24 : 0 }, word),
+          ),
+      ),
+    ),
+    box({ fontSize: 22, color: "#5b6880" }, meta),
+  );
+
+  const text = await satori(layout as Parameters<typeof satori>[0], {
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    fonts: await fonts,
+  });
+
+  const { cx, cy, r } = POST_ART;
+  const art =
+    cover && cover !== PLACEHOLDER_COVER
+      ? await circleImage({ src: cover }, r)
+      : await brandCircle(r);
+  return sharp(postBackdrop())
+    .composite([
+      { input: art, left: cx - r, top: cy - r },
+      { input: Buffer.from(text) },
+    ])
+    .flatten({ background: "#f9fafc" })
+    .jpeg({ quality: 90, chromaSubsampling: "4:4:4", mozjpeg: true })
+    .toBuffer();
+};

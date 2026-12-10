@@ -3,7 +3,13 @@ import type { MarkdownHeading } from "astro";
 import Main from "../Main/Main.astro";
 import Header from "../../components/Home/Header.astro";
 import Mark from "../../components/Home/Mark.astro";
-import { posts, sections, inSection } from "../../components/Writing/sections";
+import {
+  posts,
+  inSection,
+  sectionOf,
+  readMinutes,
+  longDate,
+} from "../../components/Writing/sections";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 import "./Post.scss";
 
@@ -24,24 +30,9 @@ const { slug, title, description, date, image, headings, body } = Astro.props;
 const theme =
   "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
 
-// Where the post lives: its own section if it has one, else the Blog
-const section =
-  sections.find(
-    (s) => s.id !== "blog" && Astro.props.sections.includes(s.id),
-  ) ?? sections[0];
-
-const when = date.toLocaleDateString("en-US", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-  timeZone: "UTC",
-});
-const words = body
-  .replace(/```[\s\S]*?```/g, " ")
-  .replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, " ")
-  .split(/\s+/)
-  .filter(Boolean).length;
-const minutes = Math.max(1, Math.round(words / 230));
+const section = sectionOf(Astro.props.sections);
+const when = longDate(date);
+const minutes = readMinutes(body);
 
 // The rail lists the post's sections, each with its sub-headings. A post's
 // own "Table of Contents" is left out, since the rail takes its place.
@@ -76,7 +67,7 @@ const more = [
 <Main
   title={title}
   description={description}
-  imageUrl={image}
+  imageUrl={`/og/blog/${slug}.jpg`}
   hideNav
   styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
 >
