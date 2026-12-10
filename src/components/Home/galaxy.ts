@@ -47,6 +47,8 @@ type Look = {
   back?: boolean;
   /** Seconds it stays as the first galaxy before each trip in */
   wait?: number;
+  /** Draws each star as one of the logo's shapes, this many times as big */
+  shapes?: number;
   /** Draws instead of dots */
   draw?: (g: Ctx, p: Project, t: number, R: number) => void;
 };
@@ -207,6 +209,139 @@ const codeArms =
   };
 const scatter = spiral({ core: 0.04 });
 
+/** The corners of the logo, as on the Engineering page, in a 1 by 1 box */
+const pieces = [
+  "M0 0A1 1 0 0 1 1 1H0Z",
+  "M0 1V.5A.5 .5 0 0 1 .5 0H1V.5A.5 .5 0 0 1 .5 1Z",
+  "M0 0H.5A.5 .5 0 0 1 .5 1H0Z",
+  "M0 0H1V1H0Z",
+];
+const TILE_NAVY = "#131c46";
+const TINT = "#c5d3ff";
+/** Overshoots a little and settles, like the Engineering tiles' turn */
+const settle = (u: number) => {
+  const c = 1.9;
+  return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2;
+};
+
+/** Draws logo shapes. Each one turns a quarter now and then, at its own time. */
+const tiler = (g: Ctx, t: number) => {
+  const paths = pieces.map((d) => new Path2D(d));
+  const base = g.getTransform();
+  const every = 14;
+  return {
+    tile(
+      id: number,
+      x: number,
+      y: number,
+      size: number,
+      alpha: number,
+      ink: string,
+    ) {
+      const u = (t + random(id + 40) * every) / every;
+      const since = (u % 1) * every;
+      const turns = Math.floor(u) + Math.floor(random(id + 41) * 4);
+      const spin = turns + (since < 0.8 ? settle(since / 0.8) - 1 : 0);
+      g.globalAlpha = alpha;
+      g.fillStyle = ink;
+      g.setTransform(base);
+      g.translate(x, y);
+      g.rotate((spin * Math.PI) / 2);
+      g.scale(size, size);
+      g.translate(-0.5, -0.5);
+      g.fill(paths[Math.floor(random(id + 42) * 4)]);
+    },
+    done: () => g.setTransform(base),
+  };
+};
+
+/**
+ * The spiral made of the logo's corner shapes, scattered like the stars of the
+ * other galaxies: small ones, many of them, thinning out to the edges.
+ */
+const shapeStars =
+  (stars: number, phoneStars: number, place: Place) =>
+  (g: Ctx, p: Project, t: number, R: number) => {
+    const w = g.canvas.clientWidth;
+    const h = g.canvas.clientHeight;
+    const phone = w < 560;
+    const n = phone ? phoneStars : stars;
+    const { tile, done } = tiler(g, t);
+    const big = Math.min(1.5, Math.max(0.85, R / 300)) * (phone ? 3.4 : 4.1);
+    for (let i = 0; i < n; i++) {
+      const s = place(i, t, n);
+      if (s[3] < 0.02) continue;
+      // The arms all meet in the middle, so only some of the shapes there show
+      const out = Math.hypot(s[0], s[2]);
+      if (random(i + 70) > 0.3 + out * 1.6) continue;
+      const [x, y, near, f] = p(s[0], s[1], s[2]);
+      if (x < -9 || y < -9 || x > w + 9 || y > h + 9) continue;
+      // Strong ones are navy and blue, faint ones the light tint
+      const pick = random(i + 50);
+      const ink =
+        s[3] > 0.75
+          ? pick < 0.35
+            ? TILE_NAVY
+            : BLUE
+          : s[3] > 0.35
+            ? pick < 0.08
+              ? TILE_NAVY
+              : pick < 0.7
+                ? BLUE
+                : TINT
+            : pick < 0.35
+              ? BLUE
+              : TINT;
+      const size =
+        big * f * (0.55 + 0.45 * near) * (0.6 + 0.6 * random(i + 61));
+      tile(i, x, y, size, Math.min(1, 0.55 + s[3]), ink);
+    }
+    done();
+  };
+
+/**
+ * The spiral laid out in neat rows of the logo's corner shapes, three to an
+ * arm, growing towards the edge.
+ */
+const shapeArms = () => (g: Ctx, p: Project, t: number, R: number) => {
+  const phone = g.canvas.clientWidth < 560;
+  const big = ((phone ? 20 : 22) * Math.max(R, 190)) / 330;
+  const wind = winding();
+  const { tile, done } = tiler(g, t);
+  let n = 0;
+  for (let arm = 0; arm < count; arm++)
+    for (let lane = -1; lane <= 1; lane++) {
+      const edge = Math.abs(lane);
+      // Every row starts and steps together, so the tiles line up across the arm
+      let d = 0.1;
+      while (d < 1.45) {
+        const grow = 0.4 + 0.6 * Math.min(1, d / 1.1);
+        const size = big * grow;
+        // Rows sit a tile apart, so the shapes never overlap
+        const a = arm * (TAU / count) + d * wind;
+        const r = d + (lane * size * 1.12) / R;
+        const [x, y, near, f] = p(Math.cos(a) * r, 0, Math.sin(a) * r);
+        // Shrinks away at both ends of the arm, instead of fading
+        const ends = Math.min(1, d * 7, (1.45 - d) * 3.2);
+        d += (size * 1.12) / R / Math.hypot(1, d * wind);
+        // The middle row is mostly navy and blue, the outer rows lighter
+        const pick = random(++n + 50);
+        const ink =
+          edge === 0
+            ? pick < 0.32
+              ? TILE_NAVY
+              : BLUE
+            : pick < 0.1
+              ? TILE_NAVY
+              : pick < 0.55
+                ? BLUE
+                : TINT;
+        tile(n, x, y, size * ends * f * (0.92 + near * 0.16), 1, ink);
+      }
+    }
+  done();
+};
+
 /**
  * The galaxies the header can show. Close up is the usual one, and Close up
  * light is for phones. The code spirals are behind the CODE_GALAXY setting.
@@ -243,6 +378,26 @@ export const galaxies: Record<string, Look> = {
     roll: -0.5,
     draw: codeArms(0.45),
   },
+  // The spiral made of the Engineering page's shapes, scattered like stars
+  // As close as Close up, but nearer the middle, with longer arms
+  Shapes: {
+    place: scatter,
+    // Arms reach further than the star galaxies', out across the left side
+    draw: shapeStars(16000, 13000, packed(0.04, 2.05)),
+    tip: 0.7,
+    scale: 2.1,
+    x: 0.7,
+    y: 0.56,
+    phoneY: 0.56,
+    speed: 0.6,
+  },
+  // The same shapes in neat rows along each arm
+  "Shape rows": {
+    place: scatter,
+    tip: 0.6,
+    roll: -0.5,
+    draw: shapeArms(),
+  },
   "Close up light": {
     place: spiral({ core: 0.09 }),
     stars: 13000,
@@ -257,6 +412,13 @@ export const galaxies: Record<string, Look> = {
 };
 
 // Code spiral loose, slowly drifting in close and back out again
+// The usual header exactly, with each star one of the logo's shapes
+galaxies["Close up shapes"] = { ...galaxies["Close up"], shapes: 1.4 };
+galaxies["Close up light shapes"] = {
+  ...galaxies["Close up light"],
+  shapes: 1.4,
+};
+
 galaxies["Code spiral loose, in and out"] = {
   ...galaxies["Code spiral loose"],
   scale: 2.15,
@@ -448,6 +610,10 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
         const solid = mix(first.solid ?? 0, look.solid ?? 0);
         const before = first.ink ?? usual;
         let last = "";
+        const shaped = look.shapes ? tiler(g, t) : undefined;
+        // Bigger shapes are lighter, so each puts down about as much ink as
+        // its dot would, and the galaxy keeps the same weight
+        const thin = look.shapes ? Math.min(1, 1.5 / look.shapes ** 2) : 1;
         for (let i = 0; i < shown; i++) {
           const s = place(i, t, stars);
           if (s[3] < 0.02) continue;
@@ -470,8 +636,18 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
           if (!reached) continue;
           g.globalAlpha = reached * strength(s[3], near, solid);
           const q = (0.9 + near * 1.35) * bold;
-          g.fillRect(x, y, q, q);
+          if (shaped)
+            shaped.tile(
+              i,
+              x + q / 2,
+              y + q / 2,
+              q * look.shapes!,
+              g.globalAlpha * thin,
+              colour,
+            );
+          else g.fillRect(x, y, q, q);
         }
+        shaped?.done();
       }
       g.globalAlpha = 1;
     },
