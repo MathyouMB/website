@@ -12,6 +12,13 @@ export const pieces = [
 
 export type Ink = "navy" | "blue" | "tint";
 
+/** The brand inks the marks come in */
+export const inks: Record<Ink, string> = {
+  navy: "#131c46",
+  blue: "#517aff",
+  tint: "#c5d3ff",
+};
+
 /**
  * Each kind of work has its own corner of the logo and ink, the same wherever
  * it's listed, as the domains on the Engineering page do.

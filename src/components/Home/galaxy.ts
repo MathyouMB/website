@@ -1,5 +1,5 @@
 import { burst } from "./burst";
-import { pieces } from "./marks";
+import { inks, marks, pieces } from "./marks";
 import { stage, still } from "./stage";
 
 const TAU = Math.PI * 2;
@@ -210,8 +210,21 @@ const codeArms =
   };
 const scatter = spiral({ core: 0.04 });
 
-const TILE_NAVY = "#131c46";
-const TINT = "#c5d3ff";
+const TILE_NAVY = inks.navy;
+const TINT = inks.tint;
+
+/**
+ * Which of the home page's marks a star is drawn as. Each star keeps its mark
+ * for good, so none changes as it drifts. Most are the blue marks, a few the
+ * navy ones and a few the light one. The brand navy is near black, darker than
+ * the dots' navy, so only a few stars get it or the middle turns black.
+ */
+const markOf = (i: number) => {
+  const half = random(i + 42) < 0.5;
+  if (random(i + 44) < 0.13) return marks[half ? "Engineering" : "Talks"];
+  if (random(i + 43) < 0.1) return marks.Games;
+  return marks[half ? "Research" : "Writing"];
+};
 /** Overshoots a little and settles, like the Engineering tiles' turn */
 const settle = (u: number) => {
   const c = 1.9;
@@ -231,17 +244,21 @@ const tiler = (g: Ctx, t: number) => {
       size: number,
       alpha: number,
       ink: string,
+      /** Draws this piece upright, as the marks are, instead of any piece turning */
+      piece?: number,
     ) {
+      g.globalAlpha = alpha;
+      g.fillStyle = ink;
+      g.setTransform(base);
+      g.translate(x - size / 2, y - size / 2);
+      g.scale(size, size);
+      if (piece !== undefined) return g.fill(paths[piece]);
       const u = (t + random(id + 40) * every) / every;
       const since = (u % 1) * every;
       const turns = Math.floor(u) + Math.floor(random(id + 41) * 4);
       const spin = turns + (since < 0.8 ? settle(since / 0.8) - 1 : 0);
-      g.globalAlpha = alpha;
-      g.fillStyle = ink;
-      g.setTransform(base);
-      g.translate(x, y);
+      g.translate(0.5, 0.5);
       g.rotate((spin * Math.PI) / 2);
-      g.scale(size, size);
       g.translate(-0.5, -0.5);
       g.fill(paths[Math.floor(random(id + 42) * 4)]);
     },
@@ -606,11 +623,13 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
         let last = "";
         const shaped = look.shapes ? tiler(g, t) : undefined;
         // Bigger shapes are lighter, so each puts down about as much ink as
-        // its dot would, and the galaxy keeps the same weight
-        const thin = look.shapes ? Math.min(1, 1.5 / look.shapes ** 2) : 1;
+        // its dot would, and the galaxy keeps the same weight. The brand blue
+        // is lighter than the dots' darker blue, so they get a little more.
+        const thin = look.shapes ? Math.min(1, 1.75 / look.shapes ** 2) : 1;
         for (let i = 0; i < shown; i++) {
           const s = place(i, t, stars);
-          if (s[3] < 0.02) continue;
+          // Shapes are big enough to see a faint one go, so they fade nearly to nothing
+          if (s[3] < (shaped ? 0.004 : 0.02)) continue;
           const [x, y, near] = p(s[0], s[1], s[2]);
           if (x < -5 || y < -5 || x > w + 5 || y > h + 5) continue;
           const colour = (k < 1 && random(i + 5) >= k ? before : ink)(
@@ -630,16 +649,22 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
           if (!reached) continue;
           g.globalAlpha = reached * strength(s[3], near, solid);
           const q = (0.9 + near * 1.35) * bold;
-          if (shaped)
+          if (shaped) {
+            // Shapes are bigger than dots, so the middle thins out. Stars
+            // drift outwards, so each fades in as it leaves the middle.
+            const keep = 0.32 + Math.hypot(s[0], s[2]) * 1.4 - random(i + 70);
+            if (keep <= 0) continue;
+            const [piece, mark] = markOf(i);
             shaped.tile(
               i,
               x + q / 2,
               y + q / 2,
               q * look.shapes!,
-              g.globalAlpha * thin,
-              colour,
+              g.globalAlpha * thin * Math.min(1, keep / 0.2),
+              inks[mark],
+              piece,
             );
-          else g.fillRect(x, y, q, q);
+          } else g.fillRect(x, y, q, q);
         }
         shaped?.done();
       }
