@@ -13,6 +13,8 @@ const articlesCollection = defineCollection({
     titleFontSize: z.string().default("2.5rem"),
     previewFontSize: z.string().default("1.18rem"),
     tags: z.array(z.string()).default([]),
+    // Parts of the Writing page the post also belongs to, such as "carleton"
+    sections: z.array(z.string()).default([]),
   }),
 });
 

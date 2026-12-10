@@ -1,0 +1,76 @@
+---
+import Shell from "../../components/Writing/Shell.astro";
+import {
+  inSection,
+  posts,
+  sections,
+  year,
+} from "../../components/Writing/sections";
+
+const all = await posts();
+const shelves = sections.map((s) => ({
+  ...s,
+  count: all.filter((p) => inSection(s.id, p)).length,
+}));
+const latest = all.slice(0, 6);
+---
+
+<Shell
+  title="Writing | Matthew MacRae-Bovell"
+  description="Writing on software development, careers, and studying computer science at Carleton University."
+  crumbs={[["Writing"]]}
+  heading={["Thoughts on craft", "and career."]}
+  intro="Notes on building software, growing as an engineer, and making the most of school, grouped by who they're for."
+>
+  <section>
+    <h2>Sections</h2>
+    <div class="cards">
+      {
+        shelves.map((s) => (
+          <a href={s.href}>
+            <div class="art">
+              <canvas
+                data-seed={s.seed}
+                data-scene={s.scene}
+                aria-hidden="true"
+              />
+            </div>
+            <small>
+              {s.count} {s.count === 1 ? "post" : "posts"}
+            </small>
+            <h3>{s.name}</h3>
+            <p>{s.line}</p>
+            <span class="go">
+              Browse <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>Latest</h2>
+      <a class="more" href="/blog">All posts →</a>
+    </div>
+    <ol class="rows">
+      {
+        latest.map((p) => (
+          <li>
+            <a href={`/blog/${p.slug}`}>
+              <span class="year">{year(p.data.date)}</span>
+              <span class="what">
+                <strong>{p.data.title}</strong>
+                <span>{p.data.description}</span>
+              </span>
+              <span class="go" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Shell>
