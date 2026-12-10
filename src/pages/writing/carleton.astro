@@ -1,0 +1,52 @@
+---
+import Shell from "../../components/Writing/Shell.astro";
+import {
+  inSection,
+  pictures,
+  posts,
+  year,
+} from "../../components/Writing/sections";
+
+// The posts' titles all start with the program's name, which the page
+// already says
+const guides = (await posts())
+  .filter((p) => inSection("carleton", p))
+  .map((p) => ({
+    ...p,
+    short: p.data.title.replace(/^Carleton Computer Science:\s*/, ""),
+  }));
+const seeds = [13.6, 2.4, 9.1, 16.8];
+---
+
+<Shell
+  title="Carleton University | Writing | Matthew MacRae-Bovell"
+  description="Guides for Carleton University Computer Science students, from co-op to the honours project."
+  crumbs={[["Writing", "/writing"], ["Carleton University"]]}
+  heading={["Carleton", "Computer Science."]}
+  intro="Guides for Carleton Computer Science students, written from my own time in the program."
+>
+  <section>
+    <h2>Guides</h2>
+    <div class="cards">
+      {
+        guides.map((g, n) => (
+          <a href={`/blog/${g.slug}`}>
+            <div class="art">
+              <canvas
+                data-seed={seeds[n % seeds.length]}
+                data-scene={pictures[g.slug] ?? "review"}
+                aria-hidden="true"
+              />
+            </div>
+            <small>{year(g.data.date)}</small>
+            <h3>{g.short}</h3>
+            <p>{g.data.description}</p>
+            <span class="go">
+              Read <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Shell>

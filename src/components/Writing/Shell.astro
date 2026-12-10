@@ -1,0 +1,297 @@
+---
+import Main from "../../layouts/Main/Main.astro";
+import Header from "../Home/Header.astro";
+import Mark from "../Home/Mark.astro";
+import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+
+interface Props {
+  title: string;
+  description: string;
+  /** The way back up, ending with this page's name */
+  crumbs: [label: string, href?: string][];
+  /** The heading, then the part of it in blue */
+  heading: [string, string];
+  intro: string;
+}
+const { title, description, crumbs, heading, intro } = Astro.props;
+
+// The colours and width of the Engineering page
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
+---
+
+<Main
+  title={title}
+  description={description}
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
+>
+  <Header />
+  <div class="writing">
+    <section class="hero">
+      <nav class="eyebrow" aria-label="Breadcrumb">
+        <Mark kind="Writing" />
+        {
+          crumbs.map(([label, href], i) => (
+            <>
+              {i > 0 && <span aria-hidden="true">/</span>}
+              {href ? <a href={href}>{label}</a> : <span>{label}</span>}
+            </>
+          ))
+        }
+      </nav>
+      <h1>{heading[0]} <span>{heading[1]}</span></h1>
+      <p>{intro}</p>
+    </section>
+    <main>
+      <slot />
+    </main>
+  </div>
+</Main>
+
+<script>
+  import { card } from "../Home/cards";
+  document.querySelectorAll<HTMLCanvasElement>(".writing canvas").forEach(card);
+</script>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    .writing .hero > *,
+    .writing main {
+      animation: writing-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .writing .hero h1 {
+      animation-delay: 0.1s;
+    }
+    .writing .hero p {
+      animation-delay: 0.2s;
+    }
+    .writing main {
+      animation-delay: 0.35s;
+    }
+  }
+  @keyframes writing-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  /* Hero */
+  .writing .hero {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3.5rem, 7vw, 6rem);
+  }
+  .writing :is(.eyebrow, .year, small) {
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .writing .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+  }
+  .writing .eyebrow a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .writing .eyebrow a:hover {
+    color: var(--accent);
+  }
+  .writing h1 {
+    max-width: 16ch;
+    font-size: clamp(2.6rem, 5.6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  .writing h1 span {
+    color: #3f66ea;
+  }
+  .writing .hero p {
+    max-width: 36rem;
+    margin-top: 1.6rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  .writing main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 0 7rem;
+    display: grid;
+    gap: clamp(4.5rem, 9vw, 7.5rem);
+  }
+  .writing main > * {
+    min-width: 0;
+  }
+  .writing h2 {
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+  .writing .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.4rem;
+  }
+  .writing section > h2 {
+    margin-bottom: 1.4rem;
+  }
+  .writing .more {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .writing .more:hover {
+    color: var(--accent);
+  }
+
+  /* Cards with art */
+  .writing .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .writing .cards > a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .writing .art {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    margin-bottom: 0.7rem;
+    border-radius: 14px;
+    isolation: isolate;
+  }
+  .writing canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #517aff;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .writing .cards > a:hover canvas {
+    transform: scale(1.05);
+  }
+  .writing .cards h3 {
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+    transition: color 0.15s ease;
+  }
+  .writing .cards p {
+    max-width: 34rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .writing .cards > a:hover h3 {
+    color: var(--accent);
+  }
+  .writing .go {
+    color: var(--muted);
+    transition:
+      transform 0.25s ease,
+      color 0.15s ease;
+  }
+  .writing .cards .go {
+    margin-top: 0.5rem;
+    font-weight: 500;
+  }
+  .writing a:hover .go {
+    color: var(--accent);
+  }
+  .writing a:hover .go span {
+    display: inline-block;
+    transform: translateX(4px);
+    transition: transform 0.25s ease;
+  }
+
+  /* Rows of posts */
+  .writing .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .writing .rows li {
+    border-bottom: 1px solid var(--line);
+  }
+  .writing .rows a {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) 1.5rem;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.4rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .writing .what strong {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    transition: color 0.15s ease;
+  }
+  .writing .what span {
+    display: block;
+    max-width: 46rem;
+    margin-top: 0.3rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .writing .rows a:hover strong {
+    color: var(--accent);
+  }
+  .writing .rows a:hover .go {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 800px) {
+    .writing .cards {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+    .writing .rows a {
+      grid-template-columns: minmax(0, 1fr) 1.2rem;
+      gap: 0.4rem 1rem;
+    }
+    .writing .rows .year {
+      grid-column: 1;
+    }
+    .writing .rows .what {
+      grid-column: 1;
+    }
+    .writing .rows .go {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+  @media (max-width: 560px) {
+    .writing .what strong {
+      font-size: 1.08rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .writing canvas {
+      transition: none;
+    }
+  }
+</style>
