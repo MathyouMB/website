@@ -30,13 +30,6 @@ const section =
     (s) => s.id !== "blog" && Astro.props.sections.includes(s.id),
   ) ?? sections[0];
 
-// "Carleton Computer Science: Maximizing Your Honours Project" reads as a
-// lead-in and a headline, so the headline goes blue like the site's headings.
-// Titles without a lead-in stay in ink.
-const colon = title.indexOf(": ");
-const [lead, headline] =
-  colon > 0 ? [title.slice(0, colon + 1), title.slice(colon + 2)] : [title, ""];
-
 const when = date.toLocaleDateString("en-US", {
   year: "numeric",
   month: "long",
@@ -100,16 +93,7 @@ const more = [
           <span aria-hidden="true">/</span>
           <a href={section.href}>{section.name}</a>
         </nav>
-        <h1>
-          {lead}{
-            headline && (
-              <>
-                {" "}
-                <span>{headline}</span>
-              </>
-            )
-          }
-        </h1>
+        <h1>{title}</h1>
         <p class="post__lede">{description}</p>
         <div class="post__byline">
           <img src="/images/me2.jpeg" alt="" width="44" height="44" />
