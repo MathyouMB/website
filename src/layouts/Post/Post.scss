@@ -141,8 +141,10 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 // The cover, in faint rings like the Writing cards
 .post__art {
   position: relative;
+  // Wider than the text: it may reach into the margins
+  grid-column: 1 / -1;
   justify-self: center;
-  width: min(30rem, 100%);
+  width: min(44rem, 100%);
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
   aspect-ratio: 1;
   display: grid;
@@ -156,7 +158,7 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     border: 1px solid rgba(81, 122, 255, 0.16);
   }
   &::before {
-    inset: 4.5%;
+    inset: 3.5%;
   }
   &::after {
     inset: 0;
@@ -165,8 +167,8 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   img {
     position: relative;
-    width: 86%;
-    height: 86%;
+    width: 90%;
+    height: 90%;
     object-fit: contain;
   }
 }
