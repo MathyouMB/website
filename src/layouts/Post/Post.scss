@@ -5,8 +5,8 @@ $sans: Geistvf, sans-serif;
 $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
 .post {
-  --text: #273249;
-  --measure: 44rem;
+  --text: #1e293b;
+  --measure: 42rem;
   width: var(--page-width);
   margin: 0 auto;
   font-family: $sans;
@@ -39,30 +39,19 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
 
-/* Layout: the intro and body down the left; the cover, then the rail, down
-   the right, so a large cover never holds the body back */
+/* Layout: one centred column to read down, with the contents in the left
+   margin beside the body */
 
-.post__grid {
+.post__read {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure)) minmax(0, 1fr);
   column-gap: 3rem;
   padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 6vw, 4.5rem);
 
-  &.has-side {
-    grid-template-columns:
-      minmax(0, var(--measure)) minmax(0, 1fr)
-      clamp(16rem, 32vw, 31rem);
+  > * {
+    grid-column: 2;
+    min-width: 0;
   }
-}
-
-.post__main {
-  grid-column: 1;
-  min-width: 0;
-}
-
-.post__side {
-  grid-column: 3;
-  display: flex;
-  flex-direction: column;
 }
 
 .post__eyebrow {
@@ -89,8 +78,7 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .post__intro h1 {
-  max-width: 20ch;
-  font-size: clamp(2.3rem, 4.6vw, 4.1rem);
+  font-size: clamp(2.3rem, 4.4vw, 3.6rem);
   line-height: 1.02;
   letter-spacing: -0.05em;
   font-weight: 450;
@@ -153,6 +141,9 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 // The cover, in faint rings like the Writing cards
 .post__art {
   position: relative;
+  justify-self: center;
+  width: min(30rem, 100%);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -165,7 +156,7 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     border: 1px solid rgba(81, 122, 255, 0.16);
   }
   &::before {
-    inset: 6%;
+    inset: 4.5%;
   }
   &::after {
     inset: 0;
@@ -174,23 +165,35 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   img {
     position: relative;
-    width: 82%;
-    height: 82%;
+    width: 86%;
+    height: 86%;
     object-fit: contain;
   }
 }
 
-/* Rail: fills the rest of the side so it can stay in view to the end */
+/* Rail: in the left margin beside the body, staying in view to the end */
 
 .post__rail {
-  flex: 1;
-  max-width: 20rem;
-  font-size: 0.9rem;
-  line-height: 1.35;
+  // The body's row: after the intro, and the cover if there is one
+  grid-column: 1;
+  grid-row: 2;
+  align-self: stretch;
 
-  .post__art + & {
-    margin-top: 3.5rem;
+  .has-art > & {
+    grid-row: 3;
   }
+  justify-self: start;
+  width: min(15rem, 100%);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.post__num {
+  font-family: $mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  opacity: 0.7;
 }
 
 .post__railInner {
@@ -226,8 +229,11 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
   }
 
-  // Sections
+  // Sections, with the number hanging beside the name
   > ol > li > a {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    align-items: baseline;
     position: relative;
     padding: 0.4rem 0 0.4rem 1rem;
     margin-left: -1px;
@@ -241,6 +247,11 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   > ol > li > a.is-active {
     color: var(--ink);
     border-left-color: var(--accent);
+
+    .post__num {
+      color: var(--accent);
+      opacity: 1;
+    }
   }
 
   // A section's sub-headings show while the reader is in it
@@ -253,7 +264,7 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     max-height: 40rem;
   }
   li ol a {
-    padding: 0.28rem 0 0.28rem 1.75rem;
+    padding: 0.28rem 0 0.28rem 2.75rem;
     font-size: 0.84rem;
 
     &.is-active {
@@ -272,12 +283,18 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
 .post__body {
   min-width: 0;
-  max-width: var(--measure);
   margin-top: clamp(2.25rem, 4vw, 3rem);
   padding-top: clamp(2.25rem, 4vw, 3rem);
   border-top: 1px solid var(--line);
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   line-height: 1.75;
+  letter-spacing: -0.005em;
+  counter-reset: section;
+
+  .has-art > & {
+    padding-top: 0;
+    border-top: 0;
+  }
   color: var(--text);
   overflow-wrap: break-word;
 
@@ -298,12 +315,33 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     scroll-margin-top: 6rem;
   }
 
+  // Numbered sections, matching the rail, so a long post is easy to scan
   h2 {
     margin: 4.5rem 0 1.25rem;
     font-size: clamp(1.7rem, 2.6vw, 2.15rem);
     line-height: 1.12;
     letter-spacing: -0.045em;
     font-weight: 500;
+    counter-increment: section;
+
+    &::before {
+      content: counter(section, decimal-leading-zero);
+      display: block;
+      margin-bottom: 0.7rem;
+      font-family: $mono;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+  }
+  // A post's own contents list isn't a section
+  #table-of-contents {
+    counter-increment: none;
+
+    &::before {
+      content: none;
+    }
   }
 
   h3 {
@@ -655,8 +693,8 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
 /* Smaller screens: no rail, so a post's own contents list stays */
 
-@media (min-width: 1100px) {
-  .post__grid.has-rail .post__body {
+@media (min-width: 1200px) {
+  .post__read.has-rail .post__body {
     #table-of-contents,
     #table-of-contents + ul,
     #table-of-contents + ul + hr {
@@ -665,39 +703,14 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
 
-// One column: intro, then the cover, centred, as a pause before the body
-@media (max-width: 1099px) {
-  .post__grid.has-side {
+// No room for the rail: the column fills the page
+@media (max-width: 1199px) {
+  .post__read {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .post__main,
-  .post__side {
-    display: contents;
-  }
-  .post__intro {
-    order: 1;
-  }
-  .post__art {
-    order: 2;
-    justify-self: center;
-    width: min(28rem, 100%);
-    margin-top: 2.5rem;
 
-    &::before {
-      inset: 4%;
+    > * {
+      grid-column: 1;
     }
-    img {
-      width: 88%;
-      height: 88%;
-    }
-  }
-  .post__body {
-    order: 3;
-  }
-  .post__grid.has-art .post__body {
-    margin-top: 2.5rem;
-    padding-top: 0;
-    border-top: 0;
   }
   .post__rail {
     display: none;

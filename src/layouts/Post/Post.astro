@@ -92,87 +92,83 @@ const more = [
   <div class="post__progress" aria-hidden="true"><span></span></div>
 
   <article class="post">
-    <div
-      class:list={[
-        "post__grid",
-        { "has-art": image, "has-rail": hasRail, "has-side": image || hasRail },
-      ]}
-    >
-      <div class="post__main">
-        <header class="post__intro">
-          <nav class="post__eyebrow" aria-label="Breadcrumb">
-            <Mark kind="Writing" />
-            <a href="/writing">Writing</a>
-            <span aria-hidden="true">/</span>
-            <a href={section.href}>{section.name}</a>
-          </nav>
-          <h1>
-            {lead}{
-              headline && (
-                <>
-                  {" "}
-                  <span>{headline}</span>
-                </>
-              )
-            }
-          </h1>
-          <p class="post__lede">{description}</p>
-          <div class="post__byline">
-            <img src="/images/me2.jpeg" alt="" width="44" height="44" />
-            <div>
-              <a href="/">Matthew MacRae-Bovell</a>
-              <span>
-                <time datetime={date.toISOString().slice(0, 10)}>{when}</time>
-                <span aria-hidden="true">·</span>
-                {minutes} min read
-              </span>
-            </div>
+    <div class:list={["post__read", { "has-art": image, "has-rail": hasRail }]}>
+      <header class="post__intro">
+        <nav class="post__eyebrow" aria-label="Breadcrumb">
+          <Mark kind="Writing" />
+          <a href="/writing">Writing</a>
+          <span aria-hidden="true">/</span>
+          <a href={section.href}>{section.name}</a>
+        </nav>
+        <h1>
+          {lead}{
+            headline && (
+              <>
+                {" "}
+                <span>{headline}</span>
+              </>
+            )
+          }
+        </h1>
+        <p class="post__lede">{description}</p>
+        <div class="post__byline">
+          <img src="/images/me2.jpeg" alt="" width="44" height="44" />
+          <div>
+            <a href="/">Matthew MacRae-Bovell</a>
+            <span>
+              <time datetime={date.toISOString().slice(0, 10)}>{when}</time>
+              <span aria-hidden="true">·</span>
+              {minutes} min read
+            </span>
           </div>
-        </header>
-        <div class="post__body" data-post-body>
-          <slot />
         </div>
+      </header>
+
+      {
+        image && (
+          <div class="post__art">
+            <img src={image} alt="" />
+          </div>
+        )
+      }
+
+      <div class="post__body" data-post-body>
+        <slot />
       </div>
 
       {
-        (image || hasRail) && (
-          <div class="post__side">
-            {image && (
-              <div class="post__art">
-                <img src={image} alt="" />
-              </div>
-            )}
-            {hasRail && (
-              <aside class="post__rail" aria-label="On this page">
-                <div class="post__railInner">
-                  <small>On this page</small>
-                  <ol>
-                    {outline.map((e) => (
-                      <li data-section={e.slug}>
-                        <a href={`#${e.slug}`} data-target={e.slug}>
-                          {e.text}
-                        </a>
-                        {e.subs.length > 0 && (
-                          <ol>
-                            {e.subs.map((s) => (
-                              <li>
-                                <a href={`#${s.slug}`} data-target={s.slug}>
-                                  {s.text}
-                                </a>
-                              </li>
-                            ))}
-                          </ol>
-                        )}
-                      </li>
-                    ))}
-                  </ol>
-                  <a class="post__top" href="#">
-                    Back to top <span aria-hidden="true">↑</span>
-                  </a>
-                </div>
-              </aside>
-            )}
-          </div>
+        hasRail && (
+          <aside class="post__rail" aria-label="On this page">
+            <div class="post__railInner">
+              <small>On this page</small>
+              <ol>
+                {outline.map((e, i) => (
+                  <li data-section={e.slug}>
+                    <a href={`#${e.slug}`} data-target={e.slug}>
+                      <span class="post__num">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {e.text}
+                    </a>
+                    {e.subs.length > 0 && (
+                      <ol>
+                        {e.subs.map((s) => (
+                          <li>
+                            <a href={`#${s.slug}`} data-target={s.slug}>
+                              {s.text}
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              <a class="post__top" href="#">
+                Back to top <span aria-hidden="true">↑</span>
+              </a>
+            </div>
+          </aside>
         )
       }
     </div>
