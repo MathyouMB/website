@@ -1,4 +1,5 @@
 import { burst } from "./burst";
+import { pieces } from "./marks";
 import { stage, still } from "./stage";
 
 const TAU = Math.PI * 2;
@@ -209,13 +210,6 @@ const codeArms =
   };
 const scatter = spiral({ core: 0.04 });
 
-/** The corners of the logo, as on the Engineering page, in a 1 by 1 box */
-const pieces = [
-  "M0 0A1 1 0 0 1 1 1H0Z",
-  "M0 1V.5A.5 .5 0 0 1 .5 0H1V.5A.5 .5 0 0 1 .5 1Z",
-  "M0 0H.5A.5 .5 0 0 1 .5 1H0Z",
-  "M0 0H1V1H0Z",
-];
 const TILE_NAVY = "#131c46";
 const TINT = "#c5d3ff";
 /** Overshoots a little and settles, like the Engineering tiles' turn */
