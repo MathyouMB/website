@@ -526,6 +526,7 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   align-items: center;
   gap: 1rem 1.1rem;
   max-width: var(--measure);
+  margin-inline: auto;
   padding: 1.5rem 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
