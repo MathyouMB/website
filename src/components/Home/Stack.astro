@@ -1,4 +1,7 @@
 ---
+import Mark from "./Mark.astro";
+import { pieces } from "./marks";
+
 interface Props {
   /** Adds a line about each layer and larger labels */
   detailed?: boolean;
@@ -47,13 +50,6 @@ const lines: [number, string][] = [
   [240, "tint"],
   [214, "navy"],
   [130, "blue"],
-];
-// The kinds of corner in the logo, in a square 1 by 1
-const pieces = [
-  "M0 0A1 1 0 0 1 1 1H0Z",
-  "M0 1V.5A.5 .5 0 0 1 .5 0H1V.5A.5 .5 0 0 1 .5 1Z",
-  "M0 0H.5A.5 .5 0 0 1 .5 1H0Z",
-  "M0 0H1V1H0Z",
 ];
 // Which piece goes in each square of the Engineering layer, and its colour
 const tiles: [number, string][] = [
@@ -155,8 +151,10 @@ const tiles: [number, string][] = [
     {
       layers.map(([l, h, d]) => (
         <a href={h}>
-          <span>
-            {l} →{detailed && <small>{d}</small>}
+          <span class="label">
+            <Mark kind={l} />
+            <span>{l} →</span>
+            {detailed && <small>{d}</small>}
           </span>
         </a>
       ))
@@ -299,6 +297,20 @@ const tiles: [number, string][] = [
     width: 2.2rem;
     border-top: 1px solid #0f172a59;
   }
+  /* Each layer's own corner of the logo, as on the Latest cards */
+  .label {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    column-gap: 0.45em;
+  }
+  .label small {
+    grid-column: 2;
+  }
+  nav :global(.mark) {
+    width: 0.7em;
+    height: 0.7em;
+  }
   nav a:hover {
     color: var(--accent);
   }
@@ -325,15 +337,15 @@ const tiles: [number, string][] = [
   }
   @media (max-width: 800px) {
     nav a::before {
-      width: 0.9rem;
+      width: 0.5rem;
     }
     /* No room beside the layers for more than the name */
     small {
       display: none;
     }
     .big nav a {
-      gap: 0.6rem;
-      font-size: 1.05rem;
+      gap: 0.45rem;
+      font-size: 1rem;
     }
   }
   @media (max-width: 360px) {

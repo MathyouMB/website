@@ -1,0 +1,31 @@
+---
+import { marks, pieces } from "./marks";
+
+interface Props {
+  /** A kind of work, as named in `marks` */
+  kind: string;
+}
+const [piece, ink] = marks[Astro.props.kind] ?? marks.Engineering;
+---
+
+<svg class="mark" viewBox="0 0 1 1" aria-hidden="true">
+  <path d={pieces[piece]} class={ink}></path>
+</svg>
+
+<style>
+  .mark {
+    flex: none;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+  }
+  .navy {
+    fill: #131c46;
+  }
+  .blue {
+    fill: #517aff;
+  }
+  .tint {
+    fill: #c5d3ff;
+  }
+</style>
