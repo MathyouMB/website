@@ -1,19 +1,217 @@
 ---
-import Main from "../layouts/Main/Main.astro";
-import YearList from "../components/YearList/YearList.astro";
 import { getCollection } from "astro:content";
+import Main from "../layouts/Main/Main.astro";
+import Header from "../components/Home/Header.astro";
+import Mark from "../components/Home/Mark.astro";
+import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
-const presentations = await getCollection("presentations");
+// The colours and width of the Engineering page
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
+
+const when = (d: Date) =>
+  d.toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+// Newest first
+const talks = (await getCollection("presentations"))
+  .map(({ data }) => data)
+  .sort((a, b) => b.date.getTime() - a.date.getTime());
+const ext = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
 <Main
   title="Talks | Matthew MacRae-Bovell"
   description="Talks, presentations, and workshops by Matthew MacRae-Bovell."
-  styleOverride="background-color: lab(98.2539% -.108749 -.74997);"
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
 >
-  <YearList
-    title="Talks"
-    subtitle="Talks at conferences, universities, and more."
-    items={presentations.map(({ data }) => data)}
-  />
+  <Header />
+
+  <section class="hero">
+    <div class="eyebrow"><Mark kind="Talks" /> Talks</div>
+    <h1>Talks and <span>workshops.</span></h1>
+    <p>Talks at conferences, universities, and more.</p>
+  </section>
+
+  <main>
+    <ol class="rows">
+      {
+        talks.map((t) => (
+          <li>
+            <a href={t.link} {...ext}>
+              <span class="date">
+                {when(t.date)}
+                {t.location && <span class="also">· {t.location}</span>}
+              </span>
+              <span class="what">
+                <strong>{t.title}</strong>
+                <span>{t.description}</span>
+              </span>
+              <span class="where">{t.location}</span>
+              <span class="go" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </main>
 </Main>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > *,
+    main {
+      animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .hero h1 {
+      animation-delay: 0.1s;
+    }
+    .hero p {
+      animation-delay: 0.2s;
+    }
+    main {
+      animation-delay: 0.35s;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  /* Hero */
+  .hero {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3.5rem, 7vw, 6rem);
+  }
+  .eyebrow,
+  .date {
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 5.6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  h1 span {
+    color: #3f66ea;
+  }
+  .hero p {
+    max-width: 36rem;
+    margin-top: 1.6rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+  }
+
+  /* Talks */
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 0 7rem;
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .rows li {
+    border-bottom: 1px solid var(--line);
+  }
+  .rows a {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) 16rem 1.5rem;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.4rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .what strong {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    transition: color 0.15s ease;
+  }
+  .what span {
+    display: block;
+    max-width: 46rem;
+    margin-top: 0.3rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .also {
+    display: none;
+  }
+  .where {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .go {
+    color: var(--muted);
+    transition:
+      transform 0.25s ease,
+      color 0.15s ease;
+  }
+  .rows a:hover strong,
+  .rows a:hover .go {
+    color: var(--accent);
+  }
+  .rows a:hover .go {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 800px) {
+    .hero {
+      padding-top: 2.5rem;
+    }
+    .rows a {
+      grid-template-columns: minmax(0, 1fr) 1.2rem;
+      gap: 0.4rem 1rem;
+    }
+    .rows .date {
+      grid-column: 1;
+    }
+    .rows .where {
+      display: none;
+    }
+    .also {
+      display: inline;
+    }
+    .rows .what {
+      grid-column: 1;
+    }
+    .rows .go {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+  @media (max-width: 560px) {
+    .what strong {
+      font-size: 1.08rem;
+    }
+  }
+</style>
