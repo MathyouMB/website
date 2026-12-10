@@ -1,0 +1,267 @@
+---
+import type { MarkdownHeading } from "astro";
+import Main from "../Main/Main.astro";
+import Header from "../../components/Home/Header.astro";
+import Mark from "../../components/Home/Mark.astro";
+import { posts, sections, inSection } from "../../components/Writing/sections";
+import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+import "./Post.scss";
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  date: Date;
+  image?: string;
+  sections: string[];
+  headings: MarkdownHeading[];
+  /** The post's markdown, to time the read */
+  body: string;
+}
+const { slug, title, description, date, image, headings, body } = Astro.props;
+
+// The colours and width of the Engineering page, as on Writing
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
+
+// Where the post lives: its own section if it has one, else the Blog
+const section =
+  sections.find(
+    (s) => s.id !== "blog" && Astro.props.sections.includes(s.id),
+  ) ?? sections[0];
+
+// "Carleton Computer Science: Maximizing Your Honours Project" reads as a
+// lead-in and a headline, so the headline goes blue like the site's headings.
+// Titles without a lead-in stay in ink.
+const colon = title.indexOf(": ");
+const [lead, headline] =
+  colon > 0 ? [title.slice(0, colon + 1), title.slice(colon + 2)] : [title, ""];
+
+const when = date.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const words = body
+  .replace(/```[\s\S]*?```/g, " ")
+  .replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, " ")
+  .split(/\s+/)
+  .filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 230));
+
+// The rail lists the post's sections, each with its sub-headings. A post's
+// own "Table of Contents" is left out, since the rail takes its place.
+type Entry = {
+  slug: string;
+  text: string;
+  subs: { slug: string; text: string }[];
+};
+const outline: Entry[] = [];
+for (const h of headings) {
+  if (h.slug === "table-of-contents") continue;
+  const text = h.text.replace(/\s*⭐\s*$/, "").trim();
+  if (h.depth === 2) outline.push({ slug: h.slug, text, subs: [] });
+  else if (h.depth === 3 && outline.length)
+    outline[outline.length - 1].subs.push({ slug: h.slug, text });
+}
+const hasRail = outline.length >= 3;
+
+// Most posts open with their cover; the hero shows it, so the body doesn't
+const hideCover = image
+  ? `.post__body > p:first-child:has(> img[src="${image}"]:only-child){display:none}`
+  : "";
+
+// More to read: the same section first, then the newest posts
+const all = (await posts()).filter((p) => p.slug !== slug);
+const more = [
+  ...all.filter((p) => inSection(section.id, p)),
+  ...all.filter((p) => !inSection(section.id, p)),
+].slice(0, 3);
+---
+
+<Main
+  title={title}
+  description={description}
+  imageUrl={image}
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
+>
+  <Header />
+  {hideCover && <style set:html={hideCover} />}
+  <div class="post__progress" aria-hidden="true"><span></span></div>
+
+  <article class="post">
+    <header class:list={["post__hero", { "has-art": image }]}>
+      <div class="post__intro">
+        <nav class="post__eyebrow" aria-label="Breadcrumb">
+          <Mark kind="Writing" />
+          <a href="/writing">Writing</a>
+          <span aria-hidden="true">/</span>
+          <a href={section.href}>{section.name}</a>
+        </nav>
+        <h1>
+          {lead}{
+            headline && (
+              <>
+                {" "}
+                <span>{headline}</span>
+              </>
+            )
+          }
+        </h1>
+        <p class="post__lede">{description}</p>
+        <div class="post__byline">
+          <img src="/images/me2.jpeg" alt="" width="44" height="44" />
+          <div>
+            <a href="/">Matthew MacRae-Bovell</a>
+            <span>
+              <time datetime={date.toISOString().slice(0, 10)}>{when}</time>
+              <span aria-hidden="true">·</span>
+              {minutes} min read
+            </span>
+          </div>
+        </div>
+      </div>
+      {
+        image && (
+          <div class="post__art">
+            <img src={image} alt="" />
+          </div>
+        )
+      }
+    </header>
+
+    <div class:list={["post__layout", { "has-rail": hasRail }]}>
+      <div class="post__body" data-post-body>
+        <slot />
+      </div>
+
+      {
+        hasRail && (
+          <aside class="post__rail" aria-label="On this page">
+            <div class="post__railInner">
+              <small>On this page</small>
+              <ol>
+                {outline.map((e) => (
+                  <li data-section={e.slug}>
+                    <a href={`#${e.slug}`} data-target={e.slug}>
+                      {e.text}
+                    </a>
+                    {e.subs.length > 0 && (
+                      <ol>
+                        {e.subs.map((s) => (
+                          <li>
+                            <a href={`#${s.slug}`} data-target={s.slug}>
+                              {s.text}
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              <a class="post__top" href="#">
+                Back to top <span aria-hidden="true">↑</span>
+              </a>
+            </div>
+          </aside>
+        )
+      }
+    </div>
+
+    <footer class="post__end">
+      <div class="post__author">
+        <img src="/images/me2.jpeg" alt="" width="56" height="56" />
+        <div>
+          <small>Written by</small>
+          <a href="/">Matthew MacRae-Bovell</a>
+        </div>
+        <a
+          class="post__chat"
+          href="https://calendly.com/matthewmacraebovell/chats"
+        >
+          Book a coffee chat <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      {
+        more.length > 0 && (
+          <section class="post__more">
+            <div class="post__moreHead">
+              <h2>Keep reading</h2>
+              <a href={section.href}>
+                All of {section.name} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <ul>
+              {more.map((p) => (
+                <li>
+                  <a href={`/blog/${p.slug}`}>
+                    <small>{p.data.date.getUTCFullYear()}</small>
+                    <span class="post__what">
+                      <strong>{p.data.title}</strong>
+                      <span>{p.data.description}</span>
+                    </span>
+                    <span class="post__go" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </footer>
+  </article>
+</Main>
+
+<script>
+  const body = document.querySelector<HTMLElement>("[data-post-body]")!;
+  const bar = document.querySelector<HTMLElement>(".post__progress span")!;
+  const rail = document.querySelector<HTMLElement>(".post__rail");
+  const links = rail
+    ? [...rail.querySelectorAll<HTMLAnchorElement>("a[data-target]")]
+    : [];
+  const targets = links
+    .map((a) => document.getElementById(a.dataset.target!))
+    .filter((h): h is HTMLElement => !!h);
+
+  let current = "";
+  const update = () => {
+    // How far through the body the reader is
+    const r = body.getBoundingClientRect();
+    const done = (innerHeight * 0.5 - r.top) / r.height;
+    bar.style.transform = `scaleX(${Math.min(1, Math.max(0, done))})`;
+
+    // The last heading that has passed under the header
+    let id = "";
+    for (const h of targets) {
+      if (h.getBoundingClientRect().top < innerHeight * 0.38) id = h.id;
+      else break;
+    }
+    if (id === current || !rail) return;
+    current = id;
+    for (const a of links)
+      a.classList.toggle("is-active", a.dataset.target === id);
+    const active = links.find((a) => a.dataset.target === id);
+    const open = active?.closest("li[data-section]");
+    for (const li of rail.querySelectorAll("li[data-section]"))
+      li.classList.toggle("is-open", li === open);
+  };
+
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
+</script>
