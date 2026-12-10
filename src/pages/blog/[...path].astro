@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { default as Layout } from "../../layouts/Article/Article.astro";
-import { default as LayoutV2 } from "../../layouts/ArticleV2/ArticleV2.astro";
+import Post from "../../layouts/Post/Post.astro";
 
 export async function getStaticPaths() {
   const articles = await getCollection("articles");
@@ -13,35 +12,19 @@ export async function getStaticPaths() {
   });
 }
 const { page } = Astro.props;
-const { Content } = await page.render();
-const { description, title, date, image, template, titleFontSize } = page.data;
-const formattedDate = new Date(date).toLocaleDateString("en-US", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-  timeZone: "UTC",
-});
+const { Content, headings } = await page.render();
+const { description, title, date, image, sections } = page.data;
 ---
 
-{
-  template === "ArticleV2" ? (
-    <LayoutV2
-      title={title}
-      description={description}
-      date={formattedDate}
-      imageUrl={image}
-      titleFontSize={titleFontSize}
-    >
-      <Content />
-    </LayoutV2>
-  ) : (
-    <Layout
-      title={title}
-      description={description}
-      date={formattedDate}
-      imageUrl={image}
-    >
-      <Content />
-    </Layout>
-  )
-}
+<Post
+  slug={page.slug}
+  title={title}
+  description={description}
+  date={new Date(date)}
+  image={image}
+  sections={sections}
+  headings={headings}
+  body={page.body}
+>
+  <Content />
+</Post>

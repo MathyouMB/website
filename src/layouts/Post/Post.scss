@@ -1,0 +1,758 @@
+// A blog post, in the Engineering look the Writing pages share
+
+$mono: GeistMonovf, "Geist Mono", ui-monospace, monospace;
+$sans: Geistvf, sans-serif;
+$ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+.post {
+  --text: #1e293b;
+  --measure: 42rem;
+  width: var(--page-width);
+  margin: 0 auto;
+  font-family: $sans;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  small {
+    font-family: $mono;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}
+
+// Reading progress, a hairline along the top of the window
+.post__progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 101;
+  height: 2px;
+  pointer-events: none;
+
+  span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+/* Layout: one centred column to read down, with the contents in the left
+   margin beside the body */
+
+.post__read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure)) minmax(0, 1fr);
+  column-gap: 3rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem) 0 clamp(3rem, 6vw, 4.5rem);
+
+  > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+}
+
+.post__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  font-family: $mono;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.post__intro h1 {
+  font-size: clamp(2rem, 3.6vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+
+.post__lede {
+  margin-top: 1rem;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.post__byline {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+  padding: 0.85rem 0;
+  border-block: 1px solid var(--line);
+
+  img {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  div {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  a {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--accent);
+      }
+    }
+  }
+
+  span {
+    display: flex;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+}
+
+// The cover, in faint rings like the Writing cards
+.post__art {
+  position: relative;
+  // As wide as the text column, like a picture in a Medium article
+  width: 100%;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(81, 122, 255, 0.16);
+  }
+  &::before {
+    inset: 3.5%;
+  }
+  &::after {
+    inset: 0;
+    border-color: rgba(81, 122, 255, 0.08);
+  }
+
+  img {
+    position: relative;
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+  }
+}
+
+/* Rail: in the left margin beside the body, staying in view to the end */
+
+.post__rail {
+  // The body's row: after the intro, and the cover if there is one
+  grid-column: 1;
+  grid-row: 2;
+  align-self: stretch;
+
+  .has-art > & {
+    grid-row: 3;
+  }
+  justify-self: start;
+  width: min(15rem, 100%);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.post__num {
+  font-family: $mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.post__railInner {
+  position: sticky;
+  top: 6.5rem;
+  max-height: calc(100vh - 8.5rem);
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  small {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  > ol {
+    border-left: 1px solid var(--line);
+  }
+
+  a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--ink);
+    }
+  }
+
+  // Sections, with the number hanging beside the name
+  > ol > li > a {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    align-items: baseline;
+    position: relative;
+    padding: 0.4rem 0 0.4rem 1rem;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    transition:
+      color 0.15s ease,
+      border-color 0.2s ease;
+  }
+
+  li.is-open > a,
+  > ol > li > a.is-active {
+    color: var(--ink);
+    border-left-color: var(--accent);
+
+    .post__num {
+      color: var(--accent);
+      opacity: 1;
+    }
+  }
+
+  // A section's sub-headings show while the reader is in it
+  li ol {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s $ease;
+  }
+  li.is-open ol {
+    max-height: 40rem;
+  }
+  li ol a {
+    padding: 0.28rem 0 0.28rem 2.75rem;
+    font-size: 0.84rem;
+
+    &.is-active {
+      color: var(--accent);
+    }
+  }
+
+  .post__top {
+    margin-top: 1.4rem;
+    padding-left: 1rem;
+    font-size: 0.84rem;
+  }
+}
+
+/* Body type */
+
+.post__body {
+  min-width: 0;
+  margin-top: clamp(2.25rem, 4vw, 3rem);
+  padding-top: clamp(2.25rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+  font-size: 1.1875rem;
+  line-height: 1.75;
+  letter-spacing: -0.005em;
+  counter-reset: section;
+
+  .has-art > & {
+    padding-top: 0;
+    border-top: 0;
+  }
+  color: var(--text);
+  overflow-wrap: break-word;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  p {
+    margin: 0 0 1.35rem;
+    text-wrap: pretty;
+  }
+
+  h2,
+  h3,
+  h4 {
+    color: var(--ink);
+    text-wrap: balance;
+    scroll-margin-top: 6rem;
+  }
+
+  // Numbered sections, matching the rail, so a long post is easy to scan
+  h2 {
+    margin: 4.5rem 0 1.25rem;
+    font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    font-weight: 500;
+    counter-increment: section;
+
+    &::before {
+      content: counter(section, decimal-leading-zero);
+      display: block;
+      margin-bottom: 0.7rem;
+      font-family: $mono;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+  }
+  // A post's own contents list isn't a section
+  #table-of-contents {
+    counter-increment: none;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  h3 {
+    margin: 2.8rem 0 0.9rem;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    font-weight: 550;
+  }
+
+  h4 {
+    margin: 2.2rem 0 0.7rem;
+    font-size: 1.12rem;
+    font-weight: 600;
+  }
+
+  // Posts divide their parts with rules; the heading that follows sits close
+  hr {
+    height: 0;
+    margin: 4rem 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+
+    + h2 {
+      margin-top: 0;
+    }
+  }
+  // Leftover spacing in older posts, and closing rules the author card
+  // below already draws
+  > br,
+  > hr:not(:has(~ :not(br))) {
+    display: none;
+  }
+
+  strong,
+  b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  a {
+    color: #3f66ea;
+    text-decoration: underline;
+    text-decoration-color: rgba(81, 122, 255, 0.35);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.15s ease;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  ul,
+  ol {
+    margin: 0 0 1.5rem;
+    padding-left: 1.4rem;
+  }
+  li {
+    margin: 0.45rem 0;
+    padding-left: 0.3rem;
+
+    > p {
+      margin: 0;
+    }
+  }
+  ul > li::marker {
+    color: var(--accent);
+  }
+  ol > li::marker {
+    font-family: $mono;
+    font-size: 0.85em;
+    color: var(--muted);
+  }
+  li > ul,
+  li > ol {
+    margin: 0.3rem 0 0;
+  }
+
+  blockquote {
+    margin: 2rem 0;
+    padding: 0.2rem 0 0.2rem 1.4rem;
+    border-left: 2px solid var(--accent);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  code {
+    font-family: $mono;
+    font-size: 0.86em;
+    padding: 0.12em 0.4em;
+    border-radius: 6px;
+    background: rgba(81, 122, 255, 0.08);
+    color: var(--ink);
+  }
+
+  pre {
+    margin: 2rem 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    overflow-x: auto;
+    font-size: 0.88rem;
+    line-height: 1.7;
+
+    code {
+      padding: 0;
+      background: none;
+      font-size: inherit;
+      color: inherit;
+    }
+  }
+  // Plain text blocks (letters, emails) read as a page, not code
+  pre[data-language="text"] {
+    background: #fff !important;
+    color: var(--text) !important;
+    white-space: pre-wrap;
+    font-family: $sans;
+    font-size: 1rem;
+    line-height: 1.65;
+    padding: 1.6rem 1.8rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+    code {
+      font-family: inherit;
+    }
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 2.25rem auto;
+    border-radius: 14px;
+  }
+  iframe {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 2.25rem 0;
+    border: 0;
+    border-radius: 14px;
+  }
+
+  table {
+    width: 100%;
+    margin: 2rem 0;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+  th,
+  td {
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    font-weight: 600;
+    color: var(--ink);
+  }
+}
+
+/* End: author, then more to read */
+
+.post__end {
+  padding-bottom: clamp(5rem, 9vw, 7rem);
+}
+
+.post__author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.1rem;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+
+  img {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  div {
+    display: grid;
+    gap: 0.2rem;
+    margin-right: auto;
+  }
+
+  div a {
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.post__chat {
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.post__more {
+  margin-top: clamp(4.5rem, 9vw, 7rem);
+
+  h2 {
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  li a {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) 1.5rem;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.4rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    strong {
+      color: var(--accent);
+    }
+    .post__go {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+  }
+}
+
+.post__moreHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.4rem;
+
+  a {
+    color: var(--muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.post__what {
+  strong {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    transition: color 0.15s ease;
+  }
+
+  span {
+    display: block;
+    max-width: 46rem;
+    margin-top: 0.3rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+}
+
+.post__go {
+  color: var(--muted);
+  transition:
+    transform 0.25s ease,
+    color 0.15s ease;
+}
+
+/* Entrance, as on Writing */
+
+@media (prefers-reduced-motion: no-preference) {
+  .post__intro > *,
+  .post__art,
+  .post__body,
+  .post__rail {
+    animation: post-rise 1s $ease both;
+  }
+  .post__intro h1 {
+    animation-delay: 0.08s;
+  }
+  .post__lede {
+    animation-delay: 0.16s;
+  }
+  .post__byline {
+    animation-delay: 0.24s;
+  }
+  .post__art {
+    animation-delay: 0.12s;
+  }
+  .post__body,
+  .post__rail {
+    animation-delay: 0.32s;
+  }
+}
+@keyframes post-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Smaller screens: no rail, so a post's own contents list stays */
+
+@media (min-width: 1200px) {
+  .post__read.has-rail .post__body {
+    #table-of-contents,
+    #table-of-contents + ul,
+    #table-of-contents + ul + hr {
+      display: none;
+    }
+  }
+}
+
+// No room for the rail: the column fills the page
+@media (max-width: 1199px) {
+  .post__read {
+    grid-template-columns: minmax(0, 1fr);
+
+    > * {
+      grid-column: 1;
+    }
+  }
+  .post__rail {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .post__more li a {
+    grid-template-columns: minmax(0, 1fr) 1.2rem;
+    gap: 0.4rem 1rem;
+
+    small {
+      grid-column: 1;
+    }
+    .post__what {
+      grid-column: 1;
+    }
+    .post__go {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .post__body {
+    font-size: 1.07rem;
+    line-height: 1.7;
+
+    h2 {
+      margin-top: 3.5rem;
+    }
+    hr {
+      margin: 3rem 0;
+    }
+    pre {
+      padding: 1.1rem 1.2rem;
+    }
+  }
+  .post__what strong {
+    font-size: 1.08rem;
+  }
+  .post__chat {
+    width: 100%;
+    text-align: center;
+  }
+}

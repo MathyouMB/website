@@ -43,3 +43,26 @@ export const pictures: Record<string, Scene> = {
   "beginners-guide-to-observability": "telemetry",
   "how-to-make-code-reviews-less-painful": "review",
 };
+
+/** Where a post lives: its own section if it has one, else the Blog */
+export const sectionOf = (ids: string[]) =>
+  sections.find((s) => s.id !== "blog" && ids.includes(s.id)) ?? sections[0];
+
+/** Minutes to read a post's markdown, leaving out code and markup */
+export const readMinutes = (body: string) => {
+  const words = body
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)/g, " ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.round(words / 230));
+};
+
+/** "January 1, 2026" */
+export const longDate = (d: Date) =>
+  d.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
