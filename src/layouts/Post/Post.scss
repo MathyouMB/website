@@ -46,7 +46,7 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure)) minmax(0, 1fr);
   column-gap: 3rem;
-  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1rem, 2.5vw, 1.75rem) 0 clamp(3rem, 6vw, 4.5rem);
 
   > * {
     grid-column: 2;
