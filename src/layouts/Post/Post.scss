@@ -675,7 +675,15 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .post__art {
     justify-self: center;
-    width: min(21rem, 86%);
+    width: min(28rem, 100%);
+
+    &::before {
+      inset: 4%;
+    }
+    img {
+      width: 88%;
+      height: 88%;
+    }
   }
   .post__hero.has-art + .post__layout {
     border-top: 0;
