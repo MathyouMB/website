@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Main from "../../layouts/Main/Main.astro";
 import Header from "../../components/Home/Header.astro";
 import Mark from "../../components/Home/Mark.astro";
+import { pieces } from "../../components/Home/marks";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
 // The colours and width of the Engineering page
@@ -11,11 +12,12 @@ const theme =
 
 const ME = "Matthew MacRae-Bovell";
 
-// Only peer-reviewed papers are publications, so each entry says what it is
+// Only peer-reviewed papers are publications, so each entry says what it is.
+// Each kind gets a corner of the logo and a tint of the brand blue.
 const kinds = {
-  Publication: "Paper",
-  Preprint: "Preprint",
-  Project: "Project",
+  Publication: { label: "Paper", piece: 1, tone: "paper" },
+  Preprint: { label: "Preprint", piece: 2, tone: "preprint" },
+  Project: { label: "Project", piece: 0, tone: "project" },
 } as const;
 
 // Newest first, grouped by year
@@ -41,21 +43,25 @@ const interests = [
 const links = [
   {
     label: "ORCID",
+    detail: "0009-0003-2109-5635",
     href: "https://orcid.org/0009-0003-2109-5635",
     icon: `<path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947 0 .525-.422.947-.947.947-.525 0-.946-.422-.946-.947 0-.516.421-.947.946-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/>`,
   },
   {
     label: "GitHub",
+    detail: "MathyouMB",
     href: "https://github.com/MathyouMB",
     icon: `<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>`,
   },
   {
     label: "LinkedIn",
+    detail: "matthewmacraebovell",
     href: "https://linkedin.com/in/matthewmacraebovell",
     icon: `<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>`,
   },
   {
     label: "Email",
+    detail: "Get in touch",
     href: "mailto:matthewmacraebovell@outlook.com",
     icon: `<path d="M0 4a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2 0v.217l10 6.668 10-6.668V4H2zm20 2.383-9.447 6.298a1 1 0 0 1-1.106 0L2 6.383V20h20V6.383z"/>`,
   },
@@ -78,7 +84,12 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
       <div class="id">
         <p class="name">{ME}</p>
         <a class="school" href="https://carleton.ca/scs/" {...ext}>
-          School of Computer Science<br />Carleton University
+          <img src="/images/schools/carleton2.jpg" alt="" />
+          <span
+            ><span>School of Computer Science</span><span
+              >Carleton University</span
+            ></span
+          >
         </a>
       </div>
       <ul class="links">
@@ -87,7 +98,8 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
             <li>
               <a href={l.href} {...(l.href.startsWith("http") ? ext : {})}>
                 <svg viewBox="0 0 24 24" aria-hidden="true" set:html={l.icon} />
-                {l.label}
+                <span class="label">{l.label}</span>
+                <span class="detail">{l.detail}</span>
               </a>
             </li>
           ))
@@ -124,7 +136,12 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
               <ol>
                 {works.map((w) => (
                   <li class="work">
-                    <span class="tag">{kinds[w.kind]}</span>
+                    <span class:list={["tag", kinds[w.kind].tone]}>
+                      <svg viewBox="0 0 1 1" aria-hidden="true">
+                        <path d={pieces[kinds[w.kind].piece]} />
+                      </svg>
+                      {kinds[w.kind].label}
+                    </span>
                     <div>
                       <a class="title" href={w.link} {...ext}>
                         {w.title}
@@ -237,7 +254,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     margin: 0 auto;
     padding: clamp(3rem, 7vw, 5.5rem) 0 7rem;
     display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-columns: 16.5rem minmax(0, 1fr);
     gap: clamp(3rem, 7vw, 7rem);
     align-items: start;
   }
@@ -255,33 +272,55 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     border-radius: 0.5rem;
   }
   .name {
-    margin: 1.25rem 0 0.35rem;
+    margin: 1.4rem 0 0.8rem;
     font-size: 1.2rem;
     font-weight: 500;
     letter-spacing: -0.02em;
   }
   .school {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.45;
+    font-size: 0.92rem;
+    line-height: 1.4;
     text-decoration: none;
   }
-  .school:hover {
+  /* Each line stays whole, never "School of Computer / Science" */
+  .school span span {
+    display: block;
+    white-space: nowrap;
+  }
+  .school img {
+    flex: none;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: #fff;
+    object-fit: contain;
+  }
+  .school:hover span {
     color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
+  /* One row per link, with the handle on the right */
   .links {
     list-style: none;
-    margin: 1.5rem 0 0;
+    margin: 1.6rem 0 0;
     padding: 0;
-    display: grid;
-    gap: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+  .links li {
+    border-bottom: 1px solid var(--line);
   }
   .links a {
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: 1rem auto minmax(0, 1fr);
+    gap: 0.7rem;
     align-items: center;
-    gap: 0.65rem;
+    padding: 0.7rem 0;
     color: var(--ink);
     font-size: 0.95rem;
     text-decoration: none;
@@ -290,10 +329,23 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     width: 0.95rem;
     height: 0.95rem;
     fill: var(--muted);
+    transition: fill 0.15s ease;
   }
-  .links a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  .links .detail {
+    justify-self: end;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .links a:hover,
+  .links a:hover .detail {
+    color: var(--link);
+  }
+  .links a:hover svg {
+    fill: var(--link);
   }
 
   /* Hero */
@@ -328,11 +380,32 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     text-decoration: underline dotted rgba(81, 122, 255, 0.6);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 0.25em;
-    transition: text-decoration-color 0.15s ease;
   }
-  .bio em:hover {
-    text-decoration-style: solid;
-    text-decoration-color: var(--accent);
+  /* Hovering a keyword sweeps a soft highlight in behind it */
+  @media (hover: hover) {
+    .bio em {
+      /* Room around the highlight that doesn't move the text */
+      margin: 0 -0.15em;
+      padding: 0 0.15em;
+      border-radius: 0.2em;
+      background: linear-gradient(
+          rgba(81, 122, 255, 0.13),
+          rgba(81, 122, 255, 0.13)
+        )
+        no-repeat 0 0 / 0% 100%;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition:
+        background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        color 0.2s ease,
+        text-decoration-color 0.2s ease;
+    }
+    .bio em:hover {
+      background-size: 100% 100%;
+      color: #3f66ea;
+      text-decoration-style: solid;
+      text-decoration-color: var(--accent);
+    }
   }
   .interests {
     list-style: none;
@@ -381,22 +454,47 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   }
   .work {
     display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-columns: 6rem minmax(0, 1fr);
     gap: 1.25rem;
     padding: 1.5rem 0;
   }
   .work + .work {
     border-top: 1px solid var(--line);
   }
+  /* What each entry is: a logo corner and a label on a tint of its ink */
   .tag {
     justify-self: start;
     align-self: start;
-    margin-top: 0.3rem;
-    padding: 0.12rem 0.45rem;
-    border: 1px solid var(--line);
-    border-radius: 0.25rem;
-    font-size: 0.78rem;
-    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+    padding: 0.22rem 0.55rem 0.22rem 0.45rem;
+    border: 1px solid;
+    border-radius: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+  .tag svg {
+    width: 0.7rem;
+    height: 0.7rem;
+    fill: currentColor;
+  }
+  .paper {
+    border-color: rgba(19, 28, 70, 0.18);
+    background: rgba(19, 28, 70, 0.06);
+    color: #131c46;
+  }
+  .preprint {
+    border-color: rgba(81, 122, 255, 0.3);
+    background: rgba(81, 122, 255, 0.09);
+    color: #3358dc;
+  }
+  .project {
+    border-color: #c5d3ff;
+    background: rgba(197, 211, 255, 0.35);
+    color: #4a5a9a;
   }
   .title {
     display: block;
@@ -514,14 +612,27 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
       margin-bottom: 2.5rem;
     }
     .name {
-      margin-top: 0;
+      margin: 0 0 0.5rem;
     }
+    /* Phones and tablets: the links become one row */
     .links {
       grid-column: 1 / -1;
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem 1.25rem;
       margin-top: 1.1rem;
+      border: 0;
+    }
+    .links li {
+      border: 0;
+    }
+    .links a {
+      display: inline-flex;
+      gap: 0.6rem;
+      padding: 0;
+    }
+    .links .detail {
+      display: none;
     }
   }
 
@@ -546,6 +657,16 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     .interests li {
       padding: 0.3rem 0.65rem;
       font-size: 0.82rem;
+    }
+  }
+
+  /* The smallest phones: no room for the crest beside the affiliation */
+  @media (max-width: 380px) {
+    .school img {
+      display: none;
+    }
+    .school span span {
+      white-space: normal;
     }
   }
 </style>
