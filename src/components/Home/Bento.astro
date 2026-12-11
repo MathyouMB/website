@@ -1087,4 +1087,51 @@ const layer: Record<Item["type"], string> = {
       animation: none;
     }
   }
+
+  /* The tiles come into view as you scroll down to them: each starts faint
+     and a little low, and settles as it rises up the screen. The right-hand
+     tiles trail the left a touch. Without scroll-linked animation, or with
+     reduced motion, they're simply there. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .featured > .t,
+      .featured > .me > .t {
+        animation: appear linear both;
+        animation-timeline: view();
+        /* Measured from each tile's top edge, so tiles in a row keep their
+           order whatever their height */
+        animation-range: entry calc(var(--lag, 0) * 2.5rem) entry
+          calc(16rem + var(--lag, 0) * 2.5rem);
+      }
+      .featured .photo,
+      .featured .article {
+        --lag: 1;
+      }
+      .featured .intro {
+        --lag: 2;
+      }
+      .featured .now {
+        --lag: 3;
+      }
+      @media (max-width: 640px) {
+        /* On phones the photo, hello and job are one card, so it comes in
+           whole */
+        .featured > .me > .t {
+          animation: none;
+        }
+        .featured > .me {
+          animation: appear linear both;
+          animation-timeline: view();
+          animation-range: entry 0 entry 16rem;
+        }
+      }
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      translate: 0 3rem;
+      scale: 0.96;
+    }
+  }
 </style>
