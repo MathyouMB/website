@@ -5,6 +5,7 @@ import { ext, load, month, newest, type Item } from "./data";
 import Mark from "./Mark.astro";
 import type { Scene } from "./cards";
 import Spot from "./Spot.astro";
+import Stack from "./Stack.astro";
 import type { Spot as SpotKind } from "./spots";
 
 interface Props {
@@ -206,6 +207,15 @@ const layer: Record<Item["type"], string> = {
   </a>
 
   {
+    featured && (
+      <section class="t layers">
+        <small>Explore</small>
+        <Stack detailed wide />
+      </section>
+    )
+  }
+
+  {
     !featured && (
       <section class="t recent">
         <small>Recent activity</small>
@@ -331,7 +341,8 @@ const layer: Record<Item["type"], string> = {
     grid-template-areas:
       "feat    feat    photo   intro"
       "feat    feat    photo   now"
-      "feat    feat    article article";
+      "feat    feat    article article"
+      "layers  layers  layers  layers";
   }
 
   /* Featured */
@@ -432,6 +443,19 @@ const layer: Record<Item["type"], string> = {
     line-height: 1.5;
     color: var(--muted);
   }
+  /* What I do, as the layers, across the whole width */
+  .layers {
+    grid-area: layers;
+    --size: min(21rem, 24vw);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: clamp(1.25rem, 2.2vw, 1.75rem) clamp(2rem, 4vw, 3.5rem);
+  }
+  .layers :global(.scene) {
+    width: 100%;
+  }
+
   /* Recent activity, under the featured work */
   .also {
     margin-top: 2.2rem;
@@ -846,7 +870,8 @@ const layer: Record<Item["type"], string> = {
         "feat    feat"
         "photo   intro"
         "photo   now"
-        "article article";
+        "article article"
+        "layers  layers";
     }
     .pic {
       flex: none;

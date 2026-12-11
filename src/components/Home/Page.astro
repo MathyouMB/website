@@ -81,7 +81,13 @@ const theme =
         </>
       )
     }
-    <section class="layers"><Stack detailed /></section>
+    {
+      !featured && (
+        <section class="layers">
+          <Stack detailed />
+        </section>
+      )
+    }
   </main>
 </Main>
 
