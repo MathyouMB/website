@@ -10,7 +10,7 @@ template: "ArticleV2"
 sections: ["carleton"]
 ---
 
-![raven-with-briefcase](/images/articles/2024/carleton-cs-coop-explained/cover.png)
+![Illustration of a nervous raven flying with a briefcase](/images/articles/2024/carleton-cs-coop-explained/cover.png)
 
 In today's job market, large tech layoffs, early-talent program closures, and declines in new grad hiring are more prevalent than ever.
 
@@ -252,7 +252,7 @@ It's worth noting that these fees will likely increase during your time in the p
 
 Let's assume you're in computer science and follow the recommended [work study sequence](https://carleton.ca/co-op/work-study-sequences/):
 
-![work-study-sequence](/images/articles/2024/carleton-cs-coop-explained/work-study-sequence.png)
+![Table of Carleton's recommended computer science work/study sequence, showing the study (S) and work (W) term for each term from year 1 to year 5](/images/articles/2024/carleton-cs-coop-explained/work-study-sequence.png)
 
 This means you will have paid:
 

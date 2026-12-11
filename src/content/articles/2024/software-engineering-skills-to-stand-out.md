@@ -9,7 +9,7 @@ featured: false
 template: "ArticleV2"
 ---
 
-![tools](/images/articles/2024/software-engineering-skills-to-stand-out/cover.png)
+![Illustration of an open toolbox with a code symbol on the lid](/images/articles/2024/software-engineering-skills-to-stand-out/cover.png)
 
 Students often ask how to make their resume stand out, and one key observation I've made is that many students struggle to showcase skills relevant to **building production-quality software** or the **daily responsibilities of a full-time** software engineer.
 

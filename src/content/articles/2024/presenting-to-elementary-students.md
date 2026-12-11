@@ -9,7 +9,7 @@ featured: false
 template: "ArticleV2"
 ---
 
-![working-and-studying](/images/articles/2024/presenting-to-elementary-students/cover.png)
+![Illustration of a kid pointing at code on a whiteboard in front of a class of geese](/images/articles/2024/presenting-to-elementary-students/cover.png)
 
 Recently, I was invited to present at [Virtual Ventures](https://carleton.ca/vv/) Programming Camp to students ranging from grades 3-8.
 
@@ -88,7 +88,7 @@ I specifically used a lot of ["Pusheen" gifs](https://giphy.com/pusheen). Pushee
 
 Each time I opened my slides, some kid would comment or point out how they thought Pusheen typing on a computer was cute:
 
-<img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzIydzF5enJxMDU3ZWNtODFuZG1zM3RxNHN0b2c3M2x6aDRsOXcwayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/K9Xy6osm73DbxIa8f2/giphy.webp"/>
+<img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzIydzF5enJxMDU3ZWNtODFuZG1zM3RxNHN0b2c3M2x6aDRsOXcwayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/K9Xy6osm73DbxIa8f2/giphy.webp" alt="Pusheen the cat typing on a laptop"/>
 
 By including a different little animation on each slide, I really think it helped keep the kids engaged and looking forward to seeing what little animation might be on the next slide.
 

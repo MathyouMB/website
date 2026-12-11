@@ -9,7 +9,7 @@ featured: false
 template: "ArticleV2"
 ---
 
-![laptop](/images/articles/2024/making-the-most-of-your-internship/cover.png)
+![Illustration of a laptop showing an upward-trending arrow](/images/articles/2024/making-the-most-of-your-internship/cover.png)
 
 Starting your first internship or job can be both exciting and overwhelming, especially when you’re stepping into an unfamiliar environment with little idea of what to expect.
 

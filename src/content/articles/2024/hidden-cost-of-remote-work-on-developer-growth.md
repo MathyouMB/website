@@ -9,7 +9,7 @@ featured: true
 template: "ArticleV2"
 ---
 
-![remote-working-creatures](/images/articles/2024/hidden-cost-of-remote-work-on-developer-growth/cover.png)
+![Illustration of creatures peeking out of stacked shipping boxes](/images/articles/2024/hidden-cost-of-remote-work-on-developer-growth/cover.png)
 
 Very recently, I’ve started to reflect on how **working remotely** as an early-career developer has shaped my professional growth.
 
