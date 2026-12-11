@@ -38,7 +38,7 @@
 <h3 id="example-a-payment-failure">Example: A Payment Failure</h3>
 <p>Imagine a user contacts support asking why their payment failed.</p>
 <p>Let’s imagine you have this code:</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#F97583">try</span><span style="color:#E1E4E8"> {</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="javascript"><code><span class="line"><span style="color:#F97583">try</span><span style="color:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#F97583">  await</span><span style="color:#B392F0"> chargeCreditCard</span><span style="color:#E1E4E8">(user.id, paymentDetails);</span></span>
 <span class="line"><span style="color:#E1E4E8">} </span><span style="color:#F97583">catch</span><span style="color:#E1E4E8"> (error) {</span></span>
 <span class="line"><span style="color:#6A737D">  // Log the error with structured metadata</span></span>
@@ -48,7 +48,7 @@
 <span class="line"><span style="color:#E1E4E8">  });</span></span>
 <span class="line"><span style="color:#E1E4E8">}</span></span>
 <span class="line"></span></code></pre>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> chargeCreditCard</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">userId</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">paymentDetails</span><span style="color:#E1E4E8">) {</span></span>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="javascript"><code><span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> chargeCreditCard</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">userId</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">paymentDetails</span><span style="color:#E1E4E8">) {</span></span>
 <span class="line"><span style="color:#F97583">  if</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">!</span><span style="color:#E1E4E8">paymentDetails.cardNumber) {</span></span>
 <span class="line"><span style="color:#F97583">    throw</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Error</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"Invalid credit card information"</span><span style="color:#E1E4E8">);</span></span>
 <span class="line"><span style="color:#E1E4E8">  }</span></span>
@@ -73,15 +73,15 @@
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>[2025-07-08T12:31:04Z] level=ERROR service=payments-api event=payment_failed user_id=4523 error="Invalid credit card information"</span></span>
 <span class="line"><span></span></span></code></pre>
 <p>This log entry translates to JSON like this:</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>{</span></span>
-<span class="line"><span>  "timestamp": "2025-07-08T12:31:04Z",</span></span>
-<span class="line"><span>  "level": "ERROR",</span></span>
-<span class="line"><span>  "service": "payments-api",</span></span>
-<span class="line"><span>  "event": "payment_failed",</span></span>
-<span class="line"><span>  "user_id": 4523,</span></span>
-<span class="line"><span>  "error": "Invalid credit card information"</span></span>
-<span class="line"><span>}</span></span>
-<span class="line"><span></span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "timestamp"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2025-07-08T12:31:04Z"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "level"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"ERROR"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "service"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"payments-api"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "event"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"payment_failed"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "user_id"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4523</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "error"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Invalid credit card information"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre>
 <p>We can now clearly see that the payment failed because the user provided invalid credit card information.</p>
 <p>Logs are great, but there are other questions that logs alone start to struggle with:</p>
 <ul>
@@ -113,7 +113,6 @@
 <span class="line"><span style="color:#6A737D">  // Increment a metric for failed payments</span></span>
 <span class="line"><span style="color:#E1E4E8">  paymentFailureCounter.</span><span style="color:#B392F0">increment</span><span style="color:#E1E4E8">({</span></span>
 <span class="line"><span style="color:#E1E4E8">    error_type: error.message,</span></span>
-<span class="line"><span style="color:#E1E4E8">    user_id: user.id,</span></span>
 <span class="line"><span style="color:#E1E4E8">  });</span></span>
 <span class="line"><span style="color:#E1E4E8">}</span></span>
 <span class="line"></span></code></pre>
@@ -121,13 +120,13 @@
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="javascript"><code><span class="line"><span style="color:#F97583">try</span><span style="color:#E1E4E8"> {</span></span>
 <span class="line"><span style="color:#6A737D">  // Capture CPU usage before the operation</span></span>
 <span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> cpuBefore</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> getCurrentCpuUsage</span><span style="color:#E1E4E8">();</span></span>
-<span class="line"><span style="color:#E1E4E8">  cpuUsageGauge.</span><span style="color:#B392F0">set</span><span style="color:#E1E4E8">({</span><span style="color:#9ECBFF">"before_charge"</span><span style="color:#E1E4E8">}, cpuBefore);</span></span>
+<span class="line"><span style="color:#E1E4E8">  cpuUsageGauge.</span><span style="color:#B392F0">set</span><span style="color:#E1E4E8">({ phase: </span><span style="color:#9ECBFF">"before_charge"</span><span style="color:#E1E4E8"> }, cpuBefore);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#F97583">  await</span><span style="color:#B392F0"> chargeCreditCard</span><span style="color:#E1E4E8">(user.id, paymentDetails);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A737D">  // Capture CPU usage after the operation</span></span>
 <span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> cpuAfter</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> getCurrentCpuUsage</span><span style="color:#E1E4E8">();</span></span>
-<span class="line"><span style="color:#E1E4E8">  cpuUsageGauge.</span><span style="color:#B392F0">set</span><span style="color:#E1E4E8">({</span><span style="color:#9ECBFF">"after_charge"</span><span style="color:#E1E4E8">}, cpuAfter);</span></span>
+<span class="line"><span style="color:#E1E4E8">  cpuUsageGauge.</span><span style="color:#B392F0">set</span><span style="color:#E1E4E8">({ phase: </span><span style="color:#9ECBFF">"after_charge"</span><span style="color:#E1E4E8"> }, cpuAfter);</span></span>
 <span class="line"><span style="color:#E1E4E8">} </span><span style="color:#F97583">catch</span><span style="color:#E1E4E8"> (error) {</span></span>
 <span class="line"><span style="color:#F97583">  ...</span></span>
 <span class="line"><span style="color:#E1E4E8">}</span></span>
@@ -228,7 +227,6 @@
 <li><a href="https://zipkin.io/">Zipkin</a></li>
 <li><a href="https://www.honeycomb.io/">Honeycomb</a></li>
 </ul>
-<p>Here’s a well-structured version of the missing <strong>Instrumentation</strong> section:</p>
 <h2 id="how-does-data-get-there-instrumentation">How Does Data Get There?: Instrumentation</h2>
 <p>Your application doesn’t automatically emit logs, metrics, or traces. You have to add code (or tooling) that collects and sends this data. That process is called instrumentation.</p>
 <p><strong>Instrumentation</strong> is just a fancy word for how your code talks to your observability tools.</p>
@@ -240,7 +238,7 @@
 <span class="line"><span style="color:#E1E4E8">Logger.</span><span style="color:#B392F0">info</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"Dashboard requested"</span><span style="color:#E1E4E8">, { user_id: user.id });</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A737D">// Emit a custom metric</span></span>
-<span class="line"><span style="color:#E1E4E8">dashboardLoadCounter.</span><span style="color:#B392F0">increment</span><span style="color:#E1E4E8">({ user_id: user.id });</span></span>
+<span class="line"><span style="color:#E1E4E8">dashboardLoadCounter.</span><span style="color:#B392F0">increment</span><span style="color:#E1E4E8">();</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A737D">// Start a span for tracing</span></span>
 <span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> span</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> tracer.</span><span style="color:#B392F0">startSpan</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"render_dashboard"</span><span style="color:#E1E4E8">);</span></span>
@@ -334,16 +332,16 @@
 <p>This confirms that a db query is scanning and returning tens of thousands of rows and that it consistently takes over a second.</p>
 <h3 id="step-3-optimize-the-query">Step 3: Optimize the Query</h3>
 <p>Diving into your code, you find this query:</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>SELECT * FROM orders WHERE created_at > NOW() - INTERVAL '30 days'</span></span>
-<span class="line"><span></span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#F97583">SELECT</span><span style="color:#F97583"> *</span><span style="color:#F97583"> FROM</span><span style="color:#E1E4E8"> orders </span><span style="color:#F97583">WHERE</span><span style="color:#E1E4E8"> created_at </span><span style="color:#F97583">></span><span style="color:#F97583"> NOW</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">-</span><span style="color:#E1E4E8"> INTERVAL </span><span style="color:#9ECBFF">'30 days'</span></span>
+<span class="line"></span></code></pre>
 <p>You realize this query is fetching all orders from the last 30 days, which is a lot of data to process and return.</p>
 <p>You also notice that the query is not using any indexes, which is likely causing the database to do a full table scan.</p>
 <p>To optimize this, you can add an index on the <code>created_at</code> column of the <code>orders</code> table. This will allow the database to quickly find the relevant rows without scanning the entire table.</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>CREATE INDEX idx_orders_recent ON orders(created_at) WHERE created_at > NOW() - INTERVAL '30 days';</span></span>
-<span class="line"><span></span></span></code></pre>
-<p>You also further optimize the query by only selecting the columns you actually need for the dashboard, rather than using</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>SELECT total_price FROM orders WHERE created_at > NOW() - INTERVAL '30 days'</span></span>
-<span class="line"><span></span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#F97583">CREATE</span><span style="color:#F97583"> INDEX</span><span style="color:#B392F0"> idx_orders_created_at</span><span style="color:#F97583"> ON</span><span style="color:#E1E4E8"> orders (created_at);</span></span>
+<span class="line"></span></code></pre>
+<p>You also further optimize the query by only selecting the columns you actually need for the dashboard, rather than using <code>SELECT *</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#F97583">SELECT</span><span style="color:#E1E4E8"> total_price </span><span style="color:#F97583">FROM</span><span style="color:#E1E4E8"> orders </span><span style="color:#F97583">WHERE</span><span style="color:#E1E4E8"> created_at </span><span style="color:#F97583">></span><span style="color:#F97583"> NOW</span><span style="color:#E1E4E8">() </span><span style="color:#F97583">-</span><span style="color:#E1E4E8"> INTERVAL </span><span style="color:#9ECBFF">'30 days'</span></span>
+<span class="line"></span></code></pre>
 <p>This reduces the amount of data the database has to process and return, further improving performance.</p>
 <h3 id="step-4-deploy-and-monitor">Step 4: Deploy and Monitor</h3>
 <p>After making the changes, you deploy the updated code and look at your graph visualization again.</p>
