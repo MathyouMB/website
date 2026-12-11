@@ -65,7 +65,7 @@ Imagine a user contacts support asking why their payment failed.
 
 Let's imagine you have this code:
 
-```typescript
+```javascript
 try {
   await chargeCreditCard(user.id, paymentDetails);
 } catch (error) {
@@ -77,7 +77,7 @@ try {
 }
 ```
 
-```typescript
+```javascript
 function chargeCreditCard(userId, paymentDetails) {
   if (!paymentDetails.cardNumber) {
     throw new Error("Invalid credit card information");
@@ -109,7 +109,7 @@ Let's say we find this log entry:
 
 This log entry translates to JSON like this:
 
-```text
+```json
 {
   "timestamp": "2025-07-08T12:31:04Z",
   "level": "ERROR",
@@ -159,7 +159,6 @@ try {
   // Increment a metric for failed payments
   paymentFailureCounter.increment({
     error_type: error.message,
-    user_id: user.id,
   });
 }
 ```
@@ -170,13 +169,13 @@ Here is an example of a **gauge** that tracks CPU usage before and after an expe
 try {
   // Capture CPU usage before the operation
   const cpuBefore = getCurrentCpuUsage();
-  cpuUsageGauge.set({"before_charge"}, cpuBefore);
+  cpuUsageGauge.set({ phase: "before_charge" }, cpuBefore);
 
   await chargeCreditCard(user.id, paymentDetails);
 
   // Capture CPU usage after the operation
   const cpuAfter = getCurrentCpuUsage();
-  cpuUsageGauge.set({"after_charge"}, cpuAfter);
+  cpuUsageGauge.set({ phase: "after_charge" }, cpuAfter);
 } catch (error) {
   ...
 }
@@ -314,8 +313,6 @@ Popular distributed tracing systems include:
 - [Zipkin](https://zipkin.io/)
 - [Honeycomb](https://www.honeycomb.io/)
 
-Here’s a well-structured version of the missing **Instrumentation** section:
-
 ## How Does Data Get There?: Instrumentation
 
 Your application doesn’t automatically emit logs, metrics, or traces. You have to add code (or tooling) that collects and sends this data. That process is called instrumentation.
@@ -335,7 +332,7 @@ Examples:
 Logger.info("Dashboard requested", { user_id: user.id });
 
 // Emit a custom metric
-dashboardLoadCounter.increment({ user_id: user.id });
+dashboardLoadCounter.increment();
 
 // Start a span for tracing
 const span = tracer.startSpan("render_dashboard");
@@ -475,7 +472,7 @@ This confirms that a db query is scanning and returning tens of thousands of row
 
 Diving into your code, you find this query:
 
-```text
+```sql
 SELECT * FROM orders WHERE created_at > NOW() - INTERVAL '30 days'
 ```
 
@@ -485,13 +482,13 @@ You also notice that the query is not using any indexes, which is likely causing
 
 To optimize this, you can add an index on the `created_at` column of the `orders` table. This will allow the database to quickly find the relevant rows without scanning the entire table.
 
-```text
-CREATE INDEX idx_orders_recent ON orders(created_at) WHERE created_at > NOW() - INTERVAL '30 days';
+```sql
+CREATE INDEX idx_orders_created_at ON orders (created_at);
 ```
 
-You also further optimize the query by only selecting the columns you actually need for the dashboard, rather than using
+You also further optimize the query by only selecting the columns you actually need for the dashboard, rather than using `SELECT *`:
 
-```text
+```sql
 SELECT total_price FROM orders WHERE created_at > NOW() - INTERVAL '30 days'
 ```
 
