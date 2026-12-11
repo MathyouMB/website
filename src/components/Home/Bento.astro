@@ -123,6 +123,20 @@ const layer: Record<Item["type"], string> = {
             </a>
           ))}
         </div>
+        <div class="also">
+          <small>Recent activity</small>
+          <ul>
+            {recent.map((i) => (
+              <li>
+                <a href={i.href} {...ext(i)}>
+                  <Mark kind={layer[i.type]} />
+                  <strong>{i.title}</strong>
+                  <time>{month(i.date)}</time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     )
   }
@@ -191,28 +205,30 @@ const layer: Record<Item["type"], string> = {
     </div>
   </a>
 
-  <section class="t recent">
-    <small>Recent activity</small>
-    <ul>
-      {
-        recent.map((i) => (
-          <li>
-            <a href={i.href} {...ext(i)}>
-              <Mark kind={layer[i.type]} />
-              <span>
-                <strong>{i.title}</strong>
-                <em>
-                  {kind[i.type]}
-                  {i.venue && ` · ${i.venue}`}
-                </em>
-              </span>
-              <time>{month(i.date)}</time>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  {
+    !featured && (
+      <section class="t recent">
+        <small>Recent activity</small>
+        <ul>
+          {recent.map((i) => (
+            <li>
+              <a href={i.href} {...ext(i)}>
+                <Mark kind={layer[i.type]} />
+                <span>
+                  <strong>{i.title}</strong>
+                  <em>
+                    {kind[i.type]}
+                    {i.venue && ` · ${i.venue}`}
+                  </em>
+                </span>
+                <time>{month(i.date)}</time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 </div>
 
 <script>
@@ -285,9 +301,9 @@ const layer: Record<Item["type"], string> = {
 
   .bento.featured {
     grid-template-areas:
-      "feat    feat    photo  intro"
-      "feat    feat    photo  now"
-      "article article recent recent";
+      "feat    feat    photo   intro"
+      "feat    feat    photo   now"
+      "feat    feat    article article";
   }
 
   /* Featured */
@@ -390,6 +406,40 @@ const layer: Record<Item["type"], string> = {
     line-height: 1.5;
     color: var(--muted);
   }
+  /* Recent activity, under the featured work */
+  .also {
+    margin-top: 0.4rem;
+  }
+  .also ul {
+    margin-top: 0.5rem;
+  }
+  .also a {
+    display: grid;
+    grid-template-columns: 0.9rem minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+  }
+  .also :global(.mark) {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+  .also strong {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: -0.015em;
+    transition: color 0.15s ease;
+  }
+  .also a:hover strong {
+    color: var(--accent);
+  }
+
   .dots {
     display: flex;
     gap: 0.35rem;
@@ -739,8 +789,11 @@ const layer: Record<Item["type"], string> = {
         "feat    feat"
         "photo   intro"
         "photo   now"
-        "article article"
-        "recent  recent";
+        "article article";
+    }
+    .pic {
+      flex: none;
+      aspect-ratio: 2.4;
     }
   }
   @media (max-width: 640px) {
@@ -760,6 +813,9 @@ const layer: Record<Item["type"], string> = {
       flex: none;
       min-height: 0;
       aspect-ratio: 16 / 9;
+    }
+    .also strong {
+      white-space: normal;
     }
     .bento > * {
       grid-area: auto !important;
