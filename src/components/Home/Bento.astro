@@ -683,6 +683,18 @@ const layer: Record<Item["type"], string> = {
       0 0 0 3.6rem rgb(255 255 255 / 0.08),
       0 0 0 6rem rgb(255 255 255 / 0.05);
   }
+  /* With featured work on the left, the picture sits on the right to
+     balance it */
+  .featured .article {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  }
+  .featured .sky {
+    order: 2;
+  }
+  .featured .words {
+    padding-left: clamp(0.65rem, 1.6vw, 1.15rem);
+    padding-right: 0;
+  }
   .words {
     display: flex;
     flex-direction: column;
@@ -813,6 +825,12 @@ const layer: Record<Item["type"], string> = {
       flex: none;
       min-height: 0;
       aspect-ratio: 16 / 9;
+    }
+    .featured .sky {
+      order: 0;
+    }
+    .featured .words {
+      padding: 0.4rem 0.65rem 0.9rem;
     }
     .also strong {
       white-space: normal;
