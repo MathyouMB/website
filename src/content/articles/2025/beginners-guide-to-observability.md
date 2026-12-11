@@ -314,8 +314,6 @@ Popular distributed tracing systems include:
 - [Zipkin](https://zipkin.io/)
 - [Honeycomb](https://www.honeycomb.io/)
 
-Here’s a well-structured version of the missing **Instrumentation** section:
-
 ## How Does Data Get There?: Instrumentation
 
 Your application doesn’t automatically emit logs, metrics, or traces. You have to add code (or tooling) that collects and sends this data. That process is called instrumentation.
