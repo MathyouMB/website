@@ -51,8 +51,6 @@ const researchCollection = defineCollection({
     authors: z.array(z.string()),
     venue: z.string(),
     bibtex: z.string().optional(),
-    // Short venue name for the badge on the Research page, such as "FSE"
-    abbr: z.string().optional(),
     // The full venue line under the authors, when there's more to say
     venueFull: z.string().optional(),
     abstract: z.string().optional(),

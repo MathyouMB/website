@@ -9,6 +9,5 @@ authors:
   - Tal Friedman
   - Matthew MacRae-Bovell
 venue: Carleton Data Day 12
-abbr: Data Day
 venueFull: Carleton University Data Day 12 · Ottawa, Canada
 ---

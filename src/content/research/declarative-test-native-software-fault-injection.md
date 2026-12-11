@@ -25,7 +25,6 @@ bibtex: |
     location = {Concordia University, Montreal, QC, Canada},
     series = {FSE Companion '26}
   }
-abbr: FSE
 venueFull: "FSE Companion '26 · 34th ACM International Conference on the Foundations of Software Engineering · Montreal, Canada · pp. 91–93"
 slides: https://docs.google.com/presentation/d/171qxEXVVKKTRkfmMnYOCkVCS0mQQwq5o3UA0WmB_y7w/edit?usp=sharing
 abstract: >-
