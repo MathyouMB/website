@@ -916,7 +916,16 @@ const layer: Record<Item["type"], string> = {
       padding: 0.4rem 0.65rem 0.9rem;
     }
     .also strong {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       white-space: normal;
+    }
+    .also {
+      margin-top: 1.25rem;
+    }
+    .layers {
+      --size: min(13rem, 56vw);
     }
     .bento > * {
       grid-area: auto !important;
