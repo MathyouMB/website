@@ -1,0 +1,67 @@
+---
+import type { GetStaticPaths } from "astro";
+import Shell from "../../components/Writing/Shell.astro";
+import Art from "../../components/Writing/Art.astro";
+import {
+  allSeries,
+  partsOf,
+  year,
+  type Series,
+} from "../../components/Writing/series";
+
+/** A page for each series in src/content/series, at /writing/<its file name> */
+export const getStaticPaths = (async () =>
+  (await allSeries()).map((series) => ({
+    params: { series: series.id },
+    props: { series },
+  }))) satisfies GetStaticPaths;
+
+const { series } = Astro.props as { series: Series };
+const { name, line, heading, intro, postsHeading, style, titlePrefix } =
+  series.data;
+const parts = (await partsOf(series)).map((p) => ({
+  ...p,
+  title:
+    titlePrefix && p.post.data.title.startsWith(titlePrefix)
+      ? p.post.data.title.slice(titlePrefix.length).trim()
+      : p.post.data.title,
+}));
+---
+
+<Shell
+  title={`${name} | Writing | Matthew MacRae-Bovell`}
+  description={line}
+  crumbs={[["Writing", "/writing"], [name]]}
+  heading={heading}
+  intro={intro}
+>
+  <section class="series">
+    <h2>{postsHeading}</h2>
+    <div class="cards">
+      {
+        parts.map((p) => (
+          <a href={`/blog/${p.post.slug}`}>
+            <Art
+              style={style}
+              art={p.art}
+              mark={String(p.n).padStart(2, "0")}
+            />
+            <small>{year(p.post.data.date)}</small>
+            <h3>{p.title}</h3>
+            <p>{p.post.data.description}</p>
+            <span class="go">
+              Read <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Shell>
+
+<style>
+  /* Taller pictures here than on Writing's cards */
+  .series :global(.art) {
+    aspect-ratio: 4/3;
+  }
+</style>

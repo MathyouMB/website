@@ -1,17 +1,27 @@
 ---
 import Shell from "../../components/Writing/Shell.astro";
+import Art from "../../components/Writing/Art.astro";
 import {
-  inSection,
+  allSeries,
+  blog,
+  hrefOf,
+  partsOf,
   posts,
-  sections,
   year,
-} from "../../components/Writing/sections";
+} from "../../components/Writing/series";
 
+// The Blog first, with every post, then each series in its own art
 const all = await posts();
-const shelves = sections.map((s) => ({
-  ...s,
-  count: all.filter((p) => inSection(s.id, p)).length,
-}));
+const shelves = [
+  { ...blog, count: all.length },
+  ...(await Promise.all(
+    (await allSeries()).map(async (s) => ({
+      ...s.data,
+      href: hrefOf(s),
+      count: (await partsOf(s)).length,
+    })),
+  )),
+];
 const latest = all.slice(0, 6);
 ---
 
@@ -23,18 +33,12 @@ const latest = all.slice(0, 6);
   intro="Notes on building software, growing as an engineer, and making the most of school, grouped by who they're for."
 >
   <section>
-    <h2>Sections</h2>
+    <h2>Series</h2>
     <div class="cards">
       {
         shelves.map((s) => (
           <a href={s.href}>
-            <div class="art">
-              <canvas
-                data-seed={s.seed}
-                data-scene={s.scene}
-                aria-hidden="true"
-              />
-            </div>
+            <Art style={s.style} art={s.art} mark={s.name.slice(0, 1)} />
             <small>
               {s.count} {s.count === 1 ? "post" : "posts"}
             </small>

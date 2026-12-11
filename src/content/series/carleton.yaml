@@ -1,0 +1,22 @@
+# /writing/carleton. Each post's own illustration (Carleton's ravens), on the
+# sky taken from the edges of its picture so the circle melts into its card.
+style: illustration
+name: Carleton University
+line: Guides for Carleton Computer Science students, from co-op to the honours project.
+heading: ["Carleton", "Computer Science."]
+intro: Guides for Carleton Computer Science students, written from my own time in the program.
+postsHeading: Guides
+order: 1
+titlePrefix: "Carleton Computer Science:"
+art:
+  img: /images/writing/carleton/honours.webp
+  sky: "linear-gradient(160deg, #202642, #3f52a6 70%, #8aa6de)"
+posts:
+  - slug: making-the-most-of-honours-project
+    art:
+      img: /images/writing/carleton/honours.webp
+      sky: "linear-gradient(160deg, #202642, #3f52a6 70%, #8aa6de)"
+  - slug: carleton-cs-coop-explained
+    art:
+      img: /images/writing/carleton/coop.webp
+      sky: "linear-gradient(180deg, #9fc8f3, #daf0ff)"

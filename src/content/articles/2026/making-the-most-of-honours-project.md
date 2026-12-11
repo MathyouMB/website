@@ -7,7 +7,6 @@ slug: "making-the-most-of-honours-project"
 draft: false
 featured: true
 template: "ArticleV2"
-sections: ["carleton"]
 ---
 
 ![raven-teaching](/images/articles/2026/making-the-most-of-honours-project/cover.png)
