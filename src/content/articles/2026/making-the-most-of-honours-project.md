@@ -10,7 +10,7 @@ template: "ArticleV2"
 sections: ["carleton"]
 ---
 
-![raven-teaching](/images/articles/2026/making-the-most-of-honours-project/cover.png)
+![Illustration of a raven professor at a chalkboard guiding a younger raven who is taking notes](/images/articles/2026/making-the-most-of-honours-project/cover.png)
 
 In Carleton's Computer Science program, the [Honours Project / Thesis](https://carleton.ca/scs/current-students/undergraduate-students/courses-and-registration/#UG_thesis_project) has the potential to be one of the most rewarding and enriching experiences of your undergraduate degree.
 
@@ -126,7 +126,7 @@ The idea that my supervisor decided to gravitate towards was the following:
 
 _"ChaosSpec: An Assertion-Based Chaos Testing Framework For Distributed Systems"_
 
-![Ideas](/images/articles/2026/making-the-most-of-honours-project/logo.png)
+![ChaosSpec logo](/images/articles/2026/making-the-most-of-honours-project/logo.png)
 
 This idea was born out of a personal pain point.
 

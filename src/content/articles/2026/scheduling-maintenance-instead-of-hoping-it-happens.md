@@ -9,7 +9,7 @@ featured: true
 template: "ArticleV2"
 ---
 
-![badger-developing](/images/articles/2025/how-students-can-get-development-experience-without-a-job/cover.png)
+![Illustration of a badger in safety goggles building a robot with other animals in a cluttered workshop](/images/articles/2025/how-students-can-get-development-experience-without-a-job/cover.png)
 
 On a lot of the teams I've been on, there is some version of this rule:
 

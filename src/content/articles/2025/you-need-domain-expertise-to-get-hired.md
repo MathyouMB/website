@@ -8,7 +8,7 @@ draft: true
 featured: false
 ---
 
-![badger-developing](/images/articles/2025/you-need-domain-expertise-to-get-hired/cover.png)
+![Illustration of a person sitting under a tree whose branches end in circles, with one path through the branches highlighted](/images/articles/2025/you-need-domain-expertise-to-get-hired/cover.png)
 
 If you're searching for your first full-time software role, you've probably noticed many job titles follow this pattern: _"Software Engineer, {Domain}"_.
 
@@ -136,7 +136,7 @@ This doesn't mean companies don't need in-house expertise in these areas, but it
 
 A **T-shaped engineer** is someone with both depth and breadth: deep expertise in one area (the vertical bar of the "T") and a broad understanding across many others (the horizontal bar).
 
-![Image of T-shaped](/images/articles/2025/you-need-domain-expertise-to-get-hired/tshaped.jpeg)
+![T-shaped diagram: the horizontal bar is breadth of cross-discipline competence and the vertical bar is depth of discipline expertise](/images/articles/2025/you-need-domain-expertise-to-get-hired/tshaped.jpeg)
 
 Large companies aren’t looking for the most versatile generalists, they’re looking for specialists who bring deep domain knowledge and can plug into focused teams with complex, established systems.
 

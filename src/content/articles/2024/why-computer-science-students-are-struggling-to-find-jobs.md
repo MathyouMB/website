@@ -9,7 +9,7 @@ featured: false
 template: "ArticleV2"
 ---
 
-![Cover Image](/images/articles/2024/why-computer-science-students-are-struggling-to-find-jobs/cover3.png)
+![Illustration of a climber hanging from a rope with a laptop dangling below](/images/articles/2024/why-computer-science-students-are-struggling-to-find-jobs/cover3.png)
 
 Once seen as a gateway to a "guaranteed job," computer science has recently become a seemingly less secure path for students and recent graduates.
 
@@ -51,7 +51,7 @@ The tech industry has undergone massive changes over the past few years and nota
 
 The following is a graph showing new developer postings on Indeed [[6](#sources)]:
 
-[![indeed-jobs](/images/articles/2024/why-computer-science-students-are-struggling-to-find-jobs/indeed-jobs.jpeg)](https://x.com/gaybearres/status/1806375818718753218)
+[![FRED chart of software development job postings on Indeed in the United States, peaking in 2022 and falling well below pre-2020 levels by 2024](/images/articles/2024/why-computer-science-students-are-struggling-to-find-jobs/indeed-jobs.jpeg)](https://x.com/gaybearres/status/1806375818718753218)
 
 Between 2021-2022 we saw a massive spike in new jobs as companies tried to raise headcount to meet newly projected growth.
 
@@ -191,7 +191,7 @@ Although there are jobs in tech, the majority of these jobs are for Software Dev
 
 Computer science is merely the foundation for these fields in the same way math is the foundation for physics and physics is the foundation for chemistry.
 
-![foundations](/images/articles/2024/why-computer-science-students-are-struggling-to-find-jobs/foundations.png)
+![Diagram of stacked foundations: math under physics under chemistry, beside math under computer science under software development](/images/articles/2024/why-computer-science-students-are-struggling-to-find-jobs/foundations.png)
 
 As a software developer, the way I describe my position is that I'm essentially a **mechanic**.
 

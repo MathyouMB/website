@@ -9,7 +9,7 @@ featured: true
 template: "ArticleV2"
 ---
 
-![remote-working-creatures](/images/articles/2024/is-leetcode-worth-it/cover2.png)
+![Illustration of a balance scale weighing the LeetCode logo against a clock](/images/articles/2024/is-leetcode-worth-it/cover2.png)
 
 _"Is LeetCode worth doing?"_
 

@@ -9,7 +9,7 @@ featured: false
 template: "ArticleV2"
 ---
 
-![rat-at-career-fair](/images/articles/2024/cracking-career-fairs/cover.png)
+![Illustration of a nervous rat in a hoodie handing over a resume at a busy career fair](/images/articles/2024/cracking-career-fairs/cover.png)
 
 Career fairs are a great chance to get an edge over other candidates and avoid the frustrating process of "black box applying".
 

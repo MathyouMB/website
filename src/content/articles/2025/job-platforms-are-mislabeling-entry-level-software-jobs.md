@@ -8,7 +8,7 @@ draft: true
 featured: false
 ---
 
-![Job Platforms Are Mislabeling Entry-Level Software Jobs](/images/articles/2025/job-platforms-are-mislabeling-entry-level-software-jobs/cover.png)
+![Illustration of a LinkedIn machine stamping "entry level" on boxes labelled "Intermediate Engineer" and "3+ Years Of Experience"](/images/articles/2025/job-platforms-are-mislabeling-entry-level-software-jobs/cover.png)
 
 I’ve lost count of how many times I’ve heard someone say:
 
