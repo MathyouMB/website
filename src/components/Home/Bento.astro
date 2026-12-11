@@ -2,7 +2,6 @@
 // The home page's latest work and About as one bento box: who I am, where I
 // work now, the latest article and what else I've been up to lately
 import { ext, load, month, newest, type Item } from "./data";
-import { inks, pieces } from "./marks";
 import Mark from "./Mark.astro";
 
 const { all, writing } = await load();
@@ -49,19 +48,12 @@ const layer: Record<Item["type"], string> = {
   Talk: "Talks",
 };
 
-// A square of logo corners, the same on every visit
-const inkNames = Object.keys(inks) as (keyof typeof inks)[];
-const tiles = Array.from({ length: 9 }, (_, i) => {
-  const h = Math.abs(Math.sin((i + 1) * 12.9898 + 4 * 78.233) * 43758.5453);
-  const f = h - Math.floor(h);
-  return {
-    x: i % 3,
-    y: Math.floor(i / 3),
-    piece: Math.floor(f * 4),
-    ink: inkNames[Math.floor(f * 97) % 3],
-    turn: (Math.floor(f * 1013) % 4) * 90,
-  };
-});
+// Where else to find me
+const elsewhere: [name: string, what: string, href: string][] = [
+  ["GitHub", "Code", "https://github.com/MathyouMB"],
+  ["LinkedIn", "Career", "https://www.linkedin.com/in/matthewmacraebovell/"],
+  ["Email", "Say hello", "mailto:matthewmacraebovell@outlook.com"],
+];
 ---
 
 <div class="bento">
@@ -108,21 +100,29 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
     <span>Agentic Platform Team</span>
   </a>
 
-  <div class="t tiles">
-    <svg viewBox="0 0 3 3" aria-hidden="true">
+  <section class="t links">
+    <small>Elsewhere</small>
+    <ul>
       {
-        tiles.map((t) => (
-          <g style={`transform:translate(${t.x}px,${t.y}px)`}>
-            <path
-              d={pieces[t.piece]}
-              fill={inks[t.ink]}
-              style={`--turn:${t.turn}deg`}
-            />
-          </g>
+        elsewhere.map(([name, what, href]) => (
+          <li>
+            <a
+              href={href}
+              {...(href.startsWith("http")
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
+              <span>
+                <strong>{name}</strong>
+                <em>{what}</em>
+              </span>
+              <b aria-hidden="true">→</b>
+            </a>
+          </li>
         ))
       }
-    </svg>
-  </div>
+    </ul>
+  </section>
 
   <a class="t article" href={article.href}>
     <div class="sky" style={`--sky:${cover.sky}`}>
@@ -159,20 +159,6 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
     </ul>
   </section>
 </div>
-
-<script>
-  // The art tile keeps turning one corner at a time
-  const paths = [
-    ...document.querySelectorAll<SVGPathElement>(".bento .tiles path"),
-  ];
-  if (paths.length && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-    setInterval(() => {
-      if (document.hidden) return;
-      const p = paths[Math.floor(Math.random() * paths.length)];
-      const now = parseFloat(p.style.getPropertyValue("--turn")) || 0;
-      p.style.setProperty("--turn", `${now + 90}deg`);
-    }, 900);
-</script>
 
 <style>
   .bento {
@@ -340,22 +326,48 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
     }
   }
 
-  /* Art */
-  .tiles {
+  /* Elsewhere */
+  .links {
     grid-area: art;
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
   }
-  .tiles svg {
-    display: block;
-    width: min(100%, 9rem);
-    overflow: visible;
+  .links ul {
+    margin: auto 0 0;
+    padding-top: 0.75rem;
   }
-  .tiles path {
-    transform-box: fill-box;
-    transform-origin: center;
-    transform: scale(0.9) rotate(var(--turn));
-    transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.4, 1);
+  .links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+  }
+  .links strong {
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    transition: color 0.15s ease;
+  }
+  .links em {
+    margin-left: 0.5rem;
+    font-style: normal;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .links b {
+    font-weight: 400;
+    color: var(--muted);
+    transition: transform 0.25s ease;
+  }
+  .links a:hover strong,
+  .links a:hover b {
+    color: var(--accent);
+  }
+  .links a:hover b {
+    transform: translateX(4px);
   }
 
   /* Latest article: the post's picture in its own sky, beside its words */
@@ -515,9 +527,6 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
     .photo {
       aspect-ratio: 1;
     }
-    .tiles {
-      display: none;
-    }
     .article {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -534,7 +543,6 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
   }
   @media (prefers-reduced-motion: reduce) {
     a.t,
-    .tiles path,
     .sky img,
     .live::after {
       transition: none;
