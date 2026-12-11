@@ -22,7 +22,7 @@
 <p>This makes life easier for the reviewer: instead of <strong>re-reading your entire diff</strong>, they can jump straight to the isolated commit and confirm the fix, dramatically reducing the cognitive load needed to re-review the code.</p>
 <p>This commit acts like a receipt that you did actually address the feedback. It’s clear and shows you actually implemented the reviewer’s suggestions.</p>
 <p>A very common scenario is the PR author resolving a comment without actually making the change the reviewer requested. This practice helps prevent that, as the reviewer can easily see what was changed in response to their feedback.</p>
-<p>The only issue with this strategy is that if you have to rebase, the ids of all your commits will be changed. However, if you feel you’ll need to rebase, do it before you start resolving comments. This way, the commit ids will remain stable, and the reviewer can easily track which comments were addressed in which commits.</p>
+<p>The only issue with this strategy is that if you have to rebase, the IDs of all your commits will be changed. However, if you feel you’ll need to rebase, do it before you start resolving comments. This way, the commit IDs will remain stable, and the reviewer can easily track which comments were addressed in which commits.</p>
 <br>
 <h2 id="2-mark-blocking-vs-non-blocking-comments">2. Mark Blocking vs. Non-Blocking Comments</h2>
 <p>Sometimes it’s not clear whether a comment <strong>must</strong> be addressed before merging. This causes churn, confusion, and delay.</p>
@@ -73,9 +73,9 @@
 <p>Is it <strong>too much effort</strong> to create a Git patch? Then maybe your suggestion isn’t as important as you think it is. Or maybe you should just pair program with the author to implement the change together.</p>
 <br>
 <h2 id="5-include-real-testing-instructions">5. Include Real Testing Instructions</h2>
-<p>When you submit a PR, <strong>don’t assume</strong> the reviewer knows how to test your changes. Unclear or missing testing instructions are only going to make your reviewers job more frustrating and slow down the time it takes to get your PR approved.</p>
-<p>It would be great if text-based step-by-step instructions was enough, but in more complicated apps, your text instructions won’t show “where to click” or “what to look for” in the UI.</p>
-<p>Screenshots, videos, or most ideally a step-by-step guide created using a <strong>FREE</strong> chrome extension like <a href="https://scribehow.com/">Scribe</a> or <a href="https://www.loom.com/">Loom</a>.</p>
+<p>When you submit a PR, <strong>don’t assume</strong> the reviewer knows how to test your changes. Unclear or missing testing instructions are only going to make your reviewer’s job more frustrating and slow down the time it takes to get your PR approved.</p>
+<p>It would be great if text-based step-by-step instructions were enough, but in more complicated apps, your text instructions won’t show “where to click” or “what to look for” in the UI.</p>
+<p>Include screenshots or a video, or ideally a step-by-step guide. <strong>FREE</strong> Chrome extensions like <a href="https://scribehow.com/">Scribe</a> (for guides) and <a href="https://www.loom.com/">Loom</a> (for videos) make these quick to create.</p>
 <p>Seriously, using a tool like Scribe only takes seconds to create a complete visual guide showing your reviewer where to click.</p>
 <p>I can’t claim that these are the best two options, but they are the ones I’ve used and they’ve worked for me.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/9f2EkvJ_p8Y?si=mq_RlgaGvq6tN4u7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
