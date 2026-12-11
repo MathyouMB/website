@@ -160,7 +160,15 @@ const theme =
       opacity: 0;
     }
   }
+  /* On wide screens the bento's tiles come in as the header scrolls away, so
+     its scroll is shared with them */
+  :global(body) {
+    timeline-scope: --hero;
+  }
   .hero {
+    view-timeline: --hero;
+    /* Measured from the top of the screen, not from under the navbar */
+    view-timeline-inset: 0;
     position: relative;
     margin-top: -4.8rem;
     /* Leaves room for the latest work on the first screen */

@@ -1092,8 +1092,9 @@ const layer: Record<Item["type"], string> = {
 
   /* The tiles come into view as you scroll down to them: each starts faint
      and a little low, and settles as it rises up the screen. The right-hand
-     tiles trail the left a touch. Without scroll-linked animation, or with
-     reduced motion, they're simply there. */
+     tiles trail the left a touch. On the full grid they follow the header
+     instead (see below). Without scroll-linked animation, or with reduced
+     motion, they're simply there. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .featured > .t,
@@ -1125,6 +1126,24 @@ const layer: Record<Item["type"], string> = {
           animation: appear linear both;
           animation-timeline: view();
           animation-range: entry 5rem entry 24rem;
+        }
+      }
+      /* On the full grid the tiles sit side by side under the header, so they
+         come in as the header scrolls away, and are all in by the time it's
+         three quarters gone. The Explore row, still below the screen then,
+         goes last. */
+      @supports (timeline-scope: --a) {
+        @media (min-width: 1001px) {
+          .featured > .t,
+          .featured > .me > .t {
+            /* Set on the header in Page.astro */
+            animation-timeline: --hero;
+            animation-range: exit calc(3% + var(--lag, 0) * 6%) exit
+              calc(45% + var(--lag, 0) * 8%);
+          }
+          .featured .layers {
+            --lag: 4;
+          }
         }
       }
     }
