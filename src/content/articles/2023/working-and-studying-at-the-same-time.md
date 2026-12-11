@@ -73,7 +73,7 @@ Over the course of this journey, I definitely learned a lot, but also have regre
 
 ## The Negatives
 
-### 1. “Years of experience” is a Superficial Metric
+### 1. “Years of Experience” Is a Superficial Metric
 
 As great as it is to gain “experience”, if you worked on something that doesn’t help your career, wasn’t challenging, or wasn’t enjoyable, then it’s kind of a waste of time.
 
@@ -83,7 +83,7 @@ You shouldn’t work just to work while you’re a student. Make sure every job 
 
 Your salary after graduation will be higher than your student salary, so it's not worth delaying your graduation to complete internships. However, it is worth noting that internships are a great way to convert into a new grad role.
 
-### 2. Restrictions on Course registration
+### 2. Restrictions on Course Registration
 
 Carleton University’s co-op program restricts students from taking more than 1 course while on a work term.
 
@@ -95,7 +95,7 @@ At face value this makes sense, but when you know a course is recorded, entirely
 
 This is one of the reasons why I withdrew from Carleton University’s co-op program.
 
-### 3. Loss of Full-time Status: Scholarships, Health Insurance, and more.
+### 3. Loss of Full-Time Status: Scholarships, Health Insurance, and More
 
 Some scholarships are dependent on you remaining a full-time student. By participating in an accredited co-op program, you are likely considered a full-time student while away on a work term.
 
@@ -107,7 +107,7 @@ This might sound like a deal breaker at face value. However, it's worth noting t
 
 If you're an international student, you may need to retain full-time student status to stay in the country.
 
-### 4. In-person lectures and assessments
+### 4. In-Person Lectures and Assessments
 
 Although some classes are online, there are definitely still courses that have mandatory in-person lectures and assessments.
 
@@ -115,7 +115,7 @@ For individual assessments, you can probably just tell your manager about it. It
 
 If it’s going to be a recurring weekly in-person commitment during your work hours, that may be more of a problem. However, most remote workplaces are flexible on hours as it’s likely you'll have team members working in other time zones.
 
-### 5. It can be a lot of work sometimes.
+### 5. It Can Be a Lot of Work Sometimes
 
 This one should be obvious, but you’re doing more and therefore it’s gonna be more stressful.
 
@@ -133,13 +133,13 @@ I personally am not one to focus heavily on grades and am very content not getti
 
 Being able to have sustainable income and graduate with experience has made a big difference for me. I was even able to save enough money for a down payment on a house. I think this one speaks for itself.
 
-### 2. Offers for Intermediate roles, not just new grad roles
+### 2. Offers for Intermediate Roles, Not Just New Grad Roles
 
 Graduating with a lot of experience can make applying for more intermediate roles more accessible, leading to even higher pay and a quicker climb on the corporate ladder.
 
 Most places I interview see me above Junior / L4 / new grad / (whatever fancy level semantic you want to use) due to how long I’ve already worked.
 
-### 3. Full-time work is less cognitive load than full-time school
+### 3. Full-Time Work Is Less Cognitive Load Than Full-Time School
 
 In my opinion, school has a higher cognitive load than a 9-5 job.
 
@@ -149,7 +149,7 @@ When you’re a student, you are constantly thinking of what’s due next week, 
 
 With work having less cognitive load, there definitely is room for courses if that’s what you want to do.
 
-### 4. I learned more from my courses
+### 4. I Learned More From My Courses
 
 By having fewer courses to focus on at the same time, I felt like I got more out of the few courses I did take.
 
