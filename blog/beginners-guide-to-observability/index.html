@@ -3,7 +3,7 @@
 .mark[data-astro-cid-6pia5ke7]{flex:none;display:inline-block;width:1em;height:1em}.navy[data-astro-cid-6pia5ke7]{fill:#131c46}.blue[data-astro-cid-6pia5ke7]{fill:#517aff}.tint[data-astro-cid-6pia5ke7]{fill:#c5d3ff}
 </style>
 <link rel="stylesheet" href="/_astro/_path_.BoodKN04.css"><script type="module" src="/_astro/hoisted.FhxpSkLb.js"></script></head> </html> <body style="--logo:url(&#34;/_astro/logo-horizontal-blue.LMTFBzpJ.svg&#34;);--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%);background:var(--bg);color:var(--ink)">  <header class="top late" data-astro-cid-cmbmhr2e> <a class="logo" href="/" data-astro-cid-cmbmhr2e> <picture data-astro-cid-cmbmhr2e> <source media="(max-width: 640px)" srcset="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2082%2080'%20role='img'%3e%3ctitle%3eMatthew%20MacRae-Bovell%3c/title%3e%3cpath%20fill='%23517aff'%20d='M0%200A39%2035%200%200%201%2039%2035V60A20%2020%200%200%200%2019%2080H0ZM43%2043V35A39%2035%200%200%201%2082%200V29A14%2014%200%200%201%2068%2043ZM43%2047H65.5A16.5%2016.5%200%200%201%2065.5%2080H43Z'/%3e%3c/svg%3e" data-astro-cid-cmbmhr2e> <img src="/_astro/logo-horizontal-blue.LMTFBzpJ.svg" alt="Matthew MacRae-Bovell" data-astro-cid-cmbmhr2e> </picture> </a> <nav aria-label="Primary" data-astro-cid-cmbmhr2e> <a href="/engineering" data-astro-cid-cmbmhr2e>Engineering</a><a href="/research" data-astro-cid-cmbmhr2e>Research</a><a href="/blog" data-astro-cid-cmbmhr2e>Blog</a><a href="/presentations" data-astro-cid-cmbmhr2e>Talks</a> </nav> </header>    <style>.post__body > p:first-child:has(> img[src="/images/articles/2026/beginners-guide-to-observability/cover.png"]:only-child){display:none}</style><div class="post__progress" aria-hidden="true"><span></span></div> <article class="post"> <div class="post__read has-art has-rail"> <header class="post__intro"> <nav class="post__eyebrow" aria-label="Breadcrumb"> <svg class="mark" viewBox="0 0 1 1" aria-hidden="true" data-astro-cid-6pia5ke7> <path d="M0 0H.5A.5 .5 0 0 1 .5 1H0Z" class="blue" data-astro-cid-6pia5ke7></path> </svg>  <a href="/writing">Writing</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a> </nav> <h1>A Beginner&#39;s Guide to Observability: Logs, Metrics, and Traces Explained</h1> <p class="post__lede">Observability can be intimidating for developers early in their career, this guide aims to fix that</p> <div class="post__byline"> <img src="/images/me2.jpeg" alt="" width="44" height="44"> <div> <a href="/">Matthew MacRae-Bovell</a> <span> <time datetime="2026-02-21">February 21, 2026</time> <span aria-hidden="true">·</span> 13 min read
-</span> </div> </div> </header> <div class="post__art"> <img src="/images/articles/2026/beginners-guide-to-observability/cover.png" alt=""> </div> <div class="post__body" data-post-body>  <p><img src="/images/articles/2026/beginners-guide-to-observability/cover.png" alt="bird-observing"></p>
+</span> </div> </div> </header> <div class="post__art"> <img src="/images/articles/2026/beginners-guide-to-observability/cover.png" alt=""> </div> <div class="post__body" data-post-body>  <p><img src="/images/articles/2026/beginners-guide-to-observability/cover.png" alt="Illustration of a heron looking up at the night sky beside a telescope"></p>
 <div style="margin-top: 2.5rem;"></div>
 <p>If you’re a developer early in your career, debugging a performance issue or finding a bug in a large distributed system can feel intimidating.</p>
 <p>Observability is one of those skills you can’t fully learn from tutorials or just reading documentation.</p>
@@ -152,7 +152,7 @@
 <h3 id="example-a-slow-checkout">Example: A Slow Checkout</h3>
 <p>Imagine a user clicks “Checkout” and it takes 12 seconds to load. Your logs show the request was handled. Your metrics show no errors. But users are still unhappy.</p>
 <p>You pull up a trace and see:</p>
-<p><img src="/images/articles/2026/beginners-guide-to-observability/trace.png" alt="trace-example"></p>
+<p><img src="/images/articles/2026/beginners-guide-to-observability/trace.png" alt="Trace of a slow checkout request: 12,000 ms in total, with spans for the frontend (200 ms), checkout API (400 ms), payment API (2,500 ms) and third-party API (8,900 ms)"></p>
 <p>It turns out the bottleneck wasn’t in your code at all, it was a slow response from a third-party payment provider. And now you know <strong>exactly where</strong> the time is going.</p>
 <p>Without traces, you’d be guessing.</p>
 <h3 id="how-traces-work">How Traces Work</h3>
@@ -318,7 +318,7 @@
 </ul>
 <p>You create a simple graph visualization of the average response time for the <code>/dashboard</code> endpoint over the last 24 hours.</p>
 <p>On the x-axis, you have the time (in hours) and on the y-axis, you put total_duration_s, cpu_duration_s, and db_duration_s.</p>
-<p><img src="/images/articles/2026/beginners-guide-to-observability/before.png" alt="before-dashboard-performance"></p>
+<p><img src="/images/articles/2026/beginners-guide-to-observability/before.png" alt="Chart of average response time for the /dashboard endpoint over 24 hours: total and database time spike together to about 2.5 seconds while CPU time stays near 0.1 seconds"></p>
 <p>You notice that when total_duration_s spikes, so does db_duration_s, but cpu_duration_s remains relatively low.</p>
 <p>This suggests that the bottleneck is likely in <strong>the database, not in your application code.</strong></p>
 <h3 id="step-2-check-your-logs">Step 2: Check Your Logs</h3>
@@ -346,7 +346,7 @@
 <h3 id="step-4-deploy-and-monitor">Step 4: Deploy and Monitor</h3>
 <p>After making the changes, you deploy the updated code and look at your graph visualization again.</p>
 <p>You notice that the average response time for the <code>/dashboard</code> endpoint has dropped from 5 seconds to around 0.5 seconds.</p>
-<p><img src="/images/articles/2026/beginners-guide-to-observability/after.png" alt="after-dashboard-performance"></p>
+<p><img src="/images/articles/2026/beginners-guide-to-observability/after.png" alt="Chart of the /dashboard endpoint after the fix: total and database time stay around 0.4 to 0.6 seconds, with CPU time around 0.1 seconds"></p>
 <p>Congratulations! You’ve successfully diagnosed and fixed a performance issue using observability data.</p>
 <p>You’ll notice that there is still a correlation between total_duration_s and db_duration_s, but the average response time is now much lower.</p>
 <p>You could continue to optimize the database query further, but for now, the dashboard is performing well enough.</p>
