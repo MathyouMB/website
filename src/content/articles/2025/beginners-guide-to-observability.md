@@ -249,7 +249,7 @@ In general:
 
 **Traces** fall somewhere in between. They provide detailed information about request flows, but they typically generate less data than logs. However, the cost can increase significantly if you have a high volume of requests or if you trace every request in production. Most platforms sample traces by default to keep costs under control.
 
-**What is Sampling?** Instead of storing every single log, metric, or trace, you can choose to **only store a percentages** of them. This reduces the amount of data you need to store and query, but it also means you might miss some important events.
+**What is Sampling?** Instead of storing every single log, metric, or trace, you can choose to **only store a percentage** of them. This reduces the amount of data you need to store and query, but it also means you might miss some important events.
 
 You will likely need to balance the level of detail you want with the costs you can afford.
 
@@ -382,7 +382,7 @@ Using these three tools together, you can quickly answer questions like:
 
 A monitor is just a tool that watches your system and notifies you when something goes wrong.
 
-For Example, you might set up a monitor to alert you if:
+For example, you might set up a monitor to alert you if:
 
 - The error rate goes above 5% in the last 5 minutes.
 - The average response time for the checkout page exceeds 2 seconds.
@@ -410,9 +410,9 @@ You can search by:
 - Metadata fields (e.g., user ID, service name)
 - Time ranges (e.g., "show me logs from the last hour")
 
-## How To Diagnose Systems Issues
+## How To Diagnose System Issues
 
-How you diagnose systems issues depends on the kind of app you're working on and the tools you have available.
+How you diagnose system issues depends on the kind of app you're working on and the tools you have available.
 
 For example, you might not have access to logs, metrics, or traces in a smaller project.
 
@@ -428,7 +428,7 @@ Your application is an online store and you have a dashboard that shows common s
 
 Your app is simple enough you do not have traces for the dashboard endpoint, but you do have logs and metrics.
 
-Your users report that the dashboard is taking too long to load. You even receive an alert in slack from one of your monitors that the average response time for the dashboard endpoint has exceeded 3 seconds.
+Your users report that the dashboard is taking too long to load. You even receive an alert in Slack from one of your monitors that the average response time for the dashboard endpoint has exceeded 3 seconds.
 
 You need to figure out why the dashboard is slow and how to fix it.
 
@@ -437,7 +437,7 @@ You need to figure out why the dashboard is slow and how to fix it.
 For the endpoint `/dashboard`, you have the following metrics:
 
 - total_duration_s: (average response time in seconds)
-- cpu_duration_s: (average CPU time your application (ie your code) spent processing the request)
+- cpu_duration_s: (average CPU time your application (i.e. your code) spent processing the request)
 - db_duration_s: (average time spent waiting for the database)
 
 You create a simple graph visualization of the average response time for the `/dashboard` endpoint over the last 24 hours.
@@ -512,7 +512,7 @@ You could continue to optimize the database query further, but for now, the dash
 
 Observability is a powerful tool for diagnosing and fixing issues in your software systems.
 
-It's definitely not one that is easily learned by just "following a tutorial" or "reading a book". It requires a significant amount of context with both the tools your using and the systems you're working with to be effective.
+It's definitely not one that is easily learned by just "following a tutorial" or "reading a book". It requires a significant amount of context with both the tools you're using and the systems you're working with to be effective.
 
 It's a skill I struggled to learn and I find many early in their career shy away from because they feel overwhelmed by the context needed to complete these kinds of tasks.
 

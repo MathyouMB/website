@@ -40,7 +40,7 @@ If you’re too busy to read the article, here is a checklist of the skills I be
 
 A strong foundation in automated testing is one of the most essential yet often overlooked skill sets for aspiring software engineers. While many students don’t learn these skills in school, new grad software engineers are almost always expected to write automated tests.
 
-You should be familiar different kinds of tests like unit tests, integration tests, and end-to-end (E2E) tests as well as with the concepts of the **test pyramid** and **code coverage**.
+You should be familiar with different kinds of tests like unit tests, integration tests, and end-to-end (E2E) tests as well as with the concepts of the **test pyramid** and **code coverage**.
 
 Including at least one bullet point on your resume about automated testing signals to an engineering manager that you can function closer to a regular full-time developer.
 
@@ -110,7 +110,7 @@ While it is not essential to be familiar with frontend development to become a s
 
 If you want to make yourself slightly more hireable, I’d recommend learning at least one modern frontend library. I'd personally recommend learning **React**. You should learn enough React to be able to create reusable components and utilize the **useState**, **useEffect**, and **useContext** hooks.
 
-While **Angular** and **Vue** are also common, I recommend starting with React because it is simpler and more bare-bones. All three have the same core conepts, so you're not missing out on anything by choosing to learn React over Angular or Vue. In terms of complexity, React is comparable to Express.js, where as Angular and Vue are full-fledged frameworks like Django, Ruby on Rails, or Spring.
+While **Angular** and **Vue** are also common, I recommend starting with React because it is simpler and more bare-bones. All three have the same core concepts, so you're not missing out on anything by choosing to learn React over Angular or Vue. In terms of complexity, React is comparable to Express.js, whereas Angular and Vue are full-fledged frameworks like Django, Ruby on Rails, or Spring.
 
 ---
 
@@ -133,7 +133,7 @@ A feature as simple as "getting an email or discord message" when an error occur
 
 ## Docker
 
-Having Docker on your resume signals a higher level of technical maturity as a student. It shows that you understand how to create consistent development and deployment environments and eludes to you having an understanding of modern cloud orchestration practices, such as containerization and the use of tools like Kubernetes for scaling and managing applications.
+Having Docker on your resume signals a higher level of technical maturity as a student. It shows that you understand how to create consistent development and deployment environments and alludes to you having an understanding of modern cloud orchestration practices, such as containerization and the use of tools like Kubernetes for scaling and managing applications.
 
 If you're unsure where to start, create a simple **Dockerfile** for one of your existing projects.
 

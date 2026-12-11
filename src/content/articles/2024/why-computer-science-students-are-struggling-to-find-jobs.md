@@ -19,7 +19,7 @@ However, the effects of the COVID-19 pandemic, skyrocketing enrollment in univer
 
 Though these factors might seem remote and out of students' hands, there's an unsettling reality that has been widely ignored: despite the broad availability of technology, the average capability of students remains unchanged or may even be declining.
 
-From my experience as a student at Carleton University, I believe it’s more than just the changing job market that has made the journey from student to software engineer more challenging, it's the impact of overcrowded university classrooms, weakened student communities, and impact of AI on education that have all contributed to this decline.
+From my experience as a student at Carleton University, I believe it’s more than just the changing job market that has made the journey from student to software engineer more challenging. Overcrowded university classrooms, weakened student communities, and the impact of AI on education have all contributed to this decline.
 
 Additionally, many computer science students misunderstand how computer science actually connects to the tech industry, confusing it with applications like software engineering or data science. This disconnect leaves them unprepared for industry demands and confused at why having only a computer science background may not be enough to find a job.
 
@@ -95,9 +95,9 @@ To add more complexity, university programs must now accommodate a broader range
 
 The increasing simplification of technology for everyday consumers has led to a surge in students with limited tech literacy entering these programs. Additionally, more students are enrolling primarily for financial incentives rather than out of genuine interest.
 
-The influx of less capable and less motivated students is overcrowding classrooms, straining resources, and stretching faculty time thin. To cope with these overpopulated classrooms, course assesments are often designed to prioritize minimizing marking time over giving students creative freedom or meaningful feedback; diminish the quality of the university experience and leaving students less prepared for the job market.
+The influx of less capable and less motivated students is overcrowding classrooms, straining resources, and stretching faculty time thin. To cope with these overpopulated classrooms, course assessments are often designed to prioritize minimizing marking time over giving students creative freedom or meaningful feedback, diminishing the quality of the university experience and leaving students less prepared for the job market.
 
-The reality is it with limited resources, it’s nearly impossible to support both students who have never written code and those who started programming at increasingly younger ages.
+The reality is that with limited resources, it’s nearly impossible to support both students who have never written code and those who started programming at increasingly younger ages.
 
 <!-- Coupled with university bureaucracy and faculty tenure agreements that protect the right to teach, the reality is that despite rapid industry changes, university curricula have evolved very little. -->
 
@@ -111,11 +111,11 @@ On the other hand, students who are drawn to computer science primarily for lucr
 
 ### Increasing Lack of Tech Literacy
 
-Although we are seeing students with increasingly more prior programming experience enter university, what you might not expect is that we are also seeing students with increasing less experience join these programs as well; some who have **never even written a line of code.**
+Although we are seeing students with increasingly more prior programming experience enter university, what you might not expect is that we are also seeing students with increasingly less experience join these programs as well; some who have **never even written a line of code.**
 
 As technology has become more widespread, it’s also gotten **simpler.**
 
-At Carleton University, I now meet incoming students who have never used Windows or heard of “file explorer”, cannot install required Software on their own, and have only been using ChromeBooks and IPads up until they made it to university.
+At Carleton University, I now meet incoming students who have never used Windows or heard of “file explorer”, cannot install required software on their own, and have only been using Chromebooks and iPads up until they made it to university.
 
 It would not be an exaggeration to say students with this level of experience are a year or even two behind the average student being admitted.
 
@@ -141,15 +141,15 @@ As computer science enrollment has grown without a corresponding increase in fac
 
 At Carleton University, all required computer science courses from first to third year have anywhere from 75-100 students to register per section, with multiple sections for most courses.
 
-In my first year, the mandatory course "COMP 1405: Introduction to Computer Science" had three sections of over 100 students each; as of 2024, it has expanded to five sections. **At Carleton, most students won’t attend a computer science class with fewer than 100 students until third or even forth year of a four-year program.**
+In my first year, the mandatory course "COMP 1405: Introduction to Computer Science" had three sections of over 100 students each; as of 2024, it has expanded to five sections. **At Carleton, most students won’t attend a computer science class with fewer than 100 students until third or even fourth year of a four-year program.**
 
-In response to these pressures, the nature of assignments and exams for these classes have continued to become increasingly prescriptive. To handle the sheer volume of students, faculty design tasks that are straight forward for teaching assistants to grade and require giving students limited feedback; sacrificing the quality of learning for the sake of manageability.
+In response to these pressures, the nature of assignments and exams for these classes have continued to become increasingly prescriptive. To handle the sheer volume of students, faculty design tasks that are straightforward for teaching assistants to grade and require giving students limited feedback; sacrificing the quality of learning for the sake of manageability.
 
 To patch over the shortage of faculty, Carleton resorts to letting undergraduates, some as early as their second year, become teaching assistants purely based on grades, without any interviews to gauge their teaching ability or communication skills.
 
-The result of rigid assesments is that students not only miss out on developing critical thinking skills and original ideas about computer science, but they also struggle to distinguish their university education from their high school experience or what they are able to access for free online.
+The result of rigid assessments is that students not only miss out on developing critical thinking skills and original ideas about computer science, but they also struggle to distinguish their university education from their high school experience or what they are able to access for free online.
 
-Especially with the pandemic leading to more recorded lectures, the reality is that for introductory level courses, there are hundreds of free better produced pieces of educational content already accesible online. A great example of this would be [Harvard's CS50](https://www.youtube.com/playlist?list=PLhQjrBD2T380F_inVRXMIHCqLaNUd7bN4), a free online introductory computer science course.
+Especially with the pandemic leading to more recorded lectures, the reality is that for introductory level courses, there are hundreds of free better produced pieces of educational content already accessible online. A great example of this would be [Harvard's CS50](https://www.youtube.com/playlist?list=PLhQjrBD2T380F_inVRXMIHCqLaNUd7bN4), a free online introductory computer science course.
 
 The lack of depth and engagement in coursework leaves students unable to fully appreciate the value of higher education, diminishing their ability to make the most of their university years.
 
@@ -175,7 +175,7 @@ Moreover, fellow students are not just classmates; they are potential future cow
 
 I would not personally be as successful as I am today without the help and mentorship of those I had around me in first year. When asked “what I’d be doing that upcoming summer” in my first year, I’d initially replied that all I was hoping for was some kind of “unpaid volunteer tech position”. It wasn't until upper year students made it clear that I could achieve more that I did secure a legitimately paid software job that summer.
 
-Students who started in the Fall 2020 and Fall 2021 COVID years, had significantly less chance or ability to meet upper year students the way I did, and as a consequence, they have not inherited the generationally transferred advice one would expect by partaking in a university program. When we returned back to in-person in Fall 2022, most of the students who had this generational advice were nearing or had graduated. There was a significant demographic of students from Fall 2020 and 2021 that had never heard advice about “adding personal projects to your resume” or other essential strategies that can make or break a job application.
+Students who started in the Fall 2020 and Fall 2021 COVID years had significantly less chance or ability to meet upper year students the way I did, and as a consequence, they have not inherited the generationally transferred advice one would expect by partaking in a university program. When we returned back to in-person in Fall 2022, most of the students who had this generational advice were nearing or had graduated. There was a significant demographic of students from Fall 2020 and 2021 that had never heard advice about “adding personal projects to your resume” or other essential strategies that can make or break a job application.
 
 This gap in knowledge has left many students unprepared to compete in a job market that increasingly demands not just academic excellence but also practical experience and a well-rounded skill set.
 
@@ -185,7 +185,7 @@ This gap in knowledge has left many students unprepared to compete in a job mark
 
 Many computer science students misunderstand how computer science actually connects to the tech industry and don't understand why having only a computer science background may not be enough to find a job.
 
-While a computer science degree provides a crucial foundation, the theoretical knowledge of a cs degree does not give students the industry-specific skills needed in the current job market.
+While a computer science degree provides a crucial foundation, the theoretical knowledge of a CS degree does not give students the industry-specific skills needed in the current job market.
 
 Although there are jobs in tech, the majority of these jobs are for Software Developers, Data Scientists, Security Analysts, etc. **_not "computer scientists"._**
 
@@ -195,13 +195,13 @@ Computer science is merely the foundation for these fields in the same way math 
 
 As a software developer, the way I describe my position is that I'm essentially a **mechanic**.
 
-Alike to the way a mechanic builds and repairs a car with various components like wheels, engines, and brakes; Software developers build software by writing code that combines components like user interfaces, databases, and payment systems.
+Just as a mechanic builds and repairs a car with various components like wheels, engines, and brakes, software developers build software by writing code that combines components like user interfaces, databases, and payment systems.
 
-A computer scientist on the otherhand would be the one to develop new optimized algorithms or technique to improve or create new underlaying components and technologies software developers use.
+A computer scientist on the other hand would be the one to develop new optimized algorithms or techniques to improve or create new underlying components and technologies software developers use.
 
 Today's computer science students are graduating with very little knowledge of what "components" make up software.
 
-You could think of it kinda of like this: _A software developer who doesn't know the components of software is like a mechanic who doesn't know what parts make up a car._ The same can be applied for other domains like AI, Networking, Security, etc.
+You could think of it kind of like this: _A software developer who doesn't know the components of software is like a mechanic who doesn't know what parts make up a car._ The same can be applied for other domains like AI, Networking, Security, etc.
 
 For computer science students to thrive in today’s job market, **they must recognize that their degree is a starting point, not a destination.** Gaining hands-on experience through internships, side projects, and industry-relevant coursework is essential.
 

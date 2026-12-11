@@ -44,7 +44,7 @@ Broadly speaking, the seniority levels and the expected years of experience you'
 
 On a platform like LinkedIn, filtering for "entry-level" will just point you at **anything below senior**.
 
-However, very obviously a job that requires 1–3 years of experience is not accesible to someone right out of university.
+However, very obviously a job that requires 1–3 years of experience is not accessible to someone right out of university.
 
 <br/>
 
@@ -90,7 +90,7 @@ These days a new grad without internship or co-op experience is a red flag. Comp
 
 ### Internships and New Grad Roles Hire on Seasonal Cycles
 
-If you are looking for a entry level job, you have to search at the right time of year.
+If you are looking for an entry-level job, you have to search at the right time of year.
 
 Companies typically hire interns a term before their anticipated start date, and new grads the term before they graduate.
 

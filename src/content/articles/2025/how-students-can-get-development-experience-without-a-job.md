@@ -35,7 +35,7 @@ The key is to do real work to [showcase skills](https://matthewmacraebovell.com/
 
 _If you have not heard of "personal projects" until now, [I'd recommend giving this guide a read](https://www.sourish.dev/blog/industry/personal-projects)._
 
-Personal projects are a quintessential aspect of being a Computer Science student and **should make up a good chunk of your resume when you have no experience**. (I would recommend including at least 1 or 2).
+Personal projects are a quintessential aspect of being a Computer Science student and **should make up a good chunk of your resume when you have no experience**. I would recommend including at least one or two.
 
 Including a project on your resume is the easiest way to demonstrate proficiency with in-demand skills.
 
@@ -122,7 +122,7 @@ If you’re a university student, there are a number of ways you can gain real-w
 
 ### Joining a Club
 
-If you’re in some kind of tech program, it’s more than likely you will have an organization representing your student body or other adjacent tech clubs at your university that build work on development projects.
+If you’re in some kind of tech program, it’s more than likely you will have an organization representing your student body or other adjacent tech clubs at your university that work on development projects.
 
 Here at **Carleton University**, the computer science student body is represented by the [**Carleton Computer Science Society (CCSS)**](https://ccss.carleton.ca/) which has a collection of [open-source projects](https://github.com/CarletonComputerScienceSociety) that are open for contribution.
 
@@ -145,7 +145,7 @@ Not only will this demonstrate social and leadership skills on your resume, but 
 
 Although research labs typically look for grad students, there are often opportunities for interested undergrads to get involved.
 
-Send an email to whomever is leading the lab or try to find a precedent of undergrad students getting involved via the lab's website.
+Send an email to whoever is leading the lab or try to find a precedent of undergrad students getting involved via the lab's website.
 
 Although research positions are usually **paid**, it’s definitely worth inquiring with the research labs or teaching staff whether there is possibly an opportunity to volunteer with them if they need some extra help.
 

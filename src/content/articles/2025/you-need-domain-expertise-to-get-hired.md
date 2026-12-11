@@ -70,7 +70,7 @@ A **technical domain** refers to a common problem space in software engineering,
 
 Specializing in a software domain is no different from how doctors, lawyers, or engineers refine their expertise by focusing on a specific area of practice.
 
-- In medicine, doctors specialize in specific areas of the body — like the heart (cardiology), brain (neurology), or immune system (oncology).
+- In medicine, doctors specialize in specific areas of the body — like the heart (cardiology), brain (neurology), or immune system (immunology).
 
 - In law, there are lawyers who specialize in corporate law, intellectual property, or criminal defense — each with different knowledge, practices, and case types.
 
@@ -124,11 +124,11 @@ Common domains are often great candidates to become SaaS products.
 
 For example, if you need to add payments to your app, you can use [Stripe](https://stripe.com/) or if you need to implement user authentication, you might use [Auth0](https://auth0.com/).
 
-It's often a better solution to utilize a third-party service built by domain experts than try to recreate the wheel in-house.
+It's often a better solution to utilize a third-party service built by domain experts than try to reinvent the wheel in-house.
 
 This means that while your experience in a common domain can open doors, more companies may opt to use third-party solutions instead of building a full system in-house.
 
-This doesn't mean companies don't need in-house expertise in these areas, But it does mean that the demand for in-house teams may not be as high as it is for more specialized domains.
+This doesn't mean companies don't need in-house expertise in these areas, but it does mean that the demand for in-house teams may not be as high as it is for more specialized domains.
 
 <br/>
 
@@ -140,13 +140,13 @@ A **T-shaped engineer** is someone with both depth and breadth: deep expertise i
 
 Large companies aren’t looking for the most versatile generalists, they’re looking for specialists who bring deep domain knowledge and can plug into focused teams with complex, established systems.
 
-Think about it, a company like Google probably wants the worlds best search engineers on their Search team, not generalist Software Engineers.
+Think about it, a company like Google probably wants the world's best search engineers on their Search team, not generalist Software Engineers.
 
 In contrast, smaller companies tend to value generalists who can wear many hats, jump between domains, and adapt quickly to shifting needs.
 
 You'll probably notice **only mid-size and larger companies seem to hire for domain-specific roles**, while smaller startups often look for generalists who can handle a variety of tasks.
 
-Understanding where you fit on that spectrum and where you want to be will should shape how you prepare, how you talk about your experience, and which companies you target in your job search.
+Understanding where you fit on that spectrum and where you want to be should shape how you prepare, how you talk about your experience, and which companies you target in your job search.
 
 <br/>
 

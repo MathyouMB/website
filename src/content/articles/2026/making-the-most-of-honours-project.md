@@ -176,7 +176,7 @@ Plenty of students will reach out to professors with one idea, but work with the
 
 ### How I Approached My Supervisor ⭐
 
-I reached out to my eventual supervisor, Dr. Jean Pierre Corriveau at the end of July 2025 with the goal of starting my honours project in the Fall 2025 term (about 1 month in advance).
+I reached out to my eventual supervisor, Dr. Jean-Pierre Corriveau at the end of July 2025 with the goal of starting my honours project in the Fall 2025 term (about 1 month in advance).
 
 Here is a _very slightly trimmed down version_ of the email I sent him:
 
@@ -214,7 +214,7 @@ After I sent this initial email, I received a response within a few days express
 
 This meeting was my first time meeting my supervisor. During our initial meeting, we discussed my proposed ideas in more detail.
 
-These were the main outcomes of this meeting were:
+These were the main outcomes of this meeting:
 
 - Validate that there was mutual interest in working together
 
@@ -248,7 +248,7 @@ Overall, I found this description to be fairly accurate. However there are a few
 
 ### The Proposal Length
 
-The [provided guide](https://carleton.ca/scs/current-students/undergraduate-students/honours-project-and-directed-studies/honours-project-getting-started/) says that _"The proposal is usually a two-page document"_. However, my proposal that I made in Google Docs with size 11 font, pictures, tables, and code examples ended up being 6 pages long. However, I believe that if I'd made the same proposal in Latex with a small font, I'd probably be able to fit it into 2 pages.
+The [provided guide](https://carleton.ca/scs/current-students/undergraduate-students/honours-project-and-directed-studies/honours-project-getting-started/) says that _"The proposal is usually a two-page document"_. However, my proposal that I made in Google Docs with size 11 font, pictures, tables, and code examples ended up being 6 pages long. However, I believe that if I'd made the same proposal in LaTeX with a small font, I'd probably be able to fit it into 2 pages.
 
 The truth is that the proposal is ultimately more an exercise for you to clarify your own understanding of the project and its goals rather than a strict document that must adhere to a specific length.
 
@@ -286,7 +286,7 @@ I would say that on average I put in about 5 hours per week. With some weeks hav
 
 The reality is that since every project is different, there is no one-size-fits-all approach to managing your time and work, so I don't really have any concrete advice that applies to everyone.
 
-However, here is how I approached my project and as well as the key deliverables I produced by the end of it.
+However, here is how I approached my project, as well as the key deliverables I produced by the end of it.
 
 ### My Supervisor Meetings ⭐
 
@@ -296,7 +296,7 @@ I treated the meetings the same way you might treat a 1-on-1 with a manager at a
 
 The kinds of questions I would ask would NOT focus on implementation details (as a supervisor should not be expected to know your code inside and out), but rather on higher level questions about design decisions, paper structure, evaluation strategies, and research directions.
 
-I also was able to get a lot of mentorship and advice regarding graduate school, research, publishing papers, etc from my these meetings which was definitely an invaluable bonus for anyone considering doing a Master's.
+I also was able to get a lot of mentorship and advice regarding graduate school, research, publishing papers, etc from these meetings which was definitely an invaluable bonus for anyone considering doing a Master's.
 
 ### Pivoting My Project Focus ⭐
 
@@ -314,7 +314,7 @@ The original problem I had been trying to solve was simplifying "network resilie
 
 Firstly, I would highly recommend using [Zotero](https://www.zotero.org/) to manage your references and citations.
 
-Secondly, when you have references you'll quickly realize Google docs just doesn't cut it for writing academic papers. Now the de facto standard is LaTeX, but I tested out [Typst](https://typst.app/) while writting my report and found it to be much simpler to use if Latex is intimidating to you.
+Secondly, when you have references you'll quickly realize Google Docs just doesn't cut it for writing academic papers. Now the de facto standard is LaTeX, but I tested out [Typst](https://typst.app/) while writing my report and found it to be much simpler to use if LaTeX is intimidating to you.
 
 Lastly, sometimes searching on Google Scholar just isn't enough to find the right papers. Tools like [Elicit](https://elicit.org/) and [Connected Papers](https://www.connectedpapers.com/) definitely were additions I wish I had known about earlier.
 
@@ -324,9 +324,9 @@ The [following](/pdfs/articles/2026/making-the-most-of-honours-project/report.pd
 
 I intentionally wrote my report to be of _"publishable intent"_ using the [IEEE conference paper template](https://www.ieee.org/conferences/publishing/templates.html), meaning that I structured it in a way that would make it easier to convert into a conference paper in the future.
 
-A very good piece of advice I was given early on was to "always be writing". While you won't have your results write away, forcing yourself to write early will help you clarify your thoughts and identify gaps in your understanding that you can then go and fill through research and experimentation.
+A very good piece of advice I was given early on was to "always be writing". While you won't have your results right away, forcing yourself to write early will help you clarify your thoughts and identify gaps in your understanding that you can then go and fill through research and experimentation.
 
-I would also recommend NOT writting your report in a linear fashion. Meaning don't start with the introduction, just start writing whatever section you feel most ready to write and then piece it together later. I probably rewrote my introduction atleast a dozen tiems as I kept changing the direction of my project and refining my understanding of the problem space.
+I would also recommend NOT writing your report in a linear fashion. Meaning don't start with the introduction, just start writing whatever section you feel most ready to write and then piece it together later. I probably rewrote my introduction at least a dozen times as I kept changing the direction of my project and refining my understanding of the problem space.
 
 A few odd things you might notice about my report:
 
@@ -334,7 +334,7 @@ A few odd things you might notice about my report:
 
 **Repeated Content and Explanations**: Some sections of my report feel repetitive, but this was intentional to ensure clarity for the reader. In a shorter paper you'd want to avoid this, but since my report is longer and readers may only read certain sections, I wanted to make sure each section could stand on its own.
 
-**Use of Graphics**: It's my understanding that in a proper conference paper you wouldn't typically as many graphics as I have in my report (especially "decorative" ones).
+**Use of Graphics**: It's my understanding that in a proper conference paper you wouldn't typically use as many graphics as I have in my report (especially "decorative" ones).
 
 **Evaluation Strategy**: My evaluation strategy is relatively light compared to what you might expect for evaluating a novel software engineering technique. This is one of the bigger regrets I have with my idea more so than my project. Going into the project, I didn't really have a grasp on what would constitute a strong evaluation, and as a result, my evaluation ended up being simply a comparison against existing tools, which isn't bad, but what would be expected here is some kind of user study with developers in this area to demonstrate the effectiveness of the technique in practice.
 
@@ -342,7 +342,7 @@ A few odd things you might notice about my report:
 
 You can find the **REAL** repository for my honours project on GitHub [here](https://github.com/MathyouMB/chaos-spec/tree/master).
 
-There isn't anything super special about the repository structure, but it's worth noting that I contains three key folders
+There isn't anything super special about the repository structure, but it's worth noting that it contains three key folders:
 
 - `/chaos-spec-lib`: The actual "tool" implemented for this project
 - `/evaluation`: All the logs and scripts used for evaluating the tool

@@ -40,7 +40,7 @@ This commit acts like a receipt that you did actually address the feedback. It�
 
 A very common scenario is the PR author resolving a comment without actually making the change the reviewer requested. This practice helps prevent that, as the reviewer can easily see what was changed in response to their feedback.
 
-The only issue with this strategy is that if you have to rebase, the ids of all your commits will be changed. However, if you feel you'll need to rebase, do it before you start resolving comments. This way, the commit ids will remain stable, and the reviewer can easily track which comments were addressed in which commits.
+The only issue with this strategy is that if you have to rebase, the IDs of all your commits will be changed. However, if you feel you'll need to rebase, do it before you start resolving comments. This way, the commit IDs will remain stable, and the reviewer can easily track which comments were addressed in which commits.
 
 <br/>
 
@@ -132,11 +132,11 @@ Is it **too much effort** to create a Git patch? Then maybe your suggestion isn'
 
 ## 5. Include Real Testing Instructions
 
-When you submit a PR, **don’t assume** the reviewer knows how to test your changes. Unclear or missing testing instructions are only going to make your reviewers job more frustrating and slow down the time it takes to get your PR approved.
+When you submit a PR, **don’t assume** the reviewer knows how to test your changes. Unclear or missing testing instructions are only going to make your reviewer’s job more frustrating and slow down the time it takes to get your PR approved.
 
-It would be great if text-based step-by-step instructions was enough, but in more complicated apps, your text instructions won't show "where to click" or "what to look for" in the UI.
+It would be great if text-based step-by-step instructions were enough, but in more complicated apps, your text instructions won't show "where to click" or "what to look for" in the UI.
 
-Screenshots, videos, or most ideally a step-by-step guide created using a **FREE** chrome extension like [Scribe](https://scribehow.com/) or [Loom](https://www.loom.com/).
+Include screenshots or a video, or ideally a step-by-step guide. **FREE** Chrome extensions like [Scribe](https://scribehow.com/) (for guides) and [Loom](https://www.loom.com/) (for videos) make these quick to create.
 
 Seriously, using a tool like Scribe only takes seconds to create a complete visual guide showing your reviewer where to click.
 

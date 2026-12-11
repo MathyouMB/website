@@ -23,7 +23,7 @@ To maximize your chances of success, here’s my advice on how to make the most 
 
 For each company you plan to engage with, do your research and make sure you know the answers to these key questions:
 
-**What does the company do?** : Familiarize yourself with their products, services, and industry. Understand the company enough that you feel confident you’ll be able to hold conversations with employees and understand how their work fits into the company’s goals.
+**What does the company do?**: Familiarize yourself with their products, services, and industry. Understand the company enough that you feel confident you’ll be able to hold conversations with employees and understand how their work fits into the company’s goals.
 
 **Do they have internships or positions for your experience level?**: Go to their website and look at what positions they are trying to fill. If they don’t have positions for your experience level, this is a great future question/conversation point to ask a recruiter.
 
@@ -47,7 +47,7 @@ Instead create a list of prepared questions that show you did your research. Ask
 
 ## Create a Resume That Actually Stands Out
 
-Commonly used resume templates like Jakes and Awesome CV are optimized for resume scanning and applicant tracking systems.
+Commonly used resume templates like Jake's and Awesome CV are optimized for resume scanning and applicant tracking systems.
 
 However, ATS does not matter in situations you can guarantee a human will actually look at it.
 
@@ -59,9 +59,9 @@ One easy trick to do this is to print your resume on high-quality paper. Thicker
 
 ## Reach Out To Recruiters In Advance
 
-If your a student and you know a company has come to your school or a recurring career event in the past, search for early-talent or general recruiters for that company on LinkedIn and see if you can connect with them in advance.
+If you’re a student and you know a company has come to your school or a recurring career event in the past, search for early-talent or general recruiters for that company on LinkedIn and see if you can connect with them in advance.
 
-Connecting with them before hand is one possible way you might be able to standout amongst career fair attendees and is a fun conversation point you can mention when you meet them.
+Connecting with them beforehand is one possible way you might be able to stand out amongst career fair attendees and is a fun conversation point you can mention when you meet them.
 
 ---
 
@@ -82,7 +82,7 @@ First impressions matter. Your introduction needs to communicate:
 - Who you are
 - What you want
 - Your interest in the company
-- and your **value proposition**
+- Your **value proposition**
 
 A value proposition is a statement that communicates the specific skills, experiences, or perspectives you bring to the table that align with the needs or goals of the person or organization you're speaking with.
 
@@ -90,7 +90,7 @@ In the context of a networking event, your value proposition should address why 
 
 ### Example Introduction
 
-“Hi, my name is Alex, and I’m a third-year computer science student at [Your University]. I’ve been working on projects involving machine learning, including one where I developed a predictive model for stock prices using Python and TensorFlow. I saw that [Company Name Here] is pioneering work in natural language processing, which really excites me because I’ve recently been diving into transformers and language models. I’d love to learn more about your projects and if you're hiring interns".
+“Hi, my name is Alex, and I’m a third-year computer science student at [Your University]. I’ve been working on projects involving machine learning, including one where I developed a predictive model for stock prices using Python and TensorFlow. I saw that [Company Name Here] is pioneering work in natural language processing, which really excites me because I’ve recently been diving into transformers and language models. I’d love to learn more about your projects and how I could contribute as an intern.”
 
 This introduction communicates:
 
@@ -183,7 +183,7 @@ If your year standing becomes an issue later in the hiring process, at least you
 
 Networking doesn’t end when the event does. Following up ensures you stay top of mind.
 
-Send a Thank-You Email or LinkedIn Message within 24–48 hours. Mention something specific from your conversation to personalize your message.
+Send a thank-you email or LinkedIn message within 24–48 hours. Mention something specific from your conversation to personalize your message.
 
 Make sure to attach your resume if you didn’t get a chance to hand it over during the event.
 

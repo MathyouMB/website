@@ -27,13 +27,13 @@ I started Carleton University’s computer science program in fall 2018.
 
 In this program, students with the co-op option are recommended to complete 40 credits (where normally a course is 1 credit) over 5 years.
 
-This is the typically sequence in students are recommended to complete "work" and "study" terms:
+This is the sequence of "work" and "study" terms students are recommended to follow:
 
 ![working-and-studying](/images/articles/2023/work-study-pattern.png)
 
 I completed my first "work term" as a Student Developer with the Bank of Canada in the summer of my first year.
 
-After that summer, I was offered to stay on part-time for both fall and winter of my 2nd year. So I worked part-time while taking five courses during both terms.
+After that summer, I was offered the chance to stay on part-time for both fall and winter of my 2nd year. So I worked part-time while taking five courses during both terms.
 
 <b>Then COVID happened. Everything changed.</b>
 
@@ -51,13 +51,13 @@ However, I realized with the existing course I’d done in the fall, if I did tw
 
 This meant I would be able to get the same amount of credits with a whole additional internship / 4 months of experience.
 
-So I went for it and this is the resulting ammount of experience + number of credits I was able to obtain:
+So I went for it and this is the resulting amount of experience + number of credits I was able to obtain:
 
 ![working-and-studying](/images/articles/2023/my-work-study-2.png)
 
 During my 3rd year summer, it was clear that the world was not going back to normal anytime soon.
 
-So I did another full year of remote work. This time I even managed to complete seven credits instead of five (three in the fall, two in the winter, and two in the summer). Leading to the following ammount of credits and experience:
+So I did another full year of remote work. This time I even managed to complete seven credits instead of five (three in the fall, two in the winter, and two in the summer). This led to the following credits and experience:
 
 ![working-and-studying](/images/articles/2023/my-work-study-3.png)
 
@@ -69,7 +69,7 @@ I kept working for them for the fall and winter of my 5th year, bringing me up t
 
 ![working-and-studying](/images/articles/2023/my-work-study-4.png)
 
-Over the course of this journey, I definitely learned a lot, but also have regrets. So let's go over all the pros and cons I know now in highsight.
+Over the course of this journey, I definitely learned a lot, but also have regrets. So let's go over all the pros and cons I know now in hindsight.
 
 ## The Negatives
 
@@ -79,7 +79,7 @@ As great as it is to gain “experience”, if you worked on something that does
 
 Yes… recruiters look for years of experience as indication of qualification, but what you did in that time is definitely more significant than the arbitrary metric of how long you did it for.
 
-You shouldn’t work just to work while your a student. Make sure every job you take is something you think is going to help you in the long term.
+You shouldn’t work just to work while you’re a student. Make sure every job you take is something you think is going to help you in the long term.
 
 Your salary after graduation will be higher than your student salary, so it's not worth delaying your graduation to complete internships. However, it is worth noting that internships are a great way to convert into a new grad role.
 
@@ -97,11 +97,11 @@ This is one of the reasons why I withdrew from Carleton University’s co-op pro
 
 ### 3. Loss of Full-time Status: Scholarships, Health Insurance, and more.
 
-Some scholarships are dependant on you remaining a full-time student. By participating in an accredited co-op program, you are likely considered a full-time student while away on a work term.
+Some scholarships are dependent on you remaining a full-time student. By participating in an accredited co-op program, you are likely considered a full-time student while away on a work term.
 
-By being a part-time student, I was not able to quality for the same scholarships and student benefits that you would normally receive.
+By being a part-time student, I was not able to qualify for the same scholarships and student benefits that you would normally receive.
 
-I was also originally under my parent’s insurance for eye and dental. However, in order to quality I had to be a full-time student and therefore was no longer eligible once I went part-time.
+I was also originally under my parent’s insurance for eye and dental. However, in order to qualify I had to be a full-time student and therefore was no longer eligible once I went part-time.
 
 This might sound like a deal breaker at face value. However, it's worth noting that my income was substantially more than the money I would have saved from scholarships or insurance.
 
@@ -109,7 +109,7 @@ If you're an international student, you may need to retain full-time student sta
 
 ### 4. In-person lectures and assessments
 
-Althought some classes are online, there are definitely still courses that have mandatory in-person lectures and assessments.
+Although some classes are online, there are definitely still courses that have mandatory in-person lectures and assessments.
 
 For individual assessments, you can probably just tell your manager about it. It’s not that different from if you were sick or had a dentist appointment you had scheduled months in advance.
 
@@ -143,25 +143,25 @@ Most places I interview see me above Junior / L4 / new grad / (whatever fancy le
 
 In my opinion, school has a higher cognitive load than a 9-5 job.
 
-When you’re working, you get to clock out when your done and do whatever you want after work completely guilt free.
+When you’re working, you get to clock out when you’re done and do whatever you want after work completely guilt free.
 
-When you’re a student, you are constantly thinking of whats due next week, studying on weekends, and thinking whether you’d rather get a head start on your next assignment instead of hanging out with friends.
+When you’re a student, you are constantly thinking of what’s due next week, studying on weekends, and thinking whether you’d rather get a head start on your next assignment instead of hanging out with friends.
 
-With work having less cognitive load, there definitely is room for courses if thats what you want to do.
+With work having less cognitive load, there definitely is room for courses if that’s what you want to do.
 
 ### 4. I learned more from my courses
 
-By having less courses to focus on at the same time, I felt like I got more out of the few courses I did take.
+By having fewer courses to focus on at the same time, I felt like I got more out of the few courses I did take.
 
 My experience doing five courses a semester usually involved having 1–2 assignments due each week at minimum.
 
-With that much cognitive load and constant work, I often felt like I was just doing what I had to do to get by and not actually processing, materializing, or learning the intended outcomes of the courses I was paying for.
+With that much cognitive load and constant work, I often felt like I was just doing what I had to do to get by and not actually processing, internalizing, or learning the intended outcomes of the courses I was paying for.
 
 With 1-2 courses instead of 5, I had less context switching and felt like I could more easily focus.
 
 ## Conclusion
 
-Althought your university likely has a recommended path, always think ahead and see if there is something that works better for you.
+Although your university likely has a recommended path, always think ahead and see if there is something that works better for you.
 
 Having said all that, I don’t recommend my path as the right path for everyone. There are definitely people who thrive in in-person work and class environments who would probably not enjoy this experience.
 

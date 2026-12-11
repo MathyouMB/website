@@ -17,19 +17,19 @@ While I haven't felt stunted in growing my technical experience, it feels like t
 
 Earlier this month, I had the chance to meet my fully remote team in person for the first time during a company onsite. The primary goal of this meetup was to accelerate the early planning stages of our next project.
 
-As you’d expect from the onsite, I was tasked with sharing ideas and providing real-time feedback. However, I noticed something unexpected: my contributions were not resonating as strongly with product and customer oriented folks as much as my fellow developers.
+As you’d expect from the onsite, I was tasked with sharing ideas and providing real-time feedback. However, I noticed something unexpected: my contributions were not resonating as strongly with product- and customer-oriented folks as they were with my fellow developers.
 
-At first, I was puzzled. While I wouldn’t call myself an exceptional speaker, I’ve always felt confident in tailoring my message to suit the difference target audiences ... **at least when I’ve had the time to prepare**.
+At first, I was puzzled. While I wouldn’t call myself an exceptional speaker, I’ve always felt confident in tailoring my message to suit different target audiences ... **at least when I’ve had the time to prepare**.
 
 But that’s exactly the problem… I realized that in my day-to-day work, I’m almost never required to adapt my communication **on the fly**.
 
-The only non discussions I regularly have are updates with our project manager, who primarily shares the outcomes of previous meetings with stakeholders to keep our development team informed. Occasionally, we present directly to stakeholders, but again, those are planned presentations, not moments that call for real-time spontaneity.
+The only non-developer discussions I regularly have are updates with our project manager, who primarily shares the outcomes of previous meetings with stakeholders to keep our development team informed. Occasionally, we present directly to stakeholders, but again, those are planned presentations, not moments that call for real-time spontaneity.
 
 This is partly an expected outcome of remote work, where the casual, spontaneous conversations you might have in an office with people from other departments simply don’t happen.
 
-Althought it's definitely true that in choosing to work remotely, I've choosen to lose the growth I'd get through those hallway style conversations, I think there are some aspects of specifically “developer remote work culture” that have made it even more challenging for individuals at my career stage to practice these skills.
+Although it's definitely true that in choosing to work remotely, I've chosen to lose the growth I'd get through those hallway style conversations, I think there are some aspects of specifically “developer remote work culture” that have made it even more challenging for individuals at my career stage to practice these skills.
 
-Since starting my first “real job” in 2019, I’ve worked remotely for eight different development organizations and one consistency across them all is that **developers tend to be very meeting adverse.**
+Since starting my first “real job” in 2019, I’ve worked remotely for eight different development organizations and one consistency across them all is that **developers tend to be very meeting averse.**
 
 And honestly, I get it. I’ve also rolled my eyes at unnecessary rituals with over-the-top names like “pre-pre refinements” or “retrospective retrospectives.” I’ve sat through countless corporate presentations and town halls, knowing full well that many of the topics like quarterly earnings or company mission statements would never directly impact my day-to-day work.
 

@@ -15,13 +15,13 @@ Recently, I was invited to present at [Virtual Ventures](https://carleton.ca/vv/
 
 I was really excited at the chance to give a talk, but upon actually sitting down to write one, I realized I was really out of my element.
 
-I'd presented to hundreds of university and highschool students and done plenty of demos to executives and other developers at work, but I quickly realized I didn't have a clue how to create something engaging for kids.
+I'd presented to hundreds of university and high school students and done plenty of demos to executives and other developers at work, but I quickly realized I didn't have a clue how to create something engaging for kids.
 
 I was asked to present three "career day" style presentations talking about what my job is like and what I do in my regular work day.
 
-The first of the three would be for a group of 3rd-5th graders, and the later two would be for 6th-8th graders.
+The first of the three would be for a group of 3rd-5th graders, and the latter two would be for 6th-8th graders.
 
-Inevitably, I came to the conclusion to Google: _"How to how to present to third graders"_ in an effort to create something that would actually resonate with the kids.
+Inevitably, I came to the conclusion to Google: _"How to present to third graders"_ in an effort to create something that would actually resonate with the kids.
 
 Here is what I learned.
 
@@ -33,7 +33,7 @@ One piece of advice I took from the NASA guide was that "Students like to think 
 
 To add that "story" element to my presentation, I tried to use my own story of how I became a Software Developer.
 
-I had started programming at around the same age as the kids at the camp, so a large section of my presentation was dedicated to talking about what got me interested in coding and showing a roadmap of projects I'd made over the years ranging from (ugly & unfinished) projects I'd made when I was ten, all the way through ones I'd made in highschool, and finally projects I work on now in my full-time job.
+I had started programming at around the same age as the kids at the camp, so a large section of my presentation was dedicated to talking about what got me interested in coding and showing a roadmap of projects I'd made over the years ranging from (ugly & unfinished) projects I'd made when I was ten, all the way through ones I'd made in high school, and finally projects I work on now in my full-time job.
 
 What had gotten me into programming as a kid was trying to make my own video games. So I had a lot of videos of old projects I'd made over the years.
 
@@ -49,7 +49,7 @@ The first piece of advice I took away from this article was the advice to "Make 
 
 Jeff talks about how in his talk on marketing he used the example of having to sell "slime" (something every kid could relate to).
 
-Building on that example, when I first introduced the concept of "software", I made sure to mention apps and games I knew the kids would know like TikTok, Minecraft, Youtube, etc.
+Building on that example, when I first introduced the concept of "software", I made sure to mention apps and games I knew the kids would know like TikTok, Minecraft, YouTube, etc.
 
 Later in the presentation I had a section talking about how one of the biggest challenges for Software Developers is writing efficient code.
 
@@ -63,7 +63,7 @@ Especially with the 3rd-5th graders, they were so eager to raise their hands tha
 
 After the first presentation had so many constant hands, I added significantly more chances for the students to participate and engage with the presentation.
 
-Some examples questions I let the kids answer were
+Some example questions I let the kids answer:
 
 - What is "Software"?
 - What are "Bugs"?
@@ -72,7 +72,7 @@ Some examples questions I let the kids answer were
 
 The kids were able to easily engage, especially with the "guess a number" type questions where there wasn't really any expectation that anyone would know the right answer.
 
-One example I thought was cool was when I let the kids try to guess how many Software Engineers work at Google, to reveal it was 100000+, then asked the kids how many Developers worked on Among us (an indie game the kids know) and the answer was 3.
+One example I thought was cool was when I let the kids try to guess how many Software Engineers work at Google, to reveal it was 100,000+, then asked the kids how many Developers worked on Among Us (an indie game the kids know) and the answer was 3.
 
 I thought it was cool to highlight that no matter the size of the team, you can build cool stuff.
 
@@ -98,11 +98,11 @@ My slides heavily included videos of my past projects, images, diagrams, etc.
 
 ## What Didn't Work
 
-In highsight, I would have tried to further simplify some of my content for the 3rd-5th graders and aim to just make it more fun for them.
+In hindsight, I would have tried to further simplify some of my content for the 3rd-5th graders and aim to just make it more fun for them.
 
-I had a segment in my presentation on "what I do at my job" and I don't think they took away much more then "I code stuff" (which in highsight is fair). The 3rd-5th graders paid the most attention when I started talking about video games and the games I'd made.
+I had a segment in my presentation on "what I do at my job" and I don't think they took away much more than "I code stuff" (which in hindsight is fair). The 3rd-5th graders paid the most attention when I started talking about video games and the games I'd made.
 
-In my first 6th-8th grader presentation, I tried to bring a "career"-y type angle. I remember being in middle school when all of a sudden society kind of starts trying to get you to think about what you want to do, so I thought it would be cool to showcase some career paths they might not of heard of before. I felt like it took up too much time with too little moments for the students to engage with the presentation. It kind of just felt like a text dump.
+In my first 6th-8th grader presentation, I tried to bring a "career"-y type angle. I remember being in middle school when all of a sudden society kind of starts trying to get you to think about what you want to do, so I thought it would be cool to showcase some career paths they might not have heard of before. I felt like it took up too much time with too few moments for the students to engage with the presentation. It kind of just felt like a text dump.
 
 During my second 6th-8th grader presentation, I broke up a lot of the "text dump" parts with more questions and opportunities for the students to engage. I tried to pace it so that it never went too long before people would have the chance to raise their hands again. I got the most "hand raising" engagement during this presentation out of the three.
 

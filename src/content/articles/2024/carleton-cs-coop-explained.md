@@ -78,7 +78,7 @@ Unless you receive another offer within 48 hours, you'll have **no choice** but 
 
 I'd even argue that this case is one that is not in the best interest of employers. Employers should not want students who don't want to work for them. However, I'm sure some percentage end up with students who presented nicely during the interview, but were forced to take the offer out of obligation to Carleton's policies.
 
-### Forced Offers Acceptances
+### Forced Offer Acceptances
 
 It's very common for one employer to have multiple roles. However, you have to be really careful in applying to the same company twice.
 
@@ -120,11 +120,11 @@ Carleton's co-op program is the only co-op program I am aware of that has a "One
 
 [Waterloo](https://uwaterloo.ca/co-operative-education/find-your-co-op-job/find-job-waterlooworks/rankmatch) and [uOttawa](https://www.uottawa.ca/current-students/career-experiential-learning/coop/process/continuous-process-ranking-faq) have what's referred to as a "ranking" system.
 
-At Waterloo, students and employers rank each other by preference after interviewing. On a scheduled date, an algorithm determines job matches for every open position based student and employer rank scores.
+At Waterloo, students and employers rank each other by preference after interviewing. On a scheduled date, an algorithm determines job matches for every open position based on student and employer rank scores.
 
 Waterloo students can rank up to five jobs as "not interested", effectively declining the job (since ranking an employer last can still get you matched with that employer). In contrast, Carleton's co-op policies (in the worst case) give employers the ability to force desired candidates to work for them.
 
-It's worth noting that Waterloo students are not able to see how employers rank them unless they are an employer's first ranked choice. If a student is an employer's first choice, then the student **IS** told they've received an offer and can then can rank that employer as their first choice if they want to accept.
+It's worth noting that Waterloo students are not able to see how employers rank them unless they are an employer's first ranked choice. If a student is an employer's first choice, then the student **IS** told they've received an offer and can then rank that employer as their first choice if they want to accept.
 
 Waterloo is also more transparent and allows students to view how many applications a job has received or how many other students are being interviewed for the same job.
 
@@ -196,7 +196,7 @@ Here is a list of the only contents that seem designed specifically for the tech
 
 - That you should "put projects on your resume"
 
-- Occasionally in the course content, you'll see a job title placefolder subbed out as something tech related
+- Occasionally in the course content, you'll see a job title placeholder subbed out as something tech related
 
 - There is a "job description reading" exercise where the job postings were software related
 
@@ -234,13 +234,13 @@ _Someday I want to write a proper full article on how best to sell yourself as a
 
 Students who are already on the hook for large tuition payments are obviously going to criticize additional fees.
 
-It's worth highlighting that you are paying for more than just the job board. Most students (like most aspects of university) do not take advantage of the services offered and there's many services of varying quality that you gain access to by being in the co-op program.
+It's worth highlighting that you are paying for more than just the job board. Most students (like most aspects of university) do not take advantage of the services offered and there are many services of varying quality that you gain access to by being in the co-op program.
 
 The approximate total cost of co-op fees (so the fees for all 5 years of the program) for a Carleton computer science student to graduate with co-op distinction (in 2024) is **just under $4500**, and the cost of acquiring a 4 month placement is about $1000 (one admin fee + one work term fee).
 
 According to the [Co-op Salary Survey](<https://carleton.ca/employers/hire-co-op/i-hired-a-co-op-student/co-op-salary-survey/#:~:text=Computer%20Science%20(B.C.S.)>), the minimum computer science co-op hourly salary for 2023-2024 was **$16.35**, the average was **$25.38** and the maximum was **$47.63**.
 
-Minimum wage in Ontario will soon be [$17.20 / hour](https://news.ontario.ca/en/release/1004366/ontario-raising-minimum-wage-to-support-workers) and most entry level tech co-op wages will be atleast a bit more than that. I'd say you'll probably make atleast $12,000 - $15,000 during your first 4 month placement and even more during your later placements.
+Minimum wage in Ontario will soon be [$17.20 / hour](https://news.ontario.ca/en/release/1004366/ontario-raising-minimum-wage-to-support-workers) and most entry level tech co-op wages will be at least a bit more than that. I'd say you'll probably make at least $12,000 - $15,000 during your first 4 month placement and even more during your later placements.
 
 So on paper the return on investment of paying co-op fees is **worthwhile.** It's really more of a question of whether you need to pay these fees in the first place.
 
@@ -258,7 +258,7 @@ This means you will have paid:
 
 Four co-op admin fees (**Today: $1937**)
 
-- Fall 2nd Year (COMP 1000 course)
+- Fall 2nd Year (COOP 1000 course)
 - Winter 2nd Year (Job Search)
 - Winter 3rd Year (Job Search)
 - Fall 4th Year (Job Search)
@@ -283,9 +283,9 @@ The whole point of being in co-op is to help you find work. If you can find work
 
 The only reason to pay the fees despite not actually using the job board is to maintain your accredited co-op program status.
 
-However, at the point where you're willing to put in the time of doing your own self-directed search, you're probably going to start subconsciouly filtering companies you know won't hire you without co-op accredidation anyways.
+However, at the point where you're willing to put in the time of doing your own self-directed search, you're probably going to start subconsciously filtering companies you know won't hire you without co-op accreditation anyways.
 
-As time goes on, you'll also realize that the reality is that "bigger" companies can afford to value talent over the tax break associated with the co-op accredication.
+As time goes on, you'll also realize that the reality is that "bigger" companies can afford to value talent over the tax break associated with the co-op accreditation.
 
 <hr/>
 
@@ -297,7 +297,7 @@ I often hear students ask "is co-op worth it?" and I find most fall into one of 
 
 If you have been able to find a software related job in the past, **co-op is probably not worth it to you.**
 
-The only thing you'll get out of co-op is some additional jobs to apply to and the tax refund eligibility. Having these might be worth your piece of mind, but if you were also able to find a job on your own without the tax credit being a factor, do you really need them?
+The only thing you'll get out of co-op is some additional jobs to apply to and the tax refund eligibility. Having these might be worth your peace of mind, but if you were also able to find a job on your own without the tax credit being a factor, do you really need them?
 
 ### "I Have Zero Relevant Experience"
 
@@ -345,7 +345,7 @@ By losing full-time student status, this may impact eligibility for scholarships
 
 In regards to graduating with "co-op designation", no employer is going to care about it if you have tangible work experience.
 
-If you found a placement on your own, but are in a job search term, you've likely already paid your "co-op admin fee" for that term and wont be able to get that back.
+If you found a placement on your own, but are in a job search term, you've likely already paid your "co-op admin fee" for that term and won't be able to get that back.
 
 ## Concluding Thoughts
 
