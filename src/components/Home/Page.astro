@@ -6,13 +6,16 @@ import Hero from "./Hero.astro";
 import About from "./About.astro";
 import Stack from "./Stack.astro";
 import Latest from "./Latest.astro";
+import Bento from "./Bento.astro";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
 interface Props {
   /** A galaxy to show instead of the usual one, by name */
   galaxy?: string;
+  /** Shows the latest work and About as one bento box of tiles */
+  bento?: boolean;
 }
-const { galaxy } = Astro.props;
+const { galaxy, bento } = Astro.props;
 
 const theme =
   "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
@@ -59,8 +62,20 @@ const theme =
   </section>
 
   <main>
-    <div id="work"><Latest /></div>
-    <About />
+    {
+      bento ? (
+        <div id="work">
+          <Bento />
+        </div>
+      ) : (
+        <>
+          <div id="work">
+            <Latest />
+          </div>
+          <About />
+        </>
+      )
+    }
     <section class="layers"><Stack detailed /></section>
   </main>
 </Main>

@@ -1,0 +1,438 @@
+---
+// The home page's latest work and About as one bento box: who I am, where I
+// work now, the latest article and what else I've been up to lately
+import { ext, load, month, newest, type Item } from "./data";
+import { inks, pieces } from "./marks";
+import Mark from "./Mark.astro";
+
+const { all, writing } = await load();
+const article = writing[0];
+const recent = newest(all)
+  .filter((i) => i.href !== article.href)
+  .slice(0, 4);
+
+const kind: Record<Item["type"], string> = {
+  Research: "Research",
+  Work: "Engineering",
+  Project: "Project",
+  Writing: "Writing",
+  Talk: "Talk",
+};
+// The stack's layer each kind belongs to, for its mark
+const layer: Record<Item["type"], string> = {
+  Research: "Research",
+  Work: "Engineering",
+  Project: "Engineering",
+  Writing: "Writing",
+  Talk: "Talks",
+};
+
+// A square of logo corners, the same on every visit
+const inkNames = Object.keys(inks) as (keyof typeof inks)[];
+const tiles = Array.from({ length: 9 }, (_, i) => {
+  const h = Math.abs(Math.sin((i + 1) * 12.9898 + 4 * 78.233) * 43758.5453);
+  const f = h - Math.floor(h);
+  return {
+    x: i % 3,
+    y: Math.floor(i / 3),
+    piece: Math.floor(f * 4),
+    ink: inkNames[Math.floor(f * 97) % 3],
+    turn: (Math.floor(f * 1013) % 4) * 90,
+  };
+});
+---
+
+<div class="bento">
+  <section class="t intro">
+    <small>About me</small>
+    <p>
+      Technical contributor and researcher building reliable solutions for <span
+        >humans and agents.</span
+      >
+    </p>
+    <em
+      >Previously at <a
+        href="https://about.gitlab.com"
+        target="_blank"
+        rel="noopener noreferrer">GitLab</a
+      >, <a
+        href="https://www.getjobber.com"
+        target="_blank"
+        rel="noopener noreferrer">Jobber</a
+      > and <a
+        href="https://www.shopify.com"
+        target="_blank"
+        rel="noopener noreferrer">Shopify</a
+      >.</em
+    >
+  </section>
+
+  <figure class="t photo">
+    <img src="/images/me2.jpeg" alt="Matthew MacRae-Bovell" />
+    <figcaption>🇨🇦 Ottawa, Canada</figcaption>
+  </figure>
+
+  <a
+    class="t now"
+    href="https://cohere.com"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <small><i class="live"></i> Now</small>
+    <img src="/images/companies/cohere.png" alt="" />
+    <strong>Member of Technical Staff at Cohere</strong>
+    <span>The platform agents run on.</span>
+  </a>
+
+  <div class="t tiles">
+    <svg viewBox="0 0 3 3" aria-hidden="true">
+      {
+        tiles.map((t) => (
+          <g style={`transform:translate(${t.x}px,${t.y}px)`}>
+            <path
+              d={pieces[t.piece]}
+              fill={inks[t.ink]}
+              style={`--turn:${t.turn}deg`}
+            />
+          </g>
+        ))
+      }
+    </svg>
+  </div>
+
+  <a class="t article" href={article.href}>
+    <small>Latest article · {month(article.date)}</small>
+    <h2>{article.title}</h2>
+    <p>{article.desc}</p>
+    <span class="go">Read more →</span>
+  </a>
+
+  <section class="t recent">
+    <small>Recent activity</small>
+    <ul>
+      {
+        recent.map((i) => (
+          <li>
+            <a href={i.href} {...ext(i)}>
+              <Mark kind={layer[i.type]} />
+              <span>
+                <strong>{i.title}</strong>
+                <em>
+                  {kind[i.type]}
+                  {i.venue && ` · ${i.venue}`}
+                </em>
+              </span>
+              <time>{month(i.date)}</time>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</div>
+
+<script>
+  // The art tile keeps turning one corner at a time
+  const paths = [
+    ...document.querySelectorAll<SVGPathElement>(".bento .tiles path"),
+  ];
+  if (paths.length && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    setInterval(() => {
+      if (document.hidden) return;
+      const p = paths[Math.floor(Math.random() * paths.length)];
+      const now = parseFloat(p.style.getPropertyValue("--turn")) || 0;
+      p.style.setProperty("--turn", `${now + 90}deg`);
+    }, 900);
+</script>
+
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(11rem, auto);
+    gap: 1rem;
+    grid-template-areas:
+      "intro   intro   photo  now"
+      "intro   intro   photo  art"
+      "article article recent recent";
+  }
+  .t {
+    min-width: 0;
+    padding: clamp(1.25rem, 2.2vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.t {
+    transition:
+      transform 0.25s ease,
+      border-color 0.2s ease;
+  }
+  a.t:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+  small {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Intro */
+  .intro {
+    grid-area: intro;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    background: #eef2ff;
+    border-color: transparent;
+  }
+  .intro p {
+    margin-top: auto;
+    max-width: 34rem;
+    font-size: clamp(1.6rem, 2.9vw, 2.6rem);
+    line-height: 1.18;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .intro p span {
+    color: #3f66ea;
+  }
+  .intro em {
+    font-style: normal;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .intro a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: #0f172a40;
+    text-underline-offset: 0.22em;
+  }
+  .intro a:hover {
+    color: #3f66ea;
+  }
+
+  /* Photo */
+  .photo {
+    grid-area: photo;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo figcaption {
+    position: absolute;
+    left: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 99px;
+    background: #ffffffe6;
+    backdrop-filter: blur(8px);
+    font-size: 0.85rem;
+  }
+
+  /* Now */
+  .now {
+    grid-area: now;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .now small {
+    color: var(--accent);
+  }
+  .now img {
+    width: 2.6rem;
+    height: 2.6rem;
+    margin: auto 0 0.5rem;
+    object-fit: contain;
+  }
+  .now strong {
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+  .now span {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .live {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: live 2s ease-out infinite;
+  }
+  @keyframes live {
+    from {
+      box-shadow: 0 0 0 0 #517aff66;
+    }
+    to {
+      box-shadow: 0 0 0 0.5rem #517aff00;
+    }
+  }
+
+  /* Art */
+  .tiles {
+    grid-area: art;
+    display: grid;
+    place-items: center;
+  }
+  .tiles svg {
+    display: block;
+    width: min(100%, 9rem);
+    overflow: visible;
+  }
+  .tiles path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.9) rotate(var(--turn));
+    transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.4, 1);
+  }
+
+  /* Latest article */
+  .article {
+    grid-area: article;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: #517aff;
+    border-color: transparent;
+    color: #fff;
+  }
+  a.article:hover {
+    border-color: transparent;
+  }
+  .article small {
+    color: #ffffffcc;
+  }
+  h2 {
+    margin-top: auto;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .article p {
+    max-width: 36rem;
+    line-height: 1.5;
+    color: #ffffffd9;
+  }
+  .go {
+    font-weight: 500;
+  }
+
+  /* Recent activity */
+  .recent {
+    grid-area: recent;
+  }
+  ul {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+  .recent a {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+  }
+  .recent :global(.mark) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .recent strong {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    transition: color 0.15s ease;
+  }
+  .recent a:hover strong {
+    color: var(--accent);
+  }
+  .recent em {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-style: normal;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  time {
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1000px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "intro   intro"
+        "photo   now"
+        "photo   art"
+        "article article"
+        "recent  recent";
+    }
+  }
+  @media (max-width: 640px) {
+    .bento {
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: auto;
+      grid-template-areas: none;
+      gap: 0.75rem;
+    }
+    .bento > * {
+      grid-area: auto !important;
+    }
+    .intro {
+      min-height: 15rem;
+    }
+    .photo {
+      aspect-ratio: 1;
+    }
+    .now img {
+      margin-top: 0.5rem;
+    }
+    .tiles {
+      display: none;
+    }
+    .recent strong {
+      display: block;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a.t,
+    .tiles path,
+    .live {
+      transition: none;
+      animation: none;
+    }
+  }
+</style>
