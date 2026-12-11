@@ -1,0 +1,463 @@
+---
+// What fills the small tile under Now in the bento box, one of `spots`
+import { load } from "./data";
+import Mark from "./Mark.astro";
+import type { Spot } from "./spots";
+
+interface Props {
+  kind: Spot;
+}
+const { kind } = Astro.props;
+
+const blank = { target: "_blank", rel: "noopener noreferrer" };
+const calendly = "https://calendly.com/matthewmacraebovell/chats";
+
+const elsewhere: [name: string, what: string, href: string][] = [
+  ["GitHub", "Code", "https://github.com/MathyouMB"],
+  ["LinkedIn", "Career", "https://www.linkedin.com/in/matthewmacraebovell/"],
+  ["Email", "Say hello", "mailto:matthewmacraebovell@outlook.com"],
+];
+
+const { writing, papers, talks, work } = await load();
+const numbers: [count: number, what: string, mark: string, href: string][] = [
+  [work.length, "Shipped", "Engineering", "/engineering"],
+  [papers.length, "Papers", "Research", "/research"],
+  [writing.length, "Articles", "Writing", "/blog"],
+  [talks.length, "Talks", "Talks", "/presentations"],
+];
+
+const toolbox = [
+  "TypeScript",
+  "Python",
+  "Ruby",
+  "Go",
+  "Rails",
+  "GraphQL",
+  "React",
+  "Kubernetes",
+  "Claude Code",
+  "MCP",
+];
+---
+
+{
+  kind === "links" && (
+    <div class="in links">
+      <small>Elsewhere</small>
+      <ul>
+        {elsewhere.map(([name, what, href]) => (
+          <li>
+            <a href={href} {...(href.startsWith("http") ? blank : {})}>
+              <span>
+                <strong>{name}</strong>
+                <em>{what}</em>
+              </span>
+              <b aria-hidden="true">→</b>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+{
+  kind === "chat" && (
+    <a class="in chat" href={calendly} {...blank}>
+      <small>Coffee chat</small>
+      <strong>
+        Building something? <span>Let's talk.</span>
+      </strong>
+      <em>
+        Book 30 minutes <b aria-hidden="true">→</b>
+      </em>
+    </a>
+  )
+}
+
+{
+  kind === "numbers" && (
+    <div class="in numbers">
+      <small>So far</small>
+      <ul>
+        {numbers.map(([count, what, mark, href]) => (
+          <li>
+            <a href={href}>
+              <strong>{count}</strong>
+              <span>
+                <Mark kind={mark} />
+                {what}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+{
+  kind === "clock" && (
+    <div class="in clock">
+      <small>In Ottawa</small>
+      <strong data-clock>--:--</strong>
+      <em data-day>Eastern Time</em>
+    </div>
+  )
+}
+
+{
+  kind === "games" && (
+    <a class="in games" href="/games">
+      <img src="/images/games/project-22.png" alt="" />
+      <span>
+        <small>Games</small>
+        <strong>
+          I also make games <b aria-hidden="true">→</b>
+        </strong>
+      </span>
+    </a>
+  )
+}
+
+{
+  kind === "carleton" && (
+    <a class="in carleton" href="/research">
+      <small>Research</small>
+      <img src="/images/schools/carleton2.jpg" alt="" />
+      <strong>School of Computer Science</strong>
+      <em>Carleton University</em>
+    </a>
+  )
+}
+
+{
+  kind === "subscribe" && (
+    <form
+      class="in subscribe"
+      action="https://formspree.io/f/mldnoazl"
+      method="POST"
+    >
+      <small>Newsletter</small>
+      <strong>New articles, straight to your inbox.</strong>
+      <div>
+        <input
+          type="email"
+          name="email"
+          placeholder="Your email"
+          aria-label="Your email"
+          required
+        />
+        <button type="submit" aria-label="Subscribe">
+          →
+        </button>
+      </div>
+    </form>
+  )
+}
+
+{
+  kind === "toolbox" && (
+    <div class="in toolbox">
+      <small>Toolbox</small>
+      <div>
+        {toolbox.map((t) => (
+          <span>{t}</span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+<script>
+  // The time in Ottawa, kept up to date
+  const clock = document.querySelector<HTMLElement>("[data-clock]");
+  const day = document.querySelector<HTMLElement>("[data-day]");
+  if (clock && day) {
+    const zone = { timeZone: "America/Toronto" } as const;
+    const tick = () => {
+      const now = new Date();
+      clock.textContent = now.toLocaleTimeString("en-US", {
+        ...zone,
+        hour: "numeric",
+        minute: "2-digit",
+      });
+      day.textContent = `${now.toLocaleDateString("en-US", {
+        ...zone,
+        weekday: "long",
+      })} · Eastern Time`;
+    };
+    tick();
+    setInterval(tick, 10_000);
+  }
+</script>
+
+<style>
+  .in {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 2.2vw, 1.75rem);
+    color: inherit;
+    text-decoration: none;
+  }
+  small {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  ul {
+    list-style: none;
+    margin: auto 0 0;
+    padding: 0.75rem 0 0;
+  }
+  b {
+    display: inline-block;
+    font-weight: 400;
+    transition: transform 0.25s ease;
+  }
+  a:hover b {
+    transform: translateX(4px);
+  }
+
+  /* Elsewhere */
+  .links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+  }
+  .links strong {
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    transition: color 0.15s ease;
+  }
+  .links em {
+    margin-left: 0.5rem;
+    font-style: normal;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .links b {
+    color: var(--muted);
+  }
+  .links a:hover strong,
+  .links a:hover b {
+    color: var(--accent);
+  }
+
+  /* Coffee chat */
+  .chat {
+    background: #131c46;
+    color: #fff;
+  }
+  .chat small {
+    color: #ffffffb3;
+  }
+  .chat strong {
+    margin-top: auto;
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .chat strong span {
+    color: #8fa8ff;
+  }
+  .chat em {
+    margin-top: 0.9rem;
+    font-style: normal;
+    font-weight: 500;
+    color: #ffffffd9;
+  }
+
+  /* By the numbers */
+  .numbers ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1rem;
+  }
+  .numbers a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .numbers strong {
+    display: block;
+    font-size: clamp(1.8rem, 2.6vw, 2.3rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+  .numbers span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .numbers span :global(.mark) {
+    width: 0.75em;
+    height: 0.75em;
+  }
+  .numbers a:hover strong {
+    color: var(--accent);
+  }
+
+  /* Ottawa time */
+  .clock strong {
+    margin-top: auto;
+    font-size: clamp(2.4rem, 3.6vw, 3.2rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-weight: 450;
+    font-variant-numeric: tabular-nums;
+  }
+  .clock em {
+    margin-top: 0.5rem;
+    font-style: normal;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  /* Games */
+  .games {
+    padding: 0;
+    overflow: hidden;
+    background: #0f172a;
+  }
+  .games img {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .games:hover img {
+    transform: scale(1.05);
+  }
+  .games > span {
+    padding: 0.85rem clamp(1.25rem, 2.2vw, 1.75rem) 1rem;
+    background: #0f172a;
+    color: #fff;
+  }
+  .games small {
+    color: #ffffffcc;
+  }
+  .games strong {
+    display: block;
+    margin-top: 0.3rem;
+    font-weight: 500;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* Carleton */
+  .carleton img {
+    width: 2.6rem;
+    height: 2.6rem;
+    margin: auto 0 0.6rem;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  .carleton strong {
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    transition: color 0.15s ease;
+  }
+  .carleton em {
+    margin-top: 0.2rem;
+    font-style: normal;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .carleton:hover strong {
+    color: var(--accent);
+  }
+
+  /* Subscribe */
+  .subscribe strong {
+    margin-top: auto;
+    font-weight: 500;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .subscribe div {
+    display: flex;
+    margin-top: 0.9rem;
+    border: 1px solid #0f172a33;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .subscribe div:focus-within {
+    border-color: var(--accent);
+  }
+  .subscribe input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.6rem 0.9rem;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.92rem;
+  }
+  .subscribe button {
+    padding: 0 1rem;
+    border: 0;
+    background: var(--ink);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+  }
+  .subscribe button:hover {
+    background: var(--accent);
+  }
+
+  /* Toolbox */
+  .toolbox div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+  .toolbox span {
+    padding: 0.25rem 0.65rem;
+    border-radius: 99px;
+    background: #eef2ff;
+    color: #131c46;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 640px) {
+    .in {
+      min-height: 11rem;
+    }
+    .games {
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    b,
+    .games img {
+      transition: none;
+    }
+  }
+</style>

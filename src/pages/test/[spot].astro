@@ -1,0 +1,13 @@
+---
+// The bento test page with each option for the small tile under Now, to
+// compare. Nothing links here.
+import Page from "../../components/Home/Page.astro";
+import { spots, type Spot } from "../../components/Home/spots";
+
+export const getStaticPaths = () =>
+  Object.keys(spots).map((spot) => ({ params: { spot } }));
+
+const spot = Astro.params.spot as Spot;
+---
+
+<Page galaxy="Close up shapes" bento spot={spot} />

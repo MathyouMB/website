@@ -7,6 +7,7 @@ import About from "./About.astro";
 import Stack from "./Stack.astro";
 import Latest from "./Latest.astro";
 import Bento from "./Bento.astro";
+import type { Spot } from "./spots";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
 interface Props {
@@ -14,8 +15,10 @@ interface Props {
   galaxy?: string;
   /** Shows the latest work and About as one bento box of tiles */
   bento?: boolean;
+  /** What fills the bento's small tile under Now */
+  spot?: Spot;
 }
-const { galaxy, bento } = Astro.props;
+const { galaxy, bento, spot } = Astro.props;
 
 const theme =
   "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
@@ -65,7 +68,7 @@ const theme =
     {
       bento ? (
         <div id="work">
-          <Bento />
+          <Bento spot={spot} />
         </div>
       ) : (
         <>

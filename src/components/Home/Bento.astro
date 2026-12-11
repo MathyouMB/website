@@ -3,6 +3,14 @@
 // work now, the latest article and what else I've been up to lately
 import { ext, load, month, newest, type Item } from "./data";
 import Mark from "./Mark.astro";
+import Spot from "./Spot.astro";
+import type { Spot as SpotKind } from "./spots";
+
+interface Props {
+  /** What fills the small tile under Now */
+  spot?: SpotKind;
+}
+const { spot = "links" } = Astro.props;
 
 const { all, writing } = await load();
 const article = writing[0];
@@ -47,13 +55,6 @@ const layer: Record<Item["type"], string> = {
   Writing: "Writing",
   Talk: "Talks",
 };
-
-// Where else to find me
-const elsewhere: [name: string, what: string, href: string][] = [
-  ["GitHub", "Code", "https://github.com/MathyouMB"],
-  ["LinkedIn", "Career", "https://www.linkedin.com/in/matthewmacraebovell/"],
-  ["Email", "Say hello", "mailto:matthewmacraebovell@outlook.com"],
-];
 ---
 
 <div class="bento">
@@ -100,29 +101,7 @@ const elsewhere: [name: string, what: string, href: string][] = [
     <span>Agentic Platform Team</span>
   </a>
 
-  <section class="t links">
-    <small>Elsewhere</small>
-    <ul>
-      {
-        elsewhere.map(([name, what, href]) => (
-          <li>
-            <a
-              href={href}
-              {...(href.startsWith("http")
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              <span>
-                <strong>{name}</strong>
-                <em>{what}</em>
-              </span>
-              <b aria-hidden="true">→</b>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <div class="t spot"><Spot kind={spot} /></div>
 
   <a class="t article" href={article.href}>
     <div class="sky" style={`--sky:${cover.sky}`}>
@@ -326,48 +305,13 @@ const elsewhere: [name: string, what: string, href: string][] = [
     }
   }
 
-  /* Elsewhere */
-  .links {
+  /* The small tile under Now */
+  .spot {
     grid-area: art;
     display: flex;
     flex-direction: column;
-  }
-  .links ul {
-    margin: auto 0 0;
-    padding-top: 0.75rem;
-  }
-  .links a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.55rem 0;
-    border-top: 1px solid var(--line);
-    color: inherit;
-    text-decoration: none;
-  }
-  .links strong {
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    transition: color 0.15s ease;
-  }
-  .links em {
-    margin-left: 0.5rem;
-    font-style: normal;
-    font-size: 0.88rem;
-    color: var(--muted);
-  }
-  .links b {
-    font-weight: 400;
-    color: var(--muted);
-    transition: transform 0.25s ease;
-  }
-  .links a:hover strong,
-  .links a:hover b {
-    color: var(--accent);
-  }
-  .links a:hover b {
-    transform: translateX(4px);
+    padding: 0;
+    overflow: hidden;
   }
 
   /* Latest article: the post's picture in its own sky, beside its words */
