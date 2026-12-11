@@ -3,14 +3,17 @@
 // work now, the latest article and what else I've been up to lately
 import { ext, load, month, newest, type Item } from "./data";
 import Mark from "./Mark.astro";
+import type { Scene } from "./cards";
 import Spot from "./Spot.astro";
 import type { Spot as SpotKind } from "./spots";
 
 interface Props {
   /** What fills the small tile under Now */
   spot?: SpotKind;
+  /** Leads with featured work, with About in a small tile */
+  featured?: boolean;
 }
-const { spot = "links" } = Astro.props;
+const { spot = "links", featured = false } = Astro.props;
 
 const { all, writing } = await load();
 const article = writing[0];
@@ -36,8 +39,24 @@ const cover = covers[article.href] ?? {
   img: article.image,
   sky: "linear-gradient(160deg, #202642, #3f52a6 70%, #8aa6de)",
 };
-const recent = newest(all)
-  .filter((i) => i.href !== article.href)
+// The work to lead with, each with the picture its card has under Latest
+const picks: [title: string, scene: Scene, seed: number][] = [
+  ["Can AI Agents Identify What State Their Actions Depend On?", "agent", 8.2],
+  ["Fine-Grained Personal Access Tokens", "key", 2.4],
+  ["Declarative Test-Native Software Fault Injection", "fault", 13.6],
+];
+const shown = newest(all);
+const features = featured
+  ? picks.flatMap(([title, scene, seed]) => {
+      const i = shown.find((x) => x.title === title);
+      return i ? [{ ...i, scene, seed }] : [];
+    })
+  : [];
+const recent = shown
+  .filter(
+    (i) =>
+      i.href !== article.href && !features.some((f) => f.title === i.title),
+  )
   .slice(0, 4);
 
 const kind: Record<Item["type"], string> = {
@@ -57,7 +76,56 @@ const layer: Record<Item["type"], string> = {
 };
 ---
 
-<div class="bento">
+<div class:list={["bento", { featured }]}>
+  {
+    featured && (
+      <section class="t feature" aria-roledescription="carousel">
+        <div class="head">
+          <small>Featured</small>
+          <div class="arrows">
+            <button type="button" data-by="-1" aria-label="Previous">
+              ←
+            </button>
+            <button type="button" data-by="1" aria-label="Next">
+              →
+            </button>
+          </div>
+        </div>
+        <div class="slides">
+          {features.map((f, n) => (
+            <a
+              class:list={["slide", { on: n === 0 }]}
+              href={f.href}
+              {...ext(f)}
+              aria-hidden={n === 0 ? undefined : "true"}
+              tabindex={n === 0 ? undefined : -1}
+            >
+              <div class="pic">
+                <canvas
+                  data-seed={f.seed}
+                  data-scene={f.scene}
+                  aria-hidden="true"
+                />
+              </div>
+              <small>
+                <Mark kind={layer[f.type]} />
+                {kind[f.type]}
+                {f.venue && ` · ${f.venue}`} · {month(f.date)}
+              </small>
+              <h2>{f.title}</h2>
+              <p>{f.desc}</p>
+            </a>
+          ))}
+        </div>
+        <div class="dots" aria-hidden="true">
+          {features.map((_, n) => (
+            <i class:list={{ on: n === 0 }} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
   <section class="t intro">
     <small>About me</small>
     <p>
@@ -139,6 +207,34 @@ const layer: Record<Item["type"], string> = {
   </section>
 </div>
 
+<script>
+  import { card } from "./cards";
+
+  // The featured tile steps through its picks, fading from one to the next
+  const box = document.querySelector<HTMLElement>(".bento .feature");
+  if (box) {
+    box.querySelectorAll<HTMLCanvasElement>("canvas").forEach(card);
+    const slides = [...box.querySelectorAll<HTMLElement>(".slide")];
+    const dots = [...box.querySelectorAll<HTMLElement>(".dots i")];
+    let at = 0;
+    const show = (n: number) => {
+      at = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        s.classList.toggle("on", i === at);
+        if (i === at) s.removeAttribute("aria-hidden");
+        else s.setAttribute("aria-hidden", "true");
+        s.tabIndex = i === at ? 0 : -1;
+      });
+      dots.forEach((d, i) => d.classList.toggle("on", i === at));
+    };
+    box
+      .querySelectorAll<HTMLButtonElement>(".arrows button")
+      .forEach((b) =>
+        b.addEventListener("click", () => show(at + Number(b.dataset.by))),
+      );
+  }
+</script>
+
 <style>
   .bento {
     display: grid;
@@ -177,6 +273,140 @@ const layer: Record<Item["type"], string> = {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--muted);
+  }
+
+  .bento.featured {
+    grid-template-areas:
+      "feat    feat    photo  intro"
+      "feat    feat    now    art"
+      "article article recent recent";
+  }
+
+  /* Featured */
+  .feature {
+    grid-area: feat;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .arrows {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .arrows button {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0;
+    border: 1px solid #0f172a33;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .arrows button:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+  .slides {
+    flex: 1;
+    display: grid;
+  }
+  .slide {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.5s ease,
+      visibility 0s 0.5s;
+  }
+  .slide.on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease;
+  }
+  .pic {
+    position: relative;
+    flex: 1;
+    min-height: 11rem;
+    margin-bottom: 0.4rem;
+    overflow: hidden;
+    border-radius: 16px;
+    isolation: isolate;
+  }
+  .pic canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #517aff;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .slide:hover canvas {
+    transform: scale(1.05);
+  }
+  .slide small :global(.mark) {
+    width: 0.9em;
+    height: 0.9em;
+  }
+  .slide h2 {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+    transition: color 0.15s ease;
+  }
+  .slide:hover h2 {
+    color: var(--accent);
+  }
+  .slide p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .dots {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .dots i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 99px;
+    background: #0f172a26;
+    transition:
+      width 0.3s ease,
+      background 0.3s ease;
+  }
+  .dots i.on {
+    width: 1.3rem;
+    background: var(--accent);
+  }
+
+  /* About, small beside the photo */
+  .featured .intro {
+    gap: 0.75rem;
+  }
+  .featured .intro p {
+    font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+  .featured .intro em {
+    font-size: 0.88rem;
   }
 
   /* Intro */
@@ -454,6 +684,14 @@ const layer: Record<Item["type"], string> = {
         "article article"
         "recent  recent";
     }
+    .bento.featured {
+      grid-template-areas:
+        "feat    feat"
+        "photo   intro"
+        "now     art"
+        "article article"
+        "recent  recent";
+    }
   }
   @media (max-width: 640px) {
     .bento {
@@ -461,6 +699,12 @@ const layer: Record<Item["type"], string> = {
       grid-auto-rows: auto;
       grid-template-areas: none;
       gap: 0.75rem;
+    }
+    .bento.featured {
+      grid-template-areas: none;
+    }
+    .featured .intro {
+      min-height: 0;
     }
     .bento > * {
       grid-area: auto !important;
@@ -488,6 +732,9 @@ const layer: Record<Item["type"], string> = {
   @media (prefers-reduced-motion: reduce) {
     a.t,
     .sky img,
+    .slide,
+    .pic canvas,
+    .dots i,
     .live::after {
       transition: none;
       animation: none;

@@ -17,8 +17,10 @@ interface Props {
   bento?: boolean;
   /** What fills the bento's small tile under Now */
   spot?: Spot;
+  /** Leads the bento with featured work, with About in a small tile */
+  featured?: boolean;
 }
-const { galaxy, bento, spot } = Astro.props;
+const { galaxy, bento, spot, featured } = Astro.props;
 
 const theme =
   "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
@@ -68,7 +70,7 @@ const theme =
     {
       bento ? (
         <div id="work">
-          <Bento spot={spot} />
+          <Bento spot={spot} featured={featured} />
         </div>
       ) : (
         <>
