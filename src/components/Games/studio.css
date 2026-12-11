@@ -1,0 +1,616 @@
+/* Shared by every page in the games section: the HUD, cursor, sparks,
+   achievements, boot screen and buttons. Everything sits under .studio. */
+@font-face {
+  font-family: "Jersey 10";
+  src: url("/fonts/jersey-10-latin.woff2") format("woff2");
+  font-display: swap;
+}
+html {
+  scroll-behavior: smooth;
+  background: #07060c;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body .Footer {
+  --text: #f4f1ea;
+  --muted: #8c84a3;
+  --border: rgba(255, 255, 255, 0.08);
+  --card: #07060c;
+  position: relative;
+  top: auto;
+  z-index: 2;
+}
+
+.studio {
+  --bg: #07060c;
+  --bg2: #110d1d;
+  --ink: #f4f1ea;
+  --muted: #a49cba;
+  --soft: #cfc8e2;
+  --line: rgba(255, 255, 255, 0.1);
+  --hot: #ec4899;
+  --gold: #ffd23f;
+  --gold2: #c08a1c;
+  --cyan: #6ee8ff;
+  --blue: #517aff;
+  --accent: var(--gold);
+  --px: "Jersey 10", "GeistMonovf", monospace;
+  --mono: "GeistMonovf", ui-monospace, monospace;
+  --page-width: min(76rem, calc(100% - 2.5rem));
+  position: relative;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.studio ::selection {
+  background: var(--hot);
+  color: white;
+}
+.studio a,
+.studio button {
+  color: inherit;
+}
+.studio button {
+  font: inherit;
+}
+.studio .wrap {
+  width: var(--page-width);
+  margin: 0 auto;
+}
+
+/* ── Screen-wide effects ── */
+.studio .fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 90;
+}
+.studio .crt {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 3px
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 60%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+  mix-blend-mode: overlay;
+}
+.studio .cursor,
+.studio .ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 200;
+  display: none;
+}
+html.has-cursor .studio .cursor,
+html.has-cursor .studio .ring {
+  display: block;
+}
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+.studio .cursor span {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  box-shadow:
+    0 0 0 2px #07060c,
+    0 0 12px var(--gold);
+}
+.studio .ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 2px solid rgba(236, 72, 153, 0.8);
+  /* Only the four corners of the square show */
+  clip-path: polygon(
+    0 0,
+    30% 0,
+    30% 2px,
+    2px 2px,
+    2px 30%,
+    0 30%,
+    0 70%,
+    2px 70%,
+    2px calc(100% - 2px),
+    30% calc(100% - 2px),
+    30% 100%,
+    70% 100%,
+    70% calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) 70%,
+    100% 70%,
+    100% 30%,
+    calc(100% - 2px) 30%,
+    calc(100% - 2px) 2px,
+    70% 2px,
+    70% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  transition:
+    width 0.18s,
+    height 0.18s,
+    margin 0.18s,
+    border-color 0.18s;
+}
+html.cursor-hot .studio .ring {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-color: var(--gold);
+}
+html.cursor-down .studio .ring {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+}
+
+/* ── Achievements ── */
+.studio .toasts {
+  position: fixed;
+  left: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 150;
+  display: grid;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+.studio .toast {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 17rem;
+  max-width: calc(100vw - 2.4rem);
+  box-sizing: border-box;
+  padding: 0.7rem 1.1rem 0.7rem 0.7rem;
+  background: linear-gradient(90deg, #1d1530, #120d1f);
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 0 0 2px #07060c,
+    0 10px 40px rgba(255, 210, 63, 0.25);
+  animation: toast 4.2s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+.studio .toast i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  background: var(--gold);
+  color: #07060c;
+  font-style: normal;
+  font-family: var(--px);
+  font-size: 1.7rem;
+}
+.studio .toast small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.studio .toast strong {
+  display: block;
+  font-family: var(--px);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+@keyframes toast {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  10% {
+    opacity: 1;
+    transform: translateX(6%) skewX(0);
+  }
+  14%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* ── Boot ── */
+.studio .boot {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.4rem;
+  background: #07060c;
+  transition:
+    opacity 0.5s,
+    visibility 0.5s;
+}
+html.booted .studio .boot {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+html.booted.boot-skip .studio .boot {
+  transition: none;
+}
+.studio .logo {
+  font-family: var(--px);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  line-height: 1;
+}
+.studio .logo b {
+  color: var(--hot);
+  font-weight: 400;
+}
+.studio .logo span:last-child {
+  color: var(--gold);
+}
+.studio .bootLogo {
+  font-size: clamp(3rem, 10vw, 6rem);
+  animation: bootPop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.studio .bootBar {
+  width: min(18rem, 70vw);
+  height: 10px;
+  border: 2px solid var(--ink);
+  padding: 2px;
+}
+.studio .bootBar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--hot) 0 8px,
+    transparent 8px 10px
+  );
+  animation: bootFill 1s steps(14) 0.2s forwards;
+}
+.studio .bootText {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: blink 0.8s steps(2) infinite;
+}
+@keyframes bootPop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes bootFill {
+  to {
+    width: 100%;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── HUD ── */
+.studio .hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 4rem;
+  padding: 0 max(1.25rem, calc((100% - 76rem) / 2));
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+  border-bottom: 1px solid transparent;
+}
+html.scrolled .studio .hud {
+  background: rgba(7, 6, 12, 0.78);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-color: var(--line);
+}
+.studio .hudLogo {
+  font-size: 1.7rem;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+.studio .hudLogo:hover {
+  transform: scale(1.06) rotate(-2deg);
+}
+.studio .hudNav {
+  display: flex;
+  gap: 0.3rem;
+}
+.studio .hudNav a,
+.studio .home {
+  position: relative;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.45rem 0.75rem;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+.studio .hudNav a::before {
+  content: "▶";
+  position: absolute;
+  left: -0.3rem;
+  color: var(--hot);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: 0.15s;
+}
+.studio .hudNav a:hover,
+.studio .hudNav a.on,
+.studio .home:hover {
+  color: var(--ink);
+}
+.studio .hudNav a:hover::before,
+.studio .hudNav a.on::before {
+  opacity: 1;
+  transform: none;
+}
+.studio .hudRight {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.studio .xp {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--px);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.studio .lvl b {
+  color: var(--gold);
+  font-weight: 400;
+  display: inline-block;
+}
+html.levelup .studio .lvl b {
+  animation: lvl 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes lvl {
+  40% {
+    transform: scale(1.9);
+    color: white;
+    text-shadow: 0 0 12px var(--gold);
+  }
+}
+.studio .xpBar {
+  width: 5.5rem;
+  height: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  padding: 1px;
+}
+.studio .xpBar i {
+  display: block;
+  height: 100%;
+  width: calc(var(--xp, 0) * 100%);
+  background: linear-gradient(90deg, var(--hot), var(--gold));
+  box-shadow: 0 0 10px var(--hot);
+}
+.studio .sound {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: 0.15s;
+}
+.studio .sound:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.studio .sound[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.studio .soundIcon {
+  display: flex;
+  align-items: flex-end;
+  height: 12px;
+}
+.studio .soundIcon::before {
+  content: "";
+  width: 3px;
+  height: 4px;
+  margin-right: 10px;
+  background: currentColor;
+  box-shadow:
+    5px -3px 0 currentColor,
+    10px -6px 0 currentColor;
+}
+.studio .sound[aria-pressed="true"] .soundIcon::before {
+  animation: eq 0.5s steps(3) infinite alternate;
+}
+@keyframes eq {
+  to {
+    height: 9px;
+  }
+}
+
+/* ── Shared bits ── */
+.studio .btn {
+  --c: var(--ink);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.6rem;
+  font-family: var(--px);
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--c);
+  color: var(--c);
+  background: transparent;
+  box-shadow: 5px 5px 0 0 rgba(255, 255, 255, 0.12);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    background 0.12s,
+    color 0.12s;
+  overflow: hidden;
+  isolation: isolate;
+}
+.studio .btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c);
+  transform: translateX(-101%) skewX(-14deg);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.studio .btn:hover {
+  color: #07060c;
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 0 var(--hot);
+}
+.studio .btn:hover::before {
+  transform: translateX(0) skewX(0);
+}
+.studio .btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--hot);
+}
+.studio .btn--hot {
+  --c: var(--accent);
+  background: var(--accent);
+  color: #07060c;
+  box-shadow: 5px 5px 0 0 var(--hot);
+}
+.studio .btn--hot::before {
+  background: white;
+}
+.studio .key {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  margin: 0 0.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom-width: 3px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink);
+}
+.studio .eyebrow,
+.studio .kicker,
+.studio .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.studio .eyebrow {
+  color: var(--hot);
+}
+.studio .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--hot);
+  box-shadow: 0 0 10px var(--hot);
+  animation: blink 1.1s steps(2) infinite;
+}
+.studio .secHead {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 2.6rem;
+}
+.studio .secHead h2 {
+  margin: 0;
+  font-family: var(--px);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 8vw, 6rem);
+  line-height: 0.85;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio .dot,
+  .studio .bootText {
+    animation: none;
+  }
+}
+@media (max-width: 720px) {
+  .studio .hudNav,
+  .studio .xp,
+  .studio .home {
+    display: none;
+  }
+  .studio .hudLogo {
+    font-size: 1.45rem;
+  }
+  .studio .btn {
+    font-size: 1.3rem;
+    padding: 0.85rem 1.3rem;
+  }
+  .studio .toasts {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+}
