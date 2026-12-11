@@ -279,6 +279,34 @@ const layer: Record<Item["type"], string> = {
     color: inherit;
     text-decoration: none;
   }
+  /* Liquid glass: the galaxy shows through each tile, blurred, with a bright
+     rim along the top and a soft sheen across it */
+  .featured .t:not(.photo) {
+    position: relative;
+    isolation: isolate;
+    border-color: #ffffffb3;
+    background: linear-gradient(160deg, #ffffffd9, #ffffff8c 55%, #ffffffb3);
+    backdrop-filter: blur(22px) saturate(1.8);
+    -webkit-backdrop-filter: blur(22px) saturate(1.8);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1px 0 #ffffff66,
+      inset 0 0 0 1px #ffffff40,
+      0 1px 2px #0f172a0d,
+      0 12px 32px -12px #1e3a8a26;
+  }
+  .featured .t:not(.photo)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(120% 60% at 15% 0%, #ffffffb3, #fff0 60%);
+    pointer-events: none;
+  }
+  .featured .intro {
+    background: linear-gradient(160deg, #eef2ffd9, #e0e7ff8c 55%, #eef2ffb3);
+  }
   a.t {
     transition:
       transform 0.25s ease,
@@ -415,7 +443,7 @@ const layer: Record<Item["type"], string> = {
   }
   .also a {
     display: grid;
-    grid-template-columns: 0.9rem minmax(0, 1fr) auto;
+    grid-template-columns: 0.65rem minmax(0, 1fr) auto;
     gap: 0.75rem;
     align-items: center;
     padding: 0.6rem 0;
@@ -424,8 +452,8 @@ const layer: Record<Item["type"], string> = {
     text-decoration: none;
   }
   .also :global(.mark) {
-    width: 0.9rem;
-    height: 0.9rem;
+    width: 0.65rem;
+    height: 0.65rem;
   }
   .also strong {
     overflow: hidden;

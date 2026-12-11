@@ -66,7 +66,7 @@ const theme =
     </div>
   </section>
 
-  <main>
+  <main class:list={{ bento }}>
     {
       bento ? (
         <div id="work">
@@ -107,6 +107,11 @@ const theme =
     }
     :global(html:not([data-back])) main {
       animation: rise 1.1s 1.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    /* Once it's in, it lets go of the animation, which would otherwise stop
+       the bento's glass from blurring the galaxy behind it */
+    :global(html:not([data-back])) main.bento {
+      animation-fill-mode: backwards;
     }
     :global(header.top) {
       animation: show 0.9s 1s both;
@@ -178,6 +183,7 @@ const theme =
   }
   main.bento {
     position: relative;
+    padding-top: clamp(2.5rem, 7vw, 6rem);
   }
   .in {
     position: relative;
