@@ -1,5 +1,5 @@
-import { defineConfig } from 'astro/config';
 import rehypeImageSize from './src/lib/rehypeImageSize.mjs';
+import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
@@ -8,10 +8,10 @@ export default defineConfig({
   redirects: {
     '/software-engineer': '/engineering',
   },
+  devToolbar: {
+    enabled: false, 
+  },
   markdown: {
     rehypePlugins: [rehypeImageSize],
   },
-  devToolbar: {
-    enabled: false, 
-  }
 });
