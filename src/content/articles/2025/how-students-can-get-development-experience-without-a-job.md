@@ -27,7 +27,7 @@ Unpaid experience can take many forms:
 
 Now, I’m not saying you should let a company exploit your time and skills. But, the reality is that everyone who has a job today got their start by working on something without being paid.
 
-The key is to do real work to [showcase skills](https://matthewmacraebovell.com/blog/software-engineering-skills-to-stand-out/) relevant to building production-quality software or the daily responsibilities of a full-time software engineer.
+The key is to do real work to [showcase skills](/blog/software-engineering-skills-to-stand-out/) relevant to building production-quality software or the daily responsibilities of a full-time software engineer.
 
 ---
 
@@ -102,7 +102,7 @@ Can’t think of an idea for a project? Then consider contributing to someone el
 
 Although getting involved with open source may feel intimidating, it's a great way to gain real experience and will look more favorably on your resume than something simple you built by following a YouTube tutorial.
 
-If you’re not sure where to get started, look for issues on GitHub with the **“Good First Issue”** tag or check out [goodfirstissues.dev](https://goodfirstissue.dev/) for a list of open “good first issues” you can look at.
+If you’re not sure where to get started, look for issues on GitHub with the **“Good First Issue”** tag or check out [goodfirstissue.dev](https://goodfirstissue.dev/) for a list of open “good first issues” you can look at.
 
 ---
 
@@ -121,7 +121,7 @@ Beyond that, several student-led organizations actively work on projects includi
 - [**CuHacking**](https://github.com/cuhacking) – Organizes the university’s annual hackathon, bringing students together to collaborate on innovative projects.
 - [**CuBlueprint**](https://github.com/cublueprint) – A nonprofit student organization that develops pro bono software solutions for charities.
 - [**CuInSpace**](https://github.com/CarletonURocketry) – Focuses on building and refining tools for rocket launches and space exploration.
-- [**Synchronize**](https://www.instagram.com/synchronize.now?igsh=MW8xMHN2OHdvaWsxYg%3D%3D) – Organizes recurring working sessions for artists, engineers, researchers, and makers.
+- [**Synchronize**](https://www.instagram.com/synchronize.now/) – Organizes recurring working sessions for artists, engineers, researchers, and makers.
 
 Your university likely has at least one organization you can contribute to, whether through their existing initiatives or other projects they may need help with.
 
