@@ -187,7 +187,7 @@ Building projects shouldn’t feel like a chore to you if you are trying to get 
 
 ## My Experience Across 5000+ Job Applications
 
-If you read my article [“4 Years of Work Experience Before Graduation: Working and Studying At The Same Time”](https://matthewmacraebovell.com/blog/working-and-studying-at-the-same-time/), you’ll know I’ve done quite a few internships, and in doing so have done exponentially more job applications and interviews.
+If you read my article [“4 Years of Work Experience Before Graduation: Working and Studying At The Same Time”](/blog/working-and-studying-at-the-same-time/), you’ll know I’ve done quite a few internships, and in doing so have done exponentially more job applications and interviews.
 
 As context, It’s important to understand that I’m Canadian, do not apply often to American companies, and have never worked in the United States. I also live in Ottawa, which is a less major city than Toronto, Vancouver, or Montreal. I don’t have numerical records of every interview I’ve done, but I just wanted to include these gut feelings so you have some basis of how I’d answer how much LeetCode feels relevant to me personally.
 
@@ -201,7 +201,7 @@ During my last job search, when I was applying primarily to junior and intermedi
 
 ## In Defense of LeetCode
 
-As I discussed in my previous article, [“Why Computer Science Students Are Struggling to Find Jobs”](https://matthewmacraebovell.com/blog/why-computer-science-students-are-struggling-to-find-jobs/), the unfortunate reality is that many students graduate without the skills needed to build software.
+As I discussed in my previous article, [“Why Computer Science Students Are Struggling to Find Jobs”](/blog/why-computer-science-students-are-struggling-to-find-jobs/), the unfortunate reality is that many students graduate without the skills needed to build software.
 
 In a world where finding a student who can build actual things is rare, the next best option is identifying those who at least paid attention in class.
 
@@ -229,11 +229,11 @@ Ultimately, a well-rounded approach will better prepare you and give you the con
 
 ### Sources:
 
-1. Ryan Loftus, [The Past, Present, and Future of the Technical Interview](https://www.hackerrank.com/blog/past-present-future-technical-interview/?utm_source=chatgpt.com), _HackerRank_.
+1. Ryan Loftus, [The Past, Present, and Future of the Technical Interview](https://www.hackerrank.com/blog/past-present-future-technical-interview/), _HackerRank_.
 
 2. Martha C. White, [No-Brainer: ‘Brainteaser’ Job Interview Questions Don’t Work](https://business.time.com/2012/10/23/no-brainer-brainteaser-job-interview-questions-dont-work/), _Time_.
 
-3. bluehorizon2, [HackerNews Comment](https://www.google.com/url?q=https://news.ycombinator.com/item?id%3D37914154%23:~:text%3DThe%2520initial%2520reason%2520why%2520we,their%2520interviews%2520were%2520mostly%2520algorithmic.&sa=D&source=docs&ust=1735179416854869&usg=AOvVaw1nXUYPnD4qLnjtjEU1Dyus), _Hacker News_
+3. bluehorizon2, [Hacker News Comment](https://news.ycombinator.com/item?id=37914154), _Hacker News_
 
 <hr/>
 <br/>

@@ -186,7 +186,7 @@ If you're new to cloud platforms, start with small projects to highlight on your
 - Create a serverless function with **AWS Lambda** to handle a background task like sending an email.
 - Set up a simple database using **AWS RDS** (or its equivalent).
 
-Scared of putting your credit card into AWS? Instead just play with the services using LocalStack as a drop-in replacement for AWS in your dev and testing environments.
+Scared of putting your credit card into AWS? Instead just play with the services using [LocalStack](https://www.localstack.cloud/) as a drop-in replacement for AWS in your dev and testing environments.
 
 ---
 
