@@ -53,7 +53,7 @@ const theme =
       setTimeout(() => removeEventListener("scroll", check), 3000);
     }
   </script>
-  <section class="hero">
+  <section class:list={["hero", { soft: bento }]}>
     <Hero galaxy={galaxy} />
     <div class="in">
       <div class="place">🇨🇦 Ottawa, Canada</div>
@@ -141,6 +141,17 @@ const theme =
     display: flex;
     align-items: center;
     overflow: hidden;
+  }
+  /* Above the bento box, the galaxy fades out over a longer way down, so
+     the spiral dissolves instead of stopping in a line */
+  .hero.soft :global(canvas.galaxy) {
+    --fade: linear-gradient(
+      #000 calc(100% - 20rem),
+      #000b calc(100% - 14rem),
+      #0005 calc(100% - 8rem),
+      #0001 calc(100% - 3rem),
+      #0000
+    );
   }
   .in {
     position: relative;
