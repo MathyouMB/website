@@ -505,6 +505,32 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     text-decoration-thickness: 1.5px;
     text-underline-offset: 0.25em;
   }
+  /* Hovering a keyword sweeps a soft highlight in behind it */
+  @media (hover: hover) {
+    .bio em {
+      /* Room around the highlight that doesn't move the text */
+      margin: 0 -0.15em;
+      padding: 0 0.15em;
+      border-radius: 0.2em;
+      background: linear-gradient(
+          rgba(81, 122, 255, 0.13),
+          rgba(81, 122, 255, 0.13)
+        )
+        no-repeat 0 0 / 0% 100%;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition:
+        background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        color 0.2s ease,
+        text-decoration-color 0.2s ease;
+    }
+    .bio em:hover {
+      background-size: 100% 100%;
+      color: #3f66ea;
+      text-decoration-style: solid;
+      text-decoration-color: #517aff;
+    }
+  }
   .interests {
     list-style: none;
     display: flex;
