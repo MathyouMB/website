@@ -124,7 +124,7 @@ Instead of back and forth comments, create a Git patch that implements your sugg
 
 Creating a Git patch is also a great **sanity check**. It forces you to think through whether your suggestion is practical or whether it would require the author to rewrite half the codebase.
 
-Suggesting in-line with _```suggestion_ comments are great, but they don't work for situations where the change is more complex or requires multiple files to be updated. A Git patch on the other hand, is a complete, self-contained change that the author can apply directly to their branch.
+In-line `suggestion` comments are great, but they don't work for situations where the change is more complex or requires multiple files to be updated. A Git patch on the other hand, is a complete, self-contained change that the author can apply directly to their branch.
 
 Is it **too much effort** to create a Git patch? Then maybe your suggestion isn't as important as you think it is. Or maybe you should just pair program with the author to implement the change together.
 
@@ -229,4 +229,4 @@ These techniques have worked well for me and the teams I’ve worked with, and I
 <hr/>
 <br/>
 
-_Want advice or just interested in chatting? Feel free to book a chat with me [here](https://calendly.com/matthewmacraebovell/chats) to discuss career stuff, jobs searching, resumes, etc._
+_Want advice or just interested in chatting? Feel free to book a chat with me [here](https://calendly.com/matthewmacraebovell/chats) to discuss career stuff, job searching, resumes, etc._

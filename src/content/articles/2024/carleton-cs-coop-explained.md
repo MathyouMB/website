@@ -22,7 +22,7 @@ With all that in mind, it seems like being in a co-op program would be more impo
 
 So why do so many computer science students at Carleton openly criticize or even decide to drop out of our co-op program?
 
---
+---
 
 For those with zero relevant work experience who need to get their foot in the door, I genuinely do recommend initially enrolling in co-op.
 
@@ -363,4 +363,4 @@ Special thanks to <b><a href="https://rkempe.ca/about">Rebecca Kempe</a></b> for
 
 <hr/>
 
-_Want advice or just interested in chatting? Feel free to book a chat with me [here](https://calendly.com/matthewmacraebovell/chats) to discuss career stuff, jobs searching, resumes, etc._
+_Want advice or just interested in chatting? Feel free to book a chat with me [here](https://calendly.com/matthewmacraebovell/chats) to discuss career stuff, job searching, resumes, etc._

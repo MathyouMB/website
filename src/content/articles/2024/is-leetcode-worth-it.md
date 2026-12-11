@@ -21,7 +21,7 @@ However, if you are a student and your goal is to find a job in your local city 
 
 Regardless of how much LeetCode you feel you need, it's also important to recognize that **practicing algorithm-based questions is only one aspect** of how you should prepare for technical interviews.
 
-_*Here is my advice for students regarding technical interview preperation:*_
+**Here is my advice for students regarding technical interview preparation:**
 
 - At the very least, you need to practice enough to confidently code under pressure using one common programming language.
 
@@ -238,4 +238,4 @@ Ultimately, a well-rounded approach will better prepare you and give you the con
 <hr/>
 <br/>
 
-_Want advice or just interested in chatting? Feel free to book a chat with me [here](https://calendly.com/matthewmacraebovell/chats) to discuss career stuff, jobs searching, resumes, etc._
+_Want advice or just interested in chatting? Feel free to book a chat with me [here](https://calendly.com/matthewmacraebovell/chats) to discuss career stuff, job searching, resumes, etc._

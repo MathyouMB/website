@@ -43,8 +43,6 @@ However, the biggest challenge for most students is coming up with ideas.
 
 Here are a few ways to get started:
 
---
-
 ### "Build Your Own X"
 
 Check out this repository called ["Build Your Own X"](https://github.com/danistefanovic/build-your-own-x).
@@ -58,8 +56,6 @@ It includes guides on how to build a whole bunch of interesting stuff from scrat
 
 Exploring these projects can be an excellent way to dive deep into the fundamentals of technology and gain a comprehensive understanding of how things work under the hood.
 
---
-
 ### Use New Technology
 
 Is there a new programming language, framework, or tool you've been curious about? Use a personal project as a playground to explore and experiment.
@@ -67,8 +63,6 @@ Is there a new programming language, framework, or tool you've been curious abou
 Not every project idea needs to be original. If you're struggling to pick a unique idea, consider remaking an existing project or taking a common idea like a todo list, weather app, etc., but using new technologies you want to learn.
 
 If you're not sure what technology you'd like to try, I'd recommend [roadmap.sh](https://roadmap.sh/) for suggestions.
-
---
 
 ### Build For Yourself
 
@@ -82,8 +76,6 @@ Think about your daily routine—what small tasks could be automated? Some examp
 
 If you can build something that genuinely helps you, it'll likely be useful to others too.
 
---
-
 ### Build For Someone Else
 
 Consider developing something for a friend, family member, or a community you’re part of.
@@ -95,8 +87,6 @@ Examples:
 - A community bulletin board for local events
 
 Working on projects for others not only adds an extra layer of responsibility but also pushes you to polish your work and actually deploy your app.
-
---
 
 ### Just Add A "Twist"
 
@@ -180,4 +170,4 @@ A good rule of thumb: **If the unpaid work isn’t clearly helping you grow as a
 <hr/>
 <br/>
 
-_Want advice or just interested in chatting? Feel free to book a chat with me [here](https://calendly.com/matthewmacraebovell/chats) to discuss career stuff, jobs searching, resumes, etc._
+_Want advice or just interested in chatting? Feel free to book a chat with me [here](https://calendly.com/matthewmacraebovell/chats) to discuss career stuff, job searching, resumes, etc._

@@ -174,7 +174,7 @@ If you are new to system design, I recommend going on Youtube and searching "sys
 
 Familiarity with cloud services is an increasingly important skill for software developers. Companies rely on cloud platforms like **AWS**, **Google Cloud Platform (GCP)**, and **Microsoft Azure** to host, scale, and manage their applications. Demonstrating experience with these services shows that you can deploy real-world systems and understand modern development practices.
 
-Beginner-Friendly Services to Focus On:
+Here are some beginner-friendly services to focus on:
 
 - **AWS S3**: Used for storing files and assets, like images, videos, or backups.
 - **AWS EC2**: Virtual servers for hosting applications, offering flexibility to scale based on traffic or usage.
@@ -217,4 +217,4 @@ By building software while embracing concepts like automated testing, observabil
 <hr/>
 <br/>
 
-_Want advice or just interested in chatting? Feel free to book a chat with me [here](https://calendly.com/matthewmacraebovell/chats) to discuss career stuff, jobs searching, resumes, etc._
+_Want advice or just interested in chatting? Feel free to book a chat with me [here](https://calendly.com/matthewmacraebovell/chats) to discuss career stuff, job searching, resumes, etc._

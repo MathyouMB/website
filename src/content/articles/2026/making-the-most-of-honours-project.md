@@ -34,7 +34,6 @@ Don't have time to read the whole article? Here are all of the **REAL** delivera
 ## Table of Contents
 
 - [First: Decide What You Want Out of It](#first-decide-what-you-want-out-of-it)
-- [Honours Project vs. Thesis](#honours-project-vs-thesis)
 - [Coming Up With a Project Topic](#coming-up-with-a-project-topic)
   - [Before Brainstorming Ideas](#before-brainstorming-ideas)
   - [How To Brainstorm Project Ideas](#how-to-brainstorm-project-ideas)
