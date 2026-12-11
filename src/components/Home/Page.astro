@@ -142,16 +142,42 @@ const theme =
     align-items: center;
     overflow: hidden;
   }
-  /* Above the bento box, the galaxy fades out over a longer way down, so
-     the spiral dissolves instead of stopping in a line */
-  .hero.soft :global(canvas.galaxy) {
-    --fade: linear-gradient(
-      #000 calc(100% - 20rem),
-      #000b calc(100% - 14rem),
-      #0005 calc(100% - 8rem),
-      #0001 calc(100% - 3rem),
-      #0000
-    );
+  /* Above the bento box, the galaxy carries on below the header, behind the
+     tiles, and fades out there, so the spiral isn't cut off in a line. It's
+     still sized and placed by the header alone. */
+  @media (min-width: 801px) {
+    .hero.soft {
+      --below: 26rem;
+      overflow: visible;
+    }
+    .hero.soft :global(.art) {
+      bottom: calc(-1 * var(--below));
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero.soft :global(canvas.galaxy) {
+      --fade: linear-gradient(
+        #000 calc(100% - var(--below) - 4rem),
+        #000a calc(100% - var(--below) + 5rem),
+        #0004 calc(100% - var(--below) + 13rem),
+        #0000 calc(100% - 4rem)
+      );
+    }
+    /* Thins out behind the text as on the home page, measured from the
+       header rather than the taller canvas */
+    .hero.soft :global(canvas.close) {
+      mask: radial-gradient(
+          38rem 19rem at calc((100% - var(--page-width)) / 2 + 17rem)
+            calc((100% - var(--below)) * 0.51),
+          #0003 55%,
+          #000
+        ),
+        linear-gradient(#0003 3rem, #000 7.5rem), var(--fade);
+      mask-composite: intersect;
+    }
+  }
+  main.bento {
+    position: relative;
   }
   .in {
     position: relative;
