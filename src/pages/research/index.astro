@@ -82,7 +82,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     <aside class="profile">
       <img class="photo" src="/images/me2.jpeg" alt="Matthew MacRae-Bovell" />
       <div class="id">
-        <p class="name">{ME}</p>
+        <p class="name">Matthew <span>MacRae-Bovell</span></p>
         <a class="school" href="https://carleton.ca/scs/" {...ext}>
           <img src="/images/schools/carleton2.jpg" alt="" />
           <span
@@ -270,6 +270,10 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: 0.5rem;
+  }
+  /* If the name wraps, it wraps before the surname, never at its hyphen */
+  .name span {
+    white-space: nowrap;
   }
   .name {
     margin: 1.4rem 0 0.8rem;
@@ -596,7 +600,8 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     color: var(--ink);
   }
 
-  /* Narrower: the profile moves above the page */
+  /* Narrower: the profile becomes the top of the page, as on the old
+     Research page: photo, name, school, then a row of icon buttons */
   @media (max-width: 960px) {
     .page {
       grid-template-columns: minmax(0, 1fr);
@@ -605,34 +610,69 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     }
     .profile {
       position: static;
-      display: grid;
-      grid-template-columns: 5rem minmax(0, 1fr);
-      gap: 0 1rem;
-      align-items: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
+    }
+    .photo {
+      width: 8.5rem;
+      border-radius: 0.9rem;
     }
     .name {
-      margin: 0 0 0.5rem;
+      margin: 1.4rem 0 1rem;
+      font-size: clamp(2rem, 8vw, 2.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
     }
-    /* Phones and tablets: the links become one row */
     .links {
-      grid-column: 1 / -1;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      margin-top: 1.1rem;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
       border: 0;
     }
     .links li {
       border: 0;
     }
     .links a {
-      display: inline-flex;
-      gap: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.6rem;
+      height: 2.6rem;
       padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 0.6rem;
+      background: #fff;
+    }
+    .links svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      fill: var(--ink);
+    }
+    /* Icons only; the names stay for screen readers */
+    .links .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
     .links .detail {
       display: none;
+    }
+    /* The name heads the page here, so "My research." is for screen
+       readers only */
+    .eyebrow,
+    h1 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .bio {
+      margin-top: 0;
     }
   }
 
@@ -657,16 +697,6 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     .interests li {
       padding: 0.3rem 0.65rem;
       font-size: 0.82rem;
-    }
-  }
-
-  /* The smallest phones: no room for the crest beside the affiliation */
-  @media (max-width: 380px) {
-    .school img {
-      display: none;
-    }
-    .school span span {
-      white-space: normal;
     }
   }
 </style>
