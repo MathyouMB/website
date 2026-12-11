@@ -11,6 +11,7 @@ import {
   longDate,
 } from "../../components/Writing/sections";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+import sharp from "sharp";
 import "./Post.scss";
 
 interface Props {
@@ -50,6 +51,14 @@ for (const h of headings) {
     outline[outline.length - 1].subs.push({ slug: h.slug, text });
 }
 const hasRail = outline.length >= 3;
+
+// The cover's size, so the page keeps its place while it loads
+const cover =
+  image &&
+  (await sharp(`public${image}`)
+    .metadata()
+    .then(({ width, height }) => ({ width, height }))
+    .catch(() => ({})));
 
 // Most posts open with their cover; the hero shows it, so the body doesn't
 const hideCover = image
@@ -102,7 +111,7 @@ const more = [
       {
         image && (
           <div class="post__art">
-            <img src={image} alt="" />
+            <img src={image} alt="" {...cover} fetchpriority="high" />
           </div>
         )
       }

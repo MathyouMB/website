@@ -2,7 +2,7 @@
 title: "Carleton Computer Science: Maximizing Your Honours Project"
 description: What I learned from my honours project, how you can avoid common mistakes, and get more from yours
 date: 2026-01-01
-image: "/images/articles/2026/making-the-most-of-honours-project/cover.png"
+image: "/images/articles/2026/making-the-most-of-honours-project/cover.webp"
 slug: "making-the-most-of-honours-project"
 draft: false
 featured: true
@@ -10,7 +10,7 @@ template: "ArticleV2"
 sections: ["carleton"]
 ---
 
-![Illustration of a raven professor at a chalkboard guiding a younger raven who is taking notes](/images/articles/2026/making-the-most-of-honours-project/cover.png)
+![Illustration of a raven professor at a chalkboard guiding a younger raven who is taking notes](/images/articles/2026/making-the-most-of-honours-project/cover.webp)
 
 In Carleton's Computer Science program, the [Honours Project / Thesis](https://carleton.ca/scs/current-students/undergraduate-students/courses-and-registration/#UG_thesis_project) has the potential to be one of the most rewarding and enriching experiences of your undergraduate degree.
 
@@ -125,7 +125,7 @@ The idea that my supervisor decided to gravitate towards was the following:
 
 _"ChaosSpec: An Assertion-Based Chaos Testing Framework For Distributed Systems"_
 
-![ChaosSpec logo](/images/articles/2026/making-the-most-of-honours-project/logo.png)
+![ChaosSpec logo](/images/articles/2026/making-the-most-of-honours-project/logo.webp)
 
 This idea was born out of a personal pain point.
 

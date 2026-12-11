@@ -2,13 +2,13 @@
 title: Domain Knowledge Is the New Barrier to Full-Time Software Jobs
 description: To get hired, you need to understand the problem space and domain your future team operates in
 date: 2025-07-04
-image: "/images/articles/2025/you-need-domain-expertise-to-get-hired/cover.png"
+image: "/images/articles/2025/you-need-domain-expertise-to-get-hired/cover.webp"
 slug: "you-need-domain-expertise-to-get-hired"
 draft: true
 featured: false
 ---
 
-![Illustration of a person sitting under a tree whose branches end in circles, with one path through the branches highlighted](/images/articles/2025/you-need-domain-expertise-to-get-hired/cover.png)
+![Illustration of a person sitting under a tree whose branches end in circles, with one path through the branches highlighted](/images/articles/2025/you-need-domain-expertise-to-get-hired/cover.webp)
 
 If you're searching for your first full-time software role, you've probably noticed many job titles follow this pattern: _"Software Engineer, {Domain}"_.
 

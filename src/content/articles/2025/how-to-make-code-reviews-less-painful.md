@@ -2,14 +2,14 @@
 title: "Code Review Strategies Every Team Should Be Using"
 description: "Actual ways to make code reviews less frustrating, giving you more time to focus on the code itself"
 date: 2025-07-02
-image: "/images/articles/2025/how-to-make-code-reviews-less-painful/cover.png"
+image: "/images/articles/2025/how-to-make-code-reviews-less-painful/cover.webp"
 slug: "how-to-make-code-reviews-less-painful"
 draft: false
 featured: true
 template: "ArticleV2"
 ---
 
-![Illustration of an angry rat at a laptop surrounded by harsh code review comments](/images/articles/2025/how-to-make-code-reviews-less-painful/cover.png)
+![Illustration of an angry rat at a laptop surrounded by harsh code review comments](/images/articles/2025/how-to-make-code-reviews-less-painful/cover.webp)
 
 After working with dozens of teams across all kinds of organizations, I’m still surprised by how wildly **inconsistent** code review practices can be.
 
@@ -32,7 +32,7 @@ When you update your code in response to feedback, put that fix in its own separ
 
 Here is an example of how this might look in practice:
 
-![GitHub comment thread where a reviewer suggests extracting duplicated code into a helper, and the author replies with a link to the commit that resolves it](/images/articles/2025/how-to-make-code-reviews-less-painful/resolve-comments-with-isolated-commits.png)
+![GitHub comment thread where a reviewer suggests extracting duplicated code into a helper, and the author replies with a link to the commit that resolves it](/images/articles/2025/how-to-make-code-reviews-less-painful/resolve-comments-with-isolated-commits.webp)
 
 This makes life easier for the reviewer: instead of **re-reading your entire diff**, they can jump straight to the isolated commit and confirm the fix, dramatically reducing the cognitive load needed to re-review the code.
 

@@ -2,14 +2,14 @@
 title: "Scheduling Maintenance Instead of Hoping It Happens"
 description: What happened when my team scheduled dedicated days just for maintenance work and tech debt.
 date: 2026-03-01
-image: "/images/articles/2025/how-students-can-get-development-experience-without-a-job/cover.png"
+image: "/images/articles/2025/how-students-can-get-development-experience-without-a-job/cover.webp"
 slug: "scheduling-maintenance-instead-of-hoping-it-happens"
 draft: true
 featured: true
 template: "ArticleV2"
 ---
 
-![Illustration of a badger in safety goggles building a robot with other animals in a cluttered workshop](/images/articles/2025/how-students-can-get-development-experience-without-a-job/cover.png)
+![Illustration of a badger in safety goggles building a robot with other animals in a cluttered workshop](/images/articles/2025/how-students-can-get-development-experience-without-a-job/cover.webp)
 
 On a lot of the teams I've been on, there is some version of this rule:
 

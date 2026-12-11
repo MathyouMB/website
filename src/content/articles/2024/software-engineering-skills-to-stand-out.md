@@ -2,14 +2,14 @@
 title: "Software Skills to Make Your Student Resume Stand Out"
 description: Skills not emphasized in university that will help your resume stand out to developers and hiring managers
 date: 2024-12-01
-image: "/images/articles/2024/software-engineering-skills-to-stand-out/cover.png"
+image: "/images/articles/2024/software-engineering-skills-to-stand-out/cover.webp"
 slug: "software-engineering-skills-to-stand-out"
 draft: false
 featured: false
 template: "ArticleV2"
 ---
 
-![Illustration of an open toolbox with a code symbol on the lid](/images/articles/2024/software-engineering-skills-to-stand-out/cover.png)
+![Illustration of an open toolbox with a code symbol on the lid](/images/articles/2024/software-engineering-skills-to-stand-out/cover.webp)
 
 Students often ask how to make their resume stand out, and one key observation I've made is that many students struggle to showcase skills relevant to **building production-quality software** or the **daily responsibilities of a full-time** software engineer.
 
