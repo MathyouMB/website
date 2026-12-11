@@ -142,49 +142,51 @@ const layer: Record<Item["type"], string> = {
     )
   }
 
-  {
-    featured ? (
-      <section class="t intro hi">
-        <span class="wave" role="img" aria-label="Waving hand">
-          👋
-        </span>
-        <strong>Hey, I'm Matthew.</strong>
-        <p>
-          A technical contributor and researcher building reliable solutions for{" "}
-          <span>humans and agents.</span>
-        </p>
-      </section>
-    ) : (
-      <section class="t intro">
-        <small>About me</small>
-        <p>
-          Technical contributor and researcher building reliable solutions for{" "}
-          <span>humans and agents.</span>
-        </p>
-      </section>
-    )
-  }
+  <div class="me">
+    {
+      featured ? (
+        <section class="t intro hi">
+          <span class="wave" role="img" aria-label="Waving hand">
+            👋
+          </span>
+          <strong>Hey, I'm Matthew.</strong>
+          <p>
+            A technical contributor and researcher building reliable solutions
+            for <span>humans and agents.</span>
+          </p>
+        </section>
+      ) : (
+        <section class="t intro">
+          <small>About me</small>
+          <p>
+            Technical contributor and researcher building reliable solutions for{" "}
+            <span>humans and agents.</span>
+          </p>
+        </section>
+      )
+    }
 
-  <figure class="t photo">
-    <img src="/images/me2.jpeg" alt="Matthew MacRae-Bovell" />
-    <figcaption>🇨🇦 Ottawa, Canada</figcaption>
-  </figure>
+    <figure class="t photo">
+      <img src="/images/me2.jpeg" alt="Matthew MacRae-Bovell" />
+      <figcaption>🇨🇦 Ottawa<span class="country">, Canada</span></figcaption>
+    </figure>
 
-  <a
-    class="t now"
-    href="https://cohere.com"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <div class="top">
-      <img src="/images/companies/cohere.png" alt="" />
-      <i class="live" title="Current role"
-        ><span class="hide">Current role</span></i
-      >
-    </div>
-    <strong>Member of Technical Staff at Cohere</strong>
-    <span>Agentic Platform Team</span>
-  </a>
+    <a
+      class="t now"
+      href="https://cohere.com"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <div class="top">
+        <img src="/images/companies/cohere.png" alt="" />
+        <i class="live" title="Current role"
+          ><span class="hide">Current role</span></i
+        >
+      </div>
+      <strong>Member of Technical Staff at Cohere</strong>
+      <span>Agentic Platform Team</span>
+    </a>
+  </div>
 
   {
     !featured && (
@@ -590,6 +592,10 @@ const layer: Record<Item["type"], string> = {
   }
 
   /* Photo */
+  /* The photo, hello and job, which only come together as one card on phones */
+  .me {
+    display: contents;
+  }
   .photo {
     grid-area: photo;
     position: relative;
@@ -920,6 +926,89 @@ const layer: Record<Item["type"], string> = {
     }
     .photo {
       aspect-ratio: 1;
+    }
+    /* The photo, the hello and the job come together as one card, with
+       the photo a small portrait beside the hello */
+    .featured .me {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      padding: 0.5rem;
+      border: 1px solid #ffffffb3;
+      border-radius: 24px;
+      background: linear-gradient(160deg, #ffffffd9, #ffffff8c 55%, #ffffffb3);
+      backdrop-filter: blur(22px) saturate(1.8);
+      -webkit-backdrop-filter: blur(22px) saturate(1.8);
+      box-shadow:
+        inset 0 1px 0 #fff,
+        0 1px 2px #0f172a0d,
+        0 12px 32px -12px #1e3a8a26;
+    }
+    .featured .me > .t {
+      grid-area: auto !important;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .featured .me > .t::before {
+      display: none;
+    }
+    .featured .me > .intro {
+      padding: 0.75rem 0.5rem 0.75rem 1rem;
+    }
+    /* The job, simplified to one row: logo, title and team, and the dot */
+    .featured .me > .now {
+      grid-column: 1 / -1 !important;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: 0.75rem;
+      row-gap: 0.1rem;
+      align-items: center;
+      margin-top: 0.5rem;
+      padding: 0.85rem 0.6rem 0.4rem;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+    }
+    .featured .me .top {
+      display: contents;
+    }
+    .featured .me .now img {
+      grid-row: 1 / 3;
+      width: 2rem;
+      height: 2rem;
+      margin: 0;
+    }
+    .featured .me .now .live {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      margin: 0 0.3rem 0 0;
+    }
+    .featured .me .now strong {
+      grid-column: 2;
+      grid-row: 1;
+      font-size: 0.95rem;
+    }
+    .featured .me .now > span {
+      grid-column: 2;
+      grid-row: 2;
+      font-size: 0.85rem;
+    }
+    .featured .photo {
+      order: -1;
+      aspect-ratio: auto;
+      min-height: 9rem;
+      border-radius: 18px;
+    }
+    .featured .photo figcaption {
+      left: 0.5rem;
+      bottom: 0.5rem;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+    .featured .country {
+      display: none;
     }
     .article {
       grid-template-columns: minmax(0, 1fr);
