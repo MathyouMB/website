@@ -760,6 +760,10 @@ const layer: Record<Item["type"], string> = {
   .featured .sky {
     order: 2;
   }
+  /* Its title matches the featured one, so neither shouts over the other */
+  .featured .article h2 {
+    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  }
   .featured .words {
     padding-left: clamp(0.65rem, 1.6vw, 1.15rem);
     padding-right: 0;
