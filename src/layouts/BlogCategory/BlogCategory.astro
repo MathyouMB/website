@@ -46,7 +46,7 @@ const toPost = (article: any): Post => ({
       })
     : "",
   rawDate: article?.data?.date,
-  href: article?.slug ? `/blog/${article.slug}` : "#",
+  href: article?.slug ? `/blog/${article.slug}/` : "#",
   tags: article?.data?.tags ?? [],
   imageUrl: article?.data?.image ?? "/images/default-blog.png",
   featured: Boolean(article?.data?.featured),
@@ -63,7 +63,7 @@ const allPosts: Post[] = articles
 ---
 
 <Main
-  title={title}
+  title={`${title} | Matthew MacRae-Bovell`}
   description={description}
   imageUrl={imageUrl}
   styleOverride="background-color: lab(98.2539% -.108749 -.74997);"
@@ -89,7 +89,7 @@ const allPosts: Post[] = articles
     <section class="BlogCategory__mobileList">
       {
         featuredPost && (
-          <a href={`/blog/${featuredPost.slug}`}>
+          <a href={`/blog/${featuredPost.slug}/`}>
             <BlogPreview
               title={featuredPost.title}
               description={featuredPost.description}
@@ -102,7 +102,7 @@ const allPosts: Post[] = articles
 
       {
         allPosts.map((post) => (
-          <a href={`/blog/${post.slug}`}>
+          <a href={`/blog/${post.slug}/`}>
             <BlogPreview
               title={post.title}
               description={post.description}

@@ -52,13 +52,13 @@ const latest = all.slice(0, 6);
   <section>
     <div class="head">
       <h2>Latest</h2>
-      <a class="more" href="/blog">All posts →</a>
+      <a class="more" href="/blog/">All posts →</a>
     </div>
     <ol class="rows">
       {
         latest.map((p) => (
           <li>
-            <a href={`/blog/${p.slug}`}>
+            <a href={`/blog/${p.slug}/`}>
               <span class="year">{year(p.data.date)}</span>
               <span class="what">
                 <strong>{p.data.title}</strong>

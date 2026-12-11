@@ -1,20 +1,30 @@
 ---
 import "@fontsource/geist-sans";
+import { NAME, SITE, isHidden, withSlash } from "../lib/seo.mjs";
 
 interface Props {
   title: string;
   description?: string;
   imageUrl?: string;
   styleOverride?: string;
+  /** Keeps the page out of search results, though it stays published */
+  noindex?: boolean;
+  /** Set on blog posts, with the date they were published */
+  published?: Date;
+  /** Structured data about the page, for search engines */
+  schema?: Record<string, unknown>;
 }
 
-const { title, description, imageUrl, styleOverride } = Astro.props;
-const defaultDescription =
-  description || "Matthew MacRae Bovell's personal website";
+const { title, description, imageUrl, styleOverride, published, schema } =
+  Astro.props;
+const noindex = Astro.props.noindex || isHidden(Astro.url.pathname);
+const metaDescription =
+  description ||
+  `${NAME} is a software engineer and researcher in Ottawa, Canada.`;
 
-const defaultImgUrl = imageUrl || "/images/headshot.png";
-const img = `https://matthewmacraebovell.com${defaultImgUrl}`;
-const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const img = new URL(imageUrl || "/images/headshot.png", SITE).href;
+const pageUrl = new URL(withSlash(Astro.url.pathname), SITE).href;
+const jsonLd = schema && { "@context": "https://schema.org", ...schema };
 // Analytics are on unless .env explicitly sets ENABLE_ANALYTICS=false,
 // so production needs no env configuration
 const production = import.meta.env.ENABLE_ANALYTICS !== "false";
@@ -24,30 +34,53 @@ const production = import.meta.env.ENABLE_ANALYTICS !== "false";
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <meta http-equiv="cache-control" content="no-cache" />
-    <meta http-equiv="expires" content="0" />
-    <meta http-equiv="pragma" content="no-cache" />
     <title>{title}</title>
-    <!-- Primary Meta Tags -->
-    <meta name="title" content={title} />
-    <meta name="description" content={defaultDescription} />
+    <meta name="description" content={metaDescription} />
+    <meta name="author" content={NAME} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={pageUrl} />
+      )
+    }
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${NAME} | Writing`}
+      href="/rss.xml"
+    />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? "article" : "website"} />
+    <meta property="og:site_name" content={NAME} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={defaultDescription} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:image" content={img} />
+    {
+      published && (
+        <meta
+          property="article:published_time"
+          content={published.toISOString()}
+        />
+      )
+    }
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={pageUrl} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={defaultDescription} />
-    <meta property="twitter:image" content={img} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={img} />
+
+    {
+      jsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    }
 
     <!-- Shynet -->
     {
@@ -63,41 +96,11 @@ const production = import.meta.env.ENABLE_ANALYTICS !== "false";
         </>
       )
     }
-    <!-- <script src="MeinScript.js?v=1"></script> -->
-
-    <script>
-      var theCookies = document.cookie.split(";");
-      for (var i = 1; i <= theCookies.length; i++) {
-        var acookie = theCookies[i - 1];
-        var cookieArr = acookie.split("=");
-
-        document.cookie =
-          cookieArr[0] + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-      }
-
-      // Get cache storage and clear cache storage
-      window.caches.keys().then(function (names) {
-        for (let name of names) window.caches.delete(name);
-      });
-
-      // Get indexed db and delete indexed db
-      const dbs = await window.indexedDB.databases();
-      dbs.forEach((db) => {
-        // @ts-ignore
-        window.indexedDB.deleteDatabase(db.name);
-      });
-
-      // clear localStorage
-      window.localStorage.clear();
-
-      // clear sessionStorage
-      window.sessionStorage.clear();
-    </script>
   </head>
+  <body style={styleOverride ? `${styleOverride}` : undefined}>
+    <slot />
+  </body>
 </html>
-<body style={styleOverride ? `${styleOverride}` : undefined}>
-  <slot />
-</body>
 
 <style is:global>
   :root {

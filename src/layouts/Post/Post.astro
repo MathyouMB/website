@@ -11,6 +11,7 @@ import {
   longDate,
 } from "../../components/Writing/sections";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+import { NAME, SITE, person } from "../../lib/seo.mjs";
 import "./Post.scss";
 
 interface Props {
@@ -23,8 +24,32 @@ interface Props {
   headings: MarkdownHeading[];
   /** The post's markdown, to time the read */
   body: string;
+  /** Drafts stay published at unlisted URLs, out of search results */
+  draft?: boolean;
 }
-const { slug, title, description, date, image, headings, body } = Astro.props;
+const { slug, title, description, date, image, headings, body, draft } =
+  Astro.props;
+
+const url = `${SITE}/blog/${slug}/`;
+const schema = {
+  "@type": "BlogPosting",
+  "@id": `${url}#post`,
+  mainEntityOfPage: url,
+  url,
+  headline: title,
+  description,
+  image: [
+    `${SITE}/og/blog/${slug}.jpg`,
+    ...(image ? [new URL(image, SITE).href] : []),
+  ],
+  datePublished: date.toISOString(),
+  author: {
+    "@type": "Person",
+    "@id": person["@id"],
+    name: NAME,
+    url: `${SITE}/`,
+  },
+};
 
 // The colours and width of the Engineering page, as on Writing
 const theme =
@@ -68,6 +93,9 @@ const more = [
   title={title}
   description={description}
   imageUrl={`/og/blog/${slug}.jpg`}
+  published={date}
+  noindex={draft}
+  schema={schema}
   hideNav
   styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
 >
@@ -80,7 +108,7 @@ const more = [
       <header class="post__intro">
         <nav class="post__eyebrow" aria-label="Breadcrumb">
           <Mark kind="Writing" />
-          <a href="/writing">Writing</a>
+          <a href="/writing/">Writing</a>
           <span aria-hidden="true">/</span>
           <a href={section.href}>{section.name}</a>
         </nav>
@@ -175,7 +203,7 @@ const more = [
             <ul>
               {more.map((p) => (
                 <li>
-                  <a href={`/blog/${p.slug}`}>
+                  <a href={`/blog/${p.slug}/`}>
                     <small>{p.data.date.getUTCFullYear()}</small>
                     <span class="post__what">
                       <strong>{p.data.title}</strong>

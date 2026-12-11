@@ -1,12 +1,26 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import { draftSlugs, isHidden } from './src/lib/seo.mjs';
+
+// Draft posts and test pages stay published, but out of the sitemap
+const drafts = draftSlugs().map((slug) => `/blog/${slug}/`);
+const unlisted = (path) => isHidden(path) || drafts.includes(path);
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://matthewmacraebovell.com',
   // The engineering page used to live here
   redirects: {
-    '/software-engineer': '/engineering',
+    '/software-engineer': '/engineering/',
   },
+  integrations: [
+    sitemap({
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        return !unlisted(path) && path !== '/software-engineer/';
+      },
+    }),
+  ],
   devToolbar: {
     enabled: false, 
   }

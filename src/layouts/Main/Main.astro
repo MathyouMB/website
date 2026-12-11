@@ -11,6 +11,9 @@ interface Props {
   hideNav?: boolean;
   overlayNav?: boolean;
   minimalFooter?: boolean;
+  noindex?: boolean;
+  published?: Date;
+  schema?: Record<string, unknown>;
 }
 
 const {
@@ -21,6 +24,9 @@ const {
   hideNav,
   overlayNav,
   minimalFooter,
+  noindex,
+  published,
+  schema,
 } = Astro.props;
 ---
 
@@ -29,6 +35,9 @@ const {
   description={description}
   imageUrl={imageUrl}
   styleOverride={styleOverride}
+  noindex={noindex}
+  published={published}
+  schema={schema}
 >
   {!hideNav && <Navbar overlay={overlayNav} />}
   <slot />

@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 }
 const { page } = Astro.props;
 const { Content, headings } = await page.render();
-const { description, title, date, image, sections } = page.data;
+const { description, title, date, image, sections, draft } = page.data;
 ---
 
 <Post
@@ -23,6 +23,7 @@ const { description, title, date, image, sections } = page.data;
   date={new Date(date)}
   image={image}
   sections={sections}
+  draft={draft}
   headings={headings}
   body={page.body}
 >

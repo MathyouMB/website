@@ -20,10 +20,10 @@ const elsewhere: [name: string, what: string, href: string][] = [
 
 const { writing, papers, talks, work } = await load();
 const numbers: [count: number, what: string, mark: string, href: string][] = [
-  [work.length, "Shipped", "Engineering", "/engineering"],
-  [papers.length, "Papers", "Research", "/research"],
-  [writing.length, "Articles", "Writing", "/blog"],
-  [talks.length, "Talks", "Talks", "/presentations"],
+  [work.length, "Shipped", "Engineering", "/engineering/"],
+  [papers.length, "Papers", "Research", "/research/"],
+  [writing.length, "Articles", "Writing", "/blog/"],
+  [talks.length, "Talks", "Talks", "/presentations/"],
 ];
 
 const toolbox = [
@@ -108,7 +108,7 @@ const toolbox = [
 
 {
   kind === "games" && (
-    <a class="in games" href="/games">
+    <a class="in games" href="/games/">
       <img src="/images/games/project-22.png" alt="" />
       <span>
         <small>Games</small>
@@ -122,7 +122,7 @@ const toolbox = [
 
 {
   kind === "carleton" && (
-    <a class="in carleton" href="/research">
+    <a class="in carleton" href="/research/">
       <small>Research</small>
       <img src="/images/schools/carleton2.jpg" alt="" />
       <strong>School of Computer Science</strong>
