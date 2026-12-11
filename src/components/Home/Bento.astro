@@ -1130,7 +1130,7 @@ const layer: Record<Item["type"], string> = {
       }
       /* On the full grid the tiles sit side by side under the header, so they
          come in as the header scrolls away, and are all in by the time it's
-         three quarters gone. The Explore row, still below the screen then,
+         under half gone. The Explore row, still below the screen then,
          goes last. */
       @supports (timeline-scope: --a) {
         @media (min-width: 1001px) {
@@ -1138,8 +1138,8 @@ const layer: Record<Item["type"], string> = {
           .featured > .me > .t {
             /* Set on the header in Page.astro */
             animation-timeline: --hero;
-            animation-range: exit calc(3% + var(--lag, 0) * 6%) exit
-              calc(45% + var(--lag, 0) * 8%);
+            animation-range: exit calc(2% + var(--lag, 0) * 3%) exit
+              calc(22% + var(--lag, 0) * 5%);
           }
           .featured .layers {
             --lag: 4;
