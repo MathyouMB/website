@@ -46,7 +46,7 @@ You’re likely to encounter these types of questions in two scenarios:
 
 ### Automated Online Assessments
 
-Automated online assessments are typically the first stage in the hiring process. They involve solving one or a series of problems within a set time frame, often through a platform like **HackerRank** or **Codesignal**.
+Automated online assessments are typically the first stage in the hiring process. They involve solving one or a series of problems within a set time frame, often through a platform like **HackerRank** or **CodeSignal**.
 
 Since they do not require the supervision of an interviewer and are completely automated, the goal of using these kinds of assessments is typically to **filter candidates** and reduce the time and resources that engineering managers and developers would otherwise spend conducting interviews for large pools of applicants.
 
@@ -86,17 +86,17 @@ As newer tech startups emerged, many copied interviewing styles and questions di
 
 The most common narrative I’ve found online for the creation of LeetCode-style algorithm questions is that large FAANG companies _“determined through their interview research that the smartest candidates were the ones who were best at algorithms. Google wanted to hire the smartest people, not necessarily the best coders, so that’s why their interviews were mostly algorithmic_ [[3]](#sources).”
 
-Alike to how the industry copied the trend of using brain teasers to hire, they have since also copy pasted the practice of using these algorithm based questions.
+Just as the industry copied the trend of using brain teasers to hire, it has since also copy-pasted the practice of using these algorithm based questions.
 
-Although LeetCode style questions will probably permitate the industry forever, the reality is that there is enough recognition that these questions are lacking in assessing true software development skills.
+Although LeetCode style questions will probably permeate the industry forever, the reality is that there is enough recognition that these questions are lacking in assessing true software development skills.
 
-This has lead to many companies and platforms reevaluating the kinds of questions used in interviews and online assessments (OAs)
+This has led many companies and platforms to reevaluate the kinds of questions used in interviews and online assessments (OAs).
 
 ---
 
 ## Not All Assessments Are LeetCode Questions
 
-While LeetCode-style questions will likely continue to permeate the industry, there is a growing awareness that **technical interviews need to evolve.** Companies are increasingly experimenting with more practical and diverse approaches to candidate evaluation.
+There is a growing awareness that **technical interviews need to evolve.** Companies are increasingly experimenting with more practical and diverse approaches to candidate evaluation.
 
 Here are some of the most notable alternatives to algorithm-based questions:
 
@@ -181,7 +181,7 @@ While practicing coding problems is important, it’s not enough to develop the 
 
 Some day you are going to be asked: “Tell me about something you’ve built,” and if the best example you have is a school assignment, it isn’t going to leave a strong impression.
 
-Building projects shouldn’t feel like a chore to you if you are trying to get hired as a software developer, if it does; that’s a red flag.
+Building projects shouldn’t feel like a chore to you if you are trying to get hired as a software developer. If it does, that’s a red flag.
 
 ---
 
@@ -189,13 +189,13 @@ Building projects shouldn’t feel like a chore to you if you are trying to get 
 
 If you read my article [“4 Years of Work Experience Before Graduation: Working and Studying At The Same Time”](https://matthewmacraebovell.com/blog/working-and-studying-at-the-same-time/), you’ll know I’ve done quite a few internships, and in doing so have done exponentially more job applications and interviews.
 
-As context, It’s important to understand that I’m Canadian, do not apply often to American companies, and have never worked in the United States. I also live in Ottawa, which is a less major city than Toronto, Vancouver, or Montreal. I don’t have numerical records of every interview I’ve done, but I just wanted to include these gut feelings so you have some basis of how I’d answer how much LeetCode feels relevant to me personally.
+As context, it’s important to understand that I’m Canadian, do not apply often to American companies, and have never worked in the United States. I also live in Ottawa, which is a less major city than Toronto, Vancouver, or Montreal. I don’t have numerical records of every interview I’ve done, but I just wanted to include these gut feelings so you have some basis of how I’d answer how much LeetCode feels relevant to me personally.
 
 As a second year student applying to positions mainly in Ottawa, I’d say maybe 50% of hiring processes I experienced had some kind of LeetCode adjacent element. However, I can also tell you that I received multiple internship offers after just having 30 minute phone conversations with no LeetCode element being involved whatsoever.
 
 In applying to more competitive and American internship positions, I definitely felt there was an uptick in the number of OAs that had LeetCode medium+ level questions. I would go as far as to say that at the time of being a third year student, it felt like 2 out of 3 hiring processes had LeetCode.
 
-During my last job search, when I was applying primarily to junior and intermediate roles, I noticed there was a much lower number of traditional LeetCode-style questions. Instead, I encountered a much higher number of take-home assignments, and online assessments designed to actually face in a real-world job environment.
+During my last job search, when I was applying primarily to junior and intermediate roles, I noticed there was a much lower number of traditional LeetCode-style questions. Instead, I encountered a much higher number of take-home assignments, and online assessments built around problems you’d actually face in a real-world job environment.
 
 ---
 

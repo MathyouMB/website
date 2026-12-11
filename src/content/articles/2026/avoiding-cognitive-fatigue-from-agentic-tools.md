@@ -11,7 +11,7 @@ template: "ArticleV2"
 
 ![badger-developing](/images/articles/default.png)
 
-While agentic coding tools seem to have made us more productive, more and more developers are annecdotally reporting they are mentally drained at the end of their work days than ever before.
+While agentic coding tools seem to have made us more productive, more and more developers are anecdotally reporting they are more mentally drained at the end of their workdays than ever before.
 
 This drain is called ["cognitive fatigue"](https://www.medicalnewstoday.com/articles/cognitive-fatigue): the mental exhaustion that comes from sustained periods of demanding mental work. It is the deterioration in the ability to think effectively, and just like physical fatigue, prolonged mental activity can cause tiredness that affects the mind. [[0](https://www.medicalnewstoday.com/articles/cognitive-fatigue)]
 
@@ -59,7 +59,7 @@ This is further compounded when your entire team is also generating mass amounts
 
 An unfortunate trend has emerged: developers are opening PRs for code they have essentially _"not written"_ themselves, shifting the burden of understanding, validating, and debugging that code onto their reviewers.
 
-[Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/) has coined the anti pattern: _"Don't file pull requests with code you haven't reviewed yourself."_ [[5](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/)]". The idea being: _"If you open a PR with hundreds (or thousands) of lines of code that an agent produced for you, and you haven't done the work to ensure that code is functional yourself, you are delegating the actual work to other people."_
+[Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/) has coined the anti pattern: _"Don't file pull requests with code you haven't reviewed yourself."_ [[5](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/)]. The idea being: _"If you open a PR with hundreds (or thousands) of lines of code that an agent produced for you, and you haven't done the work to ensure that code is functional yourself, you are delegating the actual work to other people."_
 
 While a review heavy culture is not necessarily a bad thing, a lot of developers are not used to doing that level of review which when compounded with the authored code not necessarily being processed by a human, can lead to high cognitive drain for reviewers.
 
@@ -71,9 +71,9 @@ Estimating engineering work has always been notoriously difficult, and now that 
 
 What this has done is put an added performative pressure on developers, without necessarily giving them the support to do so in a sustainable way.
 
-The reality is that it's human nature to not work as well under pressure. When you have a looming deadline, it's easy to fall into the trap pushing yourself harder than you should.
+The reality is that it's human nature to not work as well under pressure. When you have a looming deadline, it's easy to fall into the trap of pushing yourself harder than you should.
 
-While that might have used to meant working longer hours, that might now mean trying to run more agents in parallel, or trying to do more cognitively demanding work in a day than you used to.
+While that used to mean working longer hours, it might now mean trying to run more agents in parallel, or trying to do more cognitively demanding work in a day than you used to.
 
 <br/>
 
@@ -85,7 +85,7 @@ _"You should give each of your tasks a cognitive load estimate"_
 
 I basically just think of tasks as either being **high or low cognitive load**.
 
-Think of your cognitive load like a stamina bar. You have a certain number of cognitive points you can spend in a day and each task you work on costs a certain ammount of your cognitive budget. When you run out of points, you hit a wall and you can't do any more cognitively demanding work until you recharge. However the bar also recharges little by little throughout the day, especially when you take breaks or do less demanding work.
+Think of your cognitive load like a stamina bar. You have a certain number of cognitive points you can spend in a day and each task you work on costs a certain amount of your cognitive budget. When you run out of points, you hit a wall and you can't do any more cognitively demanding work until you recharge. However the bar also recharges little by little throughout the day, especially when you take breaks or do less demanding work.
 
 Once you have a rough estimate of how much mental energy each task is going to take, you can start to structure your day and workflow in a way that allows you to manage your cognitive load and avoid fatigue.
 
@@ -103,17 +103,17 @@ Obviously, this is not always possible, but when I do have flexibility, I find t
 
 I try to only have one high cognitive load task running at a time paired with multiple low cognitive load tasks.
 
-- For example, I might have one agent applying nitpick type feedback from a code review while I oversee another agent digging into a nuanced bug that requires a lot of mental energy. Originally, these would had to be done sequentially, but by delegating mundane work to the agent, I save time and can put most of my focus on the more demanding work.
+- For example, I might have one agent applying nitpick type feedback from a code review while I oversee another agent digging into a nuanced bug that requires a lot of mental energy. Originally, these would have had to be done sequentially, but by delegating mundane work to the agent, I save time and can put most of my focus on the more demanding work.
 
-- To give the anti example, I would not want to be overseeing two different agents each digging into a nuanced bug at the same time. The mental context switching between the two would be draining and I would likely take more time complete both of them than if I just did them sequentially.
+- To give the anti example, I would not want to be overseeing two different agents each digging into a nuanced bug at the same time. The mental context switching between the two would be draining and I would likely take more time to complete both of them than if I just did them sequentially.
 
-You might see screeenshots of people running dozens of Claude terminals, but I think the reality is that most people can only hold focus on a few high-load tasks at a time.
+You might see screenshots of people running dozens of Claude terminals, but I think the reality is that most people can only hold focus on a few high-load tasks at a time.
 
-A lot of people you see running dozens of Claude terminals are not working on complex enterprise brown field work. They're rapidly building green field products where every task is a low cognitive load one by virtue of the project being new or small.
+A lot of people you see running dozens of Claude terminals are not working on complex enterprise brownfield work. They're rapidly building greenfield products where every task is a low cognitive load one by virtue of the project being new or small.
 
 ### 3. Incorporate Microbreaks into Your Workflow
 
-A [microbreak](https://workplacenl.ca/site/uploads/2019/09/Microbreaks-Presentation-20191118.pdf) is a short, 1-2 minutes break that you take during work [[6](https://workplacenl.ca/site/uploads/2019/09/Microbreaks-Presentation-20191118.pdf)]. I typically try to take them just before large context switches.
+A [microbreak](https://workplacenl.ca/site/uploads/2019/09/Microbreaks-Presentation-20191118.pdf) is a short, 1–2 minute break that you take during work [[6](https://workplacenl.ca/site/uploads/2019/09/Microbreaks-Presentation-20191118.pdf)]. I typically try to take them just before large context switches.
 
 Research on microbreaks suggests that short breaks can reduce fatigue and improve well-being during work [[7](https://doi.org/10.1371/journal.pone.0272460)] and have been shown to prevent the onset and progression of repetitive strain injuries in office workers [[8](<https://doi.org/10.1016/S0003-6870(00)00071-5>)].
 
@@ -129,11 +129,11 @@ In a world where we're trying to measure and pressure our cognitive stamina, it'
 
 If your work allows it, schedule "focus time" on your calendar where you can turn off notifications and avoid distractions.
 
-I would also highly recommend avoiding other dopamine-sucking activities during breaks. Anecdotally, I've found doom scrolling social media feeds and even just simple pings from my phone can prolong cognitive fatigue set on by cognitively demanding work.
+I would also highly recommend avoiding other dopamine-sucking activities during breaks. Anecdotally, I've found doom scrolling social media feeds and even just simple pings from my phone can prolong cognitive fatigue brought on by cognitively demanding work.
 
 Instead on your break, do mundane activities that don't require a lot of mental energy, like eating your lunch, going for a walk, or even just sitting outside and enjoying the weather.
 
-### 5. Consider Restructing Your Workday With Larger Break Blocks
+### 5. Consider Restructuring Your Workday With Larger Break Blocks
 
 Anecdotally, when I do feel the drain, it takes me about an hour to feel like I've recharged enough to take on another demanding task.
 

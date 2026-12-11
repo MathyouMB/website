@@ -23,7 +23,7 @@ I've lost count of how many times over the years I've heard: _"We'll just make s
 
 To make matters worse, it's often not just product and senior leadership that have a hard time prioritizing maintenance work, but engineers themselves.
 
-The corporate performatism of delivering visible business impact creates a culture where engineers feel pressured to focus on high-visibility tasks that will get them recognized, rather than less glamorous but equally important maintenance work. It's also sometimes just _"not fun"_ work, and when engineers have the choice to work on something more exciting, maintenance often loses out.
+The corporate performance culture of delivering visible business impact creates a culture where engineers feel pressured to focus on high-visibility tasks that will get them recognized, rather than less glamorous but equally important maintenance work. It's also sometimes just _"not fun"_ work, and when engineers have the choice to work on something more exciting, maintenance often loses out.
 
 Recently, my team tried **something different**. Instead of trying to incorporate a percentage into sprint planning or telling engineers to _"just find time"_, we dedicated two full days exclusively to maintenance work.
 
@@ -55,7 +55,7 @@ We framed the initiative around this idea:
 
 For example, a team expected to spend around 10% of its time on maintenance is effectively committing about one day in a 10-day sprint. This was our first attempt at formalizing that time, but we’ve already started discussing reserving two days each quarter as some percentage of our maintenance time is already being spent in regular day-to-day work.
 
-The week prior, engineers were encouraged to add any maintenance work they wanted to get done to a shared document. These tasks we're loosely prioritized and any rational for why they were important was shared to bring awareness to the rest of the team.
+The week prior, engineers were encouraged to add any maintenance work they wanted to get done to a shared document. These tasks were loosely prioritized and any rationale for why they were important was shared to bring awareness to the rest of the team.
 
 While anything was allowed, it was discouraged that engineers add maintenance work or tech debt that could easily be interlocked or sold as a blocker for upcoming feature work to keep the focus of these days on the kind of maintenance work that would normally be deprioritized.
 
@@ -105,7 +105,7 @@ If something is _"worth maintaining"_, it's probably something you'll have to bu
 
 A percentage is abstract. A calendar block is concrete.
 
-You can always rationalize deviating from a guideline and someone in product is always going to want you to push a cleanup out of sprint to make room for a feature. For example, It’s easy to say:
+You can always rationalize deviating from a guideline and someone in product is always going to want you to push a cleanup out of sprint to make room for a feature. For example, it’s easy to say:
 
 > "We’ll just make sure to get to it next sprint".
 
@@ -127,6 +127,6 @@ Having dedicated time to fix those issues created a strong sense of progress and
 
 Technical debt doesn’t accumulate because teams don’t care. It accumulates because maintenance is always easier to postpone than feature work.
 
-By scheduling dedicated maintenance days, we merged a lot of work that might have otherwise not gotten done, and it didn't feel like we we're blocking anyone or fighting external pressures to get it done.
+By scheduling dedicated maintenance days, we merged a lot of work that might have otherwise not gotten done, and it didn't feel like we were blocking anyone or fighting external pressures to get it done.
 
 If you feel like your team never has time for maintenance, I'd definitely recommend trying this approach.

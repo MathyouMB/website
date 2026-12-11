@@ -29,7 +29,7 @@ For companies, it’s essentially a probation period to evaluate whether you hav
 
 But it’s a two-way street. Just as the company is evaluating you, this is your chance to evaluate them. Are there signs that the company prioritizes career growth for junior developers? Are they giving interns and junior developers meaningful work? Are you surrounded by people you can look up to, learn from, and see yourself working with in the long term?
 
-Remember, an internship is more than just getting experience. It’s a chance to test-drve a workplace and team. Use this time to determine if it’s the kind of environment where you’d want to invest your energy and grow into a full-time role.
+Remember, an internship is more than just getting experience. It’s a chance to test-drive a workplace and team. Use this time to determine if it’s the kind of environment where you’d want to invest your energy and grow into a full-time role.
 
 ---
 
@@ -40,12 +40,12 @@ Whether it’s a developer on your team or your engineering manager, when you jo
 This person should help you onboard onto your team’s project, meaning they should help you:
 
 - Find good first tasks.
-- Help you if you need to pair up on environment setup.
+- Pair with you on environment setup if you need it.
 - Give you an overview of the codebase.
 
 Not every workplace will assign you a mentor. I have had internships where I’ve not had an assigned mentor and “dealing with onboarding the intern” has been left as a “tragedy of the commons" exercise amongst the development team and a “how much initiative are you willing to take" test for the intern.
 
-Situations like this are not only unideal for you, but a sign that your workplace is not making the most of the opportunity of having interns.
+Situations like this are not only less than ideal for you, but a sign that your workplace is not making the most of the opportunity of having interns.
 
 Interns are a great way to give full-time employees the opportunity to hone mentorship and leadership skills. They can later use having you as their assigned intern as leverage for promotions to management.
 
@@ -77,9 +77,9 @@ Once you’ve completed the initial onboarding process and have begun embedding 
 
 This is a great way to introduce yourself and get a better idea of what everyone on your team actually does and who to direct questions to on the team. Maybe one team member wrote a specific module or subsystem of the codebase while another is the resident frontend expert.
 
-Most importantly, properly introducing yourself will make it easier to reach out to them when you will inevitable have a question or have to ask for a favor.
+Most importantly, properly introducing yourself will make it easier to reach out to them when you inevitably have a question or have to ask for a favor.
 
-The longer you delay, the harder it can feel to introduce youself properly. It’s easy to fall into the mindset that the "window has passed," but early 1:1s are crucial for building strong connections and gaining the context you need to work effectively.
+The longer you delay, the harder it can feel to introduce yourself properly. It’s easy to fall into the mindset that the "window has passed," but early 1:1s are crucial for building strong connections and gaining the context you need to work effectively.
 
 ---
 
@@ -144,9 +144,9 @@ If your workplace doesn’t naturally offer opportunities to explore different a
 
 One of the most common pitfalls for interns, junior developers, and even seasoned programmers is diving into implementation before fully understanding the requirements or assumptions behind a task. Instead, you should take ownership and work to fully understand a ticket's scope and ensure that all requirements are met when it's delivered.
 
-You do not want to tell your team your ticket is almost done, only for your entire approach to be questioned once you submit your first draft of the code for review. You also don't want to mark a ticket complete while missing a part of an acceptance critiria and potentially derail future dependant tickets in your team's backlog.
+You do not want to tell your team your ticket is almost done, only for your entire approach to be questioned once you submit your first draft of the code for review. You also don't want to mark a ticket complete while missing a part of an acceptance criteria and potentially derail future dependent tickets in your team's backlog.
 
-If a ticket has ambigious requirements, hop in a call with the developer, designer, or product manager who wrote the ticket to clarify when you have a question.
+If a ticket has ambiguous requirements, hop in a call with the developer, designer, or product manager who wrote the ticket to clarify when you have a question.
 
 For design or product driven tasks, share screenshots and video updates to confirm you’re meeting their vision before completing the task. This iterative approach avoids spending hours building something that doesn’t meet their needs.
 
@@ -182,7 +182,7 @@ Some valid reasons for taking on a second ticket might include waiting for:
 - Alignment from another team on the ticket's direction.
 - Input or clarification from stakeholders.
 
-If you know a ticket is going to be blocked for an extended period (e.g., over a week) and it’s unclear when it will be unblocked, let your manager know and ask to be unassigned and explain the situation and the uncertainty around resolution timelines.
+If you know a ticket is going to be blocked for an extended period (e.g., over a week) and it’s unclear when it will be unblocked, let your manager know, explain the situation and the uncertainty around when it will be resolved, and ask to be unassigned.
 
 ---
 
