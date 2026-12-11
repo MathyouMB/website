@@ -2,14 +2,14 @@
 title: "A Hidden Cost Of Remote Work On Early Developer Growth"
 description: The impact of meeting aversion and isolation on the growth of corporate communication skills
 date: 2024-11-27
-image: "/images/articles/2024/hidden-cost-of-remote-work-on-developer-growth/cover.png"
+image: "/images/articles/2024/hidden-cost-of-remote-work-on-developer-growth/cover.webp"
 slug: "hidden-cost-of-remote-work-on-developer-growth"
 draft: false
 featured: true
 template: "ArticleV2"
 ---
 
-![Illustration of creatures peeking out of stacked shipping boxes](/images/articles/2024/hidden-cost-of-remote-work-on-developer-growth/cover.png)
+![Illustration of creatures peeking out of stacked shipping boxes](/images/articles/2024/hidden-cost-of-remote-work-on-developer-growth/cover.webp)
 
 Very recently, I’ve started to reflect on how **working remotely** as an early-career developer has shaped my professional growth.
 

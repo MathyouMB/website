@@ -2,7 +2,7 @@
 title: "Carleton Computer Science: Explaining Co-op Criticism"
 description: Why are so many computer science students so critical of Carleton's co-op program?
 date: 2024-08-24
-image: "/images/articles/2024/carleton-cs-coop-explained/cover.png"
+image: "/images/articles/2024/carleton-cs-coop-explained/cover.webp"
 slug: "carleton-cs-coop-explained"
 draft: false
 featured: true
@@ -10,7 +10,7 @@ template: "ArticleV2"
 sections: ["carleton"]
 ---
 
-![Illustration of a nervous raven flying with a briefcase](/images/articles/2024/carleton-cs-coop-explained/cover.png)
+![Illustration of a nervous raven flying with a briefcase](/images/articles/2024/carleton-cs-coop-explained/cover.webp)
 
 In today's job market, large tech layoffs, early-talent program closures, and declines in new grad hiring are more prevalent than ever.
 

@@ -2,14 +2,14 @@
 title: "4 Years of Work Experience Before Graduation: Working and Studying At The Same Time"
 description: My alternative path to gaining work experience as a student and what I learned along the way.
 date: 2023-05-19
-image: "/images/articles/2023/working-and-studying2.png"
+image: "/images/articles/2023/working-and-studying2.webp"
 slug: "working-and-studying-at-the-same-time"
 draft: false
 featured: true
 template: "ArticleV2"
 ---
 
-![Illustration of a student at a laptop as chat bubbles about assignments and code reviews pile up behind them](/images/articles/2023/working-and-studying2.png)
+![Illustration of a student at a laptop as chat bubbles about assignments and code reviews pile up behind them](/images/articles/2023/working-and-studying2.webp)
 
 Have you ever seen an "entry-level" job posting that asks for 1–4 years of experience and wondered who those roles are even for?
 
@@ -29,7 +29,7 @@ In this program, students with the co-op option are recommended to complete 40 c
 
 This is the sequence of "work" and "study" terms students are recommended to follow:
 
-![Table of Carleton's recommended co-op sequence by year: study in fall and winter of years 1 and 2 with work in the summer, work and study alternating through years 3 and 4, and study in year 5](/images/articles/2023/work-study-pattern.png)
+![Table of Carleton's recommended co-op sequence by year: study in fall and winter of years 1 and 2 with work in the summer, work and study alternating through years 3 and 4, and study in year 5](/images/articles/2023/work-study-pattern.webp)
 
 I completed my first "work term" as a Student Developer with the Bank of Canada in the summer of my first year.
 
@@ -53,13 +53,13 @@ This meant I would be able to get the same amount of credits with a whole additi
 
 So I went for it and this is the resulting amount of experience + number of credits I was able to obtain:
 
-![Table of my progress after three years: 25 of 40 courses and 2+ years of work experience](/images/articles/2023/my-work-study-2.png)
+![Table of my progress after three years: 25 of 40 courses and 2+ years of work experience](/images/articles/2023/my-work-study-2.webp)
 
 During my 3rd year summer, it was clear that the world was not going back to normal anytime soon.
 
 So I did another full year of remote work. This time I even managed to complete seven credits instead of five (three in the fall, two in the winter, and two in the summer). This led to the following credits and experience:
 
-![Table of my progress after four years: 32 of 40 courses and 3+ years of work experience](/images/articles/2023/my-work-study-3.png)
+![Table of my progress after four years: 32 of 40 courses and 3+ years of work experience](/images/articles/2023/my-work-study-3.webp)
 
 Finally in fall of my 5th year, it looked like we'd be going back to in person. At the time, I’d been working at Shopify (a fully remote company) for about a year and knew that there was potential for continuing in-person school while continuing to work for them remotely.
 
@@ -67,7 +67,7 @@ I registered for two courses I knew would be recorded so I never had to attend a
 
 I kept working for them for the fall and winter of my 5th year, bringing me up to four years of industry software development experience.
 
-![Table of my progress after five years: 35 of 40 courses and 4+ years of work experience](/images/articles/2023/my-work-study-4.png)
+![Table of my progress after five years: 35 of 40 courses and 4+ years of work experience](/images/articles/2023/my-work-study-4.webp)
 
 Over the course of this journey, I definitely learned a lot, but also have regrets. So let's go over all the pros and cons I know now in hindsight.
 

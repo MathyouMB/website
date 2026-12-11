@@ -1,3 +1,4 @@
+import rehypeImageSize from './src/lib/rehypeImageSize.mjs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { draftSlugs, isHidden } from './src/lib/seo.mjs';
@@ -23,5 +24,8 @@ export default defineConfig({
   ],
   devToolbar: {
     enabled: false, 
-  }
+  },
+  markdown: {
+    rehypePlugins: [rehypeImageSize],
+  },
 });

@@ -2,13 +2,13 @@
 title: Job Platforms Are Mislabeling "Entry-Level" Software Jobs
 description: Platforms like LinkedIn are misusing the term “entry-level” frustrating job seekers in today’s tech industry
 date: 2025-07-27
-image: "/images/articles/2025/job-platforms-are-mislabeling-entry-level-software-jobs/cover.png"
+image: "/images/articles/2025/job-platforms-are-mislabeling-entry-level-software-jobs/cover.webp"
 slug: "job-platforms-are-mislabeling-entry-level-software-jobs"
 draft: true
 featured: false
 ---
 
-![Illustration of a LinkedIn machine stamping "entry level" on boxes labelled "Intermediate Engineer" and "3+ Years Of Experience"](/images/articles/2025/job-platforms-are-mislabeling-entry-level-software-jobs/cover.png)
+![Illustration of a LinkedIn machine stamping "entry level" on boxes labelled "Intermediate Engineer" and "3+ Years Of Experience"](/images/articles/2025/job-platforms-are-mislabeling-entry-level-software-jobs/cover.webp)
 
 I’ve lost count of how many times I’ve heard someone say:
 

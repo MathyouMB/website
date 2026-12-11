@@ -2,7 +2,7 @@
 title: "A Beginner's Guide to Observability: Logs, Metrics, and Traces Explained"
 description: "Observability can be intimidating for developers early in their career, this guide aims to fix that"
 date: 2026-02-21
-image: "/images/articles/2026/beginners-guide-to-observability/cover.png"
+image: "/images/articles/2026/beginners-guide-to-observability/cover.webp"
 template: "ArticleV2"
 titleFontSize: "2.4rem"
 previewFontSize: "1.1rem"
@@ -11,7 +11,7 @@ draft: false
 featured: true
 ---
 
-![Illustration of a heron looking up at the night sky beside a telescope](/images/articles/2026/beginners-guide-to-observability/cover.png)
+![Illustration of a heron looking up at the night sky beside a telescope](/images/articles/2026/beginners-guide-to-observability/cover.webp)
 
 <div style="margin-top: 2.5rem;"></div>
 
@@ -444,7 +444,7 @@ You create a simple graph visualization of the average response time for the `/d
 
 On the x-axis, you have the time (in hours) and on the y-axis, you put total_duration_s, cpu_duration_s, and db_duration_s.
 
-![Chart of average response time for the /dashboard endpoint over 24 hours: total and database time spike together to about 2.5 seconds while CPU time stays near 0.1 seconds](/images/articles/2026/beginners-guide-to-observability/before.png)
+![Chart of average response time for the /dashboard endpoint over 24 hours: total and database time spike together to about 2.5 seconds while CPU time stays near 0.1 seconds](/images/articles/2026/beginners-guide-to-observability/before.webp)
 
 You notice that when total_duration_s spikes, so does db_duration_s, but cpu_duration_s remains relatively low.
 
@@ -500,7 +500,7 @@ After making the changes, you deploy the updated code and look at your graph vis
 
 You notice that the average response time for the `/dashboard` endpoint has dropped from 5 seconds to around 0.5 seconds.
 
-![Chart of the /dashboard endpoint after the fix: total and database time stay around 0.4 to 0.6 seconds, with CPU time around 0.1 seconds](/images/articles/2026/beginners-guide-to-observability/after.png)
+![Chart of the /dashboard endpoint after the fix: total and database time stay around 0.4 to 0.6 seconds, with CPU time around 0.1 seconds](/images/articles/2026/beginners-guide-to-observability/after.webp)
 
 Congratulations! You’ve successfully diagnosed and fixed a performance issue using observability data.
 
