@@ -7,7 +7,6 @@ slug: "making-the-most-of-honours-project"
 draft: false
 featured: true
 template: "ArticleV2"
-sections: ["carleton"]
 ---
 
 ![Illustration of a raven professor at a chalkboard guiding a younger raven who is taking notes](/images/articles/2026/making-the-most-of-honours-project/cover.png)

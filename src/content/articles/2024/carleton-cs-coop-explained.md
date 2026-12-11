@@ -7,7 +7,6 @@ slug: "carleton-cs-coop-explained"
 draft: false
 featured: true
 template: "ArticleV2"
-sections: ["carleton"]
 ---
 
 ![Illustration of a nervous raven flying with a briefcase](/images/articles/2024/carleton-cs-coop-explained/cover.png)

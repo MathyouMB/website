@@ -5,11 +5,10 @@ import Header from "../../components/Home/Header.astro";
 import Mark from "../../components/Home/Mark.astro";
 import {
   posts,
-  inSection,
-  sectionOf,
+  homeOf,
   readMinutes,
   longDate,
-} from "../../components/Writing/sections";
+} from "../../components/Writing/series";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 import "./Post.scss";
 
@@ -19,7 +18,6 @@ interface Props {
   description: string;
   date: Date;
   image?: string;
-  sections: string[];
   headings: MarkdownHeading[];
   /** The post's markdown, to time the read */
   body: string;
@@ -30,7 +28,7 @@ const { slug, title, description, date, image, headings, body } = Astro.props;
 const theme =
   "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
 
-const section = sectionOf(Astro.props.sections);
+const home = await homeOf(slug);
 const when = longDate(date);
 const minutes = readMinutes(body);
 
@@ -56,11 +54,11 @@ const hideCover = image
   ? `.post__body > p:first-child:has(> img[src="${image}"]:only-child){display:none}`
   : "";
 
-// More to read: the same section first, then the newest posts
+// More to read: the rest of its series first, then the newest posts
 const all = (await posts()).filter((p) => p.slug !== slug);
 const more = [
-  ...all.filter((p) => inSection(section.id, p)),
-  ...all.filter((p) => !inSection(section.id, p)),
+  ...all.filter((p) => home.slugs.includes(p.slug)),
+  ...all.filter((p) => !home.slugs.includes(p.slug)),
 ].slice(0, 3);
 ---
 
@@ -82,7 +80,7 @@ const more = [
           <Mark kind="Writing" />
           <a href="/writing">Writing</a>
           <span aria-hidden="true">/</span>
-          <a href={section.href}>{section.name}</a>
+          <a href={home.href}>{home.name}</a>
         </nav>
         <h1>{title}</h1>
         <p class="post__lede">{description}</p>
@@ -168,8 +166,8 @@ const more = [
           <section class="post__more">
             <div class="post__moreHead">
               <h2>Keep reading</h2>
-              <a href={section.href}>
-                All of {section.name} <span aria-hidden="true">→</span>
+              <a href={home.href}>
+                All of {home.name} <span aria-hidden="true">→</span>
               </a>
             </div>
             <ul>

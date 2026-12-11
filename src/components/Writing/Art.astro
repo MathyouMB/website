@@ -1,0 +1,117 @@
+---
+import type { Style } from "./series";
+
+/**
+ * One card's art, in its series' style. A post its series hasn't drawn yet
+ * gets its number instead, so a new series works before it has pictures.
+ */
+interface Props {
+  style: Style;
+  art?: {
+    scene?: string;
+    seed?: number;
+    img?: string;
+    sky?: string;
+    mark?: string;
+  };
+  /** Shown when there's no picture */
+  mark?: string;
+}
+const { style, art, mark } = Astro.props;
+const shown =
+  style === "scene" && art?.scene
+    ? "scene"
+    : style === "illustration" && art?.img
+      ? "illustration"
+      : "numbered";
+---
+
+{
+  shown === "scene" && (
+    <div class="art">
+      <canvas
+        data-seed={art?.seed ?? 1}
+        data-scene={art?.scene}
+        aria-hidden="true"
+      />
+    </div>
+  )
+}
+{
+  shown === "illustration" && (
+    <div class="art sky" style={`--sky:${art?.sky}`}>
+      <img src={art?.img} alt="" loading="lazy" />
+    </div>
+  )
+}
+{
+  shown === "numbered" && (
+    <div class="art numbered" aria-hidden="true">
+      <span>{art?.mark ?? mark}</span>
+    </div>
+  )
+}
+
+<style>
+  /* A picture's own sky, with the circle in it */
+  .sky {
+    background: var(--sky);
+  }
+  .sky img {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    height: 84%;
+    width: auto;
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.1rem rgb(255 255 255 / 0.14),
+      0 0 0 2.6rem rgb(255 255 255 / 0.08),
+      0 0 0 4.4rem rgb(255 255 255 / 0.05);
+    transition:
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  :global(a:hover) .sky img {
+    transform: scale(1.05) rotate(-3deg);
+    box-shadow:
+      0 0 0 1.6rem rgb(255 255 255 / 0.14),
+      0 0 0 3.6rem rgb(255 255 255 / 0.08),
+      0 0 0 6rem rgb(255 255 255 / 0.05);
+  }
+
+  /* A number set large on the brand tint, in the same rings */
+  .numbered {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+        circle at 50% 50%,
+        transparent 0 24%,
+        rgb(81 122 255 / 0.07) 24% 34%,
+        transparent 34% 46%,
+        rgb(81 122 255 / 0.05) 46% 58%,
+        transparent 58%
+      ),
+      linear-gradient(160deg, #eef2fd, #dce5fb);
+  }
+  .numbered span {
+    font-size: clamp(3.5rem, 9vw, 6.5rem);
+    font-weight: 450;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: #3f66ea;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  :global(a:hover) .numbered span {
+    transform: scale(1.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sky img,
+    .numbered span {
+      transition: none;
+    }
+  }
+</style>

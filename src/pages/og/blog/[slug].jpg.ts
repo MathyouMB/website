@@ -2,10 +2,10 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { renderPostCard } from "../../../lib/shareCard";
 import {
+  homeOf,
   longDate,
   readMinutes,
-  sectionOf,
-} from "../../../components/Writing/sections";
+} from "../../../components/Writing/series";
 
 /** Each blog post's share card, made at build time */
 export const getStaticPaths = (async () =>
@@ -20,7 +20,7 @@ export const GET: APIRoute<{ post: CollectionEntry<"articles"> }> = async ({
   new Response(
     await renderPostCard({
       title: post.data.title,
-      crumbs: ["Writing", sectionOf(post.data.sections).name],
+      crumbs: ["Writing", (await homeOf(post.slug)).name],
       meta: `${longDate(post.data.date)}  ·  ${readMinutes(post.body)} min read`,
       cover: post.data.image,
     }),
