@@ -17,7 +17,7 @@ const shipped = (await getCollection("engineeringProjects"))
     company: p.data.company,
     desc: p.data.description,
     date: p.data.date,
-    href: p.data.externalHref ?? `/engineering/${p.slug}`,
+    href: p.data.externalHref ?? `/engineering/${p.slug}/`,
     external: Boolean(p.data.externalHref),
   }))
   .sort((a, b) => b.date.getTime() - a.date.getTime());
@@ -275,12 +275,12 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     <section class="writing">
       <div class="head">
         <h2>On the craft</h2>
-        <a class="more" href="/writing">All writing →</a>
+        <a class="more" href="/writing/">All writing →</a>
       </div>
       <div class="cards">
         {
           writing.map((w, n) => (
-            <a href={`/blog/${w.slug}`}>
+            <a href={`/blog/${w.slug}/`}>
               <div class="art">
                 <canvas
                   data-seed={[8.2, 5.3, 13.6][n]}

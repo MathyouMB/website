@@ -29,7 +29,7 @@ const guides = (await posts())
 <Shell
   title="Carleton University | Writing | Matthew MacRae-Bovell"
   description="Guides for Carleton University Computer Science students, from co-op to the honours project."
-  crumbs={[["Writing", "/writing"], ["Carleton University"]]}
+  crumbs={[["Writing", "/writing/"], ["Carleton University"]]}
   heading={["Carleton", "Computer Science."]}
   intro="Guides for Carleton Computer Science students, written from my own time in the program."
 >
@@ -38,7 +38,7 @@ const guides = (await posts())
     <div class="cards">
       {
         guides.map((g) => (
-          <a href={`/blog/${g.slug}`}>
+          <a href={`/blog/${g.slug}/`}>
             {g.cover && (
               <div class="art sky" style={`--sky:${g.cover.sky}`}>
                 <img src={g.cover.img} alt="" loading="lazy" />

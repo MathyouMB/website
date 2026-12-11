@@ -9,7 +9,7 @@ export const sections = [
   {
     id: "blog",
     name: "Blog",
-    href: "/blog",
+    href: "/blog/",
     line: "Thoughts on software development, careers, and more.",
     scene: "review" as Scene,
     seed: 5.3,
@@ -17,7 +17,7 @@ export const sections = [
   {
     id: "carleton",
     name: "Carleton University",
-    href: "/writing/carleton",
+    href: "/writing/carleton/",
     line: "Guides for Carleton Computer Science students, from co-op to the honours project.",
     scene: "cap" as Scene,
     seed: 8.2,

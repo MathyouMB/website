@@ -9,6 +9,7 @@ import Latest from "./Latest.astro";
 import Bento from "./Bento.astro";
 import type { Spot } from "./spots";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+import { NAME, SITE, person } from "../../lib/seo.mjs";
 
 interface Props {
   /** A galaxy to show instead of the usual one, by name */
@@ -22,13 +23,28 @@ interface Props {
 }
 const { galaxy, bento, spot, featured } = Astro.props;
 
+// Tells search engines who the site is about, for searches on the name
+const schema = {
+  "@graph": [
+    person,
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      name: NAME,
+      url: `${SITE}/`,
+      publisher: { "@id": person["@id"] },
+    },
+  ],
+};
+
 const theme =
   "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
 ---
 
 <Main
   title="Matthew MacRae-Bovell"
-  description="Building things, sharing ideas, and exploring what's next."
+  description="Software engineer and researcher in Ottawa, building reliable software for humans and agents. Now at Cohere; previously GitLab, Jobber and Shopify."
+  schema={schema}
   imageUrl="/og/home.jpg"
   hideNav
   styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}

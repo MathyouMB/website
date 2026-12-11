@@ -40,7 +40,7 @@ export async function load() {
       title: a.data.title,
       desc: a.data.description,
       date: a.data.date,
-      href: `/blog/${a.slug}`,
+      href: `/blog/${a.slug}/`,
       external: false,
       image: a.data.image,
       body: a.body,
@@ -85,7 +85,7 @@ export async function load() {
       title: w.data.title,
       desc: w.data.description,
       date: w.data.date,
-      href: w.data.externalHref ?? "/engineering",
+      href: w.data.externalHref ?? "/engineering/",
       external: Boolean(w.data.externalHref),
       venue: w.data.company,
     }))

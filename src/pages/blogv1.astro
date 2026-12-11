@@ -20,7 +20,7 @@ const sortedArticles = nonDraftArticles.sort((a, b) => {
   <div class="Blog__items">
     {
       sortedArticles.map((article) => (
-        <a href={`/blog/${article.slug}`}>
+        <a href={`/blog/${article.slug}/`}>
           <BlogPreview
             date={article.data.date}
             title={article.data.title}

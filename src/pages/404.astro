@@ -1,0 +1,142 @@
+---
+// GitHub Pages shows this for any address the site doesn't have
+import Main from "../layouts/Main/Main.astro";
+import Header from "../components/Home/Header.astro";
+import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+
+const ways = [
+  ["/", "Home", "Who I am and what I'm working on now."],
+  ["/writing/", "Writing", "Posts on software, careers, and studying CS."],
+  [
+    "/engineering/",
+    "Engineering",
+    "Selected work from Cohere, GitLab, Jobber and Shopify.",
+  ],
+  ["/research/", "Research", "Papers and projects at Carleton University."],
+  ["/presentations/", "Talks", "Talks at conferences, universities, and more."],
+];
+
+// The colours and width of the Engineering page
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
+---
+
+<Main
+  title="Page not found | Matthew MacRae-Bovell"
+  description="This page doesn't exist."
+  noindex
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
+>
+  <Header />
+  <div class="lost">
+    <section>
+      <p class="code">404</p>
+      <h1>This page <span>wandered off.</span></h1>
+      <p class="intro">
+        The address may have a typo, or the page may have moved. One of these
+        should get you back on track.
+      </p>
+    </section>
+    <ul>
+      {
+        ways.map(([href, name, line]) => (
+          <li>
+            <a href={href}>
+              <strong>{name}</strong>
+              <span>{line}</span>
+              <span class="go" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Main>
+
+<style>
+  .lost {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6.5rem) 0 7rem;
+  }
+  .code {
+    margin-bottom: 1.4rem;
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  h1 {
+    max-width: 16ch;
+    margin: 0;
+    font-size: clamp(2.6rem, 5.6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  h1 span {
+    color: #3f66ea;
+  }
+  .intro {
+    max-width: 36rem;
+    margin: 1.6rem 0 0;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+  }
+  ul {
+    margin: clamp(3.5rem, 7vw, 5.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  li {
+    border-bottom: 1px solid var(--line);
+  }
+  a {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1.15rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  strong {
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  a span {
+    color: var(--muted);
+  }
+  .go {
+    transition: transform 0.3s ease;
+  }
+  a:hover strong,
+  a:hover .go {
+    color: var(--accent);
+  }
+  a:hover .go {
+    transform: translateX(4px);
+  }
+  @media (max-width: 640px) {
+    a {
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 0.2rem;
+    }
+    a > span:not(.go) {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .go {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      align-self: center;
+    }
+  }
+</style>
