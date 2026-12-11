@@ -149,7 +149,9 @@ const layer: Record<Item["type"], string> = {
   >
     <div class="top">
       <img src="/images/companies/cohere.png" alt="" />
-      <small><i class="live"></i> Current role</small>
+      <i class="live" title="Current role"
+        ><span class="hide">Current role</span></i
+      >
     </div>
     <strong>Member of Technical Staff at Cohere</strong>
     <span>Agentic Platform Team</span>
@@ -470,13 +472,18 @@ const layer: Record<Item["type"], string> = {
     height: 2.4rem;
     object-fit: contain;
   }
-  .now small {
-    padding: 0.3rem 0.6rem;
-    border-radius: 99px;
-    background: #dcfce7;
-    color: #15803d;
-    line-height: 1;
-    white-space: nowrap;
+  .now .live {
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin: 0.4rem 0.4rem 0 0;
+  }
+  .hide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .now strong {
     font-size: 1.05rem;
