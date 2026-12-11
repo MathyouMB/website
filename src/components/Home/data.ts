@@ -9,6 +9,8 @@ export type Item = {
   external: boolean;
   venue?: string;
   authors?: string[];
+  /** An article's cover */
+  image?: string;
   /** Full text, for comparing articles */
   body?: string;
 };
@@ -40,6 +42,7 @@ export async function load() {
       date: a.data.date,
       href: `/blog/${a.slug}`,
       external: false,
+      image: a.data.image,
       body: a.body,
     }))
     .sort(byDate);
@@ -106,3 +109,19 @@ export async function load() {
 
 export const ext = (i: Item) =>
   i.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
+/**
+ * Newest first, keeping one of each title: a talk about a paper has the
+ * paper's title, so only the newer one is kept, and the paper wins when both
+ * are from the same month
+ */
+export const newest = (all: Item[]) => {
+  const seen = new Map<string, Item>();
+  for (const i of all) {
+    const had = seen.get(i.title);
+    if (!had) seen.set(i.title, i);
+    else if (i.type === "Research" && month(i.date) === month(had.date))
+      seen.set(i.title, i);
+  }
+  return [...seen.values()].sort((a, b) => b.date.getTime() - a.date.getTime());
+};

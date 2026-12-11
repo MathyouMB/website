@@ -5,8 +5,10 @@ import { pieces } from "./marks";
 interface Props {
   /** Adds a line about each layer and larger labels */
   detailed?: boolean;
+  /** Runs the links across the rest of the width, as rows */
+  wide?: boolean;
 }
-const { detailed } = Astro.props;
+const { detailed, wide } = Astro.props;
 const layers = [
   ["Engineering", "/engineering", "Building systems that scale."],
   ["Research", "/research", "Advancing the discipline."],
@@ -72,7 +74,7 @@ const tiles: [number, string][] = [
 ];
 ---
 
-<div class:list={["scene", { big: detailed }]}>
+<div class:list={["scene", { big: detailed, wide }]}>
   <div class="stack" aria-hidden="true">
     <svg viewBox="0 0 300 300" class="plane p0">
       {
@@ -153,9 +155,10 @@ const tiles: [number, string][] = [
         <a href={h}>
           <span class="label">
             <Mark kind={l} />
-            <span>{l} →</span>
+            <span>{wide ? l : `${l} →`}</span>
             {detailed && <small>{d}</small>}
           </span>
+          {wide && <b aria-hidden="true">→</b>}
         </a>
       ))
     }
@@ -335,6 +338,39 @@ const tiles: [number, string][] = [
     letter-spacing: -0.01em;
     color: var(--muted);
   }
+  /* Across the width: each link is a row reaching from its layer to the far
+     side, with its line beside the name and the arrow at the end */
+  .wide nav {
+    flex: 1;
+    min-width: 0;
+  }
+  .wide nav a {
+    border-bottom: 1px solid var(--line);
+  }
+  .wide nav a:last-child {
+    border-bottom: 0;
+  }
+  .wide .label {
+    flex: 1;
+    min-width: 0;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    column-gap: 0.6em;
+  }
+  .wide .label small {
+    grid-column: 3;
+    margin: 0 0 0 0.6rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wide b {
+    font-weight: 400;
+    color: var(--muted);
+    transition: transform 0.25s ease;
+  }
+  .wide a:hover b {
+    color: var(--accent);
+    transform: translateX(4px);
+  }
   @media (max-width: 800px) {
     nav a::before {
       width: 0.5rem;
@@ -346,6 +382,40 @@ const tiles: [number, string][] = [
     .big nav a {
       gap: 0.45rem;
       font-size: 1rem;
+    }
+  }
+  /* On phones, across the width means the layers on top, larger, and the
+     links as full rows under them, each with its line */
+  @media (max-width: 640px) {
+    .wide {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .wide .stack {
+      align-self: center;
+    }
+    .wide nav {
+      margin-top: 0.5rem;
+    }
+    .wide nav a {
+      height: auto;
+      padding: 0.9rem 0;
+      gap: 0.75rem;
+      font-size: 1.1rem;
+    }
+    .wide nav a::before {
+      display: none;
+    }
+    .wide .label {
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 0.6rem;
+    }
+    .wide .label small {
+      display: block;
+      grid-column: 2;
+      margin: 0.15rem 0 0;
+      font-size: 0.9rem;
+      white-space: normal;
     }
   }
   @media (max-width: 360px) {

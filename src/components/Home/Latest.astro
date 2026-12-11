@@ -1,20 +1,9 @@
 ---
-import { ext, load, month, type Item } from "./data";
+import { ext, load, month, newest, type Item } from "./data";
 import type { Scene } from "./cards";
 import Mark from "./Mark.astro";
 const { all } = await load();
-// A talk about a paper has the paper's title, so only the newer one is kept,
-// and the paper wins when both are from the same month
-const seen = new Map<string, (typeof all)[number]>();
-for (const i of all) {
-  const had = seen.get(i.title);
-  if (!had) seen.set(i.title, i);
-  else if (i.type === "Research" && month(i.date) === month(had.date))
-    seen.set(i.title, i);
-}
-const latest = [...seen.values()]
-  .sort((a, b) => b.date.getTime() - a.date.getTime())
-  .slice(0, 8);
+const latest = newest(all).slice(0, 8);
 // What each card shows. Anything new gets a picture for its type until it's
 // given its own here.
 const pictures: Record<string, Scene> = {
@@ -82,35 +71,41 @@ const seeds = [8.2, 5.3, 13.6, 2.4, 9.1, 16.8, 3.7, 6.4];
 <script>
   import { card } from "./cards";
 
-  const section = document.querySelector<HTMLElement>(".latest")!;
-  section.querySelectorAll<HTMLCanvasElement>("canvas").forEach(card);
+  // Pages opening with the bento box have no Latest row
+  const section = document.querySelector<HTMLElement>(".latest");
+  if (section) setUp(section);
 
-  const row = section.querySelector<HTMLElement>(".cards")!;
-  const arrows = [
-    ...section.querySelectorAll<HTMLButtonElement>(".arrows button"),
-  ];
-  // Slides by as many whole cards as fit
-  const slide = (by: number) => {
-    const [a, b] = row.children as unknown as HTMLElement[];
-    const step = b.offsetLeft - a.offsetLeft;
-    const gap = step - a.offsetWidth;
-    const room = row.clientWidth - 2 * a.offsetLeft;
-    const fit = Math.max(1, Math.floor((room + gap + 2) / step));
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    row.scrollBy({
-      left: by * step * fit,
-      behavior: still ? "auto" : "smooth",
-    });
-  };
-  const update = () => {
-    arrows[0].disabled = row.scrollLeft < 8;
-    arrows[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8;
-  };
-  arrows.forEach((b) =>
-    b.addEventListener("click", () => slide(Number(b.dataset.by))),
-  );
-  row.addEventListener("scroll", update, { passive: true });
-  new ResizeObserver(update).observe(row);
+  function setUp(section: HTMLElement) {
+    section.querySelectorAll<HTMLCanvasElement>("canvas").forEach(card);
+
+    const row = section.querySelector<HTMLElement>(".cards")!;
+    const arrows = [
+      ...section.querySelectorAll<HTMLButtonElement>(".arrows button"),
+    ];
+    // Slides by as many whole cards as fit
+    const slide = (by: number) => {
+      const [a, b] = row.children as unknown as HTMLElement[];
+      const step = b.offsetLeft - a.offsetLeft;
+      const gap = step - a.offsetWidth;
+      const room = row.clientWidth - 2 * a.offsetLeft;
+      const fit = Math.max(1, Math.floor((room + gap + 2) / step));
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      row.scrollBy({
+        left: by * step * fit,
+        behavior: still ? "auto" : "smooth",
+      });
+    };
+    const update = () => {
+      arrows[0].disabled = row.scrollLeft < 8;
+      arrows[1].disabled =
+        row.scrollLeft > row.scrollWidth - row.clientWidth - 8;
+    };
+    arrows.forEach((b) =>
+      b.addEventListener("click", () => slide(Number(b.dataset.by))),
+    );
+    row.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(row);
+  }
 </script>
 
 <style>

@@ -560,8 +560,15 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
   const first = look.from ? galaxies[look.from] : look;
   const area = c.closest<HTMLElement>(".hero") ?? c.parentElement!;
   const { step, move } = burst(area);
+  // The galaxy is sized and placed by the header, even when the canvas runs
+  // on below it so the spiral can fade out behind what follows
+  let frame = 0;
   stage(c, (g) => ({
-    draw(time, w, h) {
+    setup(_w, h) {
+      frame = Math.min(h, area.clientHeight);
+    },
+    draw(time, w, canvasH) {
+      const h = frame || canvasH;
       const t = still() ? 8 : time + 8;
       const narrow = w < 800;
       // How far it has come from the galaxy it started as, eased at both ends
@@ -605,7 +612,7 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
         const [mx, my] = move(sx, sy, x, z);
         return [mx, my, near, f];
       };
-      g.clearRect(0, 0, w, h);
+      g.clearRect(0, 0, w, canvasH);
       g.globalAlpha = 1;
       if (look.draw) look.draw(g, p, t, R);
       else {
@@ -631,7 +638,7 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
           // Shapes are big enough to see a faint one go, so they fade nearly to nothing
           if (s[3] < (shaped ? 0.004 : 0.02)) continue;
           const [x, y, near] = p(s[0], s[1], s[2]);
-          if (x < -5 || y < -5 || x > w + 5 || y > h + 5) continue;
+          if (x < -5 || y < -5 || x > w + 5 || y > canvasH + 5) continue;
           const colour = (k < 1 && random(i + 5) >= k ? before : ink)(
             s[3],
             i,
