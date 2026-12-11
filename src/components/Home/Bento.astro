@@ -123,7 +123,7 @@ const layer: Record<Item["type"], string> = {
         <div class="also">
           <small>Recent activity</small>
           <ul>
-            {recent.map((i) => (
+            {recent.slice(0, 3).map((i) => (
               <li>
                 <a href={i.href} {...ext(i)}>
                   <Mark kind={layer[i.type]} />
