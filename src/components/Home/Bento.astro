@@ -8,7 +8,8 @@ import Spot from "./Spot.astro";
 import type { Spot as SpotKind } from "./spots";
 
 interface Props {
-  /** What fills the small tile under Now */
+  /** What fills the small tile under Now, which only the big-About layout
+   * has */
   spot?: SpotKind;
   /** Leads with featured work, with About in a small tile */
   featured?: boolean;
@@ -83,6 +84,11 @@ const layer: Record<Item["type"], string> = {
         <div class="head">
           <small>Featured</small>
           <div class="arrows">
+            <div class="dots" aria-hidden="true">
+              {features.map((_, n) => (
+                <i class:list={{ on: n === 0 }} />
+              ))}
+            </div>
             <button type="button" data-by="-1" aria-label="Previous">
               ←
             </button>
@@ -117,11 +123,6 @@ const layer: Record<Item["type"], string> = {
             </a>
           ))}
         </div>
-        <div class="dots" aria-hidden="true">
-          {features.map((_, n) => (
-            <i class:list={{ on: n === 0 }} />
-          ))}
-        </div>
       </section>
     )
   }
@@ -154,7 +155,13 @@ const layer: Record<Item["type"], string> = {
     <span>Agentic Platform Team</span>
   </a>
 
-  <div class="t spot"><Spot kind={spot} /></div>
+  {
+    !featured && (
+      <div class="t spot">
+        <Spot kind={spot} />
+      </div>
+    )
+  }
 
   <a class="t article" href={article.href}>
     <div class="sky" style={`--sky:${cover.sky}`}>
@@ -263,7 +270,7 @@ const layer: Record<Item["type"], string> = {
   .bento.featured {
     grid-template-areas:
       "feat    feat    photo  intro"
-      "feat    feat    now    art"
+      "feat    feat    photo  now"
       "article article recent recent";
   }
 
@@ -272,7 +279,7 @@ const layer: Record<Item["type"], string> = {
     grid-area: feat;
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.75rem;
   }
   .head {
     display: flex;
@@ -281,6 +288,7 @@ const layer: Record<Item["type"], string> = {
   }
   .arrows {
     display: flex;
+    align-items: center;
     gap: 0.4rem;
   }
   .arrows button {
@@ -326,7 +334,7 @@ const layer: Record<Item["type"], string> = {
   .pic {
     position: relative;
     flex: 1;
-    min-height: 11rem;
+    min-height: 6rem;
     margin-bottom: 0.4rem;
     overflow: hidden;
     border-radius: 16px;
@@ -349,7 +357,7 @@ const layer: Record<Item["type"], string> = {
   }
   .slide h2 {
     margin: 0;
-    font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
     transition: color 0.15s ease;
   }
   .slide:hover h2 {
@@ -366,6 +374,7 @@ const layer: Record<Item["type"], string> = {
   .dots {
     display: flex;
     gap: 0.35rem;
+    margin-right: 0.6rem;
   }
   .dots i {
     width: 0.45rem;
@@ -385,8 +394,12 @@ const layer: Record<Item["type"], string> = {
   .featured .intro {
     gap: 0.75rem;
   }
+  .featured .now .top {
+    padding-bottom: 0.75rem;
+  }
   .featured .intro p {
-    font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+    margin-top: auto;
+    font-size: clamp(1rem, 1.2vw, 1.12rem);
     line-height: 1.3;
     letter-spacing: -0.025em;
   }
@@ -655,7 +668,7 @@ const layer: Record<Item["type"], string> = {
       grid-template-areas:
         "feat    feat"
         "photo   intro"
-        "now     art"
+        "photo   now"
         "article article"
         "recent  recent";
     }
