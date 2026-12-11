@@ -113,12 +113,8 @@ const layer: Record<Item["type"], string> = {
                   data-scene={f.scene}
                   aria-hidden="true"
                 />
+                <time class="when">{month(f.date)}</time>
               </div>
-              <small>
-                <Mark kind={layer[f.type]} />
-                {kind[f.type]}
-                {f.venue && ` · ${f.venue}`} · {month(f.date)}
-              </small>
               <h2>{f.title}</h2>
               <p>{f.desc}</p>
             </a>
@@ -425,9 +421,21 @@ const layer: Record<Item["type"], string> = {
   .slide:hover canvas {
     transform: scale(1.05);
   }
-  .slide small :global(.mark) {
-    width: 0.9em;
-    height: 0.9em;
+  /* The date sits on the art, like the place on the photo */
+  .when {
+    position: absolute;
+    left: 0.7rem;
+    bottom: 0.7rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 99px;
+    background: #ffffffe6;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
   }
   .slide h2 {
     margin: 0;
