@@ -439,7 +439,7 @@ const layer: Record<Item["type"], string> = {
   }
   .slide h2 {
     margin: 0;
-    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+    font-size: clamp(1.15rem, 1.45vw, 1.35rem);
     transition: color 0.15s ease;
   }
   .slide:hover h2 {
@@ -780,7 +780,16 @@ const layer: Record<Item["type"], string> = {
   }
   /* Its title matches the featured one, so neither shouts over the other */
   .featured .article h2 {
-    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+    margin: 0.35rem 0 0;
+    font-size: clamp(1.15rem, 1.45vw, 1.35rem);
+  }
+  /* Label, title and description from the top, as in Featured, and the
+     link at the bottom */
+  .featured .words {
+    gap: 0.5rem;
+  }
+  .featured .go {
+    margin-top: auto;
   }
   .featured .words {
     padding-left: clamp(0.65rem, 1.6vw, 1.15rem);
