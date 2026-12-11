@@ -78,8 +78,10 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
     target="_blank"
     rel="noopener noreferrer"
   >
-    <small><i class="live"></i> Now</small>
-    <img src="/images/companies/cohere.png" alt="" />
+    <div class="top">
+      <img src="/images/companies/cohere.png" alt="" />
+      <small><i class="live"></i> Now</small>
+    </div>
     <strong>Member of Technical Staff at Cohere</strong>
     <span>The platform agents run on.</span>
   </a>
@@ -252,39 +254,62 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
     grid-area: now;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
-  .now small {
-    color: var(--accent);
+  .now .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: auto;
+    padding-bottom: 1.25rem;
   }
   .now img {
-    width: 2.6rem;
-    height: 2.6rem;
-    margin: auto 0 0.5rem;
+    width: 2.4rem;
+    height: 2.4rem;
     object-fit: contain;
   }
+  .now small {
+    padding: 0.3rem 0.6rem;
+    border-radius: 99px;
+    background: #eef2ff;
+    color: #3f66ea;
+    line-height: 1;
+  }
   .now strong {
+    font-size: 1.05rem;
     font-weight: 500;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     line-height: 1.3;
+    text-wrap: balance;
   }
   .now span {
     color: var(--muted);
     font-size: 0.92rem;
   }
+  /* A dot with a ring that keeps spreading out from it */
   .live {
-    width: 0.5rem;
-    height: 0.5rem;
+    position: relative;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .live::after {
+    content: "";
+    position: absolute;
+    inset: 0;
     border-radius: 50%;
     background: var(--accent);
     animation: live 2s ease-out infinite;
   }
   @keyframes live {
     from {
-      box-shadow: 0 0 0 0 #517aff66;
+      transform: scale(1);
+      opacity: 0.5;
     }
     to {
-      box-shadow: 0 0 0 0.5rem #517aff00;
+      transform: scale(2.8);
+      opacity: 0;
     }
   }
 
@@ -417,9 +442,6 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
     .photo {
       aspect-ratio: 1;
     }
-    .now img {
-      margin-top: 0.5rem;
-    }
     .tiles {
       display: none;
     }
@@ -430,7 +452,7 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
   @media (prefers-reduced-motion: reduce) {
     a.t,
     .tiles path,
-    .live {
+    .live::after {
       transition: none;
       animation: none;
     }
