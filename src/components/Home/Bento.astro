@@ -7,6 +7,28 @@ import Mark from "./Mark.astro";
 
 const { all, writing } = await load();
 const article = writing[0];
+
+// Each post's illustration as on the Writing pages, and the sky it sits in,
+// taken from the edges of the picture so the circle melts into its panel.
+// A post without one here shows its cover in a night sky.
+const covers: Record<string, { img: string; sky: string }> = {
+  "/blog/beginners-guide-to-observability": {
+    img: "/images/writing/covers/beginners-guide-to-observability.webp",
+    sky: "linear-gradient(160deg, #1c1d45, #34358a 70%, #6d70c4)",
+  },
+  "/blog/making-the-most-of-honours-project": {
+    img: "/images/writing/carleton/honours.webp",
+    sky: "linear-gradient(160deg, #202642, #3f52a6 70%, #8aa6de)",
+  },
+  "/blog/carleton-cs-coop-explained": {
+    img: "/images/writing/carleton/coop.webp",
+    sky: "linear-gradient(180deg, #9fc8f3, #daf0ff)",
+  },
+};
+const cover = covers[article.href] ?? {
+  img: article.image,
+  sky: "linear-gradient(160deg, #202642, #3f52a6 70%, #8aa6de)",
+};
 const recent = newest(all)
   .filter((i) => i.href !== article.href)
   .slice(0, 4);
@@ -103,10 +125,15 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
   </div>
 
   <a class="t article" href={article.href}>
-    <small>Latest article · {month(article.date)}</small>
-    <h2>{article.title}</h2>
-    <p>{article.desc}</p>
-    <span class="go">Read more →</span>
+    <div class="sky" style={`--sky:${cover.sky}`}>
+      {cover.img && <img src={cover.img} alt="" />}
+    </div>
+    <div class="words">
+      <small>Latest article · {month(article.date)}</small>
+      <h2>{article.title}</h2>
+      <p>{article.desc}</p>
+      <span class="go">Read <span aria-hidden="true">→</span></span>
+    </div>
   </a>
 
   <section class="t recent">
@@ -331,37 +358,83 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
     transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.4, 1);
   }
 
-  /* Latest article */
+  /* Latest article: the post's picture in its own sky, beside its words */
   .article {
     grid-area: article;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.5rem);
+    padding: 0.6rem;
+  }
+  .sky {
+    position: relative;
+    overflow: hidden;
+    min-height: 15rem;
+    border-radius: 18px;
+    background: var(--sky);
+    isolation: isolate;
+  }
+  .sky img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(78%, 15rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.1rem rgb(255 255 255 / 0.14),
+      0 0 0 2.6rem rgb(255 255 255 / 0.08),
+      0 0 0 4.4rem rgb(255 255 255 / 0.05);
+    transition:
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .article:hover .sky img {
+    transform: scale(1.05) rotate(-3deg);
+    box-shadow:
+      0 0 0 1.6rem rgb(255 255 255 / 0.14),
+      0 0 0 3.6rem rgb(255 255 255 / 0.08),
+      0 0 0 6rem rgb(255 255 255 / 0.05);
+  }
+  .words {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    background: #517aff;
-    border-color: transparent;
-    color: #fff;
-  }
-  a.article:hover {
-    border-color: transparent;
-  }
-  .article small {
-    color: #ffffffcc;
+    gap: 0.6rem;
+    padding: clamp(0.65rem, 1.6vw, 1.15rem) clamp(0.65rem, 1.6vw, 1.15rem)
+      clamp(0.65rem, 1.6vw, 1.15rem) 0;
   }
   h2 {
     margin-top: auto;
-    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-    line-height: 1.1;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
     font-weight: 500;
     text-wrap: balance;
+    transition: color 0.15s ease;
   }
-  .article p {
-    max-width: 36rem;
+  .article:hover h2 {
+    color: var(--accent);
+  }
+  .words p {
     line-height: 1.5;
-    color: #ffffffd9;
+    color: var(--muted);
   }
   .go {
+    margin-top: 0.25rem;
     font-weight: 500;
+    color: var(--muted);
+    transition: color 0.15s ease;
+  }
+  .go span {
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+  .article:hover .go {
+    color: var(--accent);
+  }
+  .article:hover .go span {
+    transform: translateX(4px);
   }
 
   /* Recent activity */
@@ -445,6 +518,16 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
     .tiles {
       display: none;
     }
+    .article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sky {
+      min-height: 0;
+      aspect-ratio: 4/3;
+    }
+    .words {
+      padding: 0.4rem 0.65rem 0.9rem;
+    }
     .recent strong {
       display: block;
     }
@@ -452,6 +535,7 @@ const tiles = Array.from({ length: 9 }, (_, i) => {
   @media (prefers-reduced-motion: reduce) {
     a.t,
     .tiles path,
+    .sky img,
     .live::after {
       transition: none;
       animation: none;

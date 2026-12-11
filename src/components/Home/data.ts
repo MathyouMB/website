@@ -9,6 +9,8 @@ export type Item = {
   external: boolean;
   venue?: string;
   authors?: string[];
+  /** An article's cover */
+  image?: string;
   /** Full text, for comparing articles */
   body?: string;
 };
@@ -40,6 +42,7 @@ export async function load() {
       date: a.data.date,
       href: `/blog/${a.slug}`,
       external: false,
+      image: a.data.image,
       body: a.body,
     }))
     .sort(byDate);
