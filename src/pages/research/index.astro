@@ -12,18 +12,41 @@ const theme =
 
 const ME = "Matthew MacRae-Bovell";
 
-// Only peer-reviewed papers are publications, so each entry says what it is.
+// Only peer-reviewed papers are publications, so each entry says what it is:
+// a paper, a preprint, or a paper written for a course.
 // Each kind gets a corner of the logo and a tint of the brand blue.
 const kinds = {
   Publication: { label: "Paper", piece: 1, tone: "paper" },
   Preprint: { label: "Preprint", piece: 2, tone: "preprint" },
-  Project: { label: "Project", piece: 0, tone: "project" },
+  "Course paper": { label: "Course paper", piece: 0, tone: "course" },
 } as const;
 
 // Newest first, grouped by year
 const works = (await getCollection("research"))
   .map(({ slug, data }) => ({ slug, ...data }))
   .sort((a, b) => b.date.getTime() - a.date.getTime());
+// A course project that became a paper points forward, and the paper points
+// back, so the two read as one line of work across years
+type Work = (typeof works)[number];
+const bySlug = new Map<string, Work>(works.map((w) => [w.slug, w]));
+const related = (w: Work) => {
+  if (w.ledTo) {
+    const later = bySlug.get(w.ledTo);
+    if (!later)
+      throw new Error(`${w.slug}: ledTo "${w.ledTo}" isn't a research entry`);
+    return {
+      text: `Led to a ${kinds[later.kind].label.toLowerCase()}`,
+      to: later,
+    };
+  }
+  const earlier = works.find((e) => e.ledTo === w.slug);
+  if (earlier)
+    return {
+      text: `Began as a ${kinds[earlier.kind].label.toLowerCase()}`,
+      to: earlier,
+    };
+};
+
 const years = [...new Set(works.map((w) => w.date.getUTCFullYear()))].map(
   (year) => ({
     year,
@@ -112,14 +135,10 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
         <div class="eyebrow"><Mark kind="Research" /> Research</div>
         <h1>My research.</h1>
         <p class="bio">
-          I'm a <em>software engineer</em> and researcher affiliated with Carleton
-          University's <em>School of Computer Science</em>, where I completed my
-          undergraduate degree. My research explores how <em
-            >agentic AI systems</em
-          > reshape how people build and interact with software, and what that means
-          for <em>usability</em>, <em>developer workflows</em>, and <em
-            >agent trust</em
-          >.
+          I'm a <em>software engineer</em> and <em>researcher</em> affiliated with
+          Carleton University's <em>School of Computer Science</em>. My research
+          looks at
+          <em>AI agents</em> and the <em>software systems</em> they work in.
         </p>
         <ul class="interests" aria-label="Research interests">
           {interests.map((i) => <li>{i}</li>)}
@@ -135,7 +154,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
               <h3>{year}</h3>
               <ol>
                 {works.map((w) => (
-                  <li class="work">
+                  <li class="work" id={w.slug}>
                     <span class:list={["tag", kinds[w.kind].tone]}>
                       <svg viewBox="0 0 1 1" aria-hidden="true">
                         <path d={pieces[kinds[w.kind].piece]} />
@@ -155,15 +174,45 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
                         ))}
                       </p>
                       <p class="venue">{w.venueFull ?? w.venue}</p>
+                      {(() => {
+                        const r = related(w);
+                        return (
+                          r && (
+                            <p class="related">
+                              {r.text}
+                              <a href={`#${r.to.slug}`}>
+                                <svg
+                                  class={`ink-${kinds[r.to.kind].tone}`}
+                                  viewBox="0 0 1 1"
+                                  aria-hidden="true"
+                                >
+                                  <path d={pieces[kinds[r.to.kind].piece]} />
+                                </svg>
+                                {r.to.title.split(":")[0]}
+                              </a>
+                            </p>
+                          )
+                        );
+                      })()}
                       <p class="actions">
                         <a href={w.link} {...ext}>
-                          {w.kind === "Project" ? "Project" : "Paper"}
+                          {w.linkLabel ?? "Paper"}
                         </a>
                         {w.slides && (
                           <a href={w.slides} {...ext}>
                             Slides
                           </a>
                         )}
+                        {w.poster && (
+                          <a href={w.poster} {...ext}>
+                            Poster
+                          </a>
+                        )}
+                        {w.links?.map((l) => (
+                          <a href={l.href} {...ext}>
+                            {l.label}
+                          </a>
+                        ))}
                         {w.abstract && (
                           <button
                             type="button"
@@ -384,6 +433,8 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     text-decoration: underline dotted rgba(81, 122, 255, 0.6);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 0.25em;
+    /* A keyword never splits across lines */
+    white-space: nowrap;
   }
   /* Hovering a keyword sweeps a soft highlight in behind it */
   @media (hover: hover) {
@@ -458,7 +509,8 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   }
   .work {
     display: grid;
-    grid-template-columns: 6rem minmax(0, 1fr);
+    /* Wide enough for the longest tag, "Course paper", on one line */
+    grid-template-columns: 7.5rem minmax(0, 1fr);
     gap: 1.25rem;
     padding: 1.5rem 0;
   }
@@ -479,6 +531,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     font-size: 0.8rem;
     font-weight: 500;
     letter-spacing: -0.005em;
+    white-space: nowrap;
   }
   .tag svg {
     width: 0.7rem;
@@ -495,7 +548,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     background: rgba(81, 122, 255, 0.09);
     color: #3358dc;
   }
-  .project {
+  .course {
     border-color: #c5d3ff;
     background: rgba(197, 211, 255, 0.35);
     color: #4a5a9a;
@@ -529,6 +582,52 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     font-style: italic;
     line-height: 1.5;
     color: var(--muted);
+  }
+
+  /* The entry this one grew into, or grew out of */
+  .related {
+    max-width: 44rem;
+    margin-top: 0.55rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .related a {
+    margin-left: 0.4rem;
+    color: var(--ink);
+    text-decoration: underline dotted var(--muted);
+    text-underline-offset: 0.25em;
+  }
+  .related a:hover {
+    text-decoration-style: solid;
+  }
+  .related svg {
+    width: 0.62rem;
+    height: 0.62rem;
+    margin-right: 0.35rem;
+  }
+  .ink-paper {
+    fill: #131c46;
+  }
+  .ink-preprint {
+    fill: #3358dc;
+  }
+  .ink-course {
+    fill: #8193d6;
+  }
+  /* Arriving from the other entry: a tint that fades away */
+  .work {
+    scroll-margin-top: 6rem;
+  }
+  .work:target {
+    animation: arrive 2.4s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      background: rgba(81, 122, 255, 0.08);
+    }
+    to {
+      background: transparent;
+    }
   }
 
   /* Paper, Slides, Abstract, BibTeX: plain links, as on most academic pages */
