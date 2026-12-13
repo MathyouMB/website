@@ -24,6 +24,28 @@ const kinds = {
 const works = (await getCollection("research"))
   .map(({ slug, data }) => ({ slug, ...data }))
   .sort((a, b) => b.date.getTime() - a.date.getTime());
+// A course project that became a paper points forward, and the paper points
+// back, so the two read as one line of work across years
+type Work = (typeof works)[number];
+const bySlug = new Map<string, Work>(works.map((w) => [w.slug, w]));
+const related = (w: Work) => {
+  if (w.ledTo) {
+    const later = bySlug.get(w.ledTo);
+    if (!later)
+      throw new Error(`${w.slug}: ledTo "${w.ledTo}" isn't a research entry`);
+    return {
+      text: `Became a ${kinds[later.kind].label.toLowerCase()}`,
+      to: later,
+    };
+  }
+  const earlier = works.find((e) => e.ledTo === w.slug);
+  if (earlier)
+    return {
+      text: `Began as a ${kinds[earlier.kind].label.toLowerCase()}`,
+      to: earlier,
+    };
+};
+
 const years = [...new Set(works.map((w) => w.date.getUTCFullYear()))].map(
   (year) => ({
     year,
@@ -135,7 +157,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
               <h3>{year}</h3>
               <ol>
                 {works.map((w) => (
-                  <li class="work">
+                  <li class="work" id={w.slug}>
                     <span class:list={["tag", kinds[w.kind].tone]}>
                       <svg viewBox="0 0 1 1" aria-hidden="true">
                         <path d={pieces[kinds[w.kind].piece]} />
@@ -155,15 +177,41 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
                         ))}
                       </p>
                       <p class="venue">{w.venueFull ?? w.venue}</p>
+                      {(() => {
+                        const r = related(w);
+                        return (
+                          r && (
+                            <p class="related">
+                              {r.text}
+                              <a href={`#${r.to.slug}`}>
+                                <svg
+                                  class={`ink-${kinds[r.to.kind].tone}`}
+                                  viewBox="0 0 1 1"
+                                  aria-hidden="true"
+                                >
+                                  <path d={pieces[kinds[r.to.kind].piece]} />
+                                </svg>
+                                {r.to.title.split(":")[0]}
+                              </a>
+                            </p>
+                          )
+                        );
+                      })()}
                       <p class="actions">
                         <a href={w.link} {...ext}>
-                          {w.kind === "Project" ? "Project" : "Paper"}
+                          {w.linkLabel ??
+                            (w.kind === "Project" ? "Project" : "Paper")}
                         </a>
                         {w.slides && (
                           <a href={w.slides} {...ext}>
                             Slides
                           </a>
                         )}
+                        {w.links?.map((l) => (
+                          <a href={l.href} {...ext}>
+                            {l.label}
+                          </a>
+                        ))}
                         {w.abstract && (
                           <button
                             type="button"
@@ -529,6 +577,52 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     font-style: italic;
     line-height: 1.5;
     color: var(--muted);
+  }
+
+  /* The entry this one grew into, or grew out of */
+  .related {
+    max-width: 44rem;
+    margin-top: 0.55rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .related a {
+    margin-left: 0.4rem;
+    color: var(--ink);
+    text-decoration: underline dotted var(--muted);
+    text-underline-offset: 0.25em;
+  }
+  .related a:hover {
+    text-decoration-style: solid;
+  }
+  .related svg {
+    width: 0.62rem;
+    height: 0.62rem;
+    margin-right: 0.35rem;
+  }
+  .ink-paper {
+    fill: #131c46;
+  }
+  .ink-preprint {
+    fill: #3358dc;
+  }
+  .ink-project {
+    fill: #8193d6;
+  }
+  /* Arriving from the other entry: a tint that fades away */
+  .work {
+    scroll-margin-top: 6rem;
+  }
+  .work:target {
+    animation: arrive 2.4s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      background: rgba(81, 122, 255, 0.08);
+    }
+    to {
+      background: transparent;
+    }
   }
 
   /* Paper, Slides, Abstract, BibTeX: plain links, as on most academic pages */

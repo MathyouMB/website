@@ -56,6 +56,15 @@ const researchCollection = defineCollection({
     abstract: z.string().optional(),
     // Slides from presenting the work
     slides: z.string().optional(),
+    // What the title link points at, when it isn't the paper or project page
+    linkLabel: z.string().optional(),
+    // Any other links, such as the code or a course's project page
+    links: z
+      .array(z.object({ label: z.string(), href: z.string() }))
+      .optional(),
+    // The slug of later work this grew into, e.g. a course project that
+    // became a paper. Both entries then point at each other.
+    ledTo: z.string().optional(),
   }),
 });
 
