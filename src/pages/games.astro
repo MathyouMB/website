@@ -1,185 +1,313 @@
 ---
 import Main from "../layouts/Main/Main.astro";
-import "./games.scss";
+import Header from "../components/Home/Header.astro";
+import Mark from "../components/Home/Mark.astro";
+import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
-const games = [
+// The colours and width of the Engineering page
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
+
+// Games anyone can play right now, in the browser
+const playable = [
   {
-    id: "ninefold",
     title: "Ninefold",
-    tags: ["Auto-battler", "Strategy", "Web"],
+    tags: ["Auto-battler", "Strategy"],
     desc: "A fantasy auto-battler where your warband is a 3×3 grid instead of a row. Recruit heroes, arrange the grid, and watch them fight across an island that changes under your feet.",
-    gif: "/images/games/ninefold.webp",
+    img: "/images/games/ninefold.webp",
     play: "https://ninefold.matthewmacraebovell.com",
   },
   {
-    id: "project-22",
     title: "Project 22",
-    tags: ["Arcade", "Web"],
+    tags: ["Arcade"],
     desc: "Steer a never-stopping square into the coin. Every turn costs HP, and every coin makes you faster. A TypeScript rebuild of my 24-hour GameMaker game.",
-    gif: "/images/games/project-22.webp",
+    img: "/images/games/project-22.webp",
     play: "https://project22.matthewmacraebovell.com",
   },
   {
-    id: "connect-fources",
     title: "Connect Fources",
-    tags: ["Strategy", "Web"],
+    tags: ["Strategy"],
     desc: "Four in a row, except on your turn you can bend gravity and send every disc on the board sliding. Play a friend or the computer.",
-    gif: "/images/games/connect-fources.webp",
+    img: "/images/games/connect-fources.webp",
     play: "https://connectfources.matthewmacraebovell.com",
   },
+];
+
+// Older games that aren't online to play
+const earlier = [
   {
-    id: "hello",
     title: "hello.",
-    tags: ["Bullet Hell", "Action"],
+    tags: ["Bullet hell", "Action"],
     desc: "A fast-paced bullet hell where reflexes are everything and every second counts.",
-    gif: "/images/hello.webp",
+    img: "/images/hello.webp",
   },
   {
-    id: "last-light",
     title: "Last Light",
     tags: ["Narrative", "Platformer"],
     desc: "A narrative platformer following a journey through light and darkness.",
-    gif: "/images/lastlight.webp",
+    img: "/images/lastlight.webp",
   },
 ];
+const ext = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
 <Main
   title="Games | Matthew MacRae-Bovell"
-  description="Games designed and built by Matthew MacRae-Bovell."
-  styleOverride="background-color: lab(98.2539% -.108749 -.74997);"
+  description="Games designed and built by Matthew MacRae-Bovell, including Ninefold, a fantasy auto-battler on a 3×3 grid."
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
 >
-  <div class="Games">
-    <!-- ── Hero ── -->
-    <section class="Games__hero">
-      <div class="Games__vortex" aria-hidden="true">
-        <div class="Games__ring Games__ring--1"></div>
-        <div class="Games__ring Games__ring--2"></div>
-        <div class="Games__ring Games__ring--3"></div>
-        <div class="Games__ring Games__ring--4"></div>
-        <div class="Games__ring Games__ring--5"></div>
-        <div class="Games__ring Games__ring--6"></div>
-      </div>
+  <Header />
 
-      <div class="Games__heroGlows" aria-hidden="true">
-        <div class="Games__glow Games__glow--a"></div>
-        <div class="Games__glow Games__glow--b"></div>
-      </div>
+  <section class="hero">
+    <div class="eyebrow"><Mark kind="Games" /> Games</div>
+    <h1>Small games, <span>made to be played.</span></h1>
+    <p>
+      Games I've designed and built from scratch. The newer ones run right in
+      your browser, on a phone or a desktop.
+    </p>
+  </section>
 
-      <div class="Games__heroContent">
-        <div class="Games__heroMeta">Game Designer</div>
-        <h1 class="Games__heading">
-          Crafting worlds<br /><span class="Games__headingAccent"
-            >and experiences.</span
-          >
-        </h1>
-        <p class="Games__subtext">
-          Designing games that are playful, surprising, and worth your time.
-        </p>
-      </div>
-
-      <div class="Games__scrollHint" aria-hidden="true">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </div>
+  <main>
+    <section>
+      <h2>Play now</h2>
+      <ul class="cards">
+        {
+          playable.map((g) => (
+            <li>
+              <a class="card" href={g.play} {...ext}>
+                <div class="art">
+                  <img
+                    src={g.img}
+                    alt=""
+                    width="1200"
+                    height="630"
+                    loading="lazy"
+                  />
+                </div>
+                <small>{g.tags.join(" · ")}</small>
+                <h3>{g.title}</h3>
+                <p>{g.desc}</p>
+                <span class="play">
+                  Play <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
-    <!-- ── Body ── -->
-    <div class="Games__body">
-      <section class="Games__section">
-        <div class="Games__sectionIntro">
-          <span class="Games__sectionLabel">What I've built</span>
-          <h2 class="Games__sectionHeading">Games</h2>
-          <p class="Games__sectionDesc">
-            A selection of games designed and built from scratch.
-          </p>
-        </div>
-
-        <div class="Games__grid">
-          {
-            games.map((game) => (
-              <article class="Games__card" id={`game-${game.id}`}>
-                <div class="Games__cardPreview">
-                  <img class="Games__cardGif" src={game.gif} alt={game.title} />
-                </div>
-                <div class="Games__cardBody">
-                  <div class="Games__cardMeta">
-                    <ul class="Games__cardTags" aria-label="Tags">
-                      {game.tags.map((tag) => (
-                        <li class="Games__cardTag">{tag}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <h3 class="Games__cardTitle">{game.title}</h3>
-                  <p class="Games__cardDesc">{game.desc}</p>
-                  {game.play && (
-                    <div class="Games__cardLinks">
-                      <a
-                        class="Games__cardLink"
-                        href={game.play}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Play
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </section>
-    </div>
-  </div>
+    <section>
+      <h2>Earlier</h2>
+      <ul class="cards cards--two">
+        {
+          earlier.map((g) => (
+            <li class="card">
+              <div class="art">
+                <img
+                  src={g.img}
+                  alt=""
+                  width="520"
+                  height="293"
+                  loading="lazy"
+                />
+              </div>
+              <small>{g.tags.join(" · ")}</small>
+              <h3>{g.title}</h3>
+              <p>{g.desc}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
 </Main>
 
-<script>
-  // Entrance animations
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  const cards = document.querySelectorAll<HTMLElement>(".Games__card");
-
-  if (prefersReducedMotion) {
-    cards.forEach((card) => card.classList.add("is-visible"));
-  } else {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
-    );
-    cards.forEach((card) => observer.observe(card));
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > *,
+    main {
+      animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .hero h1 {
+      animation-delay: 0.1s;
+    }
+    .hero p {
+      animation-delay: 0.2s;
+    }
+    main {
+      animation-delay: 0.35s;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
   }
 
-  // 3D tilt on cards
-  if (!prefersReducedMotion) {
-    cards.forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -12;
-        const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
-        card.style.setProperty("--rx", `${rx}deg`);
-        card.style.setProperty("--ry", `${ry}deg`);
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.removeProperty("--rx");
-        card.style.removeProperty("--ry");
-      });
-    });
+  /* Hero */
+  .hero {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3.5rem, 7vw, 6rem);
   }
-</script>
+  .eyebrow,
+  small {
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 5.6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  h1 span {
+    color: #3f66ea;
+  }
+  .hero p {
+    max-width: 36rem;
+    margin-top: 1.6rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 0 7rem;
+    display: grid;
+    gap: clamp(4.5rem, 9vw, 7.5rem);
+  }
+  main > * {
+    min-width: 0;
+  }
+  h2 {
+    margin-bottom: 1.4rem;
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+
+  /* Cards */
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .cards--two {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cards > li {
+    display: flex;
+  }
+  .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.75rem 0.75rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+  a.card:hover {
+    border-color: #0f172a40;
+  }
+  .card > :not(.art) {
+    margin-left: 0.65rem;
+    margin-right: 0.65rem;
+  }
+  .art {
+    overflow: hidden;
+    aspect-ratio: 1200 / 630;
+    margin-bottom: 0.75rem;
+    border-radius: 12px;
+    background: #e8eeff;
+  }
+  .art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  a.card:hover img {
+    transform: scale(1.04);
+  }
+  small {
+    font-size: 0.72rem;
+  }
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    transition: color 0.15s ease;
+  }
+  .card p {
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .play {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .play span {
+    display: inline-block;
+    color: var(--muted);
+    transition:
+      transform 0.25s ease,
+      color 0.15s ease;
+  }
+  a.card:hover :is(h3, .play, .play span) {
+    color: var(--accent);
+  }
+  a.card:hover .play span {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 1000px) {
+    .cards,
+    .cards--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 800px) {
+    .hero {
+      padding-top: 2.5rem;
+    }
+  }
+  @media (max-width: 640px) {
+    .cards,
+    .cards--two {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .art img {
+      transition: none;
+    }
+  }
+</style>
