@@ -1,7 +1,6 @@
 ---
 import Main from "../layouts/Main/Main.astro";
 import Header from "../components/Home/Header.astro";
-import Mark from "../components/Home/Mark.astro";
 import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
 // The colours and width of the Engineering page
@@ -60,7 +59,6 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   <Header />
 
   <section class="hero">
-    <div class="eyebrow"><Mark kind="Games" /> Games</div>
     <h1>My games.</h1>
     <p>Games I've designed and built from scratch.</p>
   </section>
@@ -150,19 +148,12 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     margin: 0 auto;
     padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3.5rem, 7vw, 6rem);
   }
-  .eyebrow,
   small {
     font-family: GeistMonovf, "Geist Mono", monospace;
     font-size: 0.8rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--muted);
-  }
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 1.4rem;
   }
   h1 {
     font-size: clamp(2.6rem, 5.6vw, 5rem);
