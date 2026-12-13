@@ -15,6 +15,7 @@ const links = [
   ["Talks", "/presentations/"],
   ["Games", "/games/"],
 ];
+const here = Astro.url.pathname;
 ---
 
 <header class:list={["top", { late }]}>
@@ -24,8 +25,23 @@ const links = [
       <img src={logo} alt="Matthew MacRae-Bovell" />
     </picture>
   </a>
-  <nav aria-label="Primary">
-    {links.map(([l, h]) => <a href={h}>{l}</a>)}
+  <button
+    class="menu"
+    type="button"
+    aria-expanded="false"
+    aria-controls="primary-nav"
+    aria-label="Menu"
+  >
+    <span></span><span></span>
+  </button>
+  <nav id="primary-nav" aria-label="Primary">
+    {
+      links.map(([l, h]) => (
+        <a href={h} aria-current={here.startsWith(h) ? "page" : undefined}>
+          {l}
+        </a>
+      ))
+    }
   </nav>
 </header>
 
@@ -34,6 +50,28 @@ const links = [
   const check = () => top.classList.toggle("scrolled", scrollY > 8);
   addEventListener("scroll", check, { passive: true });
   check();
+  // Phones: the hamburger opens the links in a panel under the header
+  const menu = top.querySelector<HTMLButtonElement>(".menu")!;
+  const setOpen = (open: boolean) => {
+    top.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+  };
+  menu.addEventListener("click", () =>
+    setOpen(!top.classList.contains("open")),
+  );
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && top.classList.contains("open")) {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  addEventListener("click", (e) => {
+    if (!top.contains(e.target as Node)) setOpen(false);
+  });
+  // Closes again if the screen grows past the phone layout
+  matchMedia("(min-width: 641px)").addEventListener("change", () =>
+    setOpen(false),
+  );
   // Shows the logo once the name in the page has gone up under the header
   const name =
     top.classList.contains("late") && document.querySelector("main h1, h1");
@@ -76,7 +114,7 @@ const links = [
     opacity: 0;
     transition: opacity 0.25s;
   }
-  .top.scrolled::before {
+  .top:is(.scrolled, .open)::before {
     opacity: 1;
   }
   .top a {
@@ -118,6 +156,9 @@ const links = [
   .top nav a:hover {
     color: var(--ink);
   }
+  .menu {
+    display: none;
+  }
   @media (max-width: 640px) {
     .top {
       height: 3.75rem;
@@ -126,14 +167,80 @@ const links = [
     .logo img {
       width: 26px;
     }
-    /* Scale with the screen so all five links fit on one line */
-    .top nav {
-      gap: min(1.15rem, 3.4vw);
-      font-size: min(0.88rem, 3.75vw);
+    /* Two lines that turn into a cross while the menu is open */
+    .menu {
+      display: grid;
+      place-content: center;
+      gap: 6px;
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-right: -0.6rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
-    /* Taller, so they're easy to tap */
+    .menu span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      border-radius: 1px;
+      background: currentColor;
+      transition: transform 0.25s ease;
+    }
+    .open .menu span:first-child {
+      transform: translateY(3.75px) rotate(45deg);
+    }
+    .open .menu span:last-child {
+      transform: translateY(-3.75px) rotate(-45deg);
+    }
+    /* The links drop down as a list under the header */
+    .top nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 0.4rem calc((100% - var(--page-width)) / 2) 1rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 18px 30px -24px rgba(15, 23, 42, 0.35);
+      font-size: 1.15rem;
+      letter-spacing: -0.015em;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition:
+        opacity 0.2s,
+        transform 0.2s,
+        visibility 0s 0.2s;
+    }
+    .open nav {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition:
+        opacity 0.2s,
+        transform 0.2s;
+    }
     .top nav a {
-      padding: 0.7rem 0;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .top nav a:first-child {
+      border-top: 0;
+    }
+    .top nav a[aria-current="page"] {
+      color: var(--ink);
+    }
+  }
+  @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+    .top nav,
+    .menu span {
+      transition: none;
     }
   }
   /* Just past the phone breakpoint, the full logo leaves less room */
