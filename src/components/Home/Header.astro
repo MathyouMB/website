@@ -13,6 +13,7 @@ const links = [
   // Writing (/writing) stays out of the nav for now; Blog is the way in
   ["Blog", "/blog/"],
   ["Talks", "/presentations/"],
+  ["Games", "/games/"],
 ];
 ---
 
@@ -120,23 +121,25 @@ const links = [
   @media (max-width: 640px) {
     .top {
       height: 3.75rem;
+      gap: 0.75rem;
     }
     .logo img {
       width: 26px;
     }
+    /* Scale with the screen so all five links fit on one line */
     .top nav {
-      gap: clamp(0.7rem, 4vw, 1.15rem);
-      font-size: 0.88rem;
+      gap: min(1.15rem, 3.4vw);
+      font-size: min(0.88rem, 3.75vw);
     }
     /* Taller, so they're easy to tap */
     .top nav a {
       padding: 0.7rem 0;
     }
   }
-  @media (max-width: 360px) {
+  /* Just past the phone breakpoint, the full logo leaves less room */
+  @media (min-width: 641px) and (max-width: 720px) {
     .top nav {
-      gap: 0.55rem;
-      font-size: 0.8rem;
+      gap: 1.15rem;
     }
   }
 </style>
