@@ -47,7 +47,7 @@ const researchCollection = defineCollection({
     description: z.string(),
     date: z.date(),
     link: z.string(),
-    kind: z.enum(["Preprint", "Publication", "Project"]),
+    kind: z.enum(["Preprint", "Publication", "Course paper"]),
     authors: z.array(z.string()),
     venue: z.string(),
     bibtex: z.string().optional(),
@@ -56,6 +56,8 @@ const researchCollection = defineCollection({
     abstract: z.string().optional(),
     // Slides from presenting the work
     slides: z.string().optional(),
+    // The poster from presenting the work
+    poster: z.string().optional(),
     // What the title link points at, when it isn't the paper or project page
     linkLabel: z.string().optional(),
     // Any other links, such as the code or a course's project page

@@ -12,12 +12,13 @@ const theme =
 
 const ME = "Matthew MacRae-Bovell";
 
-// Only peer-reviewed papers are publications, so each entry says what it is.
+// Only peer-reviewed papers are publications, so each entry says what it is:
+// a paper, a preprint, or a paper written for a course.
 // Each kind gets a corner of the logo and a tint of the brand blue.
 const kinds = {
   Publication: { label: "Paper", piece: 1, tone: "paper" },
   Preprint: { label: "Preprint", piece: 2, tone: "preprint" },
-  Project: { label: "Project", piece: 0, tone: "project" },
+  "Course paper": { label: "Course paper", piece: 0, tone: "course" },
 } as const;
 
 // Newest first, grouped by year
@@ -34,7 +35,7 @@ const related = (w: Work) => {
     if (!later)
       throw new Error(`${w.slug}: ledTo "${w.ledTo}" isn't a research entry`);
     return {
-      text: `Became a ${kinds[later.kind].label.toLowerCase()}`,
+      text: `Led to a ${kinds[later.kind].label.toLowerCase()}`,
       to: later,
     };
   }
@@ -134,14 +135,10 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
         <div class="eyebrow"><Mark kind="Research" /> Research</div>
         <h1>My research.</h1>
         <p class="bio">
-          I'm a <em>software engineer</em> and researcher affiliated with Carleton
-          University's <em>School of Computer Science</em>, where I completed my
-          undergraduate degree. My research explores how <em
-            >agentic AI systems</em
-          > reshape how people build and interact with software, and what that means
-          for <em>usability</em>, <em>developer workflows</em>, and <em
-            >agent trust</em
-          >.
+          I'm a <em>software engineer</em> and <em>researcher</em> affiliated with
+          Carleton University's <em>School of Computer Science</em>. My research
+          looks at
+          <em>AI agents</em> and the <em>software systems</em> they work in.
         </p>
         <ul class="interests" aria-label="Research interests">
           {interests.map((i) => <li>{i}</li>)}
@@ -199,12 +196,16 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
                       })()}
                       <p class="actions">
                         <a href={w.link} {...ext}>
-                          {w.linkLabel ??
-                            (w.kind === "Project" ? "Project" : "Paper")}
+                          {w.linkLabel ?? "Paper"}
                         </a>
                         {w.slides && (
                           <a href={w.slides} {...ext}>
                             Slides
+                          </a>
+                        )}
+                        {w.poster && (
+                          <a href={w.poster} {...ext}>
+                            Poster
                           </a>
                         )}
                         {w.links?.map((l) => (
@@ -432,6 +433,8 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     text-decoration: underline dotted rgba(81, 122, 255, 0.6);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 0.25em;
+    /* A keyword never splits across lines */
+    white-space: nowrap;
   }
   /* Hovering a keyword sweeps a soft highlight in behind it */
   @media (hover: hover) {
@@ -506,7 +509,8 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   }
   .work {
     display: grid;
-    grid-template-columns: 6rem minmax(0, 1fr);
+    /* Wide enough for the longest tag, "Course paper", on one line */
+    grid-template-columns: 7.5rem minmax(0, 1fr);
     gap: 1.25rem;
     padding: 1.5rem 0;
   }
@@ -527,6 +531,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     font-size: 0.8rem;
     font-weight: 500;
     letter-spacing: -0.005em;
+    white-space: nowrap;
   }
   .tag svg {
     width: 0.7rem;
@@ -543,7 +548,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     background: rgba(81, 122, 255, 0.09);
     color: #3358dc;
   }
-  .project {
+  .course {
     border-color: #c5d3ff;
     background: rgba(197, 211, 255, 0.35);
     color: #4a5a9a;
@@ -606,7 +611,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   .ink-preprint {
     fill: #3358dc;
   }
-  .ink-project {
+  .ink-course {
     fill: #8193d6;
   }
   /* Arriving from the other entry: a tint that fades away */

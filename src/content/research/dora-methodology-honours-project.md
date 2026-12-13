@@ -3,8 +3,7 @@ title: "The DORA Methodology: A Developer-First Approach for Resilience Testing"
 description: My Carleton honours project, a methodology and test framework that bring resilience testing into everyday test suites.
 date: 2025-12-13
 link: https://github.com/MathyouMB/chaos-spec/blob/master/report.pdf
-linkLabel: Report
-kind: Project
+kind: Course paper
 authors:
   - Matthew MacRae-Bovell
 venue: Honours Project, Carleton University
