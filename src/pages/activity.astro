@@ -64,6 +64,25 @@ const suits: Record<Item["type"], Scene[]> = {
 // A steady jumble: the same tilt and nudge on every visit
 const jitter = (n: number, by: number) =>
   Math.round(((Math.sin(n * 12.9898 + by) * 43758.5453) % 1) * 100) / 100;
+// Sizes follow a beat down the wall; every other big card sits at the right
+// edge, so they zigzag
+const slots = items.map((_, n) => ({
+  size: ["big", "tall", "short", "tall", "wide", "short", "tall"][n % 7],
+  right: n % 14 === 7,
+}));
+// Pieces kept to a small card: one that lands on a big or wide one trades
+// with the next small card down
+const quiet = new Set([
+  "Learning How To Present To Elementary School Students",
+]);
+const roomy = (n: number) => ["big", "wide"].includes(slots[n].size);
+items.forEach((i, n) => {
+  if (!quiet.has(i.title) || !roomy(n)) return;
+  const k = slots.findIndex(
+    (_, j) => j > n && !roomy(j) && !quiet.has(items[j].title),
+  );
+  if (k > 0) [slots[n], slots[k]] = [slots[k], slots[n]];
+});
 const tiles = items.map((i, n) => {
   const own = pictures[i.title];
   const pool = suits[i.type];
@@ -75,9 +94,7 @@ const tiles = items.map((i, n) => {
       ? (covers as Record<string, { img: string; sky: string }>)[i.image]
       : undefined,
     seed: Math.round((2 + ((n * 3.7) % 17)) * 10) / 10,
-    size: ["big", "tall", "short", "tall", "wide", "short", "tall"][n % 7],
-    // Every other big card sits at the right edge, so they zigzag
-    right: n % 14 === 7,
+    ...slots[n],
     tilt: jitter(n, 1) * 1.6,
     nudge: jitter(n, 7) * 0.7,
   };
