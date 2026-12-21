@@ -4,6 +4,7 @@ import Header from "../components/Home/Header.astro";
 import Mark from "../components/Home/Mark.astro";
 import { ext, load, month, newest, type Item } from "../components/Home/data";
 import { marks, pieces } from "../components/Home/marks";
+import { pictures, type Scene } from "../components/Home/cards";
 import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
 // The colours and width of the Engineering page
@@ -47,6 +48,36 @@ const shape = (i: Item, n: number) => ({
   turn: ((n * 3) % 4) * 90,
 });
 
+// The wall's cards wear the art of the home page's Featured tile. A piece
+// with its own picture gets it; the rest take turns with the pictures that
+// suit their kind, each seed drawing it differently. Sizes follow a loose
+// beat down the wall so big cards turn up all the way through.
+const suits: Record<Item["type"], Scene[]> = {
+  Research: ["agent", "fault", "emoji"],
+  Work: ["key", "code", "telemetry", "review"],
+  Project: ["code"],
+  Writing: ["code", "review", "cap", "telemetry"],
+  Talk: ["cap", "code", "review"],
+};
+// A steady jumble: the same tilt and nudge on every visit
+const jitter = (n: number, by: number) =>
+  Math.round((Math.sin(n * 12.9898 + by) * 43758.5453) % 1 * 100) / 100;
+const tiles = items.map((i, n) => {
+  const own = pictures[i.title];
+  const pool = suits[i.type];
+  return {
+    ...i,
+    n,
+    scene: own ?? pool[n % pool.length],
+    seed: Math.round((2 + ((n * 3.7) % 17)) * 10) / 10,
+    size: ["big", "tall", "short", "tall", "wide", "short", "tall"][n % 7],
+    // Every other big card sits at the right edge, so they zigzag
+    right: n % 14 === 7,
+    tilt: jitter(n, 1) * 1.6,
+    nudge: jitter(n, 7) * 0.7,
+  };
+});
+
 // Grouped by year
 const years = [
   ...new Set(items.map((i) => i.date.getUTCFullYear())),
@@ -75,6 +106,14 @@ const years = [
         >
         List
       </button>
+      <button type="button" data-view="wall" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"
+          ><path
+            d="M2.5 2.5h4.5v6h-4.5zM9.5 2.5h4v3.5h-4zM2.5 11h4.5v2.5h-4.5zM9.5 8.5h4v5h-4z"
+          ></path></svg
+        >
+        Wall
+      </button>
       <button type="button" data-view="wheel" aria-pressed="false">
         <svg viewBox="0 0 16 16" aria-hidden="true"
           ><path d="M2.5 11a6 6 0 0 1 11 0M5 6.2 3.8 4.4M8 5V3M11 6.2l1.2-1.8"
@@ -83,6 +122,32 @@ const years = [
         Wheel
       </button>
     </div>
+  </section>
+
+  <section class="wall" hidden aria-label="Activity wall">
+    {
+      tiles.map((t) => (
+        <a
+          class:list={["tile", t.size, { right: t.right }]}
+          href={t.href}
+          {...ext(t)}
+          style={`--tilt:${t.tilt}deg;--nudge:${t.nudge}rem;--d:${(t.n % 12) * 45}ms`}
+        >
+          <div class="art">
+            <canvas data-scene={t.scene} data-seed={t.seed} aria-hidden="true" />
+            <time class="when">{month(t.date)}</time>
+          </div>
+          <div class="words">
+            <small>
+              <Mark kind={layer[t.type]} />
+              {kind[t.type]}
+              {t.venue && ` · ${t.venue}`}
+            </small>
+            <strong>{t.title}</strong>
+          </div>
+        </a>
+      ))
+    }
   </section>
 
   <section class="wheel" hidden aria-label="Activity wheel">
@@ -102,7 +167,7 @@ const years = [
               data-meta={`${kind[i.type]}${i.venue ? ` · ${i.venue}` : ""} · ${month(i.date)}`}
             >
               <div class="face">
-                <svg class="big" viewBox="0 0 1 1" aria-hidden="true">
+                <svg class="corner" viewBox="0 0 1 1" aria-hidden="true">
                   <path d={d} transform={`rotate(${turn} .5 .5)`} />
                 </svg>
                 <div class="tag">
@@ -171,11 +236,102 @@ const years = [
 </Main>
 
 <script>
-  // List or wheel, kept in the address so either can be shared
+  import { frag } from "../components/Home/cards";
+
+  // The wall's art. A page can only hold a few WebGL canvases at once, so one
+  // hidden one draws every card's scene and each card keeps a still copy.
+  // The card under the pointer comes alive.
+  const gl = document
+    .createElement("canvas")
+    .getContext("webgl", { preserveDrawingBuffer: true });
+  const programs = new Map<string, WebGLProgram>();
+  const program = (scene: string) => {
+    if (!gl) return null;
+    let prog = programs.get(scene);
+    if (prog) return prog;
+    prog = gl.createProgram()!;
+    for (const [type, src] of [
+      [gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"],
+      [gl.FRAGMENT_SHADER, frag(scene)],
+    ] as const) {
+      const sh = gl.createShader(type)!;
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      gl.attachShader(prog, sh);
+    }
+    gl.bindAttribLocation(prog, 0, "p");
+    gl.linkProgram(prog);
+    programs.set(scene, prog);
+    return prog;
+  };
+  if (gl) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 3, -1, -1, 3]),
+      gl.STATIC_DRAW,
+    );
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  }
+  const render = (c: HTMLCanvasElement, t: number) => {
+    const prog = program(c.dataset.scene ?? "");
+    if (!gl || !prog || !c.width || !c.height) return;
+    const g = gl.canvas as HTMLCanvasElement;
+    if (g.width !== c.width || g.height !== c.height) {
+      g.width = c.width;
+      g.height = c.height;
+    }
+    gl.viewport(0, 0, c.width, c.height);
+    gl.useProgram(prog);
+    gl.uniform2f(gl.getUniformLocation(prog, "r"), c.width, c.height);
+    gl.uniform1f(gl.getUniformLocation(prog, "t"), t);
+    gl.uniform1f(gl.getUniformLocation(prog, "s"), Number(c.dataset.seed));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    c.getContext("2d")!.drawImage(g, 0, 0);
+  };
+  const wallArt = [
+    ...document.querySelectorAll<HTMLCanvasElement>(".wall canvas"),
+  ];
+  const still0 = (c: HTMLCanvasElement) => 20 + Number(c.dataset.seed) * 3;
+  const size = (c: HTMLCanvasElement) => {
+    const d = Math.min(devicePixelRatio || 1, 1.5);
+    const w = Math.round(c.clientWidth * d);
+    const h = Math.round(c.clientHeight * d);
+    if (w === c.width && h === c.height) return false;
+    c.width = w;
+    c.height = h;
+    return true;
+  };
+  const paint = () =>
+    requestAnimationFrame(() =>
+      wallArt.forEach((c) => size(c) && render(c, still0(c))),
+    );
+  addEventListener("resize", () => {
+    if (!document.querySelector<HTMLElement>(".wall")!.hidden) paint();
+  });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    wallArt.forEach((c) => {
+      const tile = c.closest<HTMLElement>(".tile")!;
+      let raf = 0;
+      let start = 0;
+      const tick = (ms: number) => {
+        render(c, still0(c) + (ms - start) / 1000);
+        raf = requestAnimationFrame(tick);
+      };
+      tile.addEventListener("pointerenter", () => {
+        start = performance.now();
+        raf = requestAnimationFrame(tick);
+      });
+      tile.addEventListener("pointerleave", () => cancelAnimationFrame(raf));
+    });
+
+  // List, wall or wheel, kept in the address so any can be shared
   const views = [
     ...document.querySelectorAll<HTMLButtonElement>(".views button"),
   ];
   const list = document.querySelector<HTMLElement>("main")!;
+  const wall = document.querySelector<HTMLElement>(".wall")!;
   const wheel = document.querySelector<HTMLElement>(".wheel")!;
   const stage = wheel.querySelector<HTMLElement>(".stage")!;
   const cards = [...stage.querySelectorAll<HTMLAnchorElement>(".card")];
@@ -324,11 +480,13 @@ const years = [
       b.setAttribute("aria-pressed", String(b.dataset.view === view)),
     );
     wheel.hidden = view !== "wheel";
-    list.hidden = view === "wheel";
+    wall.hidden = view !== "wall";
+    list.hidden = view !== "list";
     if (view === "wheel") {
       measure();
       draw();
     }
+    if (view === "wall") paint();
   };
   views.forEach((b) =>
     b.addEventListener("click", () => {
@@ -336,12 +494,13 @@ const years = [
       history.replaceState(
         null,
         "",
-        view === "wheel" ? "#wheel" : location.pathname,
+        view === "list" ? location.pathname : `#${view}`,
       );
       pick(view);
     }),
   );
-  pick(location.hash === "#wheel" ? "wheel" : "list");
+  const asked = location.hash.slice(1);
+  pick(asked === "wheel" || asked === "wall" ? asked : "list");
 
   // Show one kind at a time, hiding years left empty
   const buttons = [
@@ -431,8 +590,177 @@ const years = [
     padding: 0 0 7rem;
   }
   main[hidden],
+  .wall[hidden],
   .wheel[hidden] {
     display: none;
+  }
+
+  /* The wall: cards of every size, each a little askew */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 4.75rem;
+    grid-auto-flow: dense;
+    gap: 1.5rem 1.4rem;
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 0.5rem 0 8rem;
+  }
+  .tile {
+    grid-row: span 5;
+    display: flex;
+    flex-direction: column;
+    padding: 0.55rem;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px #0f172a0f,
+      0 10px 30px -12px #0f172a2e;
+    color: inherit;
+    text-decoration: none;
+    transform: translateY(var(--nudge)) rotate(var(--tilt));
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.5s ease;
+  }
+  .tile.short {
+    grid-row: span 4;
+  }
+  .tile.big {
+    grid-column: span 2;
+    grid-row: span 6;
+  }
+  .tile.wide {
+    grid-column: span 2;
+    grid-row: span 4;
+  }
+  .tile.big.right {
+    grid-column: -3 / span 2;
+  }
+  .tile:hover,
+  .tile:focus-visible {
+    z-index: 1;
+    transform: translateY(calc(var(--nudge) - 6px)) rotate(0deg) scale(1.02);
+    box-shadow:
+      0 0 0 1px #0f172a0f,
+      0 24px 50px -16px #0f172a4d;
+  }
+  .tile:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .art {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    isolation: isolate;
+  }
+  .art canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #eaedf5;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tile:hover canvas {
+    transform: scale(1.05);
+  }
+  .when {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 99px;
+    background: #fff;
+    font-size: 0.68rem;
+    color: var(--ink);
+  }
+  .words {
+    padding: 0.75rem 0.45rem 0.35rem;
+  }
+  .words small {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .words :global(.mark) {
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+  .words strong {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 0.4rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    transition: color 0.15s ease;
+  }
+  .big .words strong,
+  .wide .words strong {
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  }
+  .tile:hover strong {
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wall:not([hidden]) .tile {
+      animation: drop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) backwards;
+    }
+  }
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--nudge) + 28px))
+        rotate(calc(var(--tilt) * 3));
+    }
+  }
+  @media (max-width: 1100px) {
+    .wall {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 800px) {
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem 1rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .wall {
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: auto;
+      gap: 1.1rem;
+    }
+    .tile,
+    .tile.big,
+    .tile.big.right,
+    .tile.wide {
+      grid-column: auto;
+      grid-row: auto;
+      transform: translateY(0) rotate(calc(var(--tilt) * 0.6));
+    }
+    .art {
+      flex: none;
+      aspect-ratio: 16 / 9;
+    }
+    .short .art {
+      aspect-ratio: 2.4;
+    }
   }
 
   /* List or wheel */
@@ -562,7 +890,7 @@ const years = [
     --bg: #dfe6ff;
     --piece: #517aff;
   }
-  .big {
+  .corner {
     position: absolute;
     right: -14%;
     bottom: -12%;

@@ -1,25 +1,11 @@
 ---
 import { ext, load, month, newest, type Item } from "./data";
-import type { Scene } from "./cards";
+import { pictures, type Scene } from "./cards";
 import Mark from "./Mark.astro";
 const { all } = await load();
 const latest = newest(all).slice(0, 8);
 // What each card shows. Anything new gets a picture for its type until it's
-// given its own here.
-const pictures: Record<string, Scene> = {
-  "Can AI Agents Identify What State Their Actions Depend On?": "agent",
-  "Fields in Computer Science: What Is Software Engineering?": "code",
-  "Declarative Test-Native Software Fault Injection": "fault",
-  "Fine-Grained Personal Access Tokens": "key",
-  "Evaluating Emoji Semantics: A Comparison of Computational Embeddings and Human Valence Judgements":
-    "emoji",
-  "A Beginner's Guide to Observability: Logs, Metrics, and Traces Explained":
-    "telemetry",
-  "Carleton Computer Science: Maximizing Your Honours Project": "cap",
-  "Code Review Strategies Every Team Should Be Using": "review",
-  "State vs. Path: Evaluating Outcome-Predictive Validity in Multi-Agent Tactical Precedent Retrieval":
-    "pitch",
-};
+// given its own in `pictures`.
 const usual: Record<Item["type"], Scene> = {
   Research: "agent",
   Work: "code",

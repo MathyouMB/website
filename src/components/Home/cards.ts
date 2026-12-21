@@ -16,6 +16,21 @@ export const scenes = [
   "pitch", // players where they stand now, and the ball's way there
 ] as const;
 export type Scene = (typeof scenes)[number];
+/** The scene drawn for each piece that has its own */
+export const pictures: Record<string, Scene> = {
+  "Can AI Agents Identify What State Their Actions Depend On?": "agent",
+  "Fields in Computer Science: What Is Software Engineering?": "code",
+  "Declarative Test-Native Software Fault Injection": "fault",
+  "Fine-Grained Personal Access Tokens": "key",
+  "Evaluating Emoji Semantics: A Comparison of Computational Embeddings and Human Valence Judgements":
+    "emoji",
+  "A Beginner's Guide to Observability: Logs, Metrics, and Traces Explained":
+    "telemetry",
+  "Carleton Computer Science: Maximizing Your Honours Project": "cap",
+  "Code Review Strategies Every Team Should Be Using": "review",
+  "State vs. Path: Evaluating Outcome-Predictive Validity in Multi-Agent Tactical Precedent Retrieval":
+    "pitch",
+};
 const START = `precision highp float;
 uniform vec2 r; uniform float t, s;
 float px;
@@ -357,3 +372,7 @@ export const card = (c: HTMLCanvasElement) =>
     c,
     shader(SCENES[Math.max(0, scenes.indexOf(c.dataset.scene as Scene))]),
   );
+
+/** The whole fragment shader for a scene, for drawing it somewhere else */
+export const frag = (scene: string) =>
+  shader(SCENES[Math.max(0, scenes.indexOf(scene as Scene))]);
