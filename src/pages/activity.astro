@@ -64,6 +64,30 @@ const suits: Record<Item["type"], Scene[]> = {
 // A steady jumble: the same tilt and nudge on every visit
 const jitter = (n: number, by: number) =>
   Math.round(((Math.sin(n * 12.9898 + by) * 43758.5453) % 1) * 100) / 100;
+// Engineering work shows the company's logo for now, as an icon on a panel
+// in the company's colours
+// (`pad` keeps a logo that runs to its picture's edges off the icon's)
+const brands: Record<string, { logo: string; panel: string; pad?: string }> = {
+  GitLab: {
+    logo: "/images/companies/gitlab.png",
+    panel: "linear-gradient(160deg, #fff4ec, #fcd9c4)",
+  },
+  Jobber: {
+    logo: "/images/companies/jobber.png",
+    panel: "linear-gradient(160deg, #0d3a4c, #012939)",
+  },
+  Shopify: {
+    logo: "/images/companies/shopify.png",
+    pad: "14%",
+    panel: "linear-gradient(160deg, #f3f9e8, #d6ebb8)",
+  },
+  Cohere: {
+    logo: "/images/companies/cohere.png",
+    pad: "16%",
+    panel: "linear-gradient(160deg, #f6f1ea, #e6dccd)",
+  },
+};
+
 // Sizes follow a beat down the wall; every other big card sits at the right
 // edge, so they zigzag
 const slots = items.map((_, n) => ({
@@ -95,6 +119,7 @@ const tiles = items.map((i, n) => {
       : undefined,
     seed: Math.round((2 + ((n * 3.7) % 17)) * 10) / 10,
     ...slots[n],
+    brand: i.type === "Work" && i.venue ? brands[i.venue] : undefined,
     // A poster's card is as tall as its square picture needs
     ...(i.poster && { size: "square" }),
     tilt: jitter(n, 1) * 1.6,
@@ -159,7 +184,15 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           {...ext(t)}
           style={`--tilt:${t.tilt}deg;--nudge:${t.nudge}rem;--d:${(t.n % 12) * 45}ms`}
         >
-          {t.poster ? (
+          {t.brand ? (
+            <div
+              class="art brand"
+              style={`--panel:${t.brand.panel};--pad:${t.brand.pad ?? "0"}`}
+            >
+              <img src={t.brand.logo} alt={t.venue} loading="lazy" />
+              <time class="when">{month(t.date)}</time>
+            </div>
+          ) : t.poster ? (
             <div class="art pinned">
               <img src={t.poster} alt="" loading="lazy" />
               <time class="when">{month(t.date)}</time>
@@ -735,6 +768,36 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   .tile:hover canvas {
     transform: scale(1.05);
   }
+  /* A company's logo as an app icon on its panel */
+  .brand {
+    container-type: size;
+    background: var(--panel);
+  }
+  .brand img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(34cqw, 46cqh, 7.5rem);
+    aspect-ratio: 1;
+    translate: -50% -55%;
+    rotate: calc(var(--tilt) * -2);
+    padding: var(--pad);
+    border-radius: 22%;
+    background: #fff;
+    object-fit: contain;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.16),
+      0 1px 2px #0f172a1f,
+      0 16px 34px -14px #0f172a66;
+    transition:
+      rotate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tile:hover .brand img {
+    rotate: 0deg;
+    scale: 1.08;
+  }
+
   /* A talk's event poster fills a square: its card is only as tall as that
      needs, never stretched around it */
   .tile.square {
