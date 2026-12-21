@@ -47,12 +47,25 @@ const related = (w: Work) => {
     };
 };
 
-const years = [...new Set(works.map((w) => w.date.getUTCFullYear()))].map(
-  (year) => ({
+const byYear = (list: Work[]) =>
+  [...new Set(list.map((w) => w.date.getUTCFullYear()))].map((year) => ({
     year,
-    works: works.filter((w) => w.date.getUTCFullYear() === year),
-  }),
-);
+    works: list.filter((w) => w.date.getUTCFullYear() === year),
+  }));
+
+// Peer-reviewed conference papers come first, in their own section
+const sections = [
+  {
+    id: "publications",
+    title: "Publications",
+    years: byYear(works.filter((w) => w.kind === "Publication")),
+  },
+  {
+    id: "other-papers",
+    title: "Preprints and course papers",
+    years: byYear(works.filter((w) => w.kind !== "Publication")),
+  },
+].filter((s) => s.years.length);
 
 const interests = [
   "Agentic Software Engineering",
@@ -145,118 +158,120 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
         </ul>
       </section>
 
-      <section class="pubs" aria-labelledby="pubs-title">
-        <h2 id="pubs-title">Papers and projects</h2>
+      {
+        sections.map(({ id, title, years }) => (
+          <section class="pubs" aria-labelledby={`${id}-title`}>
+            <h2 id={`${id}-title`}>{title}</h2>
 
-        {
-          years.map(({ year, works }) => (
-            <div class="year">
-              <h3>{year}</h3>
-              <ol>
-                {works.map((w) => (
-                  <li class="work" id={w.slug}>
-                    <span class:list={["tag", kinds[w.kind].tone]}>
-                      <svg viewBox="0 0 1 1" aria-hidden="true">
-                        <path d={pieces[kinds[w.kind].piece]} />
-                      </svg>
-                      {kinds[w.kind].label}
-                    </span>
-                    <div>
-                      <a class="title" href={w.link} {...ext}>
-                        {w.title}
-                      </a>
-                      <p class="authors">
-                        {w.authors.map((a, i) => (
-                          <>
-                            {a === ME ? <b>{a}</b> : a}
-                            {i < w.authors.length - 1 && ", "}
-                          </>
-                        ))}
-                      </p>
-                      <p class="venue">{w.venueFull ?? w.venue}</p>
-                      {(() => {
-                        const r = related(w);
-                        return (
-                          r && (
-                            <p class="related">
-                              {r.text}
-                              <a href={`#${r.to.slug}`}>
-                                <svg
-                                  class={`ink-${kinds[r.to.kind].tone}`}
-                                  viewBox="0 0 1 1"
-                                  aria-hidden="true"
-                                >
-                                  <path d={pieces[kinds[r.to.kind].piece]} />
-                                </svg>
-                                {r.to.title.split(":")[0]}
-                              </a>
-                            </p>
-                          )
-                        );
-                      })()}
-                      <p class="actions">
-                        <a href={w.link} {...ext}>
-                          {w.linkLabel ?? "Paper"}
+            {years.map(({ year, works }) => (
+              <div class="year">
+                <h3>{year}</h3>
+                <ol>
+                  {works.map((w) => (
+                    <li class="work" id={w.slug}>
+                      <span class:list={["tag", kinds[w.kind].tone]}>
+                        <svg viewBox="0 0 1 1" aria-hidden="true">
+                          <path d={pieces[kinds[w.kind].piece]} />
+                        </svg>
+                        {kinds[w.kind].label}
+                      </span>
+                      <div>
+                        <a class="title" href={w.link} {...ext}>
+                          {w.title}
                         </a>
-                        {w.slides && (
-                          <a href={w.slides} {...ext}>
-                            Slides
+                        <p class="authors">
+                          {w.authors.map((a, i) => (
+                            <>
+                              {a === ME ? <b>{a}</b> : a}
+                              {i < w.authors.length - 1 && ", "}
+                            </>
+                          ))}
+                        </p>
+                        <p class="venue">{w.venueFull ?? w.venue}</p>
+                        {(() => {
+                          const r = related(w);
+                          return (
+                            r && (
+                              <p class="related">
+                                {r.text}
+                                <a href={`#${r.to.slug}`}>
+                                  <svg
+                                    class={`ink-${kinds[r.to.kind].tone}`}
+                                    viewBox="0 0 1 1"
+                                    aria-hidden="true"
+                                  >
+                                    <path d={pieces[kinds[r.to.kind].piece]} />
+                                  </svg>
+                                  {r.to.title.split(":")[0]}
+                                </a>
+                              </p>
+                            )
+                          );
+                        })()}
+                        <p class="actions">
+                          <a href={w.link} {...ext}>
+                            {w.linkLabel ?? "Paper"}
                           </a>
-                        )}
-                        {w.poster && (
-                          <a href={w.poster} {...ext}>
-                            Poster
-                          </a>
-                        )}
-                        {w.links?.map((l) => (
-                          <a href={l.href} {...ext}>
-                            {l.label}
-                          </a>
-                        ))}
+                          {w.slides && (
+                            <a href={w.slides} {...ext}>
+                              Slides
+                            </a>
+                          )}
+                          {w.poster && (
+                            <a href={w.poster} {...ext}>
+                              Poster
+                            </a>
+                          )}
+                          {w.links?.map((l) => (
+                            <a href={l.href} {...ext}>
+                              {l.label}
+                            </a>
+                          ))}
+                          {w.abstract && (
+                            <button
+                              type="button"
+                              aria-expanded="false"
+                              aria-controls={`${w.slug}-abstract`}
+                            >
+                              Abstract
+                            </button>
+                          )}
+                          {w.bibtex && (
+                            <button
+                              type="button"
+                              aria-expanded="false"
+                              aria-controls={`${w.slug}-bibtex`}
+                            >
+                              BibTeX
+                            </button>
+                          )}
+                        </p>
                         {w.abstract && (
-                          <button
-                            type="button"
-                            aria-expanded="false"
-                            aria-controls={`${w.slug}-abstract`}
-                          >
-                            Abstract
-                          </button>
+                          <p class="abstract" id={`${w.slug}-abstract`} hidden>
+                            {w.abstract}
+                          </p>
                         )}
                         {w.bibtex && (
-                          <button
-                            type="button"
-                            aria-expanded="false"
-                            aria-controls={`${w.slug}-bibtex`}
-                          >
-                            BibTeX
-                          </button>
+                          <div class="bib" id={`${w.slug}-bibtex`} hidden>
+                            <button
+                              type="button"
+                              class="copy"
+                              data-bibtex={w.bibtex.trim()}
+                            >
+                              Copy
+                            </button>
+                            <pre set:text={w.bibtex.trim()} />
+                          </div>
                         )}
-                      </p>
-                      {w.abstract && (
-                        <p class="abstract" id={`${w.slug}-abstract`} hidden>
-                          {w.abstract}
-                        </p>
-                      )}
-                      {w.bibtex && (
-                        <div class="bib" id={`${w.slug}-bibtex`} hidden>
-                          <button
-                            type="button"
-                            class="copy"
-                            data-bibtex={w.bibtex.trim()}
-                          >
-                            Copy
-                          </button>
-                          <pre set:text={w.bibtex.trim()} />
-                        </div>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))
-        }
-      </section>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </section>
+        ))
+      }
     </main>
   </div>
 </Main>
@@ -480,6 +495,9 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   /* Papers and projects */
   .pubs {
     margin-top: clamp(3.5rem, 7vw, 5rem);
+  }
+  .pubs + .pubs {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
   }
   h2 {
     padding-bottom: 0.9rem;
