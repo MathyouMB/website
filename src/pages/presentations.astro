@@ -50,6 +50,8 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
               <span class="poster">
                 {t.poster ? (
                   <img src={t.poster} alt="" loading="lazy" />
+                ) : t.logo ? (
+                  <img class="logo" src={t.logo} alt="" loading="lazy" />
                 ) : (
                   <Mark kind="Talks" />
                 )}
@@ -173,6 +175,15 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  /* An event's logo where there's no poster, on the night it was held */
+  .poster:has(.logo) {
+    background: linear-gradient(160deg, #2a2150, #120e26);
+  }
+  .poster img.logo {
+    box-sizing: border-box;
+    padding: 16%;
+    object-fit: contain;
   }
   .poster :global(.mark) {
     width: 1.4rem;

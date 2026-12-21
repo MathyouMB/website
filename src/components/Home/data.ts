@@ -13,6 +13,8 @@ export type Item = {
   image?: string;
   /** A talk's event poster */
   poster?: string;
+  /** A talk's event logo, where it has no poster */
+  logo?: string;
   /** Full text, for comparing articles */
   body?: string;
 };
@@ -70,6 +72,7 @@ export async function load() {
       external: true,
       venue: t.data.location,
       poster: t.data.poster,
+      logo: t.data.logo,
     }))
     .sort(byDate);
   const projectItems: Item[] = projects

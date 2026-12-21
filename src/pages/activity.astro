@@ -66,15 +66,20 @@ const jitter = (n: number, by: number) =>
   Math.round(((Math.sin(n * 12.9898 + by) * 43758.5453) % 1) * 100) / 100;
 // Engineering work shows the company's logo for now, as an icon on a panel
 // in the company's colours
-// (`pad` keeps a logo that runs to its picture's edges off the icon's)
-const brands: Record<string, { logo: string; panel: string; pad?: string }> = {
+// (`pad` keeps a logo that runs to its picture's edges off the icon's, and
+// `bg` matches the icon to a logo drawn on its own colour, so no white shows)
+const brands: Record<
+  string,
+  { logo: string; panel: string; pad?: string; bg?: string; bare?: boolean }
+> = {
   GitLab: {
     logo: "/images/companies/gitlab.png",
     panel: "linear-gradient(160deg, #fff4ec, #fcd9c4)",
   },
   Jobber: {
     logo: "/images/companies/jobber.png",
-    panel: "linear-gradient(160deg, #0d3a4c, #012939)",
+    bg: "#02293a",
+    panel: "linear-gradient(160deg, #eef4f6, #cfdfe5)",
   },
   Shopify: {
     logo: "/images/companies/shopify.png",
@@ -87,6 +92,10 @@ const brands: Record<string, { logo: string; panel: string; pad?: string }> = {
     panel: "linear-gradient(160deg, #f6f1ea, #e6dccd)",
   },
 };
+
+// A talk without a poster but with its event's logo shows that, bare on a
+// night panel
+const event = "linear-gradient(160deg, #2a2150, #120e26)";
 
 // Sizes follow a beat down the wall; every other big card sits at the right
 // edge, so they zigzag
@@ -119,7 +128,12 @@ const tiles = items.map((i, n) => {
       : undefined,
     seed: Math.round((2 + ((n * 3.7) % 17)) * 10) / 10,
     ...slots[n],
-    brand: i.type === "Work" && i.venue ? brands[i.venue] : undefined,
+    brand:
+      i.type === "Work" && i.venue
+        ? brands[i.venue]
+        : i.logo
+          ? { logo: i.logo, panel: event, bare: true }
+          : undefined,
     // A poster's card is as tall as its square picture needs
     ...(i.poster && { size: "square" }),
     tilt: jitter(n, 1) * 1.6,
@@ -186,8 +200,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         >
           {t.brand ? (
             <div
-              class="art brand"
-              style={`--panel:${t.brand.panel};--pad:${t.brand.pad ?? "0"}`}
+              class:list={["art brand", { bare: t.brand.bare }]}
+              style={`--panel:${t.brand.panel};--pad:${t.brand.pad ?? "0"};--bg:${t.brand.bg ?? "#fff"}`}
             >
               <img src={t.brand.logo} alt={t.venue} loading="lazy" />
               <time class="when">{month(t.date)}</time>
@@ -783,15 +797,22 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     rotate: calc(var(--tilt) * -2);
     padding: var(--pad);
     border-radius: 22%;
-    background: #fff;
+    background: var(--bg);
     object-fit: contain;
     box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.16),
       0 1px 2px #0f172a1f,
       0 16px 34px -14px #0f172a66;
     transition:
       rotate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
       scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bare img {
+    width: min(46cqw, 60cqh, 10rem);
+    translate: -50% -50%;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 14px 24px rgb(0 0 0 / 0.45));
   }
   .tile:hover .brand img {
     rotate: 0deg;
