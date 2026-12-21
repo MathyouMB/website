@@ -1,4 +1,4 @@
-const m=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;function d(t,c,e){let o=0;const a=i=>{e(i/1e3+20),o=requestAnimationFrame(a)};new ResizeObserver(()=>{c(),e(performance.now()/1e3+20)}).observe(t),!m()&&new IntersectionObserver(([i])=>{cancelAnimationFrame(o),i.isIntersecting&&(o=requestAnimationFrame(a))}).observe(t)}function u(t,c=2){const e=Math.min(devicePixelRatio||1,c);return t.width=Math.max(1,t.clientWidth*e),t.height=Math.max(1,t.clientHeight*e),e}function x(t,c){const e=t.getContext("webgl",{preserveDrawingBuffer:!0});if(!e)return;const o=e.createProgram(),a=(n,v)=>{const r=e.createShader(n);e.shaderSource(r,v),e.compileShader(r),e.attachShader(o,r)};a(e.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"),a(e.FRAGMENT_SHADER,c),e.linkProgram(o),e.useProgram(o),e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW),e.enableVertexAttribArray(0),e.bindAttribLocation(o,0,"p"),e.vertexAttribPointer(e.getAttribLocation(o,"p"),2,e.FLOAT,!1,0,0);const i=n=>e.getUniformLocation(o,n),[s,f,p]=[i("r"),i("t"),i("s")],l=Number(t.dataset.seed??1);d(t,()=>{u(t,1.5),e.viewport(0,0,t.width,t.height)},n=>{e.uniform2f(s,t.width,t.height),e.uniform1f(f,n),e.uniform1f(p,l),e.drawArrays(e.TRIANGLES,0,3)})}const b=["agent","code","fault","key","emoji","telemetry","cap","review"],h=`precision highp float;
+const m=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;function d(t,c,e){let i=0;const a=o=>{e(o/1e3+20),i=requestAnimationFrame(a)};new ResizeObserver(()=>{c(),e(performance.now()/1e3+20)}).observe(t),!m()&&new IntersectionObserver(([o])=>{cancelAnimationFrame(i),o.isIntersecting&&(i=requestAnimationFrame(a))}).observe(t)}function u(t,c=2){const e=Math.min(devicePixelRatio||1,c);return t.width=Math.max(1,t.clientWidth*e),t.height=Math.max(1,t.clientHeight*e),e}function x(t,c){const e=t.getContext("webgl",{preserveDrawingBuffer:!0});if(!e)return;const i=e.createProgram(),a=(n,v)=>{const s=e.createShader(n);e.shaderSource(s,v),e.compileShader(s),e.attachShader(i,s)};a(e.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"),a(e.FRAGMENT_SHADER,c),e.linkProgram(i),e.useProgram(i),e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW),e.enableVertexAttribArray(0),e.bindAttribLocation(i,0,"p"),e.vertexAttribPointer(e.getAttribLocation(i,"p"),2,e.FLOAT,!1,0,0);const o=n=>e.getUniformLocation(i,n),[p,l,f]=[o("r"),o("t"),o("s")],r=Number(t.dataset.seed??1);d(t,()=>{u(t,1.5),e.viewport(0,0,t.width,t.height)},n=>{e.uniform2f(p,t.width,t.height),e.uniform1f(l,n),e.uniform1f(f,r),e.drawArrays(e.TRIANGLES,0,3)})}const b=["agent","code","fault","key","emoji","telemetry","cap","review","pitch"],h=`precision highp float;
 uniform vec2 r; uniform float t, s;
 float px;
 const vec3 PAPER=vec3(.918,.932,.960), WHITE=vec3(.995), NAVY=vec3(.066,.100,.262), BLUE=vec3(.302,.463,1.), TINT=vec3(.765,.806,.895);
@@ -251,7 +251,48 @@ void rings(inout vec3 c,vec2 p,float a,vec3 one,vec3 two,vec3 three){
   vec2 q=p-vec2(.47,.18+.008*sin(t*.8));
   float bub=min(disc(q,.2),box(q-vec2(-.1),vec2(.1),0.));
   put(c,bub-.016,WHITE); put(c,bub,BLUE);
-  for(int j=0;j<3;j++){float n=float(j)-1.; put(c,disc(q-vec2(n*.085,.012*max(0.,sin(t*2.-n))),.025),WHITE);}`],k=t=>`${h}
+  for(int j=0;j<3;j++){float n=float(j)-1.; put(c,disc(q-vec2(n*.085,.012*max(0.,sin(t*2.-n))),.025),WHITE);}`,`
+  vec2 g=floor(p/.125), m=(g+.5)*.125;
+  vec2 B=vec2(.62,.36);
+  field(c,p-m,g+vec2(37.,12.),box(m,B,.04)-.04,0);
+  put(c,box(p,B,.04),NAVY);
+  // The markings, faint
+  vec3 ln=mix(NAVY,TINT,.3);
+  vec2 L=B-.045;
+  put(c,abs(box(p,L,.01))-.0045,ln);
+  put(c,max(abs(p.x)-.0045,abs(p.y)-L.y),ln);
+  put(c,abs(disc(p,.1))-.0045,ln);
+  put(c,abs(box(vec2(abs(p.x),p.y)-vec2(L.x-.07,0.),vec2(.07,.15),0.))-.0045,ln);
+  // The path: one pass after another
+  vec2 w[5]; w[0]=vec2(-.47,-.2); w[1]=vec2(-.3,.13); w[2]=vec2(-.09,-.07); w[3]=vec2(.12,.17); w[4]=vec2(.33,-.03);
+  float go=fract(t*.075)*4.;
+  for(int i=0;i<4;i++){
+    float d=line(p,w[i],w[i+1],0.), f=clamp(go-float(i),0.,1.);
+    vec2 u=w[i+1]-w[i], q=p-w[i];
+    float along=dot(q,u)/dot(u,u);
+    // Dashes behind the ball, a faint line still to come
+    float dash=step(.5,fract(along*length(u)/.045));
+    put(c,d-.006,along<f?mix(WHITE,ln,dash*.75):ln);
+  }
+  for(int i=0;i<4;i++) put(c,disc(p-w[i],.016),WHITE);
+  // The state: two sides in their shape right now
+  vec2 a[5]; a[0]=vec2(.2,.25); a[1]=vec2(.43,.1); a[2]=vec2(.24,-.12); a[3]=vec2(.45,-.24); a[4]=vec2(.04,.02);
+  vec2 b[5]; b[0]=vec2(-.22,.24); b[1]=vec2(-.4,-.04); b[2]=vec2(-.17,-.24); b[3]=vec2(.04,-.22); b[4]=vec2(.3,.26);
+  for(int i=0;i<5;i++){
+    float n=float(i);
+    a[i]+=.018*vec2(sin(t*.5+n*1.9),cos(t*.43+n*2.6));
+    b[i]+=.018*vec2(sin(t*.47+n*2.3+1.),cos(t*.51+n*1.4));
+  }
+  for(int i=0;i<4;i++) put(c,line(p,a[i],a[i+1],.004),mix(BLUE,NAVY,.35));
+  for(int i=0;i<5;i++){
+    put(c,disc(p-b[i],.036),WHITE); put(c,disc(p-b[i],.015),NAVY);
+    put(c,disc(p-a[i],.038),BLUE); put(c,disc(p-a[i],.014),WHITE);
+  }
+  // The ball, on its way along the passes
+  float leg=floor(go), f=fract(go);
+  vec2 at=w[0];
+  for(int i=0;i<4;i++) if(float(i)==leg) at=mix(w[i],w[i+1],smoothstep(0.,1.,f));
+  put(c,disc(p-at,.034+.006*sin(t*3.)),BLUE); put(c,disc(p-at,.022),WHITE);`],w=t=>`${h}
 void main(){
   // The middle always fits, and wider cards show more at the sides
   float fit=max(1.,1.55*r.y/r.x)/r.y;
@@ -263,4 +304,4 @@ void main(){
   float grain=fract(sin(dot(gl_FragCoord.xy+s,vec2(12.9898,78.233)))*43758.5453)-.5;
   c+=grain*mix(.085,.045,c.g);
   gl_FragColor=vec4(c,1.);
-}`,w=t=>x(t,k(g[Math.max(0,b.indexOf(t.dataset.scene))]));export{w as c};
+}`,k=t=>x(t,w(g[Math.max(0,b.indexOf(t.dataset.scene))]));export{k as c};
