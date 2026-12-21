@@ -2,6 +2,7 @@
 title: "Navigating Career Fairs As A Computer Science Student"
 description: Essential tips for students to navigate career fairs and stand out to recruiters and developers
 date: 2024-12-19
+sections: ["winter-2025"]
 image: "/images/articles/2024/cracking-career-fairs/cover.webp"
 slug: "cracking-career-fairs"
 draft: false

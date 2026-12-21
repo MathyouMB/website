@@ -2,6 +2,7 @@
 title: "Software Skills to Make Your Student Resume Stand Out"
 description: Skills not emphasized in university that will help your resume stand out to developers and hiring managers
 date: 2024-12-01
+sections: ["winter-2025"]
 image: "/images/articles/2024/software-engineering-skills-to-stand-out/cover.webp"
 slug: "software-engineering-skills-to-stand-out"
 draft: false

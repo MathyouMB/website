@@ -22,6 +22,14 @@ export const sections = [
     scene: "cap" as Scene,
     seed: 8.2,
   },
+  {
+    id: "winter-2025",
+    name: "Winter 2025 Career Series",
+    href: "/writing/winter-2025/",
+    line: "A run of posts for students heading into the job hunt: resumes, internships, career fairs, and LeetCode.",
+    scene: "code" as Scene,
+    seed: 3.7,
+  },
 ];
 
 /** Published posts, newest first */

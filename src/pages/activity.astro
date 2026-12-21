@@ -6,6 +6,7 @@ import { ext, load, month, newest, type Item } from "../components/Home/data";
 import { marks, pieces } from "../components/Home/marks";
 import { pictures, type Scene } from "../components/Home/cards";
 import covers from "../data/covers.json";
+import { inSection, posts, sections } from "../components/Writing/sections";
 import sharp from "sharp";
 import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
@@ -19,9 +20,45 @@ const { all, talks } = await load();
 // A paper and its talk share a title, and only the paper is listed, so the
 // paper borrows the talk's poster
 const talkPosters = new Map(talks.map((t) => [t.title, t.poster]));
-const items = newest(all)
+const listed = newest(all)
   .filter((i) => i.type !== "Project")
   .map((i) => ({ ...i, poster: i.poster ?? talkPosters.get(i.title) }));
+
+// A series of posts shows as one entry that leads to its page, rather than a
+// run of posts, with their covers fanned out as its picture
+type Entry = Item & { series?: { img: string; sky: string }[] };
+const sky = covers as Record<string, { img: string; sky: string }>;
+const series = ["winter-2025"];
+const allPosts = await posts();
+const items: Entry[] = [];
+for (const i of listed) {
+  const s = sections.find(
+    (s) =>
+      series.includes(s.id) &&
+      allPosts.some((p) => i.href === `/blog/${p.slug}/` && inSection(s.id, p)),
+  );
+  if (!s) {
+    items.push(i);
+    continue;
+  }
+  // The series stands where its newest post would
+  if (items.some((x) => x.href === s.href)) continue;
+  const its = allPosts.filter((p) => inSection(s.id, p));
+  items.push({
+    type: "Writing",
+    title: s.name,
+    desc: s.line,
+    date: i.date,
+    href: s.href,
+    external: false,
+    venue: `Series · ${its.length} posts`,
+    series: its
+      .reverse()
+      .flatMap((p) =>
+        sky[p.data.image ?? ""] ? [sky[p.data.image ?? ""]] : [],
+      ),
+  });
+}
 
 // What each kind is called here, and the layer whose mark it wears
 const kind: Record<Item["type"], string> = {
@@ -165,6 +202,8 @@ const tiles = items.map((i, n) => {
       : undefined,
     seed: Math.round((2 + ((n * 3.7) % 17)) * 10) / 10,
     ...slots[n],
+    // A series always gets a wide card, room for its fan of covers
+    ...(i.series && { size: "wide", right: false }),
     badge: i.photo ? badgeOf(i) : undefined,
     brand:
       i.type === "Work" && i.venue
@@ -237,7 +276,19 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           {...ext(t)}
           style={`--tilt:${t.tilt}deg;--nudge:${t.nudge}rem;--d:${(t.n % 12) * 45}ms${t.ratio ? `;--ratio:${t.ratio}` : ""}`}
         >
-          {t.photo ? (
+          {t.series ? (
+            <div class="art fan" style={`--sky:${t.series[0]?.sky}`}>
+              {t.series.map((c, k) => (
+                <img
+                  src={c.img}
+                  alt=""
+                  loading="lazy"
+                  style={`--k:${k - (t.series!.length - 1) / 2}`}
+                />
+              ))}
+              <time class="when">{month(t.date)}</time>
+            </div>
+          ) : t.photo ? (
             <div class:list={["art product", { paper: t.type === "Research" }]}>
               <img src={t.photo} alt="" loading="lazy" />
               {t.badge && (
@@ -851,6 +902,33 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   .tile:hover .product > img {
     transform: scale(1.04);
   }
+  /* A series: its posts' round covers fanned out like a hand of cards */
+  .fan {
+    container-type: size;
+    background: var(--sky);
+  }
+  .fan img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(46cqw, 62cqh);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    translate: calc(-50% + var(--k) * min(17cqw, 22cqh)) -50%;
+    rotate: calc(var(--k) * 7deg);
+    box-shadow:
+      0 0 0 4px rgb(255 255 255 / 0.7),
+      0 14px 28px -12px #0f172a66;
+    transition:
+      translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+      rotate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tile:hover .fan img {
+    translate: calc(-50% + var(--k) * min(22cqw, 28cqh)) -50%;
+    rotate: calc(var(--k) * 10deg);
+  }
+
   /* A paper's picture is a logo on white, set on a warm panel instead */
   .product.paper {
     background: linear-gradient(160deg, #fff7ef, #ffe1c9);
