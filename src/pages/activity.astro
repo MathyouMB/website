@@ -9,9 +9,10 @@ import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 const theme =
   "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
 
-// Everything, newest first, as the home page's Recent activity lists it
+// Everything but side projects, newest first, as the home page's Recent
+// activity lists it
 const { all } = await load();
-const items = newest(all);
+const items = newest(all).filter((i) => i.type !== "Project");
 
 // What each kind is called here, and the layer whose mark it wears
 const kind: Record<Item["type"], string> = {
@@ -31,7 +32,7 @@ const layer: Record<Item["type"], string> = {
 // The filters, in the order of the layers
 const filters: [label: string, types: Item["type"][]][] = [
   ["Research", ["Research"]],
-  ["Engineering", ["Work", "Project"]],
+  ["Engineering", ["Work"]],
   ["Writing", ["Writing"]],
   ["Talks", ["Talk"]],
 ];
