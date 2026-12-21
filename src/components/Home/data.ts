@@ -15,6 +15,8 @@ export type Item = {
   poster?: string;
   /** A talk's event logo, where it has no poster */
   logo?: string;
+  /** A picture of an engineering project's product */
+  photo?: string;
   /** Full text, for comparing articles */
   body?: string;
 };
@@ -94,6 +96,7 @@ export async function load() {
       href: w.data.externalHref ?? "/engineering/",
       external: Boolean(w.data.externalHref),
       venue: w.data.company,
+      photo: w.data.photo,
     }))
     .sort(byDate);
 

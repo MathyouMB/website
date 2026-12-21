@@ -6,6 +6,7 @@ import { ext, load, month, newest, type Item } from "../components/Home/data";
 import { marks, pieces } from "../components/Home/marks";
 import { pictures, type Scene } from "../components/Home/cards";
 import covers from "../data/covers.json";
+import sharp from "sharp";
 import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
 // The colours and width of the Engineering page
@@ -104,8 +105,8 @@ const slots = items.map((_, n) => ({
   right: n % 14 === 7,
 }));
 // Pieces kept to a small card: one that lands on a big or wide one trades
-// with the next small card down. Posters are square, so they never take a
-// big or wide card either.
+// with the next small card down. Posters are square and read best small, so
+// they never take a big or wide card either.
 const quiet = new Set([
   "Learning How To Present To Elementary School Students",
 ]);
@@ -116,6 +117,17 @@ items.forEach((i, n) => {
   const k = slots.findIndex((_, j) => j > n && !roomy(j) && !small(items[j]));
   if (k > 0) [slots[n], slots[k]] = [slots[k], slots[n]];
 });
+// A product photo's shape, so its card can fit it whole
+const shapeOf = async (src?: string) => {
+  if (!src) return undefined;
+  const { width = 1, height = 1 } = await sharp(`public${src}`).metadata();
+  return Math.round((width / height) * 1000) / 1000;
+};
+const photoRatios = new Map(
+  await Promise.all(
+    items.map(async (i) => [i.photo, await shapeOf(i.photo)] as const),
+  ),
+);
 const tiles = items.map((i, n) => {
   const own = pictures[i.title];
   const pool = suits[i.type];
@@ -134,8 +146,9 @@ const tiles = items.map((i, n) => {
         : i.logo
           ? { logo: i.logo, panel: event, bare: true }
           : undefined,
-    // A poster's card is as tall as its square picture needs
-    ...(i.poster && { size: "square" }),
+    // A poster or product photo keeps its own shape, and its card is only as
+    // tall as that needs
+    ratio: i.poster ? 1 : i.photo ? photoRatios.get(i.photo) : undefined,
     tilt: jitter(n, 1) * 1.6,
     nudge: jitter(n, 7) * 0.7,
   };
@@ -193,12 +206,23 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     {
       tiles.map((t) => (
         <a
-          class:list={["tile", t.size, { right: t.right }]}
+          class:list={["tile", t.size, { right: t.right, natural: t.ratio }]}
           href={t.href}
           {...ext(t)}
-          style={`--tilt:${t.tilt}deg;--nudge:${t.nudge}rem;--d:${(t.n % 12) * 45}ms`}
+          style={`--tilt:${t.tilt}deg;--nudge:${t.nudge}rem;--d:${(t.n % 12) * 45}ms${t.ratio ? `;--ratio:${t.ratio}` : ""}`}
         >
-          {t.brand ? (
+          {t.photo && t.brand ? (
+            <div class="art product">
+              <img src={t.photo} alt="" loading="lazy" />
+              <span
+                class="badge"
+                style={`--pad:${t.brand.pad ?? "0"};--bg:${t.brand.bg ?? "#fff"}`}
+              >
+                <img src={t.brand.logo} alt={t.venue} />
+              </span>
+              <time class="when">{month(t.date)}</time>
+            </div>
+          ) : t.brand ? (
             <div
               class:list={["art brand", { bare: t.brand.bare }]}
               style={`--panel:${t.brand.panel};--pad:${t.brand.pad ?? "0"};--bg:${t.brand.bg ?? "#fff"}`}
@@ -395,13 +419,13 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     c.height = h;
     return true;
   };
-  // A poster's card takes as many of the wall's rows as its square needs
+  // A card fitted to its picture takes as many of the wall's rows as it needs
   const fit = () => {
     const wall = document.querySelector<HTMLElement>(".wall")!;
     const css = getComputedStyle(wall);
     const row = parseFloat(css.gridAutoRows);
     const gap = parseFloat(css.rowGap);
-    wall.querySelectorAll<HTMLElement>(".tile.square").forEach((t) => {
+    wall.querySelectorAll<HTMLElement>(".tile.natural").forEach((t) => {
       t.style.gridRow = Number.isNaN(row)
         ? ""
         : `span ${Math.ceil((t.offsetHeight + gap) / (row + gap))}`;
@@ -782,6 +806,44 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   .tile:hover canvas {
     transform: scale(1.05);
   }
+  /* An engineering project's product, with its company's logo as a small
+     icon in the corner, the same on every card */
+  .product {
+    background: #eef1f7;
+  }
+  .product > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tile:hover .product > img {
+    transform: scale(1.04);
+  }
+  .badge {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    width: 2.4rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 0.6rem;
+    background: var(--bg);
+    box-shadow:
+      0 0 0 2px #fff,
+      0 6px 16px -6px #0f172a66;
+  }
+  .badge img {
+    width: 100%;
+    height: 100%;
+    padding: var(--pad);
+    box-sizing: border-box;
+    object-fit: contain;
+  }
+
   /* A company's logo as an app icon on its panel */
   .brand {
     container-type: size;
@@ -819,14 +881,14 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     scale: 1.08;
   }
 
-  /* A talk's event poster fills a square: its card is only as tall as that
-     needs, never stretched around it */
-  .tile.square {
+  /* A poster or product photo fills art of its own shape: its card is only as
+     tall as that needs, never stretched or cropped around it */
+  .tile.natural {
     align-self: start;
   }
-  .square .art {
+  .natural .art {
     flex: none;
-    aspect-ratio: 1;
+    aspect-ratio: var(--ratio);
   }
   .pinned img {
     position: absolute;

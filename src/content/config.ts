@@ -83,6 +83,8 @@ const engineeringProjectsCollection = defineCollection({
     date: z.date(),
     order: z.number().default(0),
     externalHref: z.string().optional(),
+    /** A picture of the product, from the company's own pages */
+    photo: z.string().optional(),
   }),
 });
 
