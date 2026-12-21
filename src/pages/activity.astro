@@ -118,23 +118,25 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   <Header />
 
   <section class="hero">
-    <div class="eyebrow">Activity</div>
-    <h1>Everything, <span>newest first.</span></h1>
-    <p>Research, engineering, writing, and talks, all in one place.</p>
+    <div class="intro">
+      <div class="eyebrow">Activity</div>
+      <h1>Everything, <span>newest first.</span></h1>
+      <p>Research, engineering, writing, and talks, all in one place.</p>
+    </div>
     <div class="views" role="group" aria-label="View">
-      <button type="button" data-view="list" aria-pressed="true">
-        <svg viewBox="0 0 16 16" aria-hidden="true"
-          ><path d="M2 4h12M2 8h12M2 12h12"></path></svg
-        >
-        List
-      </button>
-      <button type="button" data-view="wall" aria-pressed="false">
+      <button type="button" data-view="wall" aria-pressed="true">
         <svg viewBox="0 0 16 16" aria-hidden="true"
           ><path
             d="M2.5 2.5h4.5v6h-4.5zM9.5 2.5h4v3.5h-4zM2.5 11h4.5v2.5h-4.5zM9.5 8.5h4v5h-4z"
           ></path></svg
         >
         Wall
+      </button>
+      <button type="button" data-view="list" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"
+          ><path d="M2 4h12M2 8h12M2 12h12"></path></svg
+        >
+        List
       </button>
       <button type="button" data-view="wheel" aria-pressed="false">
         <svg viewBox="0 0 16 16" aria-hidden="true"
@@ -146,7 +148,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     </div>
   </section>
 
-  <section class="wall" hidden aria-label="Activity wall">
+  <section class="wall" aria-label="Activity wall">
     {
       tiles.map((t) => (
         <a
@@ -225,7 +227,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     </div>
   </section>
 
-  <main>
+  <main hidden>
     <div class="filters" role="group" aria-label="Show">
       <button type="button" data-show="all" aria-pressed="true">All</button>
       {
@@ -362,7 +364,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       tile.addEventListener("pointerleave", () => cancelAnimationFrame(raf));
     });
 
-  // List, wall or wheel, kept in the address so any can be shared
+  // Wall, list or wheel, kept in the address so any can be shared; the wall
+  // is the page's own
   const views = [
     ...document.querySelectorAll<HTMLButtonElement>(".views button"),
   ];
@@ -532,13 +535,13 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       history.replaceState(
         null,
         "",
-        view === "list" ? location.pathname : `#${view}`,
+        view === "wall" ? location.pathname : `#${view}`,
       );
       pick(view);
     }),
   );
   const asked = location.hash.slice(1);
-  pick(asked === "wheel" || asked === "wall" ? asked : "list");
+  pick(asked === "wheel" || asked === "list" ? asked : "wall");
 
   // Show one kind at a time, hiding years left empty
   const buttons = [
@@ -586,11 +589,17 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     }
   }
 
-  /* Hero */
+  /* Hero, kept short so the work starts high on the page, with the views
+     beside it */
   .hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem 2rem;
     width: var(--page-width);
     margin: 0 auto;
-    padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+    padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(1.75rem, 3vw, 2.5rem);
   }
   .eyebrow,
   h2,
@@ -602,10 +611,10 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     color: var(--muted);
   }
   .eyebrow {
-    margin-bottom: 1.4rem;
+    margin-bottom: 0.9rem;
   }
   h1 {
-    font-size: clamp(2.6rem, 5.6vw, 5rem);
+    font-size: clamp(2.1rem, 3.8vw, 3.25rem);
     line-height: 1;
     letter-spacing: -0.055em;
     font-weight: 450;
@@ -615,8 +624,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   }
   .hero p {
     max-width: 36rem;
-    margin-top: 1.6rem;
-    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    margin-top: 0.8rem;
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
     line-height: 1.5;
     letter-spacing: -0.015em;
     color: var(--muted);
@@ -835,7 +844,6 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   .views {
     display: inline-flex;
     gap: 0.25rem;
-    margin-top: 2.25rem;
     padding: 0.25rem;
     border: 1px solid #0f172a1f;
     border-radius: 99px;
@@ -1160,7 +1168,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
 
   @media (max-width: 640px) {
     .hero {
-      padding-top: 2.5rem;
+      padding-top: 1.5rem;
     }
     .about {
       gap: 0.75rem;
