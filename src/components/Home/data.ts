@@ -11,6 +11,8 @@ export type Item = {
   authors?: string[];
   /** An article's cover */
   image?: string;
+  /** A talk's event poster */
+  poster?: string;
   /** Full text, for comparing articles */
   body?: string;
 };
@@ -67,6 +69,7 @@ export async function load() {
       href: t.data.link,
       external: true,
       venue: t.data.location,
+      poster: t.data.poster,
     }))
     .sort(byDate);
   const projectItems: Item[] = projects

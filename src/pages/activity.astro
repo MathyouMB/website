@@ -157,7 +157,12 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           {...ext(t)}
           style={`--tilt:${t.tilt}deg;--nudge:${t.nudge}rem;--d:${(t.n % 12) * 45}ms`}
         >
-          {t.cover ? (
+          {t.poster ? (
+            <div class="art pinned">
+              <img src={t.poster} alt="" loading="lazy" />
+              <time class="when">{month(t.date)}</time>
+            </div>
+          ) : t.cover ? (
             <div class="art sky" style={`--sky:${t.cover.sky}`}>
               <img src={t.cover.img} alt="" loading="lazy" />
               <time class="when">{month(t.date)}</time>
@@ -715,6 +720,33 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   .tile:hover canvas {
     transform: scale(1.05);
   }
+  /* A talk's event poster, pinned up on a soft panel, a little crooked */
+  .pinned {
+    container-type: size;
+    background: linear-gradient(160deg, #eef1f9, #dfe5f3);
+  }
+  .pinned img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(78cqw, 78cqh);
+    height: min(78cqw, 78cqh);
+    object-fit: cover;
+    translate: -50% -50%;
+    rotate: calc(var(--tilt) * -2.2);
+    border-radius: 8px;
+    box-shadow:
+      0 1px 2px #0f172a1f,
+      0 14px 30px -12px #0f172a59;
+    transition:
+      rotate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tile:hover .pinned img {
+    rotate: 0deg;
+    scale: 1.05;
+  }
+
   /* An article's own cover: the circle in its sky, with faint rings */
   .sky {
     container-type: size;

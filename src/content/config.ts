@@ -27,6 +27,8 @@ const presentationCollection = defineCollection({
     link: z.string(),
     featured: z.boolean(),
     location: z.string().optional(),
+    /** The event's poster, square */
+    poster: z.string().optional(),
   }),
 });
 
