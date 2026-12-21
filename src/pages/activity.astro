@@ -15,8 +15,13 @@ const theme =
 
 // Everything but side projects, newest first, as the home page's Recent
 // activity lists it
-const { all } = await load();
-const items = newest(all).filter((i) => i.type !== "Project");
+const { all, talks } = await load();
+// A paper and its talk share a title, and only the paper is listed, so the
+// paper borrows the talk's poster
+const talkPosters = new Map(talks.map((t) => [t.title, t.poster]));
+const items = newest(all)
+  .filter((i) => i.type !== "Project")
+  .map((i) => ({ ...i, poster: i.poster ?? talkPosters.get(i.title) }));
 
 // What each kind is called here, and the layer whose mark it wears
 const kind: Record<Item["type"], string> = {
@@ -117,7 +122,7 @@ items.forEach((i, n) => {
   const k = slots.findIndex((_, j) => j > n && !roomy(j) && !small(items[j]));
   if (k > 0) [slots[n], slots[k]] = [slots[k], slots[n]];
 });
-// A product photo's shape, so its card can fit it whole
+// A poster's or product photo's shape, so its card can fit it whole
 const shapeOf = async (src?: string) => {
   if (!src) return undefined;
   const { width = 1, height = 1 } = await sharp(`public${src}`).metadata();
@@ -125,7 +130,10 @@ const shapeOf = async (src?: string) => {
 };
 const photoRatios = new Map(
   await Promise.all(
-    items.map(async (i) => [i.photo, await shapeOf(i.photo)] as const),
+    items.map(async (i) => {
+      const src = i.poster ?? i.photo;
+      return [src, await shapeOf(src)] as const;
+    }),
   ),
 );
 const tiles = items.map((i, n) => {
@@ -148,7 +156,7 @@ const tiles = items.map((i, n) => {
           : undefined,
     // A poster or product photo keeps its own shape, and its card is only as
     // tall as that needs
-    ratio: i.poster ? 1 : i.photo ? photoRatios.get(i.photo) : undefined,
+    ratio: photoRatios.get(i.poster ?? i.photo),
     tilt: jitter(n, 1) * 1.6,
     nudge: jitter(n, 7) * 0.7,
   };

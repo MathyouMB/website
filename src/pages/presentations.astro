@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import sharp from "sharp";
 import Main from "../layouts/Main/Main.astro";
 import Header from "../components/Home/Header.astro";
 import Mark from "../components/Home/Mark.astro";
@@ -21,6 +22,20 @@ const talks = (await getCollection("presentations"))
   .map(({ data }) => data)
   .sort((a, b) => b.date.getTime() - a.date.getTime());
 const ext = { target: "_blank", rel: "noopener noreferrer" };
+
+// A poster that isn't square shows whole in its square, on its own edge colour
+const fill = new Map<string, string>();
+for (const { poster } of talks) {
+  if (!poster || fill.has(poster)) continue;
+  const img = sharp(`public${poster}`);
+  const { width = 1, height = 1 } = await img.metadata();
+  if (Math.abs(width / height - 1) < 0.02) continue;
+  const { data } = await img
+    .extract({ left: 0, top: 0, width: 1, height: 1 })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  fill.set(poster, `rgb(${data[0]} ${data[1]} ${data[2]})`);
+}
 ---
 
 <Main
@@ -49,7 +64,17 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
               </span>
               <span class="poster">
                 {t.poster ? (
-                  <img src={t.poster} alt="" loading="lazy" />
+                  <img
+                    class:list={{ whole: fill.has(t.poster) }}
+                    style={
+                      fill.has(t.poster)
+                        ? `--fill:${fill.get(t.poster)}`
+                        : undefined
+                    }
+                    src={t.poster}
+                    alt=""
+                    loading="lazy"
+                  />
                 ) : t.logo ? (
                   <img class="logo" src={t.logo} alt="" loading="lazy" />
                 ) : (
@@ -179,6 +204,10 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   /* An event's logo where there's no poster, on the night it was held */
   .poster:has(.logo) {
     background: linear-gradient(160deg, #2a2150, #120e26);
+  }
+  .poster img.whole {
+    object-fit: contain;
+    background: var(--fill);
   }
   .poster img.logo {
     box-sizing: border-box;
