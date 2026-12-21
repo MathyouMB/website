@@ -126,7 +126,12 @@ const layer: Record<Item["type"], string> = {
           ))}
         </div>
         <div class="also">
-          <small>Recent activity</small>
+          <div class="head">
+            <small>Recent activity</small>
+            <a class="more" href="/activity/" aria-label="All activity">
+              →
+            </a>
+          </div>
           <ul>
             {recent.slice(0, 3).map((i) => (
               <li>
@@ -478,11 +483,34 @@ const layer: Record<Item["type"], string> = {
   .also ul {
     margin-top: 0.6rem;
   }
+  /* The way to the whole feed, a round arrow like the carousel's */
+  .also a.more {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 1px solid #0f172a33;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .also a.more:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
   /* The last row ends at the tile's padding, as the label starts at it */
   .also li:last-child a {
     padding-bottom: 0;
   }
-  .also a {
+  .also li a {
     display: grid;
     grid-template-columns: 0.65rem minmax(0, 1fr) auto;
     gap: 0.75rem;

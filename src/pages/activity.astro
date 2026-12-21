@@ -1,0 +1,327 @@
+---
+import Main from "../layouts/Main/Main.astro";
+import Header from "../components/Home/Header.astro";
+import Mark from "../components/Home/Mark.astro";
+import { ext, load, month, newest, type Item } from "../components/Home/data";
+import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+
+// The colours and width of the Engineering page
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
+
+// Everything, newest first, as the home page's Recent activity lists it
+const { all } = await load();
+const items = newest(all);
+
+// What each kind is called here, and the layer whose mark it wears
+const kind: Record<Item["type"], string> = {
+  Research: "Research",
+  Work: "Engineering",
+  Project: "Project",
+  Writing: "Writing",
+  Talk: "Talk",
+};
+const layer: Record<Item["type"], string> = {
+  Research: "Research",
+  Work: "Engineering",
+  Project: "Engineering",
+  Writing: "Writing",
+  Talk: "Talks",
+};
+// The filters, in the order of the layers
+const filters: [label: string, types: Item["type"][]][] = [
+  ["Research", ["Research"]],
+  ["Engineering", ["Work", "Project"]],
+  ["Writing", ["Writing"]],
+  ["Talks", ["Talk"]],
+];
+const group = (t: Item["type"]) =>
+  filters.find(([, types]) => types.includes(t))![0];
+
+// Grouped by year
+const years = [
+  ...new Set(items.map((i) => i.date.getUTCFullYear())),
+].map((y) => ({
+  year: y,
+  items: items.filter((i) => i.date.getUTCFullYear() === y),
+}));
+---
+
+<Main
+  title="Activity | Matthew MacRae-Bovell"
+  description="Everything Matthew MacRae-Bovell has published, presented, and built, newest first."
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
+>
+  <Header />
+
+  <section class="hero">
+    <div class="eyebrow">Activity</div>
+    <h1>Everything, <span>newest first.</span></h1>
+    <p>Research, engineering, writing, and talks, all in one place.</p>
+  </section>
+
+  <main>
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" data-show="all" aria-pressed="true">All</button>
+      {
+        filters.map(([label]) => (
+          <button type="button" data-show={label} aria-pressed="false">
+            <Mark kind={label} />
+            {label}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      years.map(({ year, items }) => (
+        <section class="year">
+          <h2>{year}</h2>
+          <ol class="rows">
+            {items.map((i) => (
+              <li data-kind={group(i.type)}>
+                <a href={i.href} {...ext(i)}>
+                  <Mark kind={layer[i.type]} />
+                  <span class="what">
+                    <strong>{i.title}</strong>
+                    <span>
+                      {kind[i.type]}
+                      {i.venue && ` · ${i.venue}`}
+                    </span>
+                  </span>
+                  <time>{month(i.date)}</time>
+                  <span class="go" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </main>
+</Main>
+
+<script>
+  // Show one kind at a time, hiding years left empty
+  const buttons = [
+    ...document.querySelectorAll<HTMLButtonElement>(".filters button"),
+  ];
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      const show = b.dataset.show;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      document.querySelectorAll<HTMLElement>(".year").forEach((y) => {
+        let any = false;
+        y.querySelectorAll<HTMLElement>("li").forEach((li) => {
+          const on = show === "all" || li.dataset.kind === show;
+          li.hidden = !on;
+          any ||= on;
+        });
+        y.hidden = !any;
+      });
+    });
+  }
+</script>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > *,
+    main {
+      animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .hero h1 {
+      animation-delay: 0.1s;
+    }
+    .hero p {
+      animation-delay: 0.2s;
+    }
+    main {
+      animation-delay: 0.35s;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  /* Hero */
+  .hero {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+  }
+  .eyebrow,
+  h2,
+  time {
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .eyebrow {
+    margin-bottom: 1.4rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 5.6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  h1 span {
+    color: #3f66ea;
+  }
+  .hero p {
+    max-width: 36rem;
+    margin-top: 1.6rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+  }
+
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 0 7rem;
+  }
+
+  /* Filters */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+  }
+  .filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid #0f172a26;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease,
+      color 0.15s ease;
+  }
+  .filters button:hover {
+    border-color: var(--accent);
+  }
+  .filters button[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #fff;
+  }
+  .filters :global(.mark) {
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+
+  /* Years */
+  .year + .year {
+    margin-top: 3.5rem;
+  }
+  .year[hidden],
+  .rows li[hidden] {
+    display: none;
+  }
+  h2 {
+    margin: 0 0 0.9rem;
+    font-weight: 400;
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .rows li {
+    border-bottom: 1px solid var(--line);
+  }
+  .rows a {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr) 5.5rem 1.5rem;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.1rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .rows :global(.mark) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .what strong {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    transition: color 0.15s ease;
+  }
+  .what span {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  time {
+    font-size: 0.75rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .go {
+    color: var(--muted);
+    transition:
+      transform 0.25s ease,
+      color 0.15s ease;
+  }
+  .rows a:hover strong,
+  .rows a:hover .go {
+    color: var(--accent);
+  }
+  .rows a:hover .go {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 2.5rem;
+    }
+    .filters {
+      margin-bottom: 2.25rem;
+    }
+    .rows a {
+      grid-template-columns: 0.85rem minmax(0, 1fr) auto;
+      gap: 0.3rem 0.85rem;
+      align-items: start;
+    }
+    .rows :global(.mark) {
+      width: 0.85rem;
+      height: 0.85rem;
+      margin-top: 0.3rem;
+    }
+    .what strong {
+      font-size: 1rem;
+    }
+    time {
+      grid-column: 2;
+      grid-row: 2;
+      text-align: left;
+    }
+    .go {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+</style>
