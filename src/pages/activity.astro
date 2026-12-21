@@ -169,10 +169,9 @@ const slots = items.map((_, n) => ({
 // with the next small card down. Posters are square and read best small, so
 // they never take a big or wide card either.
 const quiet = new Set<string>([]);
-// Pieces whose art is an exact square, by link: a small card fitted to it
+// Pieces shown as a big square, by link: a big card with square art
 const squares = new Set(["/blog/working-and-studying-at-the-same-time/"]);
-const small = (i: Item) =>
-  quiet.has(i.title) || squares.has(i.href) || Boolean(i.poster);
+const small = (i: Item) => quiet.has(i.title) || Boolean(i.poster);
 const roomy = (n: number) => ["big", "wide"].includes(slots[n].size);
 items.forEach((i, n) => {
   if (!small(i) || !roomy(n)) return;
@@ -207,6 +206,7 @@ const tiles = items.map((i, n) => {
     ...slots[n],
     // A series always gets a wide card, room for its fan of covers
     ...(i.series && { size: "wide", right: false }),
+    ...(squares.has(i.href) && { size: "big" }),
     badge: i.photo ? badgeOf(i) : undefined,
     brand:
       i.type === "Work" && i.venue
