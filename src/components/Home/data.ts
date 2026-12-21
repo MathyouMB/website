@@ -15,7 +15,7 @@ export type Item = {
   poster?: string;
   /** A talk's event logo, where it has no poster */
   logo?: string;
-  /** A picture of an engineering project's product */
+  /** A picture of an engineering project's product, or for a paper's card */
   photo?: string;
   /** Full text, for comparing articles */
   body?: string;
@@ -62,6 +62,7 @@ export async function load() {
       external: true,
       venue: r.data.kind === "Preprint" ? "Preprint" : r.data.venue,
       authors: r.data.authors,
+      photo: r.data.photo,
     }))
     .sort(byDate);
   const talkItems: Item[] = talks

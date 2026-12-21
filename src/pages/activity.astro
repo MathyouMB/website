@@ -74,10 +74,14 @@ const jitter = (n: number, by: number) =>
 // in the company's colours
 // (`pad` keeps a logo that runs to its picture's edges off the icon's, and
 // `bg` matches the icon to a logo drawn on its own colour, so no white shows)
-const brands: Record<
-  string,
-  { logo: string; panel: string; pad?: string; bg?: string; bare?: boolean }
-> = {
+type Brand = {
+  logo: string;
+  panel: string;
+  pad?: string;
+  bg?: string;
+  bare?: boolean;
+};
+const brands: Record<string, Brand> = {
   GitLab: {
     logo: "/images/companies/gitlab.png",
     panel: "linear-gradient(160deg, #fff4ec, #fcd9c4)",
@@ -98,6 +102,19 @@ const brands: Record<
     panel: "linear-gradient(160deg, #f6f1ea, #e6dccd)",
   },
 };
+
+// A paper from a course shows its school's crest in the corner of its picture
+const carleton: Brand = {
+  logo: "/images/schools/carleton-badge.webp",
+  panel: "#fff",
+  pad: "8%",
+};
+const badgeOf = (i: Item) =>
+  i.type === "Work" && i.venue
+    ? brands[i.venue]
+    : i.venue?.includes("Carleton")
+      ? carleton
+      : undefined;
 
 // A talk without a poster but with its event's logo shows that, bare on a
 // night panel
@@ -148,6 +165,7 @@ const tiles = items.map((i, n) => {
       : undefined,
     seed: Math.round((2 + ((n * 3.7) % 17)) * 10) / 10,
     ...slots[n],
+    badge: i.photo ? badgeOf(i) : undefined,
     brand:
       i.type === "Work" && i.venue
         ? brands[i.venue]
@@ -219,15 +237,17 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           {...ext(t)}
           style={`--tilt:${t.tilt}deg;--nudge:${t.nudge}rem;--d:${(t.n % 12) * 45}ms${t.ratio ? `;--ratio:${t.ratio}` : ""}`}
         >
-          {t.photo && t.brand ? (
-            <div class="art product">
+          {t.photo ? (
+            <div class:list={["art product", { paper: t.type === "Research" }]}>
               <img src={t.photo} alt="" loading="lazy" />
-              <span
-                class="badge"
-                style={`--pad:${t.brand.pad ?? "0"};--bg:${t.brand.bg ?? "#fff"}`}
-              >
-                <img src={t.brand.logo} alt={t.venue} />
-              </span>
+              {t.badge && (
+                <span
+                  class="badge"
+                  style={`--pad:${t.badge.pad ?? "0"};--bg:${t.badge.bg ?? "#fff"}`}
+                >
+                  <img src={t.badge.logo} alt={t.venue} />
+                </span>
+              )}
               <time class="when">{month(t.date)}</time>
             </div>
           ) : t.brand ? (
@@ -830,6 +850,13 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   }
   .tile:hover .product > img {
     transform: scale(1.04);
+  }
+  /* A paper's picture is a logo on white, set on a warm panel instead */
+  .product.paper {
+    background: linear-gradient(160deg, #fff7ef, #ffe1c9);
+  }
+  .product.paper > img {
+    mix-blend-mode: multiply;
   }
   .badge {
     position: absolute;

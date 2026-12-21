@@ -57,6 +57,8 @@ const researchCollection = defineCollection({
     bibtex: z.string().optional(),
     // The full venue line under the authors, when there's more to say
     venueFull: z.string().optional(),
+    /** A picture for the paper's card, such as its project's logo */
+    photo: z.string().optional(),
     abstract: z.string().optional(),
     // Slides from presenting the work
     slides: z.string().optional(),
