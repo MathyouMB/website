@@ -169,7 +169,10 @@ const slots = items.map((_, n) => ({
 // with the next small card down. Posters are square and read best small, so
 // they never take a big or wide card either.
 const quiet = new Set<string>([]);
-const small = (i: Item) => quiet.has(i.title) || Boolean(i.poster);
+// Pieces whose art is an exact square, by link: a small card fitted to it
+const squares = new Set(["/blog/working-and-studying-at-the-same-time/"]);
+const small = (i: Item) =>
+  quiet.has(i.title) || squares.has(i.href) || Boolean(i.poster);
 const roomy = (n: number) => ["big", "wide"].includes(slots[n].size);
 items.forEach((i, n) => {
   if (!small(i) || !roomy(n)) return;
@@ -213,7 +216,7 @@ const tiles = items.map((i, n) => {
           : undefined,
     // A poster or product photo keeps its own shape, and its card is only as
     // tall as that needs
-    ratio: photoRatios.get(i.poster ?? i.photo),
+    ratio: squares.has(i.href) ? 1 : photoRatios.get(i.poster ?? i.photo),
     tilt: jitter(n, 1) * 1.6,
     nudge: jitter(n, 7) * 0.7,
   };
