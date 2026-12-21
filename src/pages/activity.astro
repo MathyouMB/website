@@ -499,17 +499,64 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     return true;
   };
   // A card fitted to its picture takes as many of the wall's rows as it needs
+  // The wall as masonry: newest first, each card goes into whichever column
+  // is shortest so far, so the dates read down the page in order with no
+  // holes. Big cards marked `right` lean to the right edge, the rest to the
+  // left, so they zigzag. A card fitted to its picture is as tall as that.
+  const rows: Record<string, number> = { tall: 5, short: 4, big: 6, wide: 4 };
   const fit = () => {
     const wall = document.querySelector<HTMLElement>(".wall")!;
+    const tiles = [...wall.querySelectorAll<HTMLElement>(".tile")];
+    const cols =
+      innerWidth <= 560
+        ? 1
+        : innerWidth <= 800
+          ? 2
+          : innerWidth <= 1100
+            ? 3
+            : 4;
+    if (cols === 1) {
+      wall.classList.remove("laid");
+      wall.style.height = "";
+      tiles.forEach((t) =>
+        ["left", "top", "width", "height"].forEach((k) =>
+          t.style.removeProperty(k),
+        ),
+      );
+      return;
+    }
     const css = getComputedStyle(wall);
     const row = parseFloat(css.gridAutoRows);
-    const gap = parseFloat(css.rowGap);
-    wall.querySelectorAll<HTMLElement>(".tile.natural").forEach((t) => {
-      t.style.gridRow = Number.isNaN(row)
+    const gy = parseFloat(css.rowGap);
+    const gx = parseFloat(css.columnGap);
+    wall.classList.add("laid");
+    const col = (wall.clientWidth - gx * (cols - 1)) / cols;
+    const bottoms: number[] = Array(cols).fill(0);
+    for (const t of tiles) {
+      const span = t.matches(".big, .wide") ? 2 : 1;
+      t.style.width = `${col * span + gx * (span - 1)}px`;
+      const size = Object.keys(rows).find((k) => t.classList.contains(k));
+      t.style.height = t.classList.contains("natural")
         ? ""
-        : `span ${Math.ceil((t.offsetHeight + gap) / (row + gap))}`;
-    });
+        : `${rows[size ?? "tall"] * row + (rows[size ?? "tall"] - 1) * gy}px`;
+      const starts = [...Array(cols - span + 1).keys()];
+      if (t.classList.contains("right")) starts.reverse();
+      let at = starts[0];
+      let top = Infinity;
+      for (const c of starts) {
+        const y = Math.max(...bottoms.slice(c, c + span));
+        if (y < top - 1) [at, top] = [c, y];
+      }
+      t.style.left = `${at * (col + gx)}px`;
+      t.style.top = `${top}px`;
+      const bottom = top + t.offsetHeight + gy;
+      for (let c = at; c < at + span; c++) bottoms[c] = bottom;
+    }
+    wall.style.height = `${Math.max(...bottoms)}px`;
   };
+  document.fonts?.ready.then(() => {
+    if (!document.querySelector<HTMLElement>(".wall")!.hidden) fit();
+  });
   const paint = () =>
     requestAnimationFrame(() => {
       fit();
@@ -817,7 +864,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: 4.75rem;
-    grid-auto-flow: dense;
+    grid-auto-flow: row;
     gap: 1.5rem 1.4rem;
     width: var(--page-width);
     margin: 0 auto;
@@ -998,6 +1045,14 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
      tall as that needs, never stretched or cropped around it */
   .tile.natural {
     align-self: start;
+  }
+  /* Once laid out as masonry (see the script), cards are placed by hand */
+  .wall.laid {
+    display: block;
+    position: relative;
+  }
+  .laid .tile {
+    position: absolute;
   }
   .natural .art {
     flex: none;
