@@ -6,8 +6,8 @@ link: https://github.com/MathyouMB/chaos-spec/blob/master/report.pdf
 kind: Course paper
 authors:
   - Matthew MacRae-Bovell
-venue: Honours Project, Carleton University
-venueFull: Honours Project · Carleton University · Supervised by Jean-Pierre Corriveau
+venue: COMP 4905 Honours Project, Carleton University
+venueFull: Honours Project · COMP 4905 · Carleton University · Supervised by Jean-Pierre Corriveau
 links:
   - label: Code
     href: https://github.com/MathyouMB/chaos-spec

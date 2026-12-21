@@ -9,6 +9,6 @@ authors:
   - Peggy Liaw
   - Tal Friedman
   - Matthew MacRae-Bovell
-venue: Carleton Data Day 12
-venueFull: Poster · Carleton University Data Day 12 · Ottawa, Canada
+venue: DATA 5000, Carleton Data Day 12
+venueFull: Poster · DATA 5000 · Carleton University Data Day 12 · Ottawa, Canada
 ---
