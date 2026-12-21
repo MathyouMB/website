@@ -20,10 +20,21 @@ const { all, talks } = await load();
 // A paper and its talk share a title, and only the paper is listed, so the
 // paper borrows the talk's poster
 const talkPosters = new Map(talks.map((t) => [t.title, t.poster]));
+// Side projects are left out, except these, by link, each shown as its logo
+// on a panel of its own colour
+const projects: Record<string, Brand> = {
+  "https://student-to-software-engineer.org/": {
+    logo: "/images/projects/student-to-software-engineer.webp",
+    panel: "linear-gradient(160deg, #ffe27a, #f7c948)",
+    shade: "rgb(150 100 0 / 0.28)",
+  },
+};
 // Pieces left out of the feed, by link. They stay on the site, just not here.
 const hidden = new Set(["/blog/presenting-to-elementary-students/"]);
 const listed = newest(all)
-  .filter((i) => i.type !== "Project" && !hidden.has(i.href))
+  .filter(
+    (i) => (i.type !== "Project" || projects[i.href]) && !hidden.has(i.href),
+  )
   .map((i) => ({ ...i, poster: i.poster ?? talkPosters.get(i.title) }));
 
 // A series of posts shows as one entry that leads to its page, rather than a
@@ -80,7 +91,7 @@ const layer: Record<Item["type"], string> = {
 // The filters, in the order of the layers
 const filters: [label: string, types: Item["type"][]][] = [
   ["Research", ["Research"]],
-  ["Engineering", ["Work"]],
+  ["Engineering", ["Work", "Project"]],
   ["Writing", ["Writing"]],
   ["Talks", ["Talk"]],
 ];
@@ -119,6 +130,8 @@ type Brand = {
   pad?: string;
   bg?: string;
   bare?: boolean;
+  /** The shadow under a bare logo, tinted to suit a light panel */
+  shade?: string;
 };
 const brands: Record<string, Brand> = {
   GitLab: {
@@ -211,9 +224,11 @@ const tiles = items.map((i, n) => {
     brand:
       i.type === "Work" && i.venue
         ? brands[i.venue]
-        : i.logo
-          ? { logo: i.logo, panel: event, bare: true }
-          : undefined,
+        : projects[i.href]
+          ? { ...projects[i.href], bare: true }
+          : i.logo
+            ? { logo: i.logo, panel: event, bare: true }
+            : undefined,
     // A poster or product photo keeps its own shape, and its card is only as
     // tall as that needs
     ratio: squares.has(i.href) ? 1 : photoRatios.get(i.poster ?? i.photo),
@@ -307,7 +322,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           ) : t.brand ? (
             <div
               class:list={["art brand", { bare: t.brand.bare }]}
-              style={`--panel:${t.brand.panel};--pad:${t.brand.pad ?? "0"};--bg:${t.brand.bg ?? "#fff"}`}
+              style={`--panel:${t.brand.panel};--pad:${t.brand.pad ?? "0"};--bg:${t.brand.bg ?? "#fff"};--shade:${t.brand.shade ?? "rgb(0 0 0 / 0.45)"}`}
             >
               <img src={t.brand.logo} alt={t.venue} loading="lazy" />
               <time class="when">{month(t.date)}</time>
@@ -1037,7 +1052,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     border-radius: 0;
     background: none;
     box-shadow: none;
-    filter: drop-shadow(0 14px 24px rgb(0 0 0 / 0.45));
+    filter: drop-shadow(0 14px 24px var(--shade));
   }
   .tile:hover .brand img {
     rotate: 0deg;
