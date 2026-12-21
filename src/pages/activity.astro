@@ -691,16 +691,16 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   }
   /* An article's own cover: the circle in its sky, with faint rings */
   .sky {
+    container-type: size;
     background: var(--sky);
   }
+  /* Sized by the card's shorter side, so it stays a circle on any card */
   .sky img {
     position: absolute;
     top: 50%;
     left: 50%;
-    height: 80%;
-    max-width: 80%;
-    width: auto;
-    aspect-ratio: 1;
+    width: min(80cqw, 80cqh);
+    height: min(80cqw, 80cqh);
     object-fit: contain;
     translate: -50% -50%;
     border-radius: 50%;
