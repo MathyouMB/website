@@ -1,0 +1,62 @@
+{
+  "/images/articles/2023/working-and-studying2.webp": {
+    "img": "/images/writing/covers/working-and-studying2.webp",
+    "sky": "linear-gradient(180deg, #dbeaff, #adb8c9)"
+  },
+  "/images/articles/2024/carleton-cs-coop-explained/cover.webp": {
+    "img": "/images/writing/carleton/coop.webp",
+    "sky": "linear-gradient(180deg, #9fc8f3, #daf0ff)"
+  },
+  "/images/articles/2024/cracking-career-fairs/cover.webp": {
+    "img": "/images/writing/covers/cracking-career-fairs.webp",
+    "sky": "linear-gradient(180deg, #a8c0d7, #a1c7ed)"
+  },
+  "/images/articles/2024/hidden-cost-of-remote-work-on-developer-growth/cover.webp": {
+    "img": "/images/writing/covers/hidden-cost-of-remote-work-on-developer-growth.webp",
+    "sky": "linear-gradient(180deg, #7d8ac3, #b9d1e7)"
+  },
+  "/images/articles/2024/is-leetcode-worth-it/cover2.png": {
+    "img": "/images/writing/covers/is-leetcode-worth-it.webp",
+    "sky": "linear-gradient(180deg, #cee4ff, #aad6ff)"
+  },
+  "/images/articles/2024/making-the-most-of-your-internship/cover.png": {
+    "img": "/images/writing/covers/making-the-most-of-your-internship.webp",
+    "sky": "linear-gradient(180deg, #ddecff, #c3e2ff)"
+  },
+  "/images/articles/2024/presenting-to-elementary-students/cover.webp": {
+    "img": "/images/writing/covers/presenting-to-elementary-students.webp",
+    "sky": "linear-gradient(180deg, #9cbce6, #53779f)"
+  },
+  "/images/articles/2024/software-engineering-skills-to-stand-out/cover.webp": {
+    "img": "/images/writing/covers/software-engineering-skills-to-stand-out.webp",
+    "sky": "linear-gradient(180deg, #c6dfff, #9bcfff)"
+  },
+  "/images/articles/2024/why-computer-science-students-are-struggling-to-find-jobs/cover3.png": {
+    "img": "/images/writing/covers/why-computer-science-students-are-struggling-to-find-jobs.webp",
+    "sky": "linear-gradient(180deg, #b2cbea, #9bcfff)"
+  },
+  "/images/articles/2025/how-students-can-get-development-experience-without-a-job/cover.webp": {
+    "img": "/images/writing/covers/how-students-can-get-development-experience-without-a-job.webp",
+    "sky": "linear-gradient(180deg, #bbd6f2, #6fa9e9)"
+  },
+  "/images/articles/2025/how-to-make-code-reviews-less-painful/cover.webp": {
+    "img": "/images/writing/covers/how-to-make-code-reviews-less-painful.webp",
+    "sky": "linear-gradient(180deg, #8095b2, #223654)"
+  },
+  "/images/articles/2025/job-platforms-are-mislabeling-entry-level-software-jobs/cover.webp": {
+    "img": "/images/writing/covers/job-platforms-are-mislabeling-entry-level-software-jobs.webp",
+    "sky": "linear-gradient(180deg, #c6deff, #4f7aa5)"
+  },
+  "/images/articles/2025/you-need-domain-expertise-to-get-hired/cover.webp": {
+    "img": "/images/writing/covers/you-need-domain-expertise-to-get-hired.webp",
+    "sky": "linear-gradient(180deg, #cee4ff, #44709a)"
+  },
+  "/images/articles/2026/beginners-guide-to-observability/cover.webp": {
+    "img": "/images/writing/covers/beginners-guide-to-observability.webp",
+    "sky": "linear-gradient(160deg, #1c1d45, #34358a 70%, #6d70c4)"
+  },
+  "/images/articles/2026/making-the-most-of-honours-project/cover.webp": {
+    "img": "/images/writing/carleton/honours.webp",
+    "sky": "linear-gradient(160deg, #202642, #3f52a6 70%, #8aa6de)"
+  }
+}
