@@ -71,16 +71,16 @@ const slots = items.map((_, n) => ({
   right: n % 14 === 7,
 }));
 // Pieces kept to a small card: one that lands on a big or wide one trades
-// with the next small card down
+// with the next small card down. Posters are square, so they never take a
+// big or wide card either.
 const quiet = new Set([
   "Learning How To Present To Elementary School Students",
 ]);
+const small = (i: Item) => quiet.has(i.title) || Boolean(i.poster);
 const roomy = (n: number) => ["big", "wide"].includes(slots[n].size);
 items.forEach((i, n) => {
-  if (!quiet.has(i.title) || !roomy(n)) return;
-  const k = slots.findIndex(
-    (_, j) => j > n && !roomy(j) && !quiet.has(items[j].title),
-  );
+  if (!small(i) || !roomy(n)) return;
+  const k = slots.findIndex((_, j) => j > n && !roomy(j) && !small(items[j]));
   if (k > 0) [slots[n], slots[k]] = [slots[k], slots[n]];
 });
 const tiles = items.map((i, n) => {
@@ -95,6 +95,8 @@ const tiles = items.map((i, n) => {
       : undefined,
     seed: Math.round((2 + ((n * 3.7) % 17)) * 10) / 10,
     ...slots[n],
+    // A poster's card is as tall as its square picture needs
+    ...(i.poster && { size: "square" }),
     tilt: jitter(n, 1) * 1.6,
     nudge: jitter(n, 7) * 0.7,
   };
@@ -346,10 +348,23 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     c.height = h;
     return true;
   };
+  // A poster's card takes as many of the wall's rows as its square needs
+  const fit = () => {
+    const wall = document.querySelector<HTMLElement>(".wall")!;
+    const css = getComputedStyle(wall);
+    const row = parseFloat(css.gridAutoRows);
+    const gap = parseFloat(css.rowGap);
+    wall.querySelectorAll<HTMLElement>(".tile.square").forEach((t) => {
+      t.style.gridRow = Number.isNaN(row)
+        ? ""
+        : `span ${Math.ceil((t.offsetHeight + gap) / (row + gap))}`;
+    });
+  };
   const paint = () =>
-    requestAnimationFrame(() =>
-      wallArt.forEach((c) => size(c) && render(c, still0(c))),
-    );
+    requestAnimationFrame(() => {
+      fit();
+      wallArt.forEach((c) => size(c) && render(c, still0(c)));
+    });
   addEventListener("resize", () => {
     if (!document.querySelector<HTMLElement>(".wall")!.hidden) paint();
   });
@@ -720,31 +735,25 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   .tile:hover canvas {
     transform: scale(1.05);
   }
-  /* A talk's event poster, pinned up on a soft panel, a little crooked */
-  .pinned {
-    container-type: size;
-    background: linear-gradient(160deg, #eef1f9, #dfe5f3);
+  /* A talk's event poster fills a square: its card is only as tall as that
+     needs, never stretched around it */
+  .tile.square {
+    align-self: start;
+  }
+  .square .art {
+    flex: none;
+    aspect-ratio: 1;
   }
   .pinned img {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(78cqw, 78cqh);
-    height: min(78cqw, 78cqh);
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    translate: -50% -50%;
-    rotate: calc(var(--tilt) * -2.2);
-    border-radius: 8px;
-    box-shadow:
-      0 1px 2px #0f172a1f,
-      0 14px 30px -12px #0f172a59;
-    transition:
-      rotate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
-      scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .tile:hover .pinned img {
-    rotate: 0deg;
-    scale: 1.05;
+    transform: scale(1.05);
   }
 
   /* An article's own cover: the circle in its sky, with faint rings */
