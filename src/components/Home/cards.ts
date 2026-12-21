@@ -13,6 +13,7 @@ export const scenes = [
   "telemetry", // logs, metrics and traces, overlapping
   "cap", // books in steps, with a cap on top
   "review", // lines of code with a comment
+  "pitch", // players where they stand now, and the ball's way there
 ] as const;
 export type Scene = (typeof scenes)[number];
 const START = `precision highp float;
@@ -290,6 +291,50 @@ const SCENES = [
   float bub=min(disc(q,.2),box(q-vec2(-.1),vec2(.1),0.));
   put(c,bub-.016,WHITE); put(c,bub,BLUE);
   for(int j=0;j<3;j++){float n=float(j)-1.; put(c,disc(q-vec2(n*.085,.012*max(0.,sin(t*2.-n))),.025),WHITE);}`,
+  // State vs. path: a pitch with the players where they stand now, and the
+  // passes the ball took to get there
+  `
+  vec2 g=floor(p/.125), m=(g+.5)*.125;
+  vec2 B=vec2(.62,.36);
+  field(c,p-m,g+vec2(37.,12.),box(m,B,.04)-.04,0);
+  put(c,box(p,B,.04),NAVY);
+  // The markings, faint
+  vec3 ln=mix(NAVY,TINT,.3);
+  vec2 L=B-.045;
+  put(c,abs(box(p,L,.01))-.0045,ln);
+  put(c,max(abs(p.x)-.0045,abs(p.y)-L.y),ln);
+  put(c,abs(disc(p,.1))-.0045,ln);
+  put(c,abs(box(vec2(abs(p.x),p.y)-vec2(L.x-.07,0.),vec2(.07,.15),0.))-.0045,ln);
+  // The path: one pass after another
+  vec2 w[5]; w[0]=vec2(-.47,-.2); w[1]=vec2(-.3,.13); w[2]=vec2(-.09,-.07); w[3]=vec2(.12,.17); w[4]=vec2(.33,-.03);
+  float go=fract(t*.075)*4.;
+  for(int i=0;i<4;i++){
+    float d=line(p,w[i],w[i+1],0.), f=clamp(go-float(i),0.,1.);
+    vec2 u=w[i+1]-w[i], q=p-w[i];
+    float along=dot(q,u)/dot(u,u);
+    // Dashes behind the ball, a faint line still to come
+    float dash=step(.5,fract(along*length(u)/.045));
+    put(c,d-.006,along<f?mix(WHITE,ln,dash*.75):ln);
+  }
+  for(int i=0;i<4;i++) put(c,disc(p-w[i],.016),WHITE);
+  // The state: two sides in their shape right now
+  vec2 a[5]; a[0]=vec2(.2,.25); a[1]=vec2(.43,.1); a[2]=vec2(.24,-.12); a[3]=vec2(.45,-.24); a[4]=vec2(.04,.02);
+  vec2 b[5]; b[0]=vec2(-.22,.24); b[1]=vec2(-.4,-.04); b[2]=vec2(-.17,-.24); b[3]=vec2(.04,-.22); b[4]=vec2(.3,.26);
+  for(int i=0;i<5;i++){
+    float n=float(i);
+    a[i]+=.018*vec2(sin(t*.5+n*1.9),cos(t*.43+n*2.6));
+    b[i]+=.018*vec2(sin(t*.47+n*2.3+1.),cos(t*.51+n*1.4));
+  }
+  for(int i=0;i<4;i++) put(c,line(p,a[i],a[i+1],.004),mix(BLUE,NAVY,.35));
+  for(int i=0;i<5;i++){
+    put(c,disc(p-b[i],.036),WHITE); put(c,disc(p-b[i],.015),NAVY);
+    put(c,disc(p-a[i],.038),BLUE); put(c,disc(p-a[i],.014),WHITE);
+  }
+  // The ball, on its way along the passes
+  float leg=floor(go), f=fract(go);
+  vec2 at=w[0];
+  for(int i=0;i<4;i++) if(float(i)==leg) at=mix(w[i],w[i+1],smoothstep(0.,1.,f));
+  put(c,disc(p-at,.034+.006*sin(t*3.)),BLUE); put(c,disc(p-at,.022),WHITE);`,
 ];
 
 const shader = (scene: string) => `${START}
