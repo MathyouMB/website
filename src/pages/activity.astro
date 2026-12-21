@@ -20,8 +20,10 @@ const { all, talks } = await load();
 // A paper and its talk share a title, and only the paper is listed, so the
 // paper borrows the talk's poster
 const talkPosters = new Map(talks.map((t) => [t.title, t.poster]));
+// Pieces left out of the feed, by link. They stay on the site, just not here.
+const hidden = new Set(["/blog/presenting-to-elementary-students/"]);
 const listed = newest(all)
-  .filter((i) => i.type !== "Project")
+  .filter((i) => i.type !== "Project" && !hidden.has(i.href))
   .map((i) => ({ ...i, poster: i.poster ?? talkPosters.get(i.title) }));
 
 // A series of posts shows as one entry that leads to its page, rather than a
@@ -166,9 +168,7 @@ const slots = items.map((_, n) => ({
 // Pieces kept to a small card: one that lands on a big or wide one trades
 // with the next small card down. Posters are square and read best small, so
 // they never take a big or wide card either.
-const quiet = new Set([
-  "Learning How To Present To Elementary School Students",
-]);
+const quiet = new Set<string>([]);
 const small = (i: Item) => quiet.has(i.title) || Boolean(i.poster);
 const roomy = (n: number) => ["big", "wide"].includes(slots[n].size);
 items.forEach((i, n) => {
