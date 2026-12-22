@@ -99,19 +99,21 @@ const layer: Record<Item["type"], string> = {
       <section class="t feature" aria-roledescription="carousel">
         <div class="head">
           <small>Featured</small>
-          <div class="arrows">
-            <div class="dots" aria-hidden="true">
-              {features.map((_, n) => (
-                <i class:list={{ on: n === 0 }} />
-              ))}
+          {features.length > 1 && (
+            <div class="arrows">
+              <div class="dots" aria-hidden="true">
+                {features.map((_, n) => (
+                  <i class:list={{ on: n === 0 }} />
+                ))}
+              </div>
+              <button type="button" data-by="-1" aria-label="Previous">
+                ←
+              </button>
+              <button type="button" data-by="1" aria-label="Next">
+                →
+              </button>
             </div>
-            <button type="button" data-by="-1" aria-label="Previous">
-              ←
-            </button>
-            <button type="button" data-by="1" aria-label="Next">
-              →
-            </button>
-          </div>
+          )}
         </div>
         <div class="slides">
           {features.map((f, n) => (
