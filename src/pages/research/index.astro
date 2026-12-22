@@ -570,8 +570,8 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   }
   /* No year column: each paper carries its own date, so the pictures get
      the room */
-  .year {
-    border-bottom: 1px solid var(--line);
+  .year + .year {
+    border-top: 1px solid var(--line);
   }
   .year + .year .work:first-child {
     border-top: 0;
@@ -599,11 +599,15 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
      the tag above the title. A row without one keeps the space empty so the
      titles line up. */
   .work {
-    grid-template-columns: 16rem minmax(0, 1fr);
+    grid-template-columns: 19rem minmax(0, 1fr);
+    /* The second row takes any extra height, so the tag stays snug above
+       the title even beside a taller picture */
+    grid-template-rows: auto 1fr;
     grid-template-areas:
       "art tag"
       "art body";
-    gap: 0.55rem 1.5rem;
+    gap: 0.75rem 2rem;
+    padding: 1.75rem 0;
   }
   .work > .meta {
     grid-area: tag;
@@ -611,8 +615,10 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     align-items: center;
     gap: 0.7rem;
   }
+  .meta .tag {
+    margin-top: 0;
+  }
   .meta time {
-    margin-top: 0.2rem;
     font-size: 0.85rem;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
@@ -626,7 +632,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     position: relative;
     align-self: start;
     display: block;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
     overflow: hidden;
     border-radius: 14px;
     background: #eaedf5;
@@ -706,7 +712,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   }
   .venue {
     max-width: 44rem;
-    margin-top: 0.15rem;
+    margin-top: 0.2rem;
     font-size: 0.95rem;
     font-style: italic;
     line-height: 1.5;
@@ -764,7 +770,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.1rem;
-    margin-top: 0.7rem;
+    margin-top: 0.85rem;
     font-size: 0.92rem;
   }
   .actions a,
@@ -904,6 +910,13 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     }
   }
 
+  /* On narrower screens the picture gives some room back to the words */
+  @media (max-width: 1150px) {
+    .work {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      column-gap: 1.5rem;
+    }
+  }
   @media (max-width: 640px) {
     .year,
     .work {
