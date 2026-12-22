@@ -4,6 +4,7 @@ import Main from "../../layouts/Main/Main.astro";
 import Header from "../../components/Home/Header.astro";
 import Mark from "../../components/Home/Mark.astro";
 import { pieces } from "../../components/Home/marks";
+import { pictures } from "../../components/Home/cards";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
 // The colours and width of the Engineering page
@@ -11,6 +12,16 @@ const theme =
   "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
 
 const ME = "Matthew MacRae-Bovell";
+
+// Each paper's picture, as on the home page: its own scene. A paper without
+// one (such as the DORA course paper) has no picture here.
+const art = (w: { title: string }, n: number) =>
+  pictures[w.title]
+    ? {
+        scene: pictures[w.title],
+        seed: [4.6, 8.2, 13.6, 2.4, 9.1, 16.8][n % 6],
+      }
+    : undefined;
 
 // Only peer-reviewed papers are publications, so each entry says what it is:
 // a paper, a preprint, or a paper written for a course.
@@ -47,6 +58,24 @@ const related = (w: Work) => {
     };
 };
 
+// The venue line, without what the tag and date beside the title already
+// say (such as "Preprint · October 2026")
+const venueLine = (w: Work) =>
+  (w.venueFull ?? w.venue)
+    .split(" · ")
+    .filter(
+      (part) =>
+        part !== kinds[w.kind].label &&
+        part !== w.kind &&
+        part !==
+          w.date.toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC",
+          }),
+    )
+    .join(" · ");
+
 const byYear = (list: Work[]) =>
   [...new Set(list.map((w) => w.date.getUTCFullYear()))].map((year) => ({
     year,
@@ -57,7 +86,7 @@ const byYear = (list: Work[]) =>
 const sections = [
   {
     id: "publications",
-    title: "Publications",
+    title: "Peer-reviewed publications",
     years: byYear(works.filter((w) => w.kind === "Publication")),
   },
   {
@@ -163,18 +192,29 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
           <section class="pubs" aria-labelledby={`${id}-title`}>
             <h2 id={`${id}-title`}>{title}</h2>
 
-            {years.map(({ year, works }) => (
+            {years.map(({ works }) => (
               <div class="year">
-                <h3>{year}</h3>
                 <ol>
                   {works.map((w) => (
-                    <li class="work" id={w.slug}>
-                      <span class:list={["tag", kinds[w.kind].tone]}>
-                        <svg viewBox="0 0 1 1" aria-hidden="true">
-                          <path d={pieces[kinds[w.kind].piece]} />
-                        </svg>
-                        {kinds[w.kind].label}
-                      </span>
+                    <li
+                      class:list={["work", { pictured: art(w, 0) }]}
+                      id={w.slug}
+                    >
+                      <div class="meta">
+                        <span class:list={["tag", kinds[w.kind].tone]}>
+                          <svg viewBox="0 0 1 1" aria-hidden="true">
+                            <path d={pieces[kinds[w.kind].piece]} />
+                          </svg>
+                          {kinds[w.kind].label}
+                        </span>
+                        <time>
+                          {w.date.toLocaleDateString("en-US", {
+                            month: "short",
+                            year: "numeric",
+                            timeZone: "UTC",
+                          })}
+                        </time>
+                      </div>
                       <div>
                         <a class="title" href={w.link} {...ext}>
                           {w.title}
@@ -187,7 +227,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
                             </>
                           ))}
                         </p>
-                        <p class="venue">{w.venueFull ?? w.venue}</p>
+                        {venueLine(w) && <p class="venue">{venueLine(w)}</p>}
                         {(() => {
                           const r = related(w);
                           return (
@@ -264,6 +304,26 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
                           </div>
                         )}
                       </div>
+                      {(() => {
+                        const a = art(w, works.indexOf(w) + w.title.length);
+                        return a ? (
+                          <a
+                            class="art"
+                            href={w.link}
+                            {...ext}
+                            tabindex="-1"
+                            aria-hidden="true"
+                          >
+                            <canvas data-scene={a.scene} data-seed={a.seed} />
+                          </a>
+                        ) : (
+                          <div class="art empty" aria-hidden="true">
+                            <svg viewBox="0 0 1 1">
+                              <path d={pieces[kinds[w.kind].piece]} />
+                            </svg>
+                          </div>
+                        );
+                      })()}
                     </li>
                   ))}
                 </ol>
@@ -277,6 +337,11 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 </Main>
 
 <script>
+  import { card } from "../../components/Home/cards";
+  document
+    .querySelectorAll<HTMLCanvasElement>(".work .art canvas")
+    .forEach(card);
+
   // Abstract and BibTeX show or hide their text under the entry
   document
     .querySelectorAll<HTMLButtonElement>(".actions button[aria-controls]")
@@ -507,11 +572,13 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     font-weight: 400;
     letter-spacing: -0.01em;
   }
-  .year {
-    display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    gap: 1.5rem;
-    border-bottom: 1px solid var(--line);
+  /* No year column: each paper carries its own date, so the pictures get
+     the room */
+  .year + .year {
+    border-top: 1px solid var(--line);
+  }
+  .year + .year .work:first-child {
+    border-top: 0;
   }
   .year h3 {
     padding-top: 1.6rem;
@@ -531,6 +598,71 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     grid-template-columns: 7.5rem minmax(0, 1fr);
     gap: 1.25rem;
     padding: 1.5rem 0;
+  }
+  /* A paper's picture, as on the home page, at the start of its row, with
+     the tag above the title. A row without one keeps the space empty so the
+     titles line up. */
+  .work {
+    grid-template-columns: 19rem minmax(0, 1fr);
+    /* The second row takes any extra height, so the tag stays snug above
+       the title even beside a taller picture */
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "art tag"
+      "art body";
+    gap: 0.75rem 2rem;
+    padding: 1.75rem 0;
+  }
+  .work > .meta {
+    grid-area: tag;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .meta .tag {
+    margin-top: 0;
+  }
+  .meta time {
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .work > div:not(.art, .meta) {
+    grid-area: body;
+  }
+  .art {
+    grid-area: art;
+    position: relative;
+    align-self: start;
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #eaedf5;
+    box-shadow: 0 0 0 1px #0f172a0f;
+  }
+  .art canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* A paper without a picture: a quiet panel with its kind's mark */
+  .art.empty {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(160deg, #eef1f8, #e3e8f4);
+  }
+  .art.empty svg {
+    width: 2.6rem;
+    height: 2.6rem;
+    fill: #c5cde3;
+  }
+  .work:hover .art canvas {
+    transform: scale(1.05);
   }
   .work + .work {
     border-top: 1px solid var(--line);
@@ -595,7 +727,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   }
   .venue {
     max-width: 44rem;
-    margin-top: 0.15rem;
+    margin-top: 0.2rem;
     font-size: 0.95rem;
     font-style: italic;
     line-height: 1.5;
@@ -653,7 +785,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.1rem;
-    margin-top: 0.7rem;
+    margin-top: 0.85rem;
     font-size: 0.92rem;
   }
   .actions a,
@@ -793,11 +925,26 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     }
   }
 
+  /* On narrower screens the picture gives some room back to the words */
+  @media (max-width: 1150px) {
+    .work {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      column-gap: 1.5rem;
+    }
+  }
   @media (max-width: 640px) {
     .year,
     .work {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "art" "tag" "body";
       gap: 0;
+    }
+    .art.empty {
+      display: none;
+    }
+    .art {
+      margin-bottom: 0.9rem;
+      aspect-ratio: 16 / 9;
     }
     .year h3 {
       padding-top: 1.4rem;
