@@ -468,10 +468,12 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
                 natural: t.ratio,
                 eng: t.type === "Work" && !isJob(t),
                 // Shipped work, trips and events get the bigger cards
+                // (unless its picture is portrait, which reads better narrow)
                 major:
-                  (t.type === "Work" && !isJob(t)) ||
-                  t.type === "Travel" ||
-                  t.type === "Event",
+                  ((t.type === "Work" && !isJob(t)) ||
+                    t.type === "Travel" ||
+                    t.type === "Event") &&
+                  !((photoRatios.get(t.poster ?? t.photo) ?? 1.5) < 1),
               },
             ]}
             data-look={t.look}

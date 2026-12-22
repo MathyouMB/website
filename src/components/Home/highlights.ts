@@ -4,7 +4,7 @@ import { featured } from "../../data/featured";
 
 /**
  * What the top of the home page shows: the featured items, the latest
- * article and the current job. The home page's activity feed leaves all of
+ * article. The home page's activity feed leaves all of
  * them out (`exclude`), so nothing shows twice.
  */
 export async function highlights() {
@@ -37,12 +37,11 @@ export async function highlights() {
     return i ? [i] : [];
   });
   const article = writing[0];
-  // The newest job is the one the Now tile shows
-  const now = jobs[0];
   return {
     items,
     article,
-    exclude: [...items.map((i) => i.href), article.href, now?.href].filter(
+    // (the current job keeps its "Joined" card in the feed too)
+    exclude: [...items.map((i) => i.href), article.href].filter(
       (h): h is string => Boolean(h),
     ),
   };
