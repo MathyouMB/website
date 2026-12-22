@@ -127,8 +127,10 @@ const jobsCollection = defineCollection({
     role: z.string().optional(),
     /** In place of "Joined <company>", such as for a return */
     title: z.string().optional(),
-    /** One line for the Activity page's list */
+    /** One line for the Activity page's list and the Engineering page */
     desc: z.string(),
+    /** How long I was there, as the Engineering page shows it */
+    period: z.string(),
   }),
 });
 

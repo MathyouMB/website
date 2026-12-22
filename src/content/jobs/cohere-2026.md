@@ -1,6 +1,7 @@
 ---
 company: Cohere
 date: 2026-12-01
+period: "Now"
 href: https://cohere.com
 team: Agentic Platform
 role: Member of Technical Staff

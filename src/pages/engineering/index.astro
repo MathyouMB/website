@@ -24,33 +24,20 @@ const shipped = (await getCollection("engineeringProjects"))
   .sort((a, b) => b.date.getTime() - a.date.getTime());
 const companies = ["GitLab", "Jobber", "Shopify"];
 
-// Where the work happened. Mentioned in passing, not as an identity.
-const places = [
-  {
-    name: "Cohere",
-    href: "https://cohere.com",
-    when: "Now",
-    what: "Member of Technical Staff on an agentic platform team.",
-  },
-  {
-    name: "GitLab",
-    href: "https://about.gitlab.com",
-    when: "2025 – 2026",
-    what: "Access control and permissions across the whole platform, including fine-grained access tokens.",
-  },
-  {
-    name: "Jobber",
-    href: "https://www.getjobber.com",
-    when: "2023 – 2025",
-    what: "The developer platform, integrations and automations for home service businesses.",
-  },
-  {
-    name: "Shopify",
-    href: "https://www.shopify.com",
-    when: "2021 – 2023",
-    what: "Shopify Flow, the automation tool running millions of tasks for merchants.",
-  },
-];
+// Where the work happened. Mentioned in passing, not as an identity. Each
+// company's newest job (src/content/jobs), linking to its page.
+const places = (await getCollection("jobs"))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .filter(
+    (j, n, all) =>
+      all.findIndex((x) => x.data.company === j.data.company) === n,
+  )
+  .map((j) => ({
+    name: j.data.company,
+    href: `/jobs/${j.slug}/`,
+    when: j.data.period,
+    what: j.data.desc,
+  }));
 
 // The kinds of problems the work has been about. Each gets a corner of the
 // logo as its mark, in one of the brand inks.
@@ -196,9 +183,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
               />
               <div>
                 <div class="top">
-                  <a href={p.href} {...ext}>
-                    {p.name}
-                  </a>
+                  <a href={p.href}>{p.name}</a>
                   <span class="when">{p.when}</span>
                 </div>
                 <p>{p.what}</p>
@@ -604,6 +589,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     gap: 1.25rem;
   }
   .places li {
+    position: relative;
     display: grid;
     gap: 1.1rem;
     align-content: start;
@@ -611,6 +597,22 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     border: 1px solid var(--line);
     border-radius: 16px;
     background: #fff;
+    transition:
+      border-color 0.15s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  /* The whole card leads to the job's page */
+  .places a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .places li:hover {
+    border-color: #517aff66;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -18px #0f172a59;
   }
   .mark {
     display: block;
@@ -636,7 +638,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     letter-spacing: -0.02em;
     text-decoration: none;
   }
-  .places a:hover {
+  .places li:hover a {
     color: var(--accent);
   }
   .when {
