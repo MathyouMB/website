@@ -4,6 +4,7 @@ import Main from "../../layouts/Main/Main.astro";
 import Header from "../../components/Home/Header.astro";
 import Mark from "../../components/Home/Mark.astro";
 import { pieces } from "../../components/Home/marks";
+import { pictures } from "../../components/Home/cards";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 
 // The colours and width of the Engineering page
@@ -11,6 +12,17 @@ const theme =
   "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
 
 const ME = "Matthew MacRae-Bovell";
+
+// Each paper's picture, as on the home page: its own scene, or its photo
+const art = (w: { title: string; photo?: string }, n: number) =>
+  pictures[w.title]
+    ? {
+        scene: pictures[w.title],
+        seed: [4.6, 8.2, 13.6, 2.4, 9.1, 16.8][n % 6],
+      }
+    : w.photo
+      ? { photo: w.photo }
+      : undefined;
 
 // Only peer-reviewed papers are publications, so each entry says what it is:
 // a paper, a preprint, or a paper written for a course.
@@ -168,7 +180,10 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
                 <h3>{year}</h3>
                 <ol>
                   {works.map((w) => (
-                    <li class="work" id={w.slug}>
+                    <li
+                      class:list={["work", { pictured: art(w, 0) }]}
+                      id={w.slug}
+                    >
                       <span class:list={["tag", kinds[w.kind].tone]}>
                         <svg viewBox="0 0 1 1" aria-hidden="true">
                           <path d={pieces[kinds[w.kind].piece]} />
@@ -264,6 +279,29 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
                           </div>
                         )}
                       </div>
+                      {(() => {
+                        const a = art(w, works.indexOf(w) + w.title.length);
+                        return (
+                          a && (
+                            <a
+                              class="art"
+                              href={w.link}
+                              {...ext}
+                              tabindex="-1"
+                              aria-hidden="true"
+                            >
+                              {"scene" in a ? (
+                                <canvas
+                                  data-scene={a.scene}
+                                  data-seed={a.seed}
+                                />
+                              ) : (
+                                <img src={a.photo} alt="" loading="lazy" />
+                              )}
+                            </a>
+                          )
+                        );
+                      })()}
                     </li>
                   ))}
                 </ol>
@@ -277,6 +315,11 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 </Main>
 
 <script>
+  import { card } from "../../components/Home/cards";
+  document
+    .querySelectorAll<HTMLCanvasElement>(".work .art canvas")
+    .forEach(card);
+
   // Abstract and BibTeX show or hide their text under the entry
   document
     .querySelectorAll<HTMLButtonElement>(".actions button[aria-controls]")
@@ -531,6 +574,32 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     grid-template-columns: 7.5rem minmax(0, 1fr);
     gap: 1.25rem;
     padding: 1.5rem 0;
+  }
+  /* A paper's picture, as on the home page, at the end of its row */
+  .work.pictured {
+    grid-template-columns: 7.5rem minmax(0, 1fr) 13rem;
+  }
+  .art {
+    position: relative;
+    align-self: start;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #eaedf5;
+    box-shadow: 0 0 0 1px #0f172a0f;
+  }
+  .art canvas,
+  .art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .work:hover .art :is(canvas, img) {
+    transform: scale(1.05);
   }
   .work + .work {
     border-top: 1px solid var(--line);
@@ -795,9 +864,15 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 
   @media (max-width: 640px) {
     .year,
-    .work {
+    .work,
+    .work.pictured {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
+    }
+    .art {
+      order: -1;
+      margin-bottom: 0.9rem;
+      aspect-ratio: 16 / 9;
     }
     .year h3 {
       padding-top: 1.4rem;
