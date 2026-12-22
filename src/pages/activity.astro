@@ -370,84 +370,92 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
 
   <section class="wall" aria-label="Activity wall">
     {
-      tiles.map((t) => (
-        <a
-          class:list={["tile", t.size, { right: t.right, natural: t.ratio }]}
-          href={t.href}
-          {...ext(t)}
-          style={`--tilt:${t.tilt}deg;--nudge:${t.nudge}rem;--d:${(t.n % 12) * 45}ms${t.ratio ? `;--ratio:${t.ratio}` : ""}`}
-        >
-          {t.series ? (
-            <div class="art fan" style={`--sky:${t.series[0]?.sky}`}>
-              {t.series.map((c, k) => (
-                <img
-                  src={c.img}
-                  alt=""
-                  loading="lazy"
-                  style={`--k:${k - (t.series!.length - 1) / 2}`}
-                />
-              ))}
-              <time class="when">{month(t.date)}</time>
-            </div>
-          ) : t.photo ? (
-            <div class="art product">
-              <img src={t.photo} alt="" loading="lazy" />
-              {t.more?.map((src) => (
-                <img
-                  class:list={["more", { whole: whole[src] }]}
-                  style={whole[src] ? `--fill:${whole[src]}` : undefined}
-                  src={src}
-                  alt=""
-                  loading="lazy"
-                />
-              ))}
-              {t.badge && (
-                <span
-                  class="badge"
-                  style={`--pad:${t.badge.pad ?? "0"};--bg:${t.badge.bg ?? "#fff"}`}
-                >
-                  <img src={t.badge.logo} alt={t.venue} />
-                </span>
-              )}
-              <time class="when">{month(t.date)}</time>
-            </div>
-          ) : t.brand ? (
-            <div
-              class:list={["art brand", { bare: t.brand.bare }]}
-              style={`--panel:${t.brand.panel};--pad:${t.brand.pad ?? "0"};--bg:${t.brand.bg ?? "#fff"};--shade:${t.brand.shade ?? "rgb(0 0 0 / 0.45)"}`}
-            >
-              <img src={t.brand.logo} alt={t.venue} loading="lazy" />
-              <time class="when">{month(t.date)}</time>
-            </div>
-          ) : t.poster ? (
-            <div class="art pinned">
-              <img src={t.poster} alt="" loading="lazy" />
-              <time class="when">{month(t.date)}</time>
-            </div>
-          ) : t.cover ? (
-            <div class="art sky" style={`--sky:${t.cover.sky}`}>
-              <img src={t.cover.img} alt="" loading="lazy" />
-              <time class="when">{month(t.date)}</time>
-            </div>
-          ) : (
-            <div class="art">
-              <canvas
-                data-scene={t.scene}
-                data-seed={t.seed}
-                aria-hidden="true"
-              />
-              <time class="when">{month(t.date)}</time>
-            </div>
+      tiles.map((t, k) => (
+        <>
+          {(k === 0 ||
+            t.date.getUTCFullYear() !== tiles[k - 1].date.getUTCFullYear()) && (
+            <h2 class="year-mark">
+              <span>{t.date.getUTCFullYear()}</span>
+            </h2>
           )}
-          <div class="words">
-            <small>
-              <Mark kind={layer[t.type]} />
-              {kind[t.type]}
-              {t.venue && ` · ${t.venue}`}
-            </small>
-            <strong>{t.title}</strong>
-          </div>
-        </a>
+          <a
+            class:list={["tile", t.size, { right: t.right, natural: t.ratio }]}
+            href={t.href}
+            {...ext(t)}
+            style={`--tilt:${t.tilt}deg;--nudge:${t.nudge}rem;--d:${(t.n % 12) * 45}ms${t.ratio ? `;--ratio:${t.ratio}` : ""}`}
+          >
+            {t.series ? (
+              <div class="art fan" style={`--sky:${t.series[0]?.sky}`}>
+                {t.series.map((c, k) => (
+                  <img
+                    src={c.img}
+                    alt=""
+                    loading="lazy"
+                    style={`--k:${k - (t.series!.length - 1) / 2}`}
+                  />
+                ))}
+                <time class="when">{month(t.date)}</time>
+              </div>
+            ) : t.photo ? (
+              <div class="art product">
+                <img src={t.photo} alt="" loading="lazy" />
+                {t.more?.map((src) => (
+                  <img
+                    class:list={["more", { whole: whole[src] }]}
+                    style={whole[src] ? `--fill:${whole[src]}` : undefined}
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                  />
+                ))}
+                {t.badge && (
+                  <span
+                    class="badge"
+                    style={`--pad:${t.badge.pad ?? "0"};--bg:${t.badge.bg ?? "#fff"}`}
+                  >
+                    <img src={t.badge.logo} alt={t.venue} />
+                  </span>
+                )}
+                <time class="when">{month(t.date)}</time>
+              </div>
+            ) : t.brand ? (
+              <div
+                class:list={["art brand", { bare: t.brand.bare }]}
+                style={`--panel:${t.brand.panel};--pad:${t.brand.pad ?? "0"};--bg:${t.brand.bg ?? "#fff"};--shade:${t.brand.shade ?? "rgb(0 0 0 / 0.45)"}`}
+              >
+                <img src={t.brand.logo} alt={t.venue} loading="lazy" />
+                <time class="when">{month(t.date)}</time>
+              </div>
+            ) : t.poster ? (
+              <div class="art pinned">
+                <img src={t.poster} alt="" loading="lazy" />
+                <time class="when">{month(t.date)}</time>
+              </div>
+            ) : t.cover ? (
+              <div class="art sky" style={`--sky:${t.cover.sky}`}>
+                <img src={t.cover.img} alt="" loading="lazy" />
+                <time class="when">{month(t.date)}</time>
+              </div>
+            ) : (
+              <div class="art">
+                <canvas
+                  data-scene={t.scene}
+                  data-seed={t.seed}
+                  aria-hidden="true"
+                />
+                <time class="when">{month(t.date)}</time>
+              </div>
+            )}
+            <div class="words">
+              <small>
+                <Mark kind={layer[t.type]} />
+                {kind[t.type]}
+                {t.venue && ` · ${t.venue}`}
+              </small>
+              <strong>{t.title}</strong>
+            </div>
+          </a>
+        </>
       ))
     }
   </section>
@@ -616,7 +624,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   const rows: Record<string, number> = { tall: 5, short: 4, big: 6, wide: 4 };
   const fit = () => {
     const wall = document.querySelector<HTMLElement>(".wall")!;
-    const tiles = [...wall.querySelectorAll<HTMLElement>(".tile")];
+    const tiles = [...wall.querySelectorAll<HTMLElement>(".tile, .year-mark")];
     const cols =
       innerWidth <= 560
         ? 1
@@ -643,6 +651,16 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     const col = (wall.clientWidth - gx * (cols - 1)) / cols;
     const bottoms: number[] = Array(cols).fill(0);
     for (const t of tiles) {
+      // A year starts a new band across the whole wall, below everything
+      // before it
+      if (t.classList.contains("year-mark")) {
+        const top = Math.max(...bottoms) + (bottoms[0] ? gy : 0);
+        t.style.left = "0px";
+        t.style.top = `${top}px`;
+        t.style.width = "100%";
+        bottoms.fill(top + t.offsetHeight + gy * 0.6);
+        continue;
+      }
       const span = t.matches(".big, .wide") ? 2 : 1;
       t.style.width = `${col * span + gx * (span - 1)}px`;
       const size = Object.keys(rows).find((k) => t.classList.contains(k));
@@ -1183,6 +1201,31 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
      tall as that needs, never stretched or cropped around it */
   .tile.natural {
     align-self: start;
+  }
+  /* A year's heading, across the wall, with a rule running out from it */
+  .year-mark {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0;
+    padding-top: 0.5rem;
+    font-family: inherit;
+    text-transform: none;
+    font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+    font-weight: 450;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .year-mark::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .laid .year-mark {
+    position: absolute;
   }
   /* Once laid out as masonry (see the script), cards are placed by hand */
   .wall.laid {
