@@ -153,6 +153,25 @@ for (const i of listed) {
   });
 }
 
+// An event with nothing of mine tied to it still shows, on its own photos, in
+// date order with everything else
+for (const event of events.values()) {
+  const href = `/events/${event.slug}/`;
+  if (items.some((x) => x.href === href)) continue;
+  const photos = event.data.photos;
+  items.push({
+    type: "Event",
+    title: event.data.name,
+    desc: event.data.location ?? "",
+    date: event.data.date,
+    href,
+    external: false,
+    venue: event.data.location,
+    ...(photos.length && { photo: photos[0], more: photos.slice(1) }),
+  });
+}
+items.sort((a, b) => b.date.getTime() - a.date.getTime());
+
 // What each kind is called here, and the layer whose mark it wears
 const kind: Record<Item["type"], string> = {
   Research: "Research",
@@ -219,7 +238,7 @@ const carleton: Brand = {
   pad: "8%",
 };
 const badgeOf = (i: Item) =>
-  i.event
+  i.event || i.type === "Event"
     ? undefined
     : i.type === "Work" && i.venue
       ? brands[i.venue]
