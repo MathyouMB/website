@@ -358,6 +358,8 @@ const tiles = items.map((i, n) => {
     ...(shapes[i.href] === "big" && { size: "big" }),
     ...(shapes[i.href] === "wide" && { size: "wide" }),
     ...(isJob(i) && { size: "tall", right: false }),
+    // Trips and events get a big card too
+    ...((i.type === "Travel" || i.type === "Event") && { size: "big" }),
     // Shipped engineering work always gets a big card
     ...(i.type === "Work" && !isJob(i) && { size: "big" }),
     badge: i.photo || i.poster ? badgeOf(i) : undefined,
@@ -378,7 +380,15 @@ const tiles = items.map((i, n) => {
         ? 2
         : shapes[i.href]
           ? 1
-          : photoRatios.get(i.poster ?? i.photo),
+          : // The bigger cards (shipped work, trips, events) never go taller
+            // than landscape, so a portrait photo can't hang far below
+            ((r) =>
+              r &&
+              ((i.type === "Work" && !isJob(i)) ||
+                i.type === "Travel" ||
+                i.type === "Event")
+                ? Math.max(r, 1.3)
+                : r)(photoRatios.get(i.poster ?? i.photo)),
     // What kind of picture the card shows, so the wall can keep two alike
     // from sitting side by side
     look: i.series
@@ -450,7 +460,20 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
             </h2>
           )}
           <a
-            class:list={["tile", t.size, { right: t.right, natural: t.ratio }]}
+            class:list={[
+              "tile",
+              t.size,
+              {
+                right: t.right,
+                natural: t.ratio,
+                eng: t.type === "Work" && !isJob(t),
+                // Shipped work, trips and events get the bigger cards
+                major:
+                  (t.type === "Work" && !isJob(t)) ||
+                  t.type === "Travel" ||
+                  t.type === "Event",
+              },
+            ]}
             data-look={t.look}
             href={t.href}
             {...ext(t)}
@@ -733,12 +756,12 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     c.height = h;
     return true;
   };
-  // A card fitted to its picture takes as many of the wall's rows as it needs
-  // The wall as masonry: newest first, each card goes into whichever column
-  // is shortest so far, so the dates read down the page in order with no
-  // holes. Big cards marked `right` lean to the right edge, the rest to the
-  // left, so they zigzag. A card fitted to its picture is as tall as that.
-  const rows: Record<string, number> = { tall: 5, short: 4, big: 6, wide: 4 };
+  // The wall in rows: each year's cards, newest first, fill rows of equal
+  // height across the full width, so nothing hangs and there are no holes.
+  // Shipped work, trips, events and the cards marked big take two columns,
+  // the rest one. A two-column card that won't fit the rest of a row lets a
+  // small card from just after it go first; a short last row widens its
+  // cards to fill the width.
   const fit = () => {
     const wall = document.querySelector<HTMLElement>(".wall")!;
     const tiles = [...wall.querySelectorAll<HTMLElement>(".tile, .year-mark")];
@@ -750,6 +773,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           : innerWidth <= 1100
             ? 3
             : 4;
+    tiles.forEach((t) => t.classList.remove("stretched"));
     if (cols === 1) {
       wall.classList.remove("laid");
       wall.style.height = "";
@@ -761,82 +785,123 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       return;
     }
     const css = getComputedStyle(wall);
-    const row = parseFloat(css.gridAutoRows);
     const gy = parseFloat(css.rowGap);
     const gx = parseFloat(css.columnGap);
     wall.classList.add("laid");
     const col = (wall.clientWidth - gx * (cols - 1)) / cols;
-    const bottoms: number[] = Array(cols).fill(0);
-    // The card last placed in each column, to keep alike ones apart
-    const lastIn: (HTMLElement | null)[] = Array(cols).fill(null);
-    for (const t of tiles) {
-      // A year starts a new band across the whole wall, below everything
-      // before it
+    // Every row is this tall: a single card's art a little taller than wide
+    const rowH = Math.round(col * 1.18 + 96);
+    // Each card's span, planned a year at a time so the year's last row comes
+    // out full: if the spans don't add up to whole rows, a few small cards
+    // (pictures first) widen, or a few big cards that needn't be big narrow
+    const span = new Map<HTMLElement, number>();
+    const years: HTMLElement[][] = [[]];
+    for (const t of tiles)
+      if (t.classList.contains("year-mark")) years.push([]);
+      else years[years.length - 1].push(t);
+    for (const cards of years) {
+      for (const t of cards)
+        span.set(t, Math.min(cols, t.matches(".major, .big, .wide") ? 2 : 1));
+      const total = cards.reduce((a, t) => a + span.get(t)!, 0);
+      const rem = total % cols;
+      if (!rem) continue;
+      const smalls = cards
+        .filter((t) => span.get(t) === 1)
+        .sort(
+          (a, b) =>
+            Number(
+              b.matches(
+                "[data-look=photo],[data-look=cover],[data-look=poster-art]",
+              ),
+            ) -
+            Number(
+              a.matches(
+                "[data-look=photo],[data-look=cover],[data-look=poster-art]",
+              ),
+            ),
+        );
+      const bigs = cards.filter(
+        (t) => span.get(t) === 2 && !t.matches(".major"),
+      );
+      if (
+        cols - rem <= smalls.length &&
+        (cols - rem <= rem || bigs.length < rem)
+      )
+        smalls.slice(0, cols - rem).forEach((t) => span.set(t, 2));
+      else bigs.slice(0, rem).forEach((t) => span.set(t, 1));
+    }
+    const wants = (t: HTMLElement) => span.get(t) ?? 1;
+
+    let y = 0;
+    // Lays one row of [card, span] pairs, widening them to the full width
+    const layRow = (row: [HTMLElement, number][]) => {
+      let used = row.reduce((a, [, n]) => a + n, 0);
+      // Widen one column at a time: the narrowest card first, the bigger
+      // kinds before the rest
+      while (used < cols) {
+        const r = [...row].sort(
+          (a, b) =>
+            a[1] - b[1] ||
+            Number(b[0].matches(".major")) - Number(a[0].matches(".major")),
+        )[0];
+        r[1]++;
+        used++;
+      }
+      let x = 0;
+      for (const [t, n] of row) {
+        t.classList.add("stretched");
+        t.style.left = `${x * (col + gx)}px`;
+        t.style.top = `${y}px`;
+        t.style.width = `${col * n + gx * (n - 1)}px`;
+        t.style.height = `${rowH}px`;
+        x += n;
+      }
+      y += rowH + gy;
+    };
+
+    const queue = [...tiles];
+    let row: [HTMLElement, number][] = [];
+    let free = cols;
+    while (queue.length) {
+      const t = queue.shift()!;
       if (t.classList.contains("year-mark")) {
-        const top = Math.max(...bottoms) + (bottoms[0] ? gy : 0);
+        if (row.length) layRow(row);
+        row = [];
+        free = cols;
+        if (y) y += gy * 0.4;
         t.style.left = "0px";
-        t.style.top = `${top}px`;
+        t.style.top = `${y}px`;
         t.style.width = "100%";
-        bottoms.fill(top + t.offsetHeight + gy * 0.6);
-        lastIn.fill(null);
+        y += t.offsetHeight + gy * 0.6;
         continue;
       }
-      // Sizes it for a span of columns, and finds where it would go and how
-      // much empty space it would leave there
-      const size = Object.keys(rows).find((k) => t.classList.contains(k));
-      const lay = (span: number) => {
-        t.style.width = `${col * span + gx * (span - 1)}px`;
-        const r =
-          span === 1 && size !== "short" ? rows.tall : rows[size ?? "tall"];
-        t.style.height = t.classList.contains("natural")
-          ? ""
-          : `${r * row + (r - 1) * gy}px`;
-      };
-      const look = t.dataset.look;
-      const place = (span: number) => {
-        lay(span);
-        const tall = t.offsetHeight || row * 5;
-        const besideAlike = (c: number, y: number) =>
-          [c - 1, c + span].some((k) => {
-            const n = lastIn[k];
-            if (!n || n.dataset.look !== look) return false;
-            const nt = parseFloat(n.style.top),
-              nb = nt + n.offsetHeight;
-            return nb > y + 8 && nt < y + tall - 8;
-          });
-        const starts = [...Array(cols - span + 1).keys()];
-        if (t.classList.contains("right")) starts.reverse();
-        let best = { at: starts[0], top: Infinity, waste: 0, score: Infinity };
-        for (const c of starts) {
-          const under = bottoms.slice(c, c + span);
-          const y = Math.max(...under);
-          // Empty space left under the card, which counts most; then height;
-          // then a light nudge away from a look-alike neighbour
-          const waste = under.reduce((a, b) => a + (y - b), 0);
-          const score = y + waste * 3 + (besideAlike(c, y) ? tall * 0.35 : 0);
-          if (score < best.score - 1) best = { at: c, top: y, waste, score };
+      let n = wants(t);
+      if (n > free) {
+        // A small card from just after it (same year) takes the space first
+        const k = queue
+          .slice(0, 4)
+          .findIndex(
+            (x, i, near) =>
+              !near.slice(0, i + 1).some((z) => z.matches(".year-mark")) &&
+              wants(x) <= free,
+          );
+        if (k >= 0) {
+          const [filler] = queue.splice(k, 1);
+          queue.unshift(filler, t);
+          continue;
         }
-        return best;
-      };
-      // A wide card that would leave a gap whichever way it goes is laid one
-      // column wide instead, so the wall has no holes
-      const wants = t.matches(".big, .wide") ? 2 : 1;
-      let span = wants;
-      let spot = place(span);
-      if (span === 2 && spot.waste > row * 1.5) {
-        span = 1;
-        spot = place(1);
+        n = free;
       }
-      const { at, top } = spot;
-      t.style.left = `${at * (col + gx)}px`;
-      t.style.top = `${top}px`;
-      const bottom = top + t.offsetHeight + gy;
-      for (let c = at; c < at + span; c++) {
-        bottoms[c] = bottom;
-        lastIn[c] = t;
+      row.push([t, n]);
+      free -= n;
+      if (!free) {
+        layRow(row);
+        row = [];
+        free = cols;
       }
     }
-    wall.style.height = `${Math.max(...bottoms)}px`;
+    if (row.length) layRow(row);
+    wall.style.height = `${y}px`;
   };
   document.fonts?.ready.then(() => {
     if (!document.querySelector<HTMLElement>(".wall")!.hidden) fit();
@@ -1420,6 +1485,11 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
      tall as that needs, never stretched or cropped around it */
   .tile.natural {
     align-self: start;
+  }
+  /* Stretched to close a gap: the art takes the extra room */
+  .tile.stretched .art {
+    flex: 1;
+    aspect-ratio: auto;
   }
   /* A year's heading, across the wall, with a rule running out from it */
   .year-mark {
