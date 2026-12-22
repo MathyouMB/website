@@ -43,10 +43,13 @@ export const month = (d: Date) =>
     timeZone: "UTC",
   });
 
-// Trips are behind a flag: set HOME_TRIPS=true to show them on the home page
-// and build their pages. Astro reads "true" as a boolean, hence String()
-export const showTrips =
+// Trips from 2026 on always show. Earlier ones are behind a flag: set
+// HOME_TRIPS=true to show them on the home page and build their pages.
+// Astro reads "true" as a boolean, hence String()
+const allTrips =
   String(import.meta.env.HOME_TRIPS ?? process.env.HOME_TRIPS) === "true";
+export const showTrip = (t: { data: { date: Date } }) =>
+  allTrips || t.data.date.getUTCFullYear() >= 2026;
 
 export async function load() {
   const [articles, talks, projects, research, work, trips] = await Promise.all([
@@ -127,7 +130,7 @@ export async function load() {
   // Trips with my own photos, each with its page. They stay out of `all`, so
   // the home page's recent work doesn't fill up with holidays.
   const travel: Item[] = trips
-    .filter((t) => showTrips && t.data.photos.length)
+    .filter((t) => showTrip(t) && t.data.photos.length)
     .map((t) => ({
       type: "Travel" as const,
       title: `${t.data.title} trip`,
