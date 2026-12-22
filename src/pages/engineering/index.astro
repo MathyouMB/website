@@ -625,9 +625,11 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   .mark[src$="gitlab.png"] {
     transform: scale(1.45);
   }
-  /* Cohere's runs right to its edges, so it reads bigger than the rest */
+  /* Cohere's fills its square, so it reads bigger than the rest; and it has
+     no corners to round off */
   .mark[src$="cohere.png"] {
-    transform: scale(0.86);
+    border-radius: 0;
+    transform: scale(0.88);
     transform-origin: 0 50%;
   }
   .places .top {
