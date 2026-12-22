@@ -467,6 +467,13 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
                 right: t.right,
                 natural: t.ratio,
                 eng: t.type === "Work" && !isJob(t),
+                // CCSS talks always stay one column
+                // CCSS talks, and any card with a portrait picture, always
+                // stay one column (a row never widens them to fill itself)
+                keep:
+                  (t.type === "Talk" && t.host === "CCSS") ||
+                  isJob(t) ||
+                  (photoRatios.get(t.poster ?? t.photo) ?? 1.5) < 1,
                 // Shipped work, trips and events get the bigger cards
                 // (unless its picture is portrait, which reads better narrow)
                 major:
@@ -803,12 +810,18 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       else years[years.length - 1].push(t);
     for (const cards of years) {
       for (const t of cards)
-        span.set(t, Math.min(cols, t.matches(".major, .big, .wide") ? 2 : 1));
+        span.set(
+          t,
+          Math.min(
+            cols,
+            !t.matches(".keep") && t.matches(".major, .big, .wide") ? 2 : 1,
+          ),
+        );
       const total = cards.reduce((a, t) => a + span.get(t)!, 0);
       const rem = total % cols;
       if (!rem) continue;
       const smalls = cards
-        .filter((t) => span.get(t) === 1)
+        .filter((t) => span.get(t) === 1 && !t.matches(".keep"))
         .sort(
           (a, b) =>
             Number(
@@ -841,7 +854,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       // Widen one column at a time: the narrowest card first, the bigger
       // kinds before the rest
       while (used < cols) {
-        const r = [...row].sort(
+        const open = row.filter((r) => !r[0].matches(".keep"));
+        const r = [...(open.length ? open : row)].sort(
           (a, b) =>
             a[1] - b[1] ||
             Number(b[0].matches(".major")) - Number(a[0].matches(".major")),
@@ -1615,9 +1629,17 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     letter-spacing: -0.02em;
     transition: color 0.15s ease;
   }
+  /* Wider cards get a slightly bigger title, but never as big as the home
+     page's featured card (1.35rem) */
+  .laid .tile[style*="width"] .words strong {
+    font-size: 1rem;
+  }
   .big .words strong,
   .wide .words strong {
-    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    font-size: 1.05rem;
+  }
+  .inline .words strong {
+    font-size: 0.98rem !important;
   }
   .tile:hover strong {
     color: var(--accent);
