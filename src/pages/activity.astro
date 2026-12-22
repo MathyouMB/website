@@ -34,11 +34,36 @@ const hidden = new Set([
   "/blog/presenting-to-elementary-students/",
   "https://developer.getjobber.com/apps",
 ]);
+// Photos for a piece, by link: the first shows on its card, and pointing at
+// the card steps through the rest
+const galleries: Record<string, string[]> = {
+  "https://doi.org/10.1145/3803437.3804442": [
+    "/images/research/photos/fse-2026-1.webp",
+    "/images/research/photos/fse-2026-2.webp",
+    "/images/research/photos/fse-2026-3.webp",
+    "/images/presentations/posters/fse-2026.webp",
+  ],
+};
+// Pictures in a gallery shown whole on their own colour, not cropped
+const whole: Record<string, string> = {
+  "/images/presentations/posters/fse-2026.webp": "#2f73ab",
+};
+
 const listed = newest(all)
   .filter(
     (i) => (i.type !== "Project" || projects[i.href]) && !hidden.has(i.href),
   )
-  .map((i) => ({ ...i, poster: i.poster ?? talkPosters.get(i.title) }));
+  .map((i) => ({ ...i, poster: i.poster ?? talkPosters.get(i.title) }))
+  .map((i) =>
+    galleries[i.href]
+      ? {
+          ...i,
+          photo: galleries[i.href][0],
+          more: galleries[i.href].slice(1),
+          poster: undefined,
+        }
+      : i,
+  );
 
 // Photos from events where several talks were given
 // (the first shows on the card; pointing at it steps through the rest)
@@ -368,7 +393,13 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
             <div class="art product">
               <img src={t.photo} alt="" loading="lazy" />
               {t.more?.map((src) => (
-                <img class="more" src={src} alt="" loading="lazy" />
+                <img
+                  class:list={["more", { whole: whole[src] }]}
+                  style={whole[src] ? `--fill:${whole[src]}` : undefined}
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                />
               ))}
               {t.badge && (
                 <span
@@ -1085,6 +1116,10 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   }
   .product > img.more.on {
     opacity: 1;
+  }
+  .product > img.whole {
+    object-fit: contain;
+    background: var(--fill);
   }
   .badge {
     position: absolute;
