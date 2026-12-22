@@ -13,16 +13,15 @@ const theme =
 
 const ME = "Matthew MacRae-Bovell";
 
-// Each paper's picture, as on the home page: its own scene, or its photo
-const art = (w: { title: string; photo?: string }, n: number) =>
+// Each paper's picture, as on the home page: its own scene. A paper without
+// one (such as the DORA course paper) has no picture here.
+const art = (w: { title: string }, n: number) =>
   pictures[w.title]
     ? {
         scene: pictures[w.title],
         seed: [4.6, 8.2, 13.6, 2.4, 9.1, 16.8][n % 6],
       }
-    : w.photo
-      ? { photo: w.photo }
-      : undefined;
+    : undefined;
 
 // Only peer-reviewed papers are publications, so each entry says what it is:
 // a paper, a preprint, or a paper written for a course.
@@ -290,14 +289,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
                               tabindex="-1"
                               aria-hidden="true"
                             >
-                              {"scene" in a ? (
-                                <canvas
-                                  data-scene={a.scene}
-                                  data-seed={a.seed}
-                                />
-                              ) : (
-                                <img src={a.photo} alt="" loading="lazy" />
-                              )}
+                              <canvas data-scene={a.scene} data-seed={a.seed} />
                             </a>
                           )
                         );
@@ -589,8 +581,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     background: #eaedf5;
     box-shadow: 0 0 0 1px #0f172a0f;
   }
-  .art canvas,
-  .art img {
+  .art canvas {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -598,7 +589,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     object-fit: cover;
     transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .work:hover .art :is(canvas, img) {
+  .work:hover .art canvas {
     transform: scale(1.05);
   }
   .work + .work {
