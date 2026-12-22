@@ -769,34 +769,53 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         lastIn.fill(null);
         continue;
       }
-      const span = t.matches(".big, .wide") ? 2 : 1;
-      t.style.width = `${col * span + gx * (span - 1)}px`;
+      // Sizes it for a span of columns, and finds where it would go and how
+      // much empty space it would leave there
       const size = Object.keys(rows).find((k) => t.classList.contains(k));
-      t.style.height = t.classList.contains("natural")
-        ? ""
-        : `${rows[size ?? "tall"] * row + (rows[size ?? "tall"] - 1) * gy}px`;
-      const starts = [...Array(cols - span + 1).keys()];
-      if (t.classList.contains("right")) starts.reverse();
-      // The shortest column wins, unless the card beside it there looks the
-      // same; then a column up to ~1.5 cards taller is taken instead
+      const lay = (span: number) => {
+        t.style.width = `${col * span + gx * (span - 1)}px`;
+        const r =
+          span === 1 && size !== "short" ? rows.tall : rows[size ?? "tall"];
+        t.style.height = t.classList.contains("natural")
+          ? ""
+          : `${r * row + (r - 1) * gy}px`;
+      };
       const look = t.dataset.look;
-      const tall = t.offsetHeight || row * 5;
-      const besideAlike = (c: number, y: number) =>
-        [c - 1, c + span].some((k) => {
-          const n = lastIn[k];
-          if (!n || n.dataset.look !== look) return false;
-          const nt = parseFloat(n.style.top),
-            nb = nt + n.offsetHeight;
-          return nb > y + 8 && nt < y + tall - 8;
-        });
-      let at = starts[0];
-      let top = Infinity;
-      let best = Infinity;
-      for (const c of starts) {
-        const y = Math.max(...bottoms.slice(c, c + span));
-        const score = y + (besideAlike(c, y) ? tall * 1.5 : 0);
-        if (score < best - 1) [at, top, best] = [c, y, score];
+      const place = (span: number) => {
+        lay(span);
+        const tall = t.offsetHeight || row * 5;
+        const besideAlike = (c: number, y: number) =>
+          [c - 1, c + span].some((k) => {
+            const n = lastIn[k];
+            if (!n || n.dataset.look !== look) return false;
+            const nt = parseFloat(n.style.top),
+              nb = nt + n.offsetHeight;
+            return nb > y + 8 && nt < y + tall - 8;
+          });
+        const starts = [...Array(cols - span + 1).keys()];
+        if (t.classList.contains("right")) starts.reverse();
+        let best = { at: starts[0], top: Infinity, waste: 0, score: Infinity };
+        for (const c of starts) {
+          const under = bottoms.slice(c, c + span);
+          const y = Math.max(...under);
+          // Empty space left under the card, which counts most; then height;
+          // then a light nudge away from a look-alike neighbour
+          const waste = under.reduce((a, b) => a + (y - b), 0);
+          const score = y + waste * 3 + (besideAlike(c, y) ? tall * 0.35 : 0);
+          if (score < best.score - 1) best = { at: c, top: y, waste, score };
+        }
+        return best;
+      };
+      // A wide card that would leave a gap whichever way it goes is laid one
+      // column wide instead, so the wall has no holes
+      const wants = t.matches(".big, .wide") ? 2 : 1;
+      let span = wants;
+      let spot = place(span);
+      if (span === 2 && spot.waste > row * 1.5) {
+        span = 1;
+        spot = place(1);
       }
+      const { at, top } = spot;
       t.style.left = `${at * (col + gx)}px`;
       t.style.top = `${top}px`;
       const bottom = top + t.offsetHeight + gy;
