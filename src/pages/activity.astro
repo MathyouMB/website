@@ -355,6 +355,21 @@ const tiles = items.map((i, n) => {
         : shapes[i.href]
           ? 1
           : photoRatios.get(i.poster ?? i.photo),
+    // What kind of picture the card shows, so the wall can keep two alike
+    // from sitting side by side
+    look: i.series
+      ? "fan"
+      : i.poster?.endsWith("-art.webp")
+        ? "poster-art"
+        : i.poster
+          ? "poster"
+          : isJob(i)
+            ? "job"
+            : i.photo
+              ? "photo"
+              : i.image && (covers as Record<string, unknown>)[i.image]
+                ? "cover"
+                : "scene",
     tilt: jitter(n, 1) * 1.6,
     nudge: jitter(n, 7) * 0.7,
   };
@@ -423,6 +438,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           )}
           <a
             class:list={["tile", t.size, { right: t.right, natural: t.ratio }]}
+            data-look={t.look}
             href={t.href}
             {...ext(t)}
             style={`--tilt:${t.tilt}deg;--nudge:${t.nudge}rem;--d:${(t.n % 12) * 45}ms${t.ratio ? `;--ratio:${t.ratio}` : ""}`}
@@ -733,6 +749,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     wall.classList.add("laid");
     const col = (wall.clientWidth - gx * (cols - 1)) / cols;
     const bottoms: number[] = Array(cols).fill(0);
+    // The card last placed in each column, to keep alike ones apart
+    const lastIn: (HTMLElement | null)[] = Array(cols).fill(null);
     for (const t of tiles) {
       // A year starts a new band across the whole wall, below everything
       // before it
@@ -742,6 +760,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         t.style.top = `${top}px`;
         t.style.width = "100%";
         bottoms.fill(top + t.offsetHeight + gy * 0.6);
+        lastIn.fill(null);
         continue;
       }
       const span = t.matches(".big, .wide") ? 2 : 1;
@@ -752,16 +771,33 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         : `${rows[size ?? "tall"] * row + (rows[size ?? "tall"] - 1) * gy}px`;
       const starts = [...Array(cols - span + 1).keys()];
       if (t.classList.contains("right")) starts.reverse();
+      // The shortest column wins, unless the card beside it there looks the
+      // same; then a column up to ~1.5 cards taller is taken instead
+      const look = t.dataset.look;
+      const tall = t.offsetHeight || row * 5;
+      const besideAlike = (c: number, y: number) =>
+        [c - 1, c + span].some((k) => {
+          const n = lastIn[k];
+          if (!n || n.dataset.look !== look) return false;
+          const nt = parseFloat(n.style.top),
+            nb = nt + n.offsetHeight;
+          return nb > y + 8 && nt < y + tall - 8;
+        });
       let at = starts[0];
       let top = Infinity;
+      let best = Infinity;
       for (const c of starts) {
         const y = Math.max(...bottoms.slice(c, c + span));
-        if (y < top - 1) [at, top] = [c, y];
+        const score = y + (besideAlike(c, y) ? tall * 1.5 : 0);
+        if (score < best - 1) [at, top, best] = [c, y, score];
       }
       t.style.left = `${at * (col + gx)}px`;
       t.style.top = `${top}px`;
       const bottom = top + t.offsetHeight + gy;
-      for (let c = at; c < at + span; c++) bottoms[c] = bottom;
+      for (let c = at; c < at + span; c++) {
+        bottoms[c] = bottom;
+        lastIn[c] = t;
+      }
     }
     wall.style.height = `${Math.max(...bottoms)}px`;
   };
