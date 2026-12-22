@@ -1,7 +1,14 @@
 import { getCollection } from "astro:content";
 
 export type Item = {
-  type: "Research" | "Writing" | "Talk" | "Project" | "Work" | "Travel";
+  type:
+    | "Research"
+    | "Writing"
+    | "Talk"
+    | "Project"
+    | "Work"
+    | "Travel"
+    | "Event";
   title: string;
   desc: string;
   date: Date;

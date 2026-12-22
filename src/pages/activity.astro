@@ -115,12 +115,13 @@ for (const i of listed) {
     const photos = event.data.photos;
     items.push({
       ...i,
+      type: "Event",
       title: event.data.name,
       date: event.data.date,
       desc: its.map((t) => t.title).join(" · "),
       href,
       external: false,
-      venue: `Event · ${its.length} ${its.length === 1 ? "talk" : "talks"}`,
+      venue: undefined,
       ...(photos.length && {
         photo: photos[0],
         more: photos.slice(1),
@@ -160,6 +161,7 @@ const kind: Record<Item["type"], string> = {
   Writing: "Writing",
   Talk: "Talk",
   Travel: "Travel",
+  Event: "Event",
 };
 const layer: Record<Item["type"], string> = {
   Research: "Research",
@@ -168,6 +170,7 @@ const layer: Record<Item["type"], string> = {
   Writing: "Writing",
   Talk: "Talks",
   Travel: "Travel",
+  Event: "Events",
 };
 // The filters, in the order of the layers
 const filters: [label: string, types: Item["type"][]][] = [
@@ -175,6 +178,7 @@ const filters: [label: string, types: Item["type"][]][] = [
   ["Engineering", ["Work", "Project"]],
   ["Writing", ["Writing"]],
   ["Talks", ["Talk"]],
+  ["Events", ["Event"]],
   ["Travel", ["Travel"]],
 ];
 const group = (t: Item["type"]) =>
@@ -199,6 +203,7 @@ const suits: Record<Item["type"], Scene[]> = {
   Writing: ["code", "review", "cap", "telemetry"],
   Talk: ["cap", "code", "review"],
   Travel: ["code"],
+  Event: ["cap"],
 };
 // A steady jumble: the same tilt and nudge on every visit
 const jitter = (n: number, by: number) =>
@@ -1577,6 +1582,11 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   }
   .research .face {
     --bg: #517aff;
+    --fg: #fff;
+    --piece: #c5d3ff;
+  }
+  .events .face {
+    --bg: #131c46;
     --fg: #fff;
     --piece: #c5d3ff;
   }

@@ -30,4 +30,5 @@ export const marks: Record<string, [piece: number, ink: Ink]> = {
   Talks: [0, "navy"],
   Games: [1, "tint"],
   Travel: [0, "blue"],
+  Events: [2, "navy"],
 };
