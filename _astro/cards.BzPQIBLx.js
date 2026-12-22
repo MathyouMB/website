@@ -1,4 +1,4 @@
-const m=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;function d(t,c,e){let i=0;const a=o=>{e(o/1e3+20),i=requestAnimationFrame(a)};new ResizeObserver(()=>{c(),e(performance.now()/1e3+20)}).observe(t),!m()&&new IntersectionObserver(([o])=>{cancelAnimationFrame(i),o.isIntersecting&&(i=requestAnimationFrame(a))}).observe(t)}function u(t,c=2){const e=Math.min(devicePixelRatio||1,c);return t.width=Math.max(1,t.clientWidth*e),t.height=Math.max(1,t.clientHeight*e),e}function x(t,c){const e=t.getContext("webgl",{preserveDrawingBuffer:!0});if(!e)return;const i=e.createProgram(),a=(n,v)=>{const s=e.createShader(n);e.shaderSource(s,v),e.compileShader(s),e.attachShader(i,s)};a(e.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"),a(e.FRAGMENT_SHADER,c),e.linkProgram(i),e.useProgram(i),e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW),e.enableVertexAttribArray(0),e.bindAttribLocation(i,0,"p"),e.vertexAttribPointer(e.getAttribLocation(i,"p"),2,e.FLOAT,!1,0,0);const o=n=>e.getUniformLocation(i,n),[p,l,f]=[o("r"),o("t"),o("s")],r=Number(t.dataset.seed??1);d(t,()=>{u(t,1.5),e.viewport(0,0,t.width,t.height)},n=>{e.uniform2f(p,t.width,t.height),e.uniform1f(l,n),e.uniform1f(f,r),e.drawArrays(e.TRIANGLES,0,3)})}const b=["agent","code","fault","key","emoji","telemetry","cap","review","pitch"],h=`precision highp float;
+const b=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;function x(t,c,e){let i=0;const a=o=>{e(o/1e3+20),i=requestAnimationFrame(a)};new ResizeObserver(()=>{c(),e(performance.now()/1e3+20)}).observe(t),!b()&&new IntersectionObserver(([o])=>{cancelAnimationFrame(i),o.isIntersecting&&(i=requestAnimationFrame(a))}).observe(t)}function h(t,c=2){const e=Math.min(devicePixelRatio||1,c);return t.width=Math.max(1,t.clientWidth*e),t.height=Math.max(1,t.clientHeight*e),e}function g(t,c){const e=t.getContext("webgl",{preserveDrawingBuffer:!0});if(!e)return;const i=e.createProgram(),a=(n,u)=>{const s=e.createShader(n);e.shaderSource(s,u),e.compileShader(s),e.attachShader(i,s)};a(e.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"),a(e.FRAGMENT_SHADER,c),e.linkProgram(i),e.useProgram(i),e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW),e.enableVertexAttribArray(0),e.bindAttribLocation(i,0,"p"),e.vertexAttribPointer(e.getAttribLocation(i,"p"),2,e.FLOAT,!1,0,0);const o=n=>e.getUniformLocation(i,n),[r,v,m]=[o("r"),o("t"),o("s")],d=Number(t.dataset.seed??1);x(t,()=>{h(t,2),e.viewport(0,0,t.width,t.height)},n=>{e.uniform2f(r,t.width,t.height),e.uniform1f(v,n),e.uniform1f(m,d),e.drawArrays(e.TRIANGLES,0,3)})}const p=["agent","code","fault","key","emoji","telemetry","cap","review","pitch"],w=`precision highp float;
 uniform vec2 r; uniform float t, s;
 float px;
 const vec3 PAPER=vec3(.918,.932,.960), WHITE=vec3(.995), NAVY=vec3(.066,.100,.262), BLUE=vec3(.302,.463,1.), TINT=vec3(.765,.806,.895);
@@ -38,7 +38,7 @@ void rings(inout vec3 c,vec2 p,float a,vec3 one,vec3 two,vec3 three){
   if(a<.002) return;
   put(c,disc(p,a),one); put(c,disc(p,a*.55),two); put(c,disc(p,a*.26),three);
 }
-`,g=[`
+`,f=[`
   vec2 o=vec2(-.4,0.);
   vec2 f[3]; f[0]=vec2(.1875,.3125); f[1]=vec2(.5625,.0625); f[2]=vec2(.1875,-.3125);
   vec2 g=floor(p/.125), q=p-(g+.5)*.125, m=(g+.5)*.125;
@@ -148,23 +148,29 @@ void rings(inout vec3 c,vec2 p,float a,vec3 one,vec3 two,vec3 three){
   put(c,mark(b,.17,3),BLUE); put(c,mark(b,.08,3),WHITE); put(c,mark(b,.035,3),NAVY);`,`
   float R=.43; vec2 e=vec2(abs(p.x),p.y);
   float z=.0538, way=p.x/.8;
+  // A blink every few seconds, and a scan line sweeping down the measured half
+  float bl=1.-.88*smoothstep(.0,.04,fract(t*.22)-.9)*smoothstep(.1,.06,fract(t*.22)-.9);
+  float scan=.55-fract(t*.16)*1.1;
   if(p.x<0.){
     for(int j=3;j>0;j--) put(c,disc(p,R+float(j)*.11+.012*sin(t*.6-float(j))),mix(PAPER,j==2?WHITE:TINT,.75-.15*float(j)));
     put(c,disc(p,R),WHITE);
-    put(c,length((e-vec2(.15,.11))/vec2(1.,1.5))-.042,NAVY);
+    put(c,length((e-vec2(.15,.11))/vec2(1.,1.5*bl))-.042,NAVY);
     put(c,p.y<-.06?abs(length(p-vec2(0.,-.03))-.235)-.027:length(e-vec2(.233,-.06))-.027,NAVY);
   } else {
     vec2 g=floor(p/z), m=(g+.5)*z, q=p-m, a=vec2(m.x,m.y);
     float k=h(g+33.), beat=.5+.5*sin(t*.8+k*30.);
-    float eye=length((a-vec2(.16,.11))/vec2(1.,1.5))-.05;
+    float eye=length((a-vec2(.16,.11))/vec2(1.,1.5*bl))-.05;
     float grin=a.y<-.05?abs(length(a-vec2(0.,-.03))-.235)-.03:length(a-vec2(.235,-.05))-.03;
     float size=z*.5;
     if(length(m)<R){
       put(c,box(q,vec2(size),0.),k>.84?TINT:k>.62?mix(TINT,WHITE,.55):WHITE);
       if(min(eye,grin)<0.) put(c,box(q,vec2(size),0.),k>.8?NAVY:BLUE);
+      // The scan lights the row it passes
+      float near=1.-smoothstep(0.,z*1.6,abs(m.y-scan));
+      if(near>.3) put(c,box(q,vec2(size*(.55+.45*near)),z*.12),min(eye,grin)<0.?NAVY:BLUE);
     } else {
       float far=(length(m)-R)/.5;
-      float keep=size*(1.-far)*(.55+.35*beat);
+      float keep=size*(1.-far)*(.35+.6*beat);
       if(k>.35+.3*far) put(c,box(q,vec2(max(keep,.004)),0.),k>.9?BLUE:k>.8?NAVY:k>.6?WHITE:TINT);
     }
   }`,`
@@ -292,7 +298,7 @@ void rings(inout vec3 c,vec2 p,float a,vec3 one,vec3 two,vec3 three){
   float leg=floor(go), f=fract(go);
   vec2 at=w[0];
   for(int i=0;i<4;i++) if(float(i)==leg) at=mix(w[i],w[i+1],smoothstep(0.,1.,f));
-  put(c,disc(p-at,.034+.006*sin(t*3.)),BLUE); put(c,disc(p-at,.022),WHITE);`],w=t=>`${h}
+  put(c,disc(p-at,.034+.006*sin(t*3.)),BLUE); put(c,disc(p-at,.022),WHITE);`],l=t=>`${w}
 void main(){
   // The middle always fits, and wider cards show more at the sides
   float fit=max(1.,1.55*r.y/r.x)/r.y;
@@ -300,8 +306,5 @@ void main(){
   vec2 p=(gl_FragCoord.xy-.5*r)*fit;
   vec3 c=PAPER;
   ${t}
-  // Printed grain, a little stronger on the dark inks
-  float grain=fract(sin(dot(gl_FragCoord.xy+s,vec2(12.9898,78.233)))*43758.5453)-.5;
-  c+=grain*mix(.085,.045,c.g);
   gl_FragColor=vec4(c,1.);
-}`,k=t=>x(t,w(g[Math.max(0,b.indexOf(t.dataset.scene))]));export{k as c};
+}`,k=t=>g(t,l(f[Math.max(0,p.indexOf(t.dataset.scene))])),T=t=>l(f[Math.max(0,p.indexOf(t))]);export{k as c,T as f};
