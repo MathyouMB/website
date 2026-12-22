@@ -9,7 +9,7 @@ const { overlay } = Astro.props;
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Blog", href: "/blog/" },
+  { label: "Writing", href: "/writing/" },
   { label: "Talks", href: "/presentations/" },
   { label: "Projects", href: "/projects/" },
 ];
@@ -17,6 +17,8 @@ const links = [
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isActive = (href: string) => {
   const path = href.replace(/\/+$/, "") || "/";
+  // Writing covers the blog too
+  if (path === "/writing" && /^\/blog(\/|$)/.test(pathname)) return true;
   return pathname === path || pathname.startsWith(`${path}/`);
 };
 ---
