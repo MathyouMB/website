@@ -1,7 +1,14 @@
 import { getCollection } from "astro:content";
 
 export type Item = {
-  type: "Research" | "Writing" | "Talk" | "Project" | "Work";
+  type:
+    | "Research"
+    | "Writing"
+    | "Talk"
+    | "Project"
+    | "Work"
+    | "Travel"
+    | "Event";
   title: string;
   desc: string;
   date: Date;
@@ -11,6 +18,18 @@ export type Item = {
   authors?: string[];
   /** An article's cover */
   image?: string;
+  /** A talk's event poster */
+  poster?: string;
+  /** A talk's event logo, where it has no poster */
+  logo?: string;
+  /** The event a talk was given at, by its slug in src/content/events */
+  event?: string;
+  /** Who hosted it, such as "CCSS" */
+  host?: string;
+  /** A picture of an engineering project's product, or for a paper's card */
+  photo?: string;
+  /** A trip's own photos, best first */
+  photos?: string[];
   /** Full text, for comparing articles */
   body?: string;
 };
@@ -25,12 +44,13 @@ export const month = (d: Date) =>
   });
 
 export async function load() {
-  const [articles, talks, projects, research, work] = await Promise.all([
+  const [articles, talks, projects, research, work, trips] = await Promise.all([
     getCollection("articles"),
     getCollection("presentations"),
     getCollection("projects"),
     getCollection("research"),
     getCollection("engineeringProjects"),
+    getCollection("trips"),
   ]);
 
   const writing: Item[] = articles
@@ -56,6 +76,8 @@ export async function load() {
       external: true,
       venue: r.data.kind === "Preprint" ? "Preprint" : r.data.venue,
       authors: r.data.authors,
+      photo: r.data.photo,
+      event: r.data.event,
     }))
     .sort(byDate);
   const talkItems: Item[] = talks
@@ -67,6 +89,10 @@ export async function load() {
       href: t.data.link,
       external: true,
       venue: t.data.location,
+      poster: t.data.poster,
+      logo: t.data.logo,
+      event: t.data.event,
+      host: t.data.host,
     }))
     .sort(byDate);
   const projectItems: Item[] = projects
@@ -88,10 +114,28 @@ export async function load() {
       href: w.data.externalHref ?? "/engineering/",
       external: Boolean(w.data.externalHref),
       venue: w.data.company,
+      photo: w.data.photo,
+    }))
+    .sort(byDate);
+
+  // Trips with my own photos, each with its page. They stay out of `all`, so
+  // the home page's recent work doesn't fill up with holidays.
+  const travel: Item[] = trips
+    .filter((t) => t.data.photos.length)
+    .map((t) => ({
+      type: "Travel" as const,
+      title: `${t.data.title} trip`,
+      desc: t.data.description,
+      date: t.data.date,
+      href: `/trips/${t.slug}/`,
+      external: false,
+      venue: t.data.locations.map((l) => l.name).join(", "),
+      photos: t.data.photos,
     }))
     .sort(byDate);
 
   return {
+    travel,
     writing,
     papers,
     talks: talkItems,

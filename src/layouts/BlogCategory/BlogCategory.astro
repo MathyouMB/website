@@ -1,5 +1,7 @@
 ---
 import Main from "../Main/Main.astro";
+import Header from "../../components/Home/Header.astro";
+import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 import "./BlogCategory.scss";
 
 import EmailSubscribe from "../../components/EmailSubscribe/EmailSubscribe.astro";
@@ -66,8 +68,10 @@ const allPosts: Post[] = articles
   title={`${title} | Matthew MacRae-Bovell`}
   description={description}
   imageUrl={imageUrl}
-  styleOverride="background-color: lab(98.2539% -.108749 -.74997);"
+  hideNav
+  styleOverride={`--logo:url("${logo}");--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%);background-color: lab(98.2539% -.108749 -.74997);`}
 >
+  <Header />
   <div class="BlogCategory">
     <header class="BlogCategory__header">
       <div class="BlogCategory__headerText">

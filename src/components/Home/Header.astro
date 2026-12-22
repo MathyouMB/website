@@ -10,8 +10,8 @@ const { late = false } = Astro.props;
 const links = [
   ["Engineering", "/engineering/"],
   ["Research", "/research/"],
-  // Writing (/writing) stays out of the nav for now; Blog is the way in
-  ["Blog", "/blog/"],
+  // Writing covers the blog too, so it's lit on posts as well
+  ["Writing", "/writing/"],
   ["Talks", "/presentations/"],
   ["Games", "/games/"],
 ];
@@ -37,7 +37,15 @@ const here = Astro.url.pathname;
   <nav id="primary-nav" aria-label="Primary">
     {
       links.map(([l, h]) => (
-        <a href={h} aria-current={here.startsWith(h) ? "page" : undefined}>
+        <a
+          href={h}
+          aria-current={
+            here.startsWith(h) ||
+            (h === "/writing/" && here.startsWith("/blog/"))
+              ? "page"
+              : undefined
+          }
+        >
           {l}
         </a>
       ))

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import covers from "../../data/covers.json";
 import Main from "../../layouts/Main/Main.astro";
 import Header from "../../components/Home/Header.astro";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
@@ -23,33 +24,20 @@ const shipped = (await getCollection("engineeringProjects"))
   .sort((a, b) => b.date.getTime() - a.date.getTime());
 const companies = ["GitLab", "Jobber", "Shopify"];
 
-// Where the work happened. Mentioned in passing, not as an identity.
-const places = [
-  {
-    name: "Cohere",
-    href: "https://cohere.com",
-    when: "Now",
-    what: "Member of Technical Staff on an agentic platform team.",
-  },
-  {
-    name: "GitLab",
-    href: "https://about.gitlab.com",
-    when: "2025 – 2026",
-    what: "Access control and permissions across the whole platform, including fine-grained access tokens.",
-  },
-  {
-    name: "Jobber",
-    href: "https://www.getjobber.com",
-    when: "2023 – 2025",
-    what: "The developer platform, integrations and automations for home service businesses.",
-  },
-  {
-    name: "Shopify",
-    href: "https://www.shopify.com",
-    when: "2021 – 2023",
-    what: "Shopify Flow, the automation tool running millions of tasks for merchants.",
-  },
-];
+// Where the work happened. Mentioned in passing, not as an identity. Each
+// company's newest job (src/content/jobs), linking to its page.
+const places = (await getCollection("jobs"))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .filter(
+    (j, n, all) =>
+      all.findIndex((x) => x.data.company === j.data.company) === n,
+  )
+  .map((j) => ({
+    name: j.data.company,
+    href: `/jobs/${j.slug}/`,
+    when: j.data.period,
+    what: j.data.desc,
+  }));
 
 // The kinds of problems the work has been about. Each gets a corner of the
 // logo as its mark, in one of the brand inks.
@@ -101,7 +89,8 @@ const toolbox: [string, string[]][] = [
   ["Observability", ["Datadog", "Grafana", "Elastic"]],
 ];
 
-// Writing about the craft, each with its card art from the home page
+// Writing about the craft, each on its own cover in its sky (see
+// `npm run covers`), or its card art from the home page if it has none
 const picks: [string, Scene][] = [
   ["beginners-guide-to-observability", "telemetry"],
   ["how-to-make-code-reviews-less-painful", "review"],
@@ -111,7 +100,17 @@ const articles = await getCollection("articles");
 const writing = picks
   .map(([slug, scene]) => {
     const a = articles.find((x) => x.slug === slug);
-    return a && { slug, scene, title: a.data.title, date: a.data.date };
+    return (
+      a && {
+        slug,
+        scene,
+        title: a.data.title,
+        date: a.data.date,
+        cover: (covers as Record<string, { img: string; sky: string }>)[
+          a.data.image ?? ""
+        ],
+      }
+    );
   })
   .filter((a) => a !== undefined);
 
@@ -184,9 +183,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
               />
               <div>
                 <div class="top">
-                  <a href={p.href} {...ext}>
-                    {p.name}
-                  </a>
+                  <a href={p.href}>{p.name}</a>
                   <span class="when">{p.when}</span>
                 </div>
                 <p>{p.what}</p>
@@ -281,13 +278,19 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
         {
           writing.map((w, n) => (
             <a href={`/blog/${w.slug}/`}>
-              <div class="art">
-                <canvas
-                  data-seed={[8.2, 5.3, 13.6][n]}
-                  data-scene={w.scene}
-                  aria-hidden="true"
-                />
-              </div>
+              {w.cover ? (
+                <div class="art sky" style={`--sky:${w.cover.sky}`}>
+                  <img src={w.cover.img} alt="" loading="lazy" />
+                </div>
+              ) : (
+                <div class="art">
+                  <canvas
+                    data-seed={[8.2, 5.3, 13.6][n]}
+                    data-scene={w.scene}
+                    aria-hidden="true"
+                  />
+                </div>
+              )}
               <small>{year(w.date)}</small>
               <h3>{w.title}</h3>
             </a>
@@ -586,6 +589,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     gap: 1.25rem;
   }
   .places li {
+    position: relative;
     display: grid;
     gap: 1.1rem;
     align-content: start;
@@ -593,6 +597,22 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     border: 1px solid var(--line);
     border-radius: 16px;
     background: #fff;
+    transition:
+      border-color 0.15s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  /* The whole card leads to the job's page */
+  .places a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .places li:hover {
+    border-color: #517aff66;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -18px #0f172a59;
   }
   .mark {
     display: block;
@@ -604,6 +624,13 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   /* GitLab's image has more empty space around the fox than the others */
   .mark[src$="gitlab.png"] {
     transform: scale(1.45);
+  }
+  /* Cohere's fills its square, so it reads bigger than the rest; and it has
+     no corners to round off */
+  .mark[src$="cohere.png"] {
+    border-radius: 0;
+    transform: scale(0.88);
+    transform-origin: 0 50%;
   }
   .places .top {
     display: flex;
@@ -618,7 +645,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     letter-spacing: -0.02em;
     text-decoration: none;
   }
-  .places a:hover {
+  .places li:hover a {
     color: var(--accent);
   }
   .when {
@@ -724,6 +751,31 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   }
   .cards a:hover canvas {
     transform: scale(1.05);
+  }
+  /* A post's own cover: the circle in its sky, with faint rings */
+  .sky {
+    container-type: size;
+    background: var(--sky);
+  }
+  .sky img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(80cqw, 80cqh);
+    height: min(80cqw, 80cqh);
+    object-fit: contain;
+    translate: -50% -50%;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.1rem rgb(255 255 255 / 0.14),
+      0 0 0 2.6rem rgb(255 255 255 / 0.08),
+      0 0 0 4.4rem rgb(255 255 255 / 0.05);
+    transition:
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .cards a:hover .sky img {
+    transform: scale(1.05) rotate(-3deg);
   }
   small {
     font-size: 0.75rem;

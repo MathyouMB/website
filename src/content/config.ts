@@ -27,6 +27,14 @@ const presentationCollection = defineCollection({
     link: z.string(),
     featured: z.boolean(),
     location: z.string().optional(),
+    /** The event's poster, square */
+    poster: z.string().optional(),
+    /** The event's logo, for a talk without a poster */
+    logo: z.string().optional(),
+    /** The event it was given at, by its file name in src/content/events */
+    event: z.string().optional(),
+    /** Who hosted it, such as "CCSS", for its logo on the card */
+    host: z.string().optional(),
   }),
 });
 
@@ -47,12 +55,16 @@ const researchCollection = defineCollection({
     description: z.string(),
     date: z.date(),
     link: z.string(),
+    /** The event it was presented at, by its file name in src/content/events */
+    event: z.string().optional(),
     kind: z.enum(["Preprint", "Publication", "Course paper"]),
     authors: z.array(z.string()),
     venue: z.string(),
     bibtex: z.string().optional(),
     // The full venue line under the authors, when there's more to say
     venueFull: z.string().optional(),
+    /** A picture for the paper's card, such as its project's logo */
+    photo: z.string().optional(),
     abstract: z.string().optional(),
     // Slides from presenting the work
     slides: z.string().optional(),
@@ -79,6 +91,8 @@ const engineeringProjectsCollection = defineCollection({
     date: z.date(),
     order: z.number().default(0),
     externalHref: z.string().optional(),
+    /** A picture of the product, from the company's own pages */
+    photo: z.string().optional(),
   }),
 });
 
@@ -90,6 +104,11 @@ const tripsCollection = defineCollection({
     date: z.date(),
     country: z.string(),
     image: z.string(),
+    /** The last day, for a trip longer than a day or two */
+    endDate: z.date().optional(),
+    /** My own photos from the trip, best first. A trip with some shows on
+     * the Activity page and gets its own page. */
+    photos: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     locations: z.array(
       z.object({
@@ -101,7 +120,44 @@ const tripsCollection = defineCollection({
   }),
 });
 
+// A job I started, as an entry on the Activity page with its own short page
+const jobsCollection = defineCollection({
+  type: "content",
+  schema: z.object({
+    company: z.string(),
+    date: z.date(),
+    href: z.string(),
+    team: z.string().optional(),
+    role: z.string().optional(),
+    /** In place of "Joined <company>", such as for a return */
+    title: z.string().optional(),
+    /** One line for the Activity page's list and the Engineering page */
+    desc: z.string(),
+    /** How long I was there, as the Engineering page shows it */
+    period: z.string(),
+  }),
+});
+
+// An event I took part in, with its own page. Talks name it in `event`, and
+// show on the Activity page together as one entry for it.
+const eventsCollection = defineCollection({
+  type: "content",
+  schema: z.object({
+    name: z.string(),
+    date: z.date(),
+    endDate: z.date().optional(),
+    location: z.string().optional(),
+    href: z.string().optional(),
+    /** Who ran it, such as "CCSS", for its logo on the card */
+    host: z.string().optional(),
+    /** Photos from the event, best first */
+    photos: z.array(z.string()).default([]),
+  }),
+});
+
 export const collections = {
+  events: eventsCollection,
+  jobs: jobsCollection,
   articles: articlesCollection,
   presentations: presentationCollection,
   projects: projectsCollection,

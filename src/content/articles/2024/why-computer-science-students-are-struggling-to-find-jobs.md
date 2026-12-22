@@ -4,7 +4,7 @@ description: How the pandemic, rising enrollment, and AI have reshaped the job m
 date: 2024-09-09
 image: "/images/articles/2024/why-computer-science-students-are-struggling-to-find-jobs/cover3.png"
 slug: "why-computer-science-students-are-struggling-to-find-jobs"
-draft: false
+draft: true
 featured: false
 template: "ArticleV2"
 ---

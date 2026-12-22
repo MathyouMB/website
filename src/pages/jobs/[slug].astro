@@ -1,0 +1,322 @@
+---
+import { getCollection } from "astro:content";
+import Main from "../../layouts/Main/Main.astro";
+import Header from "../../components/Home/Header.astro";
+import Mark from "../../components/Home/Mark.astro";
+import { companies } from "../../data/companies";
+import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+
+// A short page for each job I started (src/content/jobs): the brief in my
+// own words, the facts, and what I shipped there
+export async function getStaticPaths() {
+  return (await getCollection("jobs")).map((job) => ({
+    params: { slug: job.slug },
+    props: { job },
+  }));
+}
+
+const { job } = Astro.props;
+const { Content } = await job.render();
+const { company, date, href, team, role } = job.data;
+// The page is named for the company; the Activity card says "Joined"
+const title = company;
+const brand = companies[company];
+
+// The colours and width of the Engineering page
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
+
+const month = (d: Date) =>
+  d.toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+const site = href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+// What I shipped there, newest first
+const shipped = (await getCollection("engineeringProjects"))
+  .filter((p) => p.data.company === company)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<Main
+  title={`${title} | Matthew MacRae-Bovell`}
+  description={job.data.desc}
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
+>
+  <Header />
+
+  <section class="hero">
+    <div class="intro">
+      <a class="back" href="/#activity">← Home</a>
+      <div class="eyebrow">
+        <Mark kind="Engineering" /> Engineering · {month(date)}
+      </div>
+      <h1>{title}<span>.</span></h1>
+      <div class="brief"><Content /></div>
+    </div>
+    {
+      brand && (
+        <div
+          class="icon"
+          style={`--panel:${brand.panel};--pad:${brand.pad ?? "0"};--bg:${brand.bg ?? "#fff"}`}
+        >
+          <img src={brand.logo} alt={company} />
+        </div>
+      )
+    }
+  </section>
+
+  <main>
+    <dl class="facts">
+      <div>
+        <dt>Company</dt>
+        <dd><a href={href} {...ext}>{company} ↗</a></dd>
+      </div>
+      {
+        team && (
+          <div>
+            <dt>Team</dt>
+            <dd>{team}</dd>
+          </div>
+        )
+      }
+      {
+        role && (
+          <div>
+            <dt>Role</dt>
+            <dd>{role}</dd>
+          </div>
+        )
+      }
+      <div>
+        <dt>Started</dt>
+        <dd>{month(date)}</dd>
+      </div>
+    </dl>
+
+    {
+      shipped.length > 0 && (
+        <section class="shipped">
+          <h2>What I shipped there</h2>
+          <ol class="rows">
+            {shipped.map((p) => (
+              <li>
+                <a
+                  href={p.data.externalHref ?? "/engineering/"}
+                  {...(p.data.externalHref ? ext : {})}
+                >
+                  <span class="what">
+                    <strong>{p.data.title}</strong>
+                    <span>{p.data.description}</span>
+                  </span>
+                  <span class="go" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+    <p class="visit">
+      More about {company} at <a href={href} {...ext}>{site}</a>.
+    </p>
+  </main>
+</Main>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > *,
+    main {
+      animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    main {
+      animation-delay: 0.25s;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  /* Hero: the brief beside the company's icon */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem 3rem;
+    align-items: end;
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(2rem, 3.5vw, 3rem);
+  }
+  .back,
+  .eyebrow,
+  dt,
+  h2 {
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--accent);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  h1 span {
+    color: #3f66ea;
+  }
+  .brief :global(p) {
+    max-width: 40rem;
+    margin: 1rem 0 0;
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.55;
+    letter-spacing: -0.015em;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: clamp(9rem, 16vw, 13rem);
+    aspect-ratio: 1;
+    border-radius: 28px;
+    background: var(--panel);
+  }
+  .icon img {
+    width: 52%;
+    aspect-ratio: 1;
+    padding: var(--pad);
+    box-sizing: border-box;
+    border-radius: 22%;
+    background: var(--bg);
+    object-fit: contain;
+    rotate: -4deg;
+    box-shadow:
+      0 1px 2px #0f172a1f,
+      0 16px 34px -14px #0f172a66;
+  }
+
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 0 7rem;
+  }
+
+  /* The facts, in a row */
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3.5rem;
+    margin: 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  dd {
+    margin: 0.4rem 0 0;
+    font-size: 1.05rem;
+  }
+  dd a {
+    color: inherit;
+    text-decoration: none;
+  }
+  dd a:hover {
+    color: var(--accent);
+  }
+
+  /* What I shipped, as rows like the Talks page */
+  .shipped {
+    margin-top: 3rem;
+  }
+  h2 {
+    margin: 0 0 1rem;
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .rows li {
+    border-bottom: 1px solid var(--line);
+  }
+  .rows a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.2rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .what strong {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    transition: color 0.15s ease;
+  }
+  .what span {
+    display: block;
+    max-width: 46rem;
+    margin-top: 0.3rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .go {
+    color: var(--muted);
+    transition:
+      transform 0.25s ease,
+      color 0.15s ease;
+  }
+  .rows a:hover strong,
+  .rows a:hover .go {
+    color: var(--accent);
+  }
+  .rows a:hover .go {
+    transform: translateX(4px);
+  }
+  .visit {
+    margin-top: 2.5rem;
+    color: var(--muted);
+  }
+  .visit a {
+    color: var(--ink);
+  }
+  .visit a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 700px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .icon {
+      width: 6.5rem;
+      border-radius: 20px;
+    }
+  }
+</style>

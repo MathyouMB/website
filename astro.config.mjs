@@ -13,6 +13,8 @@ export default defineConfig({
   // The engineering page used to live here
   redirects: {
     '/software-engineer': '/engineering/',
+    // The activity feed moved onto the home page
+    '/activity': '/#activity',
   },
   integrations: [
     sitemap({

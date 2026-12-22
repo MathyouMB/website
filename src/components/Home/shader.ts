@@ -66,7 +66,7 @@ export function ripple(c: HTMLCanvasElement, frag: string) {
   run(
     c,
     () => {
-      fit(c, 1.5);
+      fit(c, 2);
       gl.viewport(0, 0, c.width, c.height);
     },
     (t) => {

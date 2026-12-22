@@ -4,7 +4,7 @@ description: Strategies for students to gain software engineering experience wit
 date: 2025-03-10
 image: "/images/articles/2025/how-students-can-get-development-experience-without-a-job/cover.webp"
 slug: "how-students-can-get-development-experience-without-a-job"
-draft: false
+draft: true
 featured: false
 ---
 

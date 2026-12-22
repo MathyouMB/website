@@ -3,7 +3,9 @@
 // work now, the latest article and what else I've been up to lately
 import { ext, load, month, newest, type Item } from "./data";
 import Mark from "./Mark.astro";
-import type { Scene } from "./cards";
+import { pictures } from "./cards";
+import { highlights } from "./highlights";
+import sky from "../../data/covers.json";
 import Spot from "./Spot.astro";
 import Stack from "./Stack.astro";
 import type { Spot as SpotKind } from "./spots";
@@ -16,6 +18,10 @@ interface Props {
   featured?: boolean;
 }
 const { spot = "links", featured = false } = Astro.props;
+// The Explore tile (the layers) is behind a flag: set HOME_EXPLORE=true to
+// show it. (Astro reads "true" as a boolean, so compare as text.)
+const explore =
+  String(import.meta.env.HOME_EXPLORE ?? process.env.HOME_EXPLORE) === "true";
 
 const { all, writing } = await load();
 const article = writing[0];
@@ -41,22 +47,22 @@ const cover = covers[article.href] ?? {
   img: article.image,
   sky: "linear-gradient(160deg, #202642, #3f52a6 70%, #8aa6de)",
 };
-// The work to lead with, each with the picture its card has under Latest
-const picks: [title: string, scene: Scene, seed: number][] = [
-  [
-    "State vs. Path: Evaluating Outcome-Predictive Validity in Multi-Agent Tactical Precedent Retrieval",
-    "pitch",
-    4.6,
-  ],
-  ["Can AI Agents Identify What State Their Actions Depend On?", "agent", 8.2],
-  ["Fine-Grained Personal Access Tokens", "key", 2.4],
-  ["Declarative Test-Native Software Fault Injection", "fault", 13.6],
-];
+// The work to lead with (src/data/featured.ts). Each shows the picture it
+// has on the Activity wall: its own scene, or its photo, poster or cover.
+const seeds = [4.6, 8.2, 2.4, 13.6, 9.1, 16.8];
 const shown = newest(all);
 const features = featured
-  ? picks.flatMap(([title, scene, seed]) => {
-      const i = shown.find((x) => x.title === title);
-      return i ? [{ ...i, scene, seed }] : [];
+  ? (await highlights()).items.map((i, n) => {
+      const cover = i.image
+        ? (sky as Record<string, { img: string; sky: string }>)[i.image]
+        : undefined;
+      return {
+        ...i,
+        scene: pictures[i.title],
+        seed: seeds[n % seeds.length],
+        img: i.photos?.[0] ?? i.poster ?? i.photo ?? cover?.img,
+        sky: cover?.sky,
+      };
     })
   : [];
 const recent = shown
@@ -72,6 +78,8 @@ const kind: Record<Item["type"], string> = {
   Project: "Project",
   Writing: "Writing",
   Talk: "Talk",
+  Travel: "Travel",
+  Event: "Event",
 };
 // The stack's layer each kind belongs to, for its mark
 const layer: Record<Item["type"], string> = {
@@ -80,28 +88,32 @@ const layer: Record<Item["type"], string> = {
   Project: "Engineering",
   Writing: "Writing",
   Talk: "Talks",
+  Travel: "Travel",
+  Event: "Events",
 };
 ---
 
-<div class:list={["bento", { featured }]}>
+<div class:list={["bento", { featured, explore }]}>
   {
     featured && (
       <section class="t feature" aria-roledescription="carousel">
         <div class="head">
           <small>Featured</small>
-          <div class="arrows">
-            <div class="dots" aria-hidden="true">
-              {features.map((_, n) => (
-                <i class:list={{ on: n === 0 }} />
-              ))}
+          {features.length > 1 && (
+            <div class="arrows">
+              <div class="dots" aria-hidden="true">
+                {features.map((_, n) => (
+                  <i class:list={{ on: n === 0 }} />
+                ))}
+              </div>
+              <button type="button" data-by="-1" aria-label="Previous">
+                ←
+              </button>
+              <button type="button" data-by="1" aria-label="Next">
+                →
+              </button>
             </div>
-            <button type="button" data-by="-1" aria-label="Previous">
-              ←
-            </button>
-            <button type="button" data-by="1" aria-label="Next">
-              →
-            </button>
-          </div>
+          )}
         </div>
         <div class="slides">
           {features.map((f, n) => (
@@ -113,31 +125,27 @@ const layer: Record<Item["type"], string> = {
               tabindex={n === 0 ? undefined : -1}
             >
               <div class="pic">
-                <canvas
-                  data-seed={f.seed}
-                  data-scene={f.scene}
-                  aria-hidden="true"
-                />
+                {f.scene || !f.img ? (
+                  <canvas
+                    data-seed={f.seed}
+                    data-scene={f.scene ?? "code"}
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <img
+                    class:list={{ round: f.sky }}
+                    style={f.sky ? `--sky:${f.sky}` : undefined}
+                    src={f.img}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
                 <time class="when">{month(f.date)}</time>
               </div>
               <h2>{f.title}</h2>
               <p>{f.desc}</p>
             </a>
           ))}
-        </div>
-        <div class="also">
-          <small>Recent activity</small>
-          <ul>
-            {recent.slice(0, 3).map((i) => (
-              <li>
-                <a href={i.href} {...ext(i)}>
-                  <Mark kind={layer[i.type]} />
-                  <strong>{i.title}</strong>
-                  <time>{month(i.date)}</time>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     )
@@ -210,7 +218,7 @@ const layer: Record<Item["type"], string> = {
   </a>
 
   {
-    featured && (
+    featured && explore && (
       <section class="t layers">
         <small>Explore</small>
         <Stack detailed wide />
@@ -347,6 +355,13 @@ const layer: Record<Item["type"], string> = {
       "feat    feat    article article"
       "layers  layers  layers  layers";
   }
+  /* Without the Explore tile, no row is kept for it */
+  .bento.featured:not(.explore) {
+    grid-template-areas:
+      "feat    feat    photo   intro"
+      "feat    feat    photo   now"
+      "feat    feat    article article";
+  }
 
   /* Featured */
   .feature {
@@ -415,6 +430,24 @@ const layer: Record<Item["type"], string> = {
     border-radius: 16px;
     isolation: isolate;
   }
+  /* A featured item's own photo, poster or cover */
+  .pic > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pic > img.round {
+    object-fit: contain;
+    padding: 6%;
+    box-sizing: border-box;
+    background: var(--sky);
+  }
+  .slide:hover .pic > img {
+    transform: scale(1.05);
+  }
   .pic canvas {
     position: absolute;
     inset: 0;
@@ -478,11 +511,34 @@ const layer: Record<Item["type"], string> = {
   .also ul {
     margin-top: 0.6rem;
   }
+  /* The way to the whole feed, a round arrow like the carousel's */
+  .also a.more {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 1px solid #0f172a33;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .also a.more:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
   /* The last row ends at the tile's padding, as the label starts at it */
   .also li:last-child a {
     padding-bottom: 0;
   }
-  .also a {
+  .also li a {
     display: grid;
     grid-template-columns: 0.65rem minmax(0, 1fr) auto;
     gap: 0.75rem;
@@ -909,6 +965,13 @@ const layer: Record<Item["type"], string> = {
         "article article"
         "layers  layers";
     }
+    .bento.featured:not(.explore) {
+      grid-template-areas:
+        "feat    feat"
+        "photo   intro"
+        "photo   now"
+        "article article";
+    }
     .pic {
       flex: none;
       aspect-ratio: 2.4;
@@ -921,7 +984,8 @@ const layer: Record<Item["type"], string> = {
       grid-template-areas: none;
       gap: 0.75rem;
     }
-    .bento.featured {
+    .bento.featured,
+    .bento.featured:not(.explore) {
       grid-template-areas: none;
     }
     .featured .intro {

@@ -1,0 +1,82 @@
+---
+import Shell from "../../components/Writing/Shell.astro";
+import { inSection, posts, year } from "../../components/Writing/sections";
+import covers from "../../data/covers.json";
+
+// Each post's own cover, in the sky taken from its edges (see
+// `npm run covers`), oldest first so the series reads in order
+const sky = covers as Record<string, { img: string; sky: string }>;
+const guides = (await posts())
+  .filter((p) => inSection("winter-2025", p))
+  .reverse()
+  .map((p) => ({ ...p, short: p.data.title, cover: sky[p.data.image ?? ""] }));
+---
+
+<Shell
+  title="Winter 2025 Career Series | Writing | Matthew MacRae-Bovell"
+  description="A series for computer science students heading into the job hunt: resumes, internships, career fairs, and LeetCode."
+  crumbs={[["Writing", "/writing/"], ["Winter 2025 Career Series"]]}
+  heading={["Winter 2025", "career series."]}
+  intro="Written over the winter break for students heading into the job hunt: what to put on a resume, how to work a career fair, making the most of an internship, and whether LeetCode is worth it."
+>
+  <section>
+    <h2>Posts</h2>
+    <div class="cards">
+      {
+        guides.map((g) => (
+          <a href={`/blog/${g.slug}/`}>
+            {g.cover && (
+              <div class="art sky" style={`--sky:${g.cover.sky}`}>
+                <img src={g.cover.img} alt="" loading="lazy" />
+              </div>
+            )}
+            <small>{year(g.data.date)}</small>
+            <h3>{g.short}</h3>
+            <p>{g.data.description}</p>
+            <span class="go">
+              Read <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Shell>
+
+<style>
+  /* Each card is the picture's own sky, with the circle in it */
+  .sky {
+    aspect-ratio: 4/3;
+    background: var(--sky);
+  }
+  .sky img {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    height: 84%;
+    width: auto;
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.1rem rgb(255 255 255 / 0.14),
+      0 0 0 2.6rem rgb(255 255 255 / 0.08),
+      0 0 0 4.4rem rgb(255 255 255 / 0.05);
+    transition:
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  a:hover .sky img {
+    transform: scale(1.05) rotate(-3deg);
+    box-shadow:
+      0 0 0 1.6rem rgb(255 255 255 / 0.14),
+      0 0 0 3.6rem rgb(255 255 255 / 0.08),
+      0 0 0 6rem rgb(255 255 255 / 0.05);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sky img {
+      transition: none;
+    }
+  }
+</style>

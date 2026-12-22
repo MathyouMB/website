@@ -3,6 +3,7 @@ title: Declarative Test-Native Software Fault Injection
 description: An approach for orchestrating software fault injection scenarios directly in familiar automated test suites.
 date: 2026-07-05
 link: https://doi.org/10.1145/3803437.3804442
+event: fse-2026
 kind: Publication
 authors:
   - Matthew MacRae-Bovell

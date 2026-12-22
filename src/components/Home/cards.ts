@@ -16,6 +16,21 @@ export const scenes = [
   "pitch", // players where they stand now, and the ball's way there
 ] as const;
 export type Scene = (typeof scenes)[number];
+/** The scene drawn for each piece that has its own */
+export const pictures: Record<string, Scene> = {
+  "Can AI Agents Identify What State Their Actions Depend On?": "agent",
+  "Fields in Computer Science: What Is Software Engineering?": "code",
+  "Declarative Test-Native Software Fault Injection": "fault",
+  "Fine-Grained Personal Access Tokens": "key",
+  "Evaluating Emoji Semantics: A Comparison of Computational Embeddings and Human Valence Judgements":
+    "emoji",
+  "A Beginner's Guide to Observability: Logs, Metrics, and Traces Explained":
+    "telemetry",
+  "Carleton Computer Science: Maximizing Your Honours Project": "cap",
+  "Code Review Strategies Every Team Should Be Using": "review",
+  "State vs. Path: Evaluating Outcome-Predictive Validity in Multi-Agent Tactical Precedent Retrieval":
+    "pitch",
+};
 const START = `precision highp float;
 uniform vec2 r; uniform float t, s;
 float px;
@@ -180,23 +195,29 @@ const SCENES = [
   `
   float R=.43; vec2 e=vec2(abs(p.x),p.y);
   float z=.0538, way=p.x/.8;
+  // A blink every few seconds, and a scan line sweeping down the measured half
+  float bl=1.-.88*smoothstep(.0,.04,fract(t*.22)-.9)*smoothstep(.1,.06,fract(t*.22)-.9);
+  float scan=.55-fract(t*.16)*1.1;
   if(p.x<0.){
     for(int j=3;j>0;j--) put(c,disc(p,R+float(j)*.11+.012*sin(t*.6-float(j))),mix(PAPER,j==2?WHITE:TINT,.75-.15*float(j)));
     put(c,disc(p,R),WHITE);
-    put(c,length((e-vec2(.15,.11))/vec2(1.,1.5))-.042,NAVY);
+    put(c,length((e-vec2(.15,.11))/vec2(1.,1.5*bl))-.042,NAVY);
     put(c,p.y<-.06?abs(length(p-vec2(0.,-.03))-.235)-.027:length(e-vec2(.233,-.06))-.027,NAVY);
   } else {
     vec2 g=floor(p/z), m=(g+.5)*z, q=p-m, a=vec2(m.x,m.y);
     float k=h(g+33.), beat=.5+.5*sin(t*.8+k*30.);
-    float eye=length((a-vec2(.16,.11))/vec2(1.,1.5))-.05;
+    float eye=length((a-vec2(.16,.11))/vec2(1.,1.5*bl))-.05;
     float grin=a.y<-.05?abs(length(a-vec2(0.,-.03))-.235)-.03:length(a-vec2(.235,-.05))-.03;
     float size=z*.5;
     if(length(m)<R){
       put(c,box(q,vec2(size),0.),k>.84?TINT:k>.62?mix(TINT,WHITE,.55):WHITE);
       if(min(eye,grin)<0.) put(c,box(q,vec2(size),0.),k>.8?NAVY:BLUE);
+      // The scan lights the row it passes
+      float near=1.-smoothstep(0.,z*1.6,abs(m.y-scan));
+      if(near>.3) put(c,box(q,vec2(size*(.55+.45*near)),z*.12),min(eye,grin)<0.?NAVY:BLUE);
     } else {
       float far=(length(m)-R)/.5;
-      float keep=size*(1.-far)*(.55+.35*beat);
+      float keep=size*(1.-far)*(.35+.6*beat);
       if(k>.35+.3*far) put(c,box(q,vec2(max(keep,.004)),0.),k>.9?BLUE:k>.8?NAVY:k>.6?WHITE:TINT);
     }
   }`,
@@ -345,9 +366,6 @@ void main(){
   vec2 p=(gl_FragCoord.xy-.5*r)*fit;
   vec3 c=PAPER;
   ${scene}
-  // Printed grain, a little stronger on the dark inks
-  float grain=fract(sin(dot(gl_FragCoord.xy+s,vec2(12.9898,78.233)))*43758.5453)-.5;
-  c+=grain*mix(.085,.045,c.g);
   gl_FragColor=vec4(c,1.);
 }`;
 
@@ -357,3 +375,7 @@ export const card = (c: HTMLCanvasElement) =>
     c,
     shader(SCENES[Math.max(0, scenes.indexOf(c.dataset.scene as Scene))]),
   );
+
+/** The whole fragment shader for a scene, for drawing it somewhere else */
+export const frag = (scene: string) =>
+  shader(SCENES[Math.max(0, scenes.indexOf(scene as Scene))]);
