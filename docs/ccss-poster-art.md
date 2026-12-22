@@ -103,7 +103,7 @@ deterministic: running it again gives the same files.
 Look at every result before committing. To check that no title or date text is
 left along the top edge of a crop, render just the top 60 px of each `-art`
 image side by side at full width; any fleck of coloured text shows up clearly.
-Then look at the cards on the Activity wall (`/activity/`) and the Talks page
+Then look at the cards in the activity feed on the home page (`/#activity`) and the Talks page
 (`/presentations/`).
 
 The Week of Awesome 2022 event shows only its banner. Its individual event
