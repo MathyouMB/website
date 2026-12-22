@@ -3,15 +3,15 @@ title: "Florida"
 description: "A road trip down Florida: Disney's Hollywood Studios and Animal Kingdom in Orlando, the Saturn V at Kennedy Space Center, Miami Beach, and the sea turtle hospital in the Keys."
 date: 2023-05-01
 country: "USA"
-image: "/images/trips/florida-2023/hollywood-studios.webp"
+image: "/images/trips/florida-2023/miami-beach-arcs.webp"
 photos:
+  - "/images/trips/florida-2023/miami-beach-arcs.webp"
   - "/images/trips/florida-2023/hollywood-studios.webp"
   - "/images/trips/florida-2023/miami-beach.webp"
   - "/images/trips/florida-2023/pandora.webp"
   - "/images/trips/florida-2023/saturn-v.webp"
   - "/images/trips/florida-2023/rise-of-the-resistance.webp"
   - "/images/trips/florida-2023/capybara.webp"
-  - "/images/trips/florida-2023/miami-beach-arcs.webp"
   - "/images/trips/florida-2023/turtle-hospital.webp"
 tags: ["road-trip", "theme-parks", "beach", "city"]
 locations:
