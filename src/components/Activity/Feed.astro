@@ -301,6 +301,8 @@ const slots = items.map((_, n) => ({
 // they never take a big or wide card either.
 const quiet = new Set<string>([
   "A Hidden Cost Of Remote Work On Early Developer Growth",
+  // (the CUSEC 2025 talk beside it matters more)
+  "Student to Software Engineer",
 ]);
 // Pieces given a set shape, by link: square art on a big card or a regular
 // one, or a wide card with wide art
@@ -491,7 +493,9 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
                 major:
                   ((t.type === "Work" && !isJob(t)) ||
                     t.type === "Travel" ||
-                    t.type === "Event") &&
+                    t.type === "Event" ||
+                    // a talk with a photo of me giving it
+                    (t.type === "Talk" && !!t.photo)) &&
                   // (a trip stays big: its portrait cover is cropped wide)
                   (t.type === "Travel" ||
                     !((photoRatios.get(t.poster ?? t.photo) ?? 1.5) < 1)),
@@ -953,7 +957,17 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       // A row needs more cards if filling it would take any card past two
       // columns wide
       const need = (r: typeof last) => cols > 2 * r.length;
+      // (never leaving the row above needing more itself; if it would, and
+      // both rows fit in one, they become one row)
       while (last && prev && need(last) && prev.length > 1) {
+        if (need(prev.slice(1))) {
+          if (prev.length + last.length <= cols) {
+            prev.push(...last.map((r) => [r[0], 1, r[2]] as typeof r));
+            prev.forEach((r) => (r[1] = 1));
+            pending.pop();
+          }
+          break;
+        }
         // Borrow the card from the row above that best takes being widened
         const pick = prev.reduce(
           (best, r, k) =>
