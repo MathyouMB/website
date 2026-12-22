@@ -50,7 +50,46 @@ const whole: Record<string, string> = {
   "/images/presentations/posters/fse-2026.webp": "#2f73ab",
 };
 
-const listed = newest(all)
+// When each job started, as its own entry with the company's logo
+const jobs: Item[] = (
+  [
+    [
+      "Cohere",
+      "2026-12-01",
+      "https://cohere.com",
+      "Member of Technical Staff on an agentic platform team.",
+    ],
+    [
+      "GitLab",
+      "2025-05-01",
+      "https://about.gitlab.com",
+      "Access control and permissions across the whole platform.",
+    ],
+    [
+      "Jobber",
+      "2023-05-01",
+      "https://www.getjobber.com",
+      "The developer platform, integrations and automations for home service businesses.",
+    ],
+    [
+      "Shopify",
+      "2022-01-01",
+      "https://www.shopify.com",
+      "Shopify Flow, the automation tool running millions of tasks for merchants.",
+    ],
+  ] as const
+).map(([company, date, href, desc]) => ({
+  type: "Work",
+  title: `Joined ${company}`,
+  desc,
+  date: new Date(date),
+  href,
+  external: true,
+  venue: company,
+}));
+
+const listed = [...newest(all), ...jobs]
+  .sort((a, b) => b.date.getTime() - a.date.getTime())
   .filter(
     (i) => (i.type !== "Project" || projects[i.href]) && !hidden.has(i.href),
   )
