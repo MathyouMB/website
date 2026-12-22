@@ -1803,12 +1803,16 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       grid-column: auto;
       grid-row: auto;
     }
-    .art {
+    /* One column on phones: every card the same size, whatever its kind.
+       The same 16:9 picture (posters and half-height talks included), and
+       the title always takes two lines */
+    .wall .tile .art {
       flex: none;
       aspect-ratio: 16 / 9;
     }
-    .short .art {
-      aspect-ratio: 2.4;
+    .wall .tile .words strong {
+      -webkit-line-clamp: 2;
+      min-height: 2.6em;
     }
   }
 
