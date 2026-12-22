@@ -18,7 +18,8 @@ export async function getStaticPaths() {
 const { job } = Astro.props;
 const { Content } = await job.render();
 const { company, date, href, team, role } = job.data;
-const title = job.data.title ?? `Joined ${company}`;
+// The page is named for the company; the Activity card says "Joined"
+const title = company;
 const brand = companies[company];
 
 // The colours and width of the Engineering page
