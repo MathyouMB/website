@@ -863,7 +863,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         .filter(
           (t) =>
             span.get(t) === 1 &&
-            !t.matches(".keep, .mini") &&
+            !t.matches(".keep, .mini, [data-look=poster]") &&
             !stacked.has(t) &&
             !stackWith.has(t),
         )
@@ -896,14 +896,25 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     // Lays one row of [card, span] pairs, widening them to the full width
     const layRow = (row: [HTMLElement, number, HTMLElement?][]) => {
       let used = row.reduce((a, [, n]) => a + n, 0);
+      // With room to spare, a stacked pair stands side by side instead, each
+      // full height, rather than both stretching wide
+      for (let k = 0; k < row.length && used < cols; k++) {
+        const [t, n, under] = row[k];
+        if (!under) continue;
+        row.splice(k, 1, [t, n], [under, 1]);
+        used++;
+      }
       // Widen one column at a time: the narrowest card first, the bigger
       // kinds before the rest
       while (used < cols) {
-        const open = row.filter((r) => !r[0].matches(".keep"));
-        const r = [...(open.length ? open : row)].sort(
-          (a, b) =>
-            a[1] - b[1] ||
-            Number(b[0].matches(".major")) - Number(a[0].matches(".major")),
+        // Up to two columns: open cards first, then kept-narrow ones; only
+        // if every card is already two wide does one go wider
+        const open = row.filter(
+          (r) => !r[0].matches(".keep, [data-look=poster]") && r[1] < 2,
+        );
+        const under2 = row.filter((r) => r[1] < 2);
+        const r = [...(open.length ? open : under2.length ? under2 : row)].sort(
+          (a, b) => a[1] - b[1] || widenable(b[0]) - widenable(a[0]),
         )[0];
         r[1]++;
         used++;
@@ -930,13 +941,46 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       y += rowH + gy;
     };
 
+    // Rows wait until their year is done, so a short last row can borrow
+    // cards from the row above rather than stretch one card across the wall
+    let pending: [HTMLElement, number, HTMLElement?][][] = [];
+    // How well a card takes being widened: logo-only posters and kept-narrow
+    // cards worst, the bigger kinds best
+    const widenable = (t: HTMLElement) =>
+      t.matches(".keep, .mini, [data-look=poster]")
+        ? 0
+        : t.matches(".major")
+          ? 2
+          : 1;
+    const flush = () => {
+      const last = pending[pending.length - 1];
+      const prev = pending[pending.length - 2];
+      // A row needs more cards if filling it would take any card past two
+      // columns wide
+      const need = (r: typeof last) => cols > 2 * r.length;
+      while (last && prev && need(last) && prev.length > 1) {
+        // Borrow the card from the row above that best takes being widened
+        const pick = prev.reduce(
+          (best, r, k) =>
+            !r[2] && widenable(r[0]) > widenable(prev[best][0]) ? k : best,
+          prev.length - 1,
+        );
+        const [moved] = prev.splice(pick, 1);
+        moved[1] = 1;
+        last.unshift(moved);
+        prev.forEach((r) => (r[1] = Math.min(r[1], 2)));
+      }
+      pending.forEach(layRow);
+      pending = [];
+    };
     const queue = [...tiles];
     let row: [HTMLElement, number, HTMLElement?][] = [];
     let free = cols;
     while (queue.length) {
       const t = queue.shift()!;
       if (t.classList.contains("year-mark")) {
-        if (row.length) layRow(row);
+        if (row.length) pending.push(row);
+        flush();
         row = [];
         free = cols;
         if (y) y += gy * 0.4;
@@ -969,12 +1013,13 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       row.push([t, n, under]);
       free -= n;
       if (!free) {
-        layRow(row);
+        pending.push(row);
         row = [];
         free = cols;
       }
     }
-    if (row.length) layRow(row);
+    if (row.length) pending.push(row);
+    flush();
     wall.style.height = `${y}px`;
   };
   document.fonts?.ready.then(() => {
@@ -1428,7 +1473,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 0;
+    object-position: 50% 50%;
     transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .tile:hover .product > img {
