@@ -31,6 +31,9 @@ const presentationCollection = defineCollection({
     poster: z.string().optional(),
     /** The event's logo, for a talk without a poster */
     logo: z.string().optional(),
+    /** A photo of me giving the talk; it shows in place of the logo, with
+     * the logo in its corner */
+    photo: z.string().optional(),
     /** The event it was given at, by its file name in src/content/events */
     event: z.string().optional(),
     /** Who hosted it, such as "CCSS", for its logo on the card */

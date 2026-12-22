@@ -53,6 +53,9 @@ const hidden = new Set([
 // Photos for a piece, by link: the first shows on its card, and pointing at
 // the card steps through the rest
 const galleries: Record<string, string[]> = {
+  "https://questions.carletoncomputerscience.ca/comp2804": [
+    "/images/projects/question-repository.webp",
+  ],
   "https://ccss.carleton.ca/news/our-new-logo/": [
     "/images/projects/ccss-logo.webp",
   ],
@@ -267,15 +270,21 @@ const carleton: Brand = {
 };
 // A talk or event run by a group (CCSS) shows the group's logo in the corner
 const badgeOf = (i: Item) =>
-  i.host && brands[i.host]
-    ? brands[i.host]
-    : i.event || i.type === "Event"
-      ? undefined
-      : i.type === "Work" && i.venue
-        ? brands[i.venue]
-        : i.venue?.includes("Carleton")
-          ? carleton
-          : undefined;
+  // (CCSS talks go without; their art already speaks for them)
+  i.host && i.type === "Talk"
+    ? undefined
+    : i.host && brands[i.host]
+      ? brands[i.host]
+      : i.event || i.type === "Event"
+        ? undefined
+        : // A talk's photo carries its event's logo
+          i.type === "Talk" && i.logo
+          ? { logo: i.logo, panel: "#fff", pad: "12%" }
+          : i.type === "Work" && i.venue
+            ? brands[i.venue]
+            : i.venue?.includes("Carleton")
+              ? carleton
+              : undefined;
 
 // A talk without a poster but with its event's logo shows that, bare on a
 // night panel
@@ -292,6 +301,8 @@ const slots = items.map((_, n) => ({
 // they never take a big or wide card either.
 const quiet = new Set<string>([
   "A Hidden Cost Of Remote Work On Early Developer Growth",
+  // (the CUSEC 2025 talk beside it matters more)
+  "Student to Software Engineer",
 ]);
 // Pieces given a set shape, by link: square art on a big card or a regular
 // one, or a wide card with wide art
@@ -475,14 +486,19 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
                 keep:
                   (t.type === "Talk" && t.host === "CCSS") ||
                   isJob(t) ||
-                  (photoRatios.get(t.poster ?? t.photo) ?? 1.5) < 1,
+                  (t.type !== "Travel" &&
+                    (photoRatios.get(t.poster ?? t.photo) ?? 1.5) < 1),
                 // Shipped work, trips and events get the bigger cards
-                // (unless its picture is portrait, which reads better narrow)
+                // (unless its picture is portrait, which reads better narrow;
                 major:
                   ((t.type === "Work" && !isJob(t)) ||
                     t.type === "Travel" ||
-                    t.type === "Event") &&
-                  !((photoRatios.get(t.poster ?? t.photo) ?? 1.5) < 1),
+                    t.type === "Event" ||
+                    // a talk with a photo of me giving it
+                    (t.type === "Talk" && !!t.photo)) &&
+                  // (a trip stays big: its portrait cover is cropped wide)
+                  (t.type === "Travel" ||
+                    !((photoRatios.get(t.poster ?? t.photo) ?? 1.5) < 1)),
               },
             ]}
             data-look={t.look}
@@ -784,7 +800,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           : innerWidth <= 1100
             ? 3
             : 4;
-    tiles.forEach((t) => t.classList.remove("stretched", "halved"));
+    tiles.forEach((t) => t.classList.remove("stretched"));
     if (cols === 1) {
       wall.classList.remove("laid");
       wall.style.height = "";
@@ -811,8 +827,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       if (t.classList.contains("year-mark")) years.push([]);
       else years[years.length - 1].push(t);
     // Half-height cards are paired up front, a year at a time: CCSS talks two
-    // by two, and a last one left over with the nearest small card of that
-    // year (not a photo or a big kind). The earlier card heads the stack.
+    // by two. Only CCSS talks are ever half height, so one left over stands
+    // as an ordinary card. The earlier card heads the stack.
     const stackWith = new Map<HTMLElement, HTMLElement>();
     const stacked = new Set<HTMLElement>();
     for (const cards of years) {
@@ -820,24 +836,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       const pairs: [HTMLElement, HTMLElement][] = [];
       for (let k = 0; k + 1 < minis.length; k += 2)
         pairs.push([minis[k], minis[k + 1]]);
-      if (minis.length % 2) {
-        const lone = minis[minis.length - 1];
-        const at = cards.indexOf(lone);
-        const near = cards
-          .filter(
-            (z) =>
-              !z.matches(".mini, .major, .big, .wide, [data-look=photo]") &&
-              !stacked.has(z),
-          )
-          .sort(
-            (a, b) =>
-              Math.abs(cards.indexOf(a) - at) - Math.abs(cards.indexOf(b) - at),
-          )[0];
-        if (near) {
-          near.classList.add("halved");
-          pairs.push([lone, near]);
-        }
-      }
+      if (minis.length % 2) minis[minis.length - 1].classList.remove("mini");
       for (const [a, b] of pairs) {
         const [head, tail] =
           cards.indexOf(a) < cards.indexOf(b) ? [a, b] : [b, a];
@@ -958,7 +957,17 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       // A row needs more cards if filling it would take any card past two
       // columns wide
       const need = (r: typeof last) => cols > 2 * r.length;
+      // (never leaving the row above needing more itself; if it would, and
+      // both rows fit in one, they become one row)
       while (last && prev && need(last) && prev.length > 1) {
+        if (need(prev.slice(1))) {
+          if (prev.length + last.length <= cols) {
+            prev.push(...last.map((r) => [r[0], 1, r[2]] as typeof r));
+            prev.forEach((r) => (r[1] = 1));
+            pending.pop();
+          }
+          break;
+        }
         // Borrow the card from the row above that best takes being widened
         const pick = prev.reduce(
           (best, r, k) =>
@@ -983,7 +992,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         flush();
         row = [];
         free = cols;
-        if (y) y += gy * 0.4;
+        // A clear break above each year after the first
+        if (y) y += gy * 2.5;
         t.style.left = "0px";
         t.style.top = `${y}px`;
         t.style.width = "100%";
@@ -1392,7 +1402,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: 4.75rem;
     grid-auto-flow: row;
-    gap: 1.5rem 1.4rem;
+    /* The same 1rem gap as the bento above */
+    gap: 1rem;
     width: var(--page-width);
     margin: 0 auto;
     padding: 0.5rem 0 8rem;
@@ -1401,15 +1412,17 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     grid-row: span 5;
     display: flex;
     flex-direction: column;
-    padding: 0.55rem;
-    border-radius: 22px;
+    /* Same corners and inset as the bento's picture tiles */
+    /* Padding and border sit inside the width the wall gives it */
+    box-sizing: border-box;
+    padding: 0.6rem;
+    border-radius: 18px;
+    /* The same 1px rule as the bento's tiles, so cards read apart */
+    border: 1px solid var(--line);
     background: #fff;
-    box-shadow:
-      0 0 0 1px #0f172a0f,
-      0 10px 30px -12px #0f172a2e;
+    box-shadow: 0 8px 24px -14px #0f172a33;
     color: inherit;
     text-decoration: none;
-    transform: translateY(var(--nudge)) rotate(var(--tilt));
     transition:
       transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
       box-shadow 0.5s ease;
@@ -1431,10 +1444,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   .tile:hover,
   .tile:focus-visible {
     z-index: 1;
-    transform: translateY(calc(var(--nudge) - 6px)) rotate(0deg) scale(1.02);
-    box-shadow:
-      0 0 0 1px #0f172a0f,
-      0 24px 50px -16px #0f172a4d;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -18px #0f172a4d;
   }
   .tile:focus-visible {
     outline: 2px solid var(--accent);
@@ -1445,7 +1456,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     flex: 1;
     min-height: 0;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: 12px;
     isolation: isolate;
   }
   .art canvas {
@@ -1583,7 +1594,6 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     width: var(--icon);
     aspect-ratio: 1;
     translate: -50% -55%;
-    rotate: calc(var(--tilt) * -2);
     padding: calc(var(--icon) * var(--padf, 0));
     border-radius: 22%;
     background: var(--bg);
@@ -1614,8 +1624,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     align-self: start;
   }
   /* Stretched to close a gap: the art takes the extra room */
-  .tile.mini.stretched .words strong,
-  .tile.halved.stretched .words strong {
+  .tile.mini.stretched .words strong {
     -webkit-line-clamp: 2;
   }
   .tile.stretched .art {
@@ -1713,7 +1722,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     color: var(--ink);
   }
   .words {
-    padding: 0.75rem 0.45rem 0.35rem;
+    padding: 0.85rem 0.5rem 0.45rem;
   }
   .words small {
     display: flex;
@@ -1767,8 +1776,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   @keyframes drop {
     from {
       opacity: 0;
-      transform: translateY(calc(var(--nudge) + 28px))
-        rotate(calc(var(--tilt) * 3));
+      transform: translateY(28px);
     }
   }
   @media (max-width: 1100px) {
@@ -1794,7 +1802,6 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     .tile.wide {
       grid-column: auto;
       grid-row: auto;
-      transform: translateY(0) rotate(calc(var(--tilt) * 0.6));
     }
     .art {
       flex: none;

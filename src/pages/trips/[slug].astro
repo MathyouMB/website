@@ -4,12 +4,14 @@ import Main from "../../layouts/Main/Main.astro";
 import Header from "../../components/Home/Header.astro";
 import Mark from "../../components/Home/Mark.astro";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+import { showTrip } from "../../components/Home/data";
 
 // A page for each trip with my own photos: what I did, the photos, and the
 // places along the way
+// (trips before 2026 only when the HOME_TRIPS flag is on)
 export async function getStaticPaths() {
   return (await getCollection("trips"))
-    .filter((t) => t.data.photos.length)
+    .filter((t) => showTrip(t) && t.data.photos.length)
     .map((trip) => ({ params: { slug: trip.slug }, props: { trip } }));
 }
 
