@@ -1201,15 +1201,11 @@ const layer: Record<Item["type"], string> = {
         --lag: 3;
       }
       @media (max-width: 640px) {
-        /* On phones the photo, hello and job are one card, so it comes in
-           whole */
+        /* On phones only the featured card comes in; everything under it is
+           simply there */
+        .featured > .t:not(.feature),
         .featured > .me > .t {
           animation: none;
-        }
-        .featured > .me {
-          animation: appear linear both;
-          animation-timeline: view();
-          animation-range: entry 5rem entry 24rem;
         }
       }
       /* On the full grid the tiles sit side by side under the header, so they
