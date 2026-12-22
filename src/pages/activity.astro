@@ -40,22 +40,24 @@ const listed = newest(all)
   )
   .map((i) => ({ ...i, poster: i.poster ?? talkPosters.get(i.title) }));
 
-// Photos and symbols for events where several talks were given
-const events: Record<string, { photo: string; badge: Brand }> = {
+// Photos from events where several talks were given
+// (the first shows on the card; pointing at it steps through the rest)
+const events: Record<string, { photos: string[] }> = {
   "Hack the Tunnels 2023": {
-    photo: "/images/presentations/series/hack-the-tunnels-2023.webp",
-    badge: {
-      logo: "/images/presentations/series/hack-the-tunnels-symbol.webp",
-      panel: "",
-      bg: "#111",
-      pad: "14%",
-    },
+    photos: [1, 2, 3, 4].map(
+      (n) =>
+        `/images/presentations/series/hack-the-tunnels-2023${n > 1 ? `-${n}` : ""}.webp`,
+    ),
   },
 };
 
 // A series of posts shows as one entry that leads to its page, rather than a
 // run of posts, with their covers fanned out as its picture
-type Entry = Item & { series?: { img: string; sky: string }[] };
+type Entry = Item & {
+  series?: { img: string; sky: string }[];
+  /** More photos, shown in turn while the card is pointed at */
+  more?: string[];
+};
 const sky = covers as Record<string, { img: string; sky: string }>;
 const series = ["winter-2025"];
 const allPosts = await posts();
@@ -66,8 +68,8 @@ for (const i of listed) {
       series.includes(s.id) &&
       allPosts.some((p) => i.href === `/blog/${p.slug}/` && inSection(s.id, p)),
   );
-  // Talks in a series show as one entry too, on a photo from the event with
-  // its symbol in the corner, leading to that group on the Talks page
+  // Talks in a series show as one entry too, on a photo from the event,
+  // leading to that group on the Talks page
   if (i.group) {
     const id = i.group.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     const href = `/presentations/#${id}`;
@@ -81,7 +83,8 @@ for (const i of listed) {
       external: false,
       venue: `Series · ${its.length} talks`,
       ...(events[i.group] && {
-        photo: events[i.group].photo,
+        photo: events[i.group].photos[0],
+        more: events[i.group].photos.slice(1),
         poster: undefined,
       }),
     });
@@ -199,8 +202,8 @@ const carleton: Brand = {
   pad: "8%",
 };
 const badgeOf = (i: Item) =>
-  i.group && events[i.group]
-    ? events[i.group].badge
+  i.group
+    ? undefined
     : i.type === "Work" && i.venue
       ? brands[i.venue]
       : i.venue?.includes("Carleton")
@@ -348,6 +351,9 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           ) : t.photo ? (
             <div class:list={["art product", { paper: t.type === "Research" }]}>
               <img src={t.photo} alt="" loading="lazy" />
+              {t.more?.map((src) => (
+                <img class="more" src={src} alt="" loading="lazy" />
+              ))}
               {t.badge && (
                 <span
                   class="badge"
@@ -637,6 +643,27 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       });
       tile.addEventListener("pointerleave", () => cancelAnimationFrame(raf));
     });
+
+  // A card with several photos steps through them while pointed at
+  document.querySelectorAll<HTMLElement>(".tile").forEach((tile) => {
+    const more = [...tile.querySelectorAll<HTMLElement>(".product > img.more")];
+    if (!more.length) return;
+    let n = 0;
+    let timer = 0;
+    const show = (k: number) =>
+      more.forEach((img, i) => img.classList.toggle("on", i === k - 1));
+    tile.addEventListener("pointerenter", () => {
+      show((n = 1));
+      timer = window.setInterval(
+        () => show((n = (n + 1) % (more.length + 1))),
+        1100,
+      );
+    });
+    tile.addEventListener("pointerleave", () => {
+      clearInterval(timer);
+      show(0);
+    });
+  });
 
   // Wall, list or wheel, kept in the address so any can be shared; the wall
   // is the page's own
@@ -1039,6 +1066,16 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   }
   .product.paper > img {
     mix-blend-mode: multiply;
+  }
+  /* An event's other photos, faded in one after another on hover */
+  .product > img.more {
+    opacity: 0;
+    transition:
+      opacity 0.6s ease,
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .product > img.more.on {
+    opacity: 1;
   }
   .badge {
     position: absolute;
