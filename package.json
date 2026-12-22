@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "covers": "node scripts/covers.mjs",
+    "poster-art": "node scripts/poster-art.mjs",
     "check": "prettier --check '**/*.{css,scss,html,js,md,ts,tsx,astro,svelte}'",
     "format": "prettier --write '**/*.{css,scss,html,js,md,ts,tsx,astro,svelte}'"
   },
