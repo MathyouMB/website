@@ -248,8 +248,13 @@ const shapes: Record<string, "big" | "small" | "wide"> = {
   "/blog/working-and-studying-at-the-same-time/": "big",
   "https://github.com/MathyouMB/chaos-spec/blob/master/report.pdf": "wide",
 };
+// Job cards all look alike: the same regular tall card for each
+const isJob = (i: Item) => i.href.startsWith("/jobs/");
 const small = (i: Item) =>
-  quiet.has(i.title) || shapes[i.href] === "small" || Boolean(i.poster);
+  quiet.has(i.title) ||
+  shapes[i.href] === "small" ||
+  Boolean(i.poster) ||
+  isJob(i);
 const roomy = (n: number) => ["big", "wide"].includes(slots[n].size);
 items.forEach((i, n) => {
   if (!small(i) || !roomy(n)) return;
@@ -301,6 +306,7 @@ const tiles = items.map((i, n) => {
     ...(i.series && { size: "wide", right: false }),
     ...(shapes[i.href] === "big" && { size: "big" }),
     ...(shapes[i.href] === "wide" && { size: "wide" }),
+    ...(isJob(i) && { size: "tall", right: false }),
     badge: i.photo ? badgeOf(i) : undefined,
     brand:
       i.type === "Work" && i.venue
