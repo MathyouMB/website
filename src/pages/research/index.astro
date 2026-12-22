@@ -567,11 +567,24 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     gap: 1.25rem;
     padding: 1.5rem 0;
   }
-  /* A paper's picture, as on the home page, at the end of its row */
-  .work.pictured {
-    grid-template-columns: 7.5rem minmax(0, 1fr) 13rem;
+  /* A paper's picture, as on the home page, at the start of its row, with
+     the tag above the title. A row without one keeps the space empty so the
+     titles line up. */
+  .work {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    grid-template-areas:
+      "art tag"
+      "art body";
+    gap: 0.55rem 1.5rem;
+  }
+  .work > .tag {
+    grid-area: tag;
+  }
+  .work > div {
+    grid-area: body;
   }
   .art {
+    grid-area: art;
     position: relative;
     align-self: start;
     display: block;
@@ -855,13 +868,12 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 
   @media (max-width: 640px) {
     .year,
-    .work,
-    .work.pictured {
+    .work {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "art" "tag" "body";
       gap: 0;
     }
     .art {
-      order: -1;
       margin-bottom: 0.9rem;
       aspect-ratio: 16 / 9;
     }
