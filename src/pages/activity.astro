@@ -308,6 +308,8 @@ const tiles = items.map((i, n) => {
     ...(shapes[i.href] === "big" && { size: "big" }),
     ...(shapes[i.href] === "wide" && { size: "wide" }),
     ...(isJob(i) && { size: "tall", right: false }),
+    // Shipped engineering work always gets a big card
+    ...(i.type === "Work" && !isJob(i) && { size: "big" }),
     badge: i.photo ? badgeOf(i) : undefined,
     brand:
       i.type === "Work" && i.venue
