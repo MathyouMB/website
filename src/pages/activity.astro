@@ -303,7 +303,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
 
 <Main
   title="Activity | Matthew MacRae-Bovell"
-  description="Everything Matthew MacRae-Bovell has published, presented, and built, newest first."
+  description="The papers, products, posts, and talks Matthew MacRae-Bovell has worked on, newest first."
   hideNav
   styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
 >
@@ -312,8 +312,11 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   <section class="hero">
     <div class="intro">
       <div class="eyebrow">Activity</div>
-      <h1>Everything, <span>newest first.</span></h1>
-      <p>Research, engineering, writing, and talks, all in one place.</p>
+      <h1>Things I've <span>worked on.</span></h1>
+      <p>
+        Papers I've written, products I've shipped, posts I've published, and
+        talks I've given, newest first.
+      </p>
     </div>
     <div class="views" role="group" aria-label="View">
       <button type="button" data-view="wall" aria-pressed="true">
