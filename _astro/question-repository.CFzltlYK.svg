@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="780" viewBox="0 0 1100 780">
+<rect width="1100" height="780" fill="#faf3f3"/>
+<text x="287" y="146" font-family="Menlo, monospace" font-size="22" letter-spacing="3" fill="#6b5f60">COMP 2804 · AT LEAST TWO 1s?</text>
+<g opacity="1">
+<rect x="287" y="200" width="62" height="62" rx="12" fill="#e91c24"/>
+<text x="318.0" y="242.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#fff">1</text>
+<rect x="361" y="200" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="392.0" y="242.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="435" y="200" width="62" height="62" rx="12" fill="#e91c24"/>
+<text x="466.0" y="242.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#fff">1</text>
+<rect x="509" y="200" width="62" height="62" rx="12" fill="#e91c24"/>
+<text x="540.0" y="242.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#fff">1</text>
+<rect x="583" y="200" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="614.0" y="242.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="657" y="200" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="688.0" y="242.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+</g>
+<circle cx="765" cy="231.0" r="24" fill="#1d1d1f"/><path d="M754 231.0 l8 8 l15 -16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g opacity="0.38">
+<rect x="287" y="288" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="318.0" y="330.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="361" y="288" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="392.0" y="330.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="435" y="288" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="466.0" y="330.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="509" y="288" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="540.0" y="330.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="583" y="288" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="614.0" y="330.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="657" y="288" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="688.0" y="330.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+</g>
+<circle cx="765" cy="319.0" r="24" fill="none" stroke="#f3c2c4" stroke-width="4"/><path d="M756 310.0 l18 18 M774 310.0 l-18 18" stroke="#f3c2c4" stroke-width="5" stroke-linecap="round"/>
+<g opacity="0.38">
+<rect x="287" y="376" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="318.0" y="418.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="361" y="376" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="392.0" y="418.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="435" y="376" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="466.0" y="418.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="509" y="376" width="62" height="62" rx="12" fill="#e91c24"/>
+<text x="540.0" y="418.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#fff">1</text>
+<rect x="583" y="376" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="614.0" y="418.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="657" y="376" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="688.0" y="418.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+</g>
+<circle cx="765" cy="407.0" r="24" fill="none" stroke="#f3c2c4" stroke-width="4"/><path d="M756 398.0 l18 18 M774 398.0 l-18 18" stroke="#f3c2c4" stroke-width="5" stroke-linecap="round"/>
+<g opacity="1">
+<rect x="287" y="464" width="62" height="62" rx="12" fill="#e91c24"/>
+<text x="318.0" y="506.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#fff">1</text>
+<rect x="361" y="464" width="62" height="62" rx="12" fill="#e91c24"/>
+<text x="392.0" y="506.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#fff">1</text>
+<rect x="435" y="464" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="466.0" y="506.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="509" y="464" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="540.0" y="506.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+<rect x="583" y="464" width="62" height="62" rx="12" fill="#e91c24"/>
+<text x="614.0" y="506.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" font-weight="700" fill="#fff">1</text>
+<rect x="657" y="464" width="62" height="62" rx="12" fill="#fff" stroke="#f3c2c4" stroke-width="3"/>
+<text x="688.0" y="506.0" text-anchor="middle" font-family="Menlo, monospace" font-size="30" fill="#f3c2c4">0</text>
+</g>
+<circle cx="765" cy="495.0" r="24" fill="#1d1d1f"/><path d="M754 495.0 l8 8 l15 -16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="287" y="622" font-family="Georgia, serif" font-size="78" fill="#1d1d1f">2<tspan font-size="46" dy="-32">n</tspan></text>
+<text x="291" y="662" font-family="Menlo, monospace" font-size="19" letter-spacing="1" fill="#6b5f60">all strings</text>
+<text x="472" y="622" font-family="Georgia, serif" font-size="78" fill="#1d1d1f">− 1</text>
+<text x="476" y="662" font-family="Menlo, monospace" font-size="19" letter-spacing="1" fill="#6b5f60">no 1s</text>
+<text x="642" y="622" font-family="Georgia, serif" font-size="78" fill="#1d1d1f">− n</text>
+<text x="646" y="662" font-family="Menlo, monospace" font-size="19" letter-spacing="1" fill="#6b5f60">one 1</text>
+</svg>
