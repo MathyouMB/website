@@ -23,7 +23,7 @@ const { all, talks, travel } = await load();
 // paper borrows the talk's poster
 const talkPosters = new Map(talks.map((t) => [t.title, t.poster]));
 // Side projects are left out, except these, by link, each shown as its logo
-// on a panel of its own colour
+// on a panel of its own colour (or any with photos in `galleries`)
 const projects: Record<string, Brand> = {
   "https://student-to-software-engineer.org/": {
     logo: "/images/projects/student-to-software-engineer.webp",
@@ -39,7 +39,11 @@ const hidden = new Set([
 ]);
 // Photos for a piece, by link: the first shows on its card, and pointing at
 // the card steps through the rest
-const galleries: Record<string, string[]> = {};
+const galleries: Record<string, string[]> = {
+  "https://ccss.carleton.ca/news/our-new-logo/": [
+    "/images/projects/ccss-logo.webp",
+  ],
+};
 
 // When each job started, from src/content/jobs, each with its own page
 const jobs: Item[] = (await getCollection("jobs")).map((j) => ({
@@ -62,7 +66,9 @@ const trips = travel.map((t) => ({
 const listed = [...newest(all), ...jobs, ...trips]
   .sort((a, b) => b.date.getTime() - a.date.getTime())
   .filter(
-    (i) => (i.type !== "Project" || projects[i.href]) && !hidden.has(i.href),
+    (i) =>
+      (i.type !== "Project" || projects[i.href] || galleries[i.href]) &&
+      !hidden.has(i.href),
   )
   .map((i) => ({ ...i, poster: i.poster ?? talkPosters.get(i.title) }))
   .map((i) =>
@@ -1146,6 +1152,16 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   .product {
     background: #eef1f7;
   }
+  /* A faint edge, so a light picture still reads as its own panel */
+  .product::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px #0f172a14;
+    pointer-events: none;
+  }
   .product > img,
   .product > video {
     position: absolute;
@@ -1371,6 +1387,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     padding: 0.3rem 0.65rem;
     border-radius: 99px;
     background: #fff;
+    box-shadow: 0 1px 6px -1px #0f172a2e;
     font-size: 0.68rem;
     color: var(--ink);
   }
