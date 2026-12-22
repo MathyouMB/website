@@ -253,6 +253,21 @@ const layer: Record<Item["type"], string> = {
 </div>
 
 <script>
+  // A safety net for the tiles' scroll-linked reveal: once the header has
+  // scrolled off the screen the reveal is long done, so the tiles are made
+  // plainly visible for good, even if the browser loses track of the
+  // header's scroll timeline (which once left them hidden)
+  {
+    const bento = document.querySelector<HTMLElement>(".bento.featured");
+    const hero = document.querySelector<HTMLElement>(".hero");
+    if (bento && hero)
+      new IntersectionObserver(([e], seen) => {
+        if (e.isIntersecting) return;
+        bento.classList.add("shown");
+        seen.disconnect();
+      }).observe(hero);
+  }
+
   import { card } from "./cards";
 
   // The featured tile steps through its picks, fading from one to the next
@@ -1216,6 +1231,11 @@ const layer: Record<Item["type"], string> = {
         }
       }
     }
+  }
+  .bento.shown > .t,
+  .bento.shown > .me,
+  .bento.shown > .me > .t {
+    animation: none !important;
   }
   @keyframes appear {
     from {
