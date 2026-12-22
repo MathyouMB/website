@@ -366,9 +366,6 @@ void main(){
   vec2 p=(gl_FragCoord.xy-.5*r)*fit;
   vec3 c=PAPER;
   ${scene}
-  // Printed grain, a little stronger on the dark inks
-  float grain=fract(sin(dot(gl_FragCoord.xy+s,vec2(12.9898,78.233)))*43758.5453)-.5;
-  c+=grain*mix(.085,.045,c.g);
   gl_FragColor=vec4(c,1.);
 }`;
 

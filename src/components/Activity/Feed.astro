@@ -750,7 +750,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   ];
   const still0 = (c: HTMLCanvasElement) => 20 + Number(c.dataset.seed) * 3;
   const size = (c: HTMLCanvasElement) => {
-    const d = Math.min(devicePixelRatio || 1, 1.5);
+    const d = Math.min(devicePixelRatio || 1, 2);
     const w = Math.round(c.clientWidth * d);
     const h = Math.round(c.clientHeight * d);
     if (w === c.width && h === c.height) return false;
