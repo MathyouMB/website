@@ -96,6 +96,7 @@ export async function load() {
       venue: t.data.location,
       poster: t.data.poster,
       logo: t.data.logo,
+      photo: t.data.photo,
       event: t.data.event,
       host: t.data.host,
     }))

@@ -277,11 +277,14 @@ const badgeOf = (i: Item) =>
       ? brands[i.host]
       : i.event || i.type === "Event"
         ? undefined
-        : i.type === "Work" && i.venue
-          ? brands[i.venue]
-          : i.venue?.includes("Carleton")
-            ? carleton
-            : undefined;
+        : // A talk's photo carries its event's logo
+          i.type === "Talk" && i.logo
+          ? { logo: i.logo, panel: "#fff", pad: "12%" }
+          : i.type === "Work" && i.venue
+            ? brands[i.venue]
+            : i.venue?.includes("Carleton")
+              ? carleton
+              : undefined;
 
 // A talk without a poster but with its event's logo shows that, bare on a
 // night panel
