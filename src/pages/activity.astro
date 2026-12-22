@@ -16,6 +16,12 @@ import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 const theme =
   "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
 
+// The wheel view is behind a flag: set ACTIVITY_WHEEL=true to show it
+// (Astro reads "true" as a boolean, so compare as text)
+const wheelOn =
+  String(import.meta.env.ACTIVITY_WHEEL ?? process.env.ACTIVITY_WHEEL) ===
+  "true";
+
 // Everything but side projects, newest first, as the home page's Recent
 // activity lists it
 const { all, talks, travel } = await load();
@@ -422,13 +428,16 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         >
         List
       </button>
-      <button type="button" data-view="wheel" aria-pressed="false">
-        <svg viewBox="0 0 16 16" aria-hidden="true"
-          ><path d="M2.5 11a6 6 0 0 1 11 0M5 6.2 3.8 4.4M8 5V3M11 6.2l1.2-1.8"
-          ></path></svg
-        >
-        Wheel
-      </button>
+      {
+        wheelOn && (
+          <button type="button" data-view="wheel" aria-pressed="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.5 11a6 6 0 0 1 11 0M5 6.2 3.8 4.4M8 5V3M11 6.2l1.2-1.8" />
+            </svg>
+            Wheel
+          </button>
+        )
+      }
     </div>
   </section>
 
@@ -565,7 +574,12 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     }
   </section>
 
-  <section class="wheel" hidden aria-label="Activity wheel">
+  <section
+    class="wheel"
+    hidden
+    aria-label="Activity wheel"
+    data-on={wheelOn ? "" : undefined}
+  >
     <div class="year-back" aria-hidden="true">{years[0].year}</div>
     <div class="stage" tabindex="0" aria-roledescription="carousel">
       {
@@ -1069,7 +1083,9 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     }),
   );
   const asked = location.hash.slice(1);
-  pick(asked === "wheel" || asked === "list" ? asked : "wall");
+  // (#wheel opens the wall when the wheel's flag is off)
+  const wheelOn = wheel.hasAttribute("data-on");
+  pick((asked === "wheel" && wheelOn) || asked === "list" ? asked : "wall");
 
   // Show one kind at a time, hiding years left empty
   const buttons = [
