@@ -33,7 +33,7 @@ export const companies: Record<string, Brand> = {
   CCSS: {
     logo: "/images/companies/ccss.png",
     panel: "#fff",
-    pad: "6%",
+    pad: "4%",
   },
   Cohere: {
     logo: "/images/companies/cohere.png",
