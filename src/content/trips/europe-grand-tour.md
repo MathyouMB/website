@@ -3,8 +3,9 @@ title: "Europe"
 description: "26 days through Europe: Paris, Amsterdam, Neuschwanstein, Lucerne and Mount Pilatus, Zermatt under the Matterhorn, then Italy from Venice and the Cinque Terre to Rome and Naples."
 date: 2026-05-01
 country: "Europe"
-image: "/images/trips/europe-2026/vernazza.webp"
+image: "/images/trips/europe-2026/pilatus-hike.webp"
 photos:
+  - "/images/trips/europe-2026/pilatus-hike.webp"
   - "/images/trips/europe-2026/vernazza.webp"
   - "/images/trips/europe-2026/paris.webp"
   - "/images/trips/europe-2026/amsterdam.webp"
