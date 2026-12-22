@@ -1364,6 +1364,13 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   .inline :is(.head, .wall, .list) {
     width: 100%;
   }
+  /* On the home page the label stands alone, level with the views */
+  .inline .head {
+    align-items: center;
+  }
+  .inline .intro :global(.eyebrow) {
+    margin-bottom: 0;
+  }
   .inline .head {
     padding-top: 0;
   }
