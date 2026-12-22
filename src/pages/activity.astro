@@ -459,7 +459,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
             ) : t.brand ? (
               <div
                 class:list={["art brand", { bare: t.brand.bare }]}
-                style={`--panel:${t.brand.panel};--pad:${t.brand.pad ?? "0"};--bg:${t.brand.bg ?? "#fff"};--shade:${t.brand.shade ?? "rgb(0 0 0 / 0.45)"}`}
+                style={`--panel:${t.brand.panel};--padf:${parseFloat(t.brand.pad ?? "0") / 100};--bg:${t.brand.bg ?? "#fff"};--shade:${t.brand.shade ?? "rgb(0 0 0 / 0.45)"}`}
               >
                 <img src={t.brand.logo} alt={t.venue} loading="lazy" />
                 <time class="when">{month(t.date)}</time>
@@ -1245,11 +1245,15 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     position: absolute;
     top: 50%;
     left: 50%;
-    width: min(34cqw, 46cqh, 7.5rem);
+    /* Every company's icon the same size on any card; its padding is a share
+       of the icon, not of the card */
+    --icon: 6.5rem;
+    box-sizing: border-box;
+    width: var(--icon);
     aspect-ratio: 1;
     translate: -50% -55%;
     rotate: calc(var(--tilt) * -2);
-    padding: var(--pad);
+    padding: calc(var(--icon) * var(--padf, 0));
     border-radius: 22%;
     background: var(--bg);
     object-fit: contain;
