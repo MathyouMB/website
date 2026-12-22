@@ -1247,7 +1247,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     left: 50%;
     /* Every company's icon the same size on any card; its padding is a share
        of the icon, not of the card */
-    --icon: 6.5rem;
+    --icon: min(9.5rem, 64cqh, 60cqw);
     box-sizing: border-box;
     width: var(--icon);
     aspect-ratio: 1;
