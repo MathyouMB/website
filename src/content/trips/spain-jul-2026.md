@@ -7,7 +7,7 @@ country: "Spain"
 image: "/images/trips/spain-2026/sagrada-familia.webp"
 photos:
   - "/images/trips/spain-2026/sagrada-familia.webp"
-  - "/images/trips/spain-2026/madrid-celebration.webp"
+  - "/images/trips/spain-2026/madrid-celebration.mp4"
   - "/images/trips/spain-2026/portaventura.webp"
   - "/images/trips/spain-2026/salou-beach.webp"
   - "/images/trips/spain-2026/ibiza-dome.webp"

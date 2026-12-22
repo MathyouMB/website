@@ -321,9 +321,14 @@ items.forEach((i, n) => {
   if (k > 0) [slots[n], slots[k]] = [slots[k], slots[n]];
 });
 // A poster's or product photo's shape, so its card can fit it whole
+// A clip is measured by its still of the same name, which is also its poster
+const still = (src: string) => src.replace(/\.mp4$/, ".webp");
+const isClip = (src: string) => src.endsWith(".mp4");
 const shapeOf = async (src?: string) => {
   if (!src) return undefined;
-  const { width = 1, height = 1 } = await sharp(`public${src}`).metadata();
+  const { width = 1, height = 1 } = await sharp(
+    `public${still(src)}`,
+  ).metadata();
   return Math.round((width / height) * 1000) / 1000;
 };
 const photoRatios = new Map(
@@ -469,9 +474,38 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
                     Math.log((slideRatios.get(src) ?? 1) / (t.ratio ?? 1)),
                   ) > 0.3 ? (
                     <span class="more whole">
-                      <img class="blur" src={src} alt="" loading="lazy" />
-                      <img class="fit" src={src} alt="" loading="lazy" />
+                      <img
+                        class="blur"
+                        src={still(src)}
+                        alt=""
+                        loading="lazy"
+                      />
+                      {isClip(src) ? (
+                        <video
+                          class="fit"
+                          src={src}
+                          poster={still(src)}
+                          muted
+                          loop
+                          autoplay
+                          playsinline
+                          preload="none"
+                        />
+                      ) : (
+                        <img class="fit" src={src} alt="" loading="lazy" />
+                      )}
                     </span>
+                  ) : isClip(src) ? (
+                    <video
+                      class="more"
+                      src={src}
+                      poster={still(src)}
+                      muted
+                      loop
+                      autoplay
+                      playsinline
+                      preload="none"
+                    />
                   ) : (
                     <img class="more" src={src} alt="" loading="lazy" />
                   ),
@@ -1155,7 +1189,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   .product {
     background: #eef1f7;
   }
-  .product > img {
+  .product > img,
+  .product > video {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -1210,7 +1245,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     inset: 0;
     overflow: hidden;
   }
-  .whole img {
+  .whole img,
+  .whole video {
     position: absolute;
     inset: 0;
     width: 100%;

@@ -50,9 +50,20 @@ const when = !endDate
   <main>
     <div class="photos">
       {
-        photos.map((src, n) => (
-          <img src={src} alt="" loading={n < 2 ? "eager" : "lazy"} />
-        ))
+        photos.map((src, n) =>
+          src.endsWith(".mp4") ? (
+            <video
+              src={src}
+              poster={src.replace(/\.mp4$/, ".webp")}
+              muted
+              loop
+              autoplay
+              playsinline
+            />
+          ) : (
+            <img src={src} alt="" loading={n < 2 ? "eager" : "lazy"} />
+          ),
+        )
       }
     </div>
 
@@ -148,7 +159,8 @@ const when = !endDate
     columns: 3 18rem;
     column-gap: 1rem;
   }
-  .photos img {
+  .photos img,
+  .photos video {
     display: block;
     width: 100%;
     margin-bottom: 1rem;
