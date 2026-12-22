@@ -40,6 +40,19 @@ const listed = newest(all)
   )
   .map((i) => ({ ...i, poster: i.poster ?? talkPosters.get(i.title) }));
 
+// Photos and symbols for events where several talks were given
+const events: Record<string, { photo: string; badge: Brand }> = {
+  "Hack the Tunnels 2023": {
+    photo: "/images/presentations/series/hack-the-tunnels-2023.webp",
+    badge: {
+      logo: "/images/presentations/series/hack-the-tunnels-symbol.webp",
+      panel: "",
+      bg: "#111",
+      pad: "14%",
+    },
+  },
+};
+
 // A series of posts shows as one entry that leads to its page, rather than a
 // run of posts, with their covers fanned out as its picture
 type Entry = Item & { series?: { img: string; sky: string }[] };
@@ -53,6 +66,27 @@ for (const i of listed) {
       series.includes(s.id) &&
       allPosts.some((p) => i.href === `/blog/${p.slug}/` && inSection(s.id, p)),
   );
+  // Talks in a series show as one entry too, on a photo from the event with
+  // its symbol in the corner, leading to that group on the Talks page
+  if (i.group) {
+    const id = i.group.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const href = `/presentations/#${id}`;
+    if (items.some((x) => x.href === href)) continue;
+    const its = talks.filter((t) => t.group === i.group);
+    items.push({
+      ...i,
+      title: i.group,
+      desc: its.map((t) => t.title).join(" · "),
+      href,
+      external: false,
+      venue: `Series · ${its.length} talks`,
+      ...(events[i.group] && {
+        photo: events[i.group].photo,
+        poster: undefined,
+      }),
+    });
+    continue;
+  }
   if (!s) {
     items.push(i);
     continue;
@@ -165,11 +199,13 @@ const carleton: Brand = {
   pad: "8%",
 };
 const badgeOf = (i: Item) =>
-  i.type === "Work" && i.venue
-    ? brands[i.venue]
-    : i.venue?.includes("Carleton")
-      ? carleton
-      : undefined;
+  i.group && events[i.group]
+    ? events[i.group].badge
+    : i.type === "Work" && i.venue
+      ? brands[i.venue]
+      : i.venue?.includes("Carleton")
+        ? carleton
+        : undefined;
 
 // A talk without a poster but with its event's logo shows that, bare on a
 // night panel

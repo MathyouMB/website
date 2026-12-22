@@ -31,6 +31,8 @@ const presentationCollection = defineCollection({
     poster: z.string().optional(),
     /** The event's logo, for a talk without a poster */
     logo: z.string().optional(),
+    /** Talks given together, such as workshops at one event, share a series */
+    series: z.string().optional(),
   }),
 });
 
