@@ -53,6 +53,8 @@ const researchCollection = defineCollection({
     description: z.string(),
     date: z.date(),
     link: z.string(),
+    /** The event it was presented at, by its file name in src/content/events */
+    event: z.string().optional(),
     kind: z.enum(["Preprint", "Publication", "Course paper"]),
     authors: z.array(z.string()),
     venue: z.string(),

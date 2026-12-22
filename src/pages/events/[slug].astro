@@ -22,6 +22,28 @@ const hasStory = event.body.trim().length > 0;
 const talks = (await getCollection("presentations"))
   .filter((t) => t.data.event === event.slug)
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
+const papers = (await getCollection("research"))
+  .filter((r) => r.data.event === event.slug)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+// What's tied to the event, by kind
+const groups = [
+  {
+    heading: papers.length === 1 ? "Publication" : "Publications",
+    items: papers.map((r) => ({
+      title: r.data.title,
+      line: r.data.venueFull ?? r.data.venue,
+      href: r.data.link,
+    })),
+  },
+  {
+    heading: talks.length === 1 ? "Presentation" : "Presentations",
+    items: talks.map((t) => ({
+      title: t.data.title,
+      line: t.data.description,
+      href: t.data.link,
+    })),
+  },
+].filter((g) => g.items.length);
 
 // The colours and width of the Engineering page
 const theme =
@@ -86,20 +108,24 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
       </section>
 
       {
-        talks.length > 0 && (
-          <section class="talks">
-            <h2>My talks there</h2>
-            <ol>
-              {talks.map((t) => (
-                <li>
-                  <a href={t.data.link} {...ext}>
-                    <strong>{t.data.title}</strong>
-                    <span>{t.data.description}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </section>
+        groups.length > 0 && (
+          <div class="tied">
+            {groups.map((g) => (
+              <section class="talks">
+                <h2>{g.heading}</h2>
+                <ol>
+                  {g.items.map((t) => (
+                    <li>
+                      <a href={t.href} {...ext}>
+                        <strong>{t.title}</strong>
+                        <span>{t.line}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+          </div>
         )
       }
     </div>
@@ -214,6 +240,11 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   }
   .link a:hover {
     color: var(--accent);
+  }
+  .tied {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
   }
   .talks ol {
     list-style: none;

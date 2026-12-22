@@ -75,6 +75,7 @@ export async function load() {
       venue: r.data.kind === "Preprint" ? "Preprint" : r.data.venue,
       authors: r.data.authors,
       photo: r.data.photo,
+      event: r.data.event,
     }))
     .sort(byDate);
   const talkItems: Item[] = talks

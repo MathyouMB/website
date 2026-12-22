@@ -39,14 +39,7 @@ const hidden = new Set([
 ]);
 // Photos for a piece, by link: the first shows on its card, and pointing at
 // the card steps through the rest
-const galleries: Record<string, string[]> = {
-  "https://doi.org/10.1145/3803437.3804442": [
-    "/images/research/photos/fse-2026-1.webp",
-    "/images/research/photos/fse-2026-2.webp",
-    "/images/research/photos/fse-2026-3.webp",
-    "/images/presentations/posters/fse-2026.webp",
-  ],
-};
+const galleries: Record<string, string[]> = {};
 
 // When each job started, from src/content/jobs, each with its own page
 const jobs: Item[] = (await getCollection("jobs")).map((j) => ({
@@ -111,17 +104,18 @@ for (const i of listed) {
   if (event) {
     const href = `/events/${event.slug}/`;
     if (items.some((x) => x.href === href)) continue;
-    const its = talks.filter((t) => t.event === event.slug);
+    const its = all.filter((t) => t.event === event.slug);
     const photos = event.data.photos;
     items.push({
       ...i,
       type: "Event",
       title: event.data.name,
       date: event.data.date,
-      desc: its.map((t) => t.title).join(" · "),
+      desc: [...new Set(its.map((t) => t.title))].join(" · "),
       href,
       external: false,
-      venue: undefined,
+      // Where it was, such as "Montréal, Canada"
+      venue: event.data.location,
       ...(photos.length && {
         photo: photos[0],
         more: photos.slice(1),
@@ -1402,7 +1396,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   }
   .words strong {
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
     margin-top: 0.4rem;
