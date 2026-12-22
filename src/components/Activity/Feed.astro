@@ -270,15 +270,18 @@ const carleton: Brand = {
 };
 // A talk or event run by a group (CCSS) shows the group's logo in the corner
 const badgeOf = (i: Item) =>
-  i.host && brands[i.host]
-    ? brands[i.host]
-    : i.event || i.type === "Event"
-      ? undefined
-      : i.type === "Work" && i.venue
-        ? brands[i.venue]
-        : i.venue?.includes("Carleton")
-          ? carleton
-          : undefined;
+  // (CCSS talks go without; their art already speaks for them)
+  i.host && i.type === "Talk"
+    ? undefined
+    : i.host && brands[i.host]
+      ? brands[i.host]
+      : i.event || i.type === "Event"
+        ? undefined
+        : i.type === "Work" && i.venue
+          ? brands[i.venue]
+          : i.venue?.includes("Carleton")
+            ? carleton
+            : undefined;
 
 // A talk without a poster but with its event's logo shows that, bare on a
 // night panel
