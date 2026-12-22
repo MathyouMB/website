@@ -6,6 +6,8 @@ import { ext, load, month, newest, type Item } from "../components/Home/data";
 import { marks, pieces } from "../components/Home/marks";
 import { pictures, type Scene } from "../components/Home/cards";
 import covers from "../data/covers.json";
+import { companies, type Brand } from "../data/companies";
+import { getCollection } from "astro:content";
 import { inSection, posts, sections } from "../components/Writing/sections";
 import sharp from "sharp";
 import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
@@ -46,50 +48,15 @@ const galleries: Record<string, string[]> = {
   ],
 };
 
-// When each job started, as its own entry with the company's logo. A job
-// that carried on from an earlier stint says so instead of "Joined".
-const jobs: Item[] = (
-  [
-    {
-      company: "Cohere",
-      date: "2026-12-01",
-      href: "https://cohere.com",
-      desc: "Member of Technical Staff on an agentic platform team.",
-    },
-    {
-      company: "GitLab",
-      date: "2025-05-01",
-      href: "https://about.gitlab.com",
-      desc: "Access control and permissions across the whole platform.",
-    },
-    {
-      company: "Jobber",
-      date: "2023-05-01",
-      href: "https://www.getjobber.com",
-      desc: "The developer platform, integrations and automations for home service businesses.",
-    },
-    {
-      company: "Shopify",
-      date: "2022-01-01",
-      href: "https://www.shopify.com",
-      title: "Continued at Shopify",
-      desc: "Carried on at Shopify after starting there in fall 2021, on Shopify Flow, the automation tool running millions of tasks for merchants.",
-    },
-  ] as {
-    company: string;
-    date: string;
-    href: string;
-    desc: string;
-    title?: string;
-  }[]
-).map(({ company, date, href, desc, title }) => ({
+// When each job started, from src/content/jobs, each with its own page
+const jobs: Item[] = (await getCollection("jobs")).map((j) => ({
   type: "Work",
-  title: title ?? `Joined ${company}`,
-  desc,
-  date: new Date(date),
-  href,
-  external: true,
-  venue: company,
+  title: j.data.title ?? `Joined ${j.data.company}`,
+  desc: j.data.desc,
+  date: j.data.date,
+  href: `/jobs/${j.slug}/`,
+  external: false,
+  venue: j.data.company,
 }));
 
 // A trip shows its own photos, stepping through them on hover
@@ -240,40 +207,9 @@ const suits: Record<Item["type"], Scene[]> = {
 // A steady jumble: the same tilt and nudge on every visit
 const jitter = (n: number, by: number) =>
   Math.round(((Math.sin(n * 12.9898 + by) * 43758.5453) % 1) * 100) / 100;
-// Engineering work shows the company's logo for now, as an icon on a panel
-// in the company's colours
-// (`pad` keeps a logo that runs to its picture's edges off the icon's, and
-// `bg` matches the icon to a logo drawn on its own colour, so no white shows)
-type Brand = {
-  logo: string;
-  panel: string;
-  pad?: string;
-  bg?: string;
-  bare?: boolean;
-  /** The shadow under a bare logo, tinted to suit a light panel */
-  shade?: string;
-};
-const brands: Record<string, Brand> = {
-  GitLab: {
-    logo: "/images/companies/gitlab.png",
-    panel: "linear-gradient(160deg, #fff4ec, #fcd9c4)",
-  },
-  Jobber: {
-    logo: "/images/companies/jobber.png",
-    bg: "#02293a",
-    panel: "linear-gradient(160deg, #eef4f6, #cfdfe5)",
-  },
-  Shopify: {
-    logo: "/images/companies/shopify.png",
-    pad: "14%",
-    panel: "linear-gradient(160deg, #f3f9e8, #d6ebb8)",
-  },
-  Cohere: {
-    logo: "/images/companies/cohere.png",
-    pad: "16%",
-    panel: "linear-gradient(160deg, #f6f1ea, #e6dccd)",
-  },
-};
+// Engineering work shows the company's logo, as an icon on a panel in the
+// company's colours
+const brands = companies;
 
 // A paper from a course shows its school's crest in the corner of its picture
 const carleton: Brand = {

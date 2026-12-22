@@ -116,7 +116,24 @@ const tripsCollection = defineCollection({
   }),
 });
 
+// A job I started, as an entry on the Activity page with its own short page
+const jobsCollection = defineCollection({
+  type: "content",
+  schema: z.object({
+    company: z.string(),
+    date: z.date(),
+    href: z.string(),
+    team: z.string().optional(),
+    role: z.string().optional(),
+    /** In place of "Joined <company>", such as for a return */
+    title: z.string().optional(),
+    /** One line for the Activity page's list */
+    desc: z.string(),
+  }),
+});
+
 export const collections = {
+  jobs: jobsCollection,
   articles: articlesCollection,
   presentations: presentationCollection,
   projects: projectsCollection,
