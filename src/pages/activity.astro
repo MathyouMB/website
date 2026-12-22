@@ -226,9 +226,13 @@ const slots = items.map((_, n) => ({
 const quiet = new Set<string>([
   "A Hidden Cost Of Remote Work On Early Developer Growth",
 ]);
-// Pieces shown as a big square, by link: a big card with square art
-const squares = new Set(["/blog/working-and-studying-at-the-same-time/"]);
-const small = (i: Item) => quiet.has(i.title) || Boolean(i.poster);
+// Pieces shown with square art, by link: on a big card or a regular one
+const squares: Record<string, "big" | "small"> = {
+  "/blog/working-and-studying-at-the-same-time/": "big",
+  "https://github.com/MathyouMB/chaos-spec/blob/master/report.pdf": "small",
+};
+const small = (i: Item) =>
+  quiet.has(i.title) || squares[i.href] === "small" || Boolean(i.poster);
 const roomy = (n: number) => ["big", "wide"].includes(slots[n].size);
 items.forEach((i, n) => {
   if (!small(i) || !roomy(n)) return;
@@ -263,7 +267,7 @@ const tiles = items.map((i, n) => {
     ...slots[n],
     // A series always gets a wide card, room for its fan of covers
     ...(i.series && { size: "wide", right: false }),
-    ...(squares.has(i.href) && { size: "big" }),
+    ...(squares[i.href] === "big" && { size: "big" }),
     badge: i.photo ? badgeOf(i) : undefined,
     brand:
       i.type === "Work" && i.venue
@@ -275,7 +279,7 @@ const tiles = items.map((i, n) => {
             : undefined,
     // A poster or product photo keeps its own shape, and its card is only as
     // tall as that needs
-    ratio: squares.has(i.href) ? 1 : photoRatios.get(i.poster ?? i.photo),
+    ratio: squares[i.href] ? 1 : photoRatios.get(i.poster ?? i.photo),
     tilt: jitter(n, 1) * 1.6,
     nudge: jitter(n, 7) * 0.7,
   };
@@ -351,7 +355,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
               <time class="when">{month(t.date)}</time>
             </div>
           ) : t.photo ? (
-            <div class:list={["art product", { paper: t.type === "Research" }]}>
+            <div class="art product">
               <img src={t.photo} alt="" loading="lazy" />
               {t.more?.map((src) => (
                 <img class="more" src={src} alt="" loading="lazy" />
@@ -1062,13 +1066,6 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     rotate: calc(var(--k) * 10deg);
   }
 
-  /* A paper's picture is a logo on white, set on a warm panel instead */
-  .product.paper {
-    background: linear-gradient(160deg, #fff7ef, #ffe1c9);
-  }
-  .product.paper > img {
-    mix-blend-mode: multiply;
-  }
   /* An event's other photos, faded in one after another on hover */
   .product > img.more {
     opacity: 0;
