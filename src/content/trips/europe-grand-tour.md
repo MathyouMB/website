@@ -27,6 +27,9 @@ locations:
   - name: "France"
     lat: 48.8566
     lng: 2.3522
+  - name: "Belgium"
+    lat: 50.8503
+    lng: 4.3517
   - name: "Netherlands"
     lat: 52.3676
     lng: 4.9041
