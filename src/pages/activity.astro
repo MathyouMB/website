@@ -106,7 +106,8 @@ for (const i of listed) {
   );
   // Talks at an event show as one entry for it, on its photos, leading to
   // the event's page
-  const event = i.event ? events.get(i.event) : undefined;
+  // (a paper keeps its own card; the event gets one of its own below)
+  const event = i.event && i.type === "Talk" ? events.get(i.event) : undefined;
   if (event) {
     const href = `/events/${event.slug}/`;
     if (items.some((x) => x.href === href)) continue;
