@@ -481,14 +481,17 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
                 keep:
                   (t.type === "Talk" && t.host === "CCSS") ||
                   isJob(t) ||
-                  (photoRatios.get(t.poster ?? t.photo) ?? 1.5) < 1,
+                  (t.type !== "Travel" &&
+                    (photoRatios.get(t.poster ?? t.photo) ?? 1.5) < 1),
                 // Shipped work, trips and events get the bigger cards
-                // (unless its picture is portrait, which reads better narrow)
+                // (unless its picture is portrait, which reads better narrow;
                 major:
                   ((t.type === "Work" && !isJob(t)) ||
                     t.type === "Travel" ||
                     t.type === "Event") &&
-                  !((photoRatios.get(t.poster ?? t.photo) ?? 1.5) < 1),
+                  // (a trip stays big: its portrait cover is cropped wide)
+                  (t.type === "Travel" ||
+                    !((photoRatios.get(t.poster ?? t.photo) ?? 1.5) < 1)),
               },
             ]}
             data-look={t.look}
