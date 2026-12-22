@@ -811,23 +811,41 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       tile.addEventListener("pointerleave", () => cancelAnimationFrame(raf));
     });
 
-  // A card with several photos steps through them while pointed at
+  // A card with several photos steps through them while pointed at. A clip
+  // starts from the top when it comes up and plays through before moving on.
   document.querySelectorAll<HTMLElement>(".tile").forEach((tile) => {
     const more = [...tile.querySelectorAll<HTMLElement>(".product > .more")];
     if (!more.length) return;
     let n = 0;
     let timer = 0;
-    const show = (k: number) =>
-      more.forEach((img, i) => img.classList.toggle("on", i === k - 1));
+    const clipIn = (k: number) =>
+      k > 0
+        ? more[k - 1].matches("video")
+          ? (more[k - 1] as HTMLVideoElement)
+          : more[k - 1].querySelector("video")
+        : null;
+    const show = (k: number) => {
+      more.forEach((slide, i) => slide.classList.toggle("on", i === k - 1));
+      const clip = clipIn(k);
+      if (clip) {
+        clip.currentTime = 0;
+        void clip.play().catch(() => {});
+      }
+      return clip;
+    };
+    const next = () => {
+      const clip = show((n = (n + 1) % (more.length + 1)));
+      const stay = clip
+        ? Math.max(2500, (clip.duration || 0) * 1000 + 300)
+        : 1100;
+      timer = window.setTimeout(next, stay);
+    };
     tile.addEventListener("pointerenter", () => {
-      show((n = 1));
-      timer = window.setInterval(
-        () => show((n = (n + 1) % (more.length + 1))),
-        1100,
-      );
+      n = 0;
+      next();
     });
     tile.addEventListener("pointerleave", () => {
-      clearInterval(timer);
+      clearTimeout(timer);
       show(0);
     });
   });
