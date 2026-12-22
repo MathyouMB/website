@@ -468,6 +468,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
                 natural: t.ratio,
                 eng: t.type === "Work" && !isJob(t),
                 // CCSS talks always stay one column
+                // CCSS talks are half height, stacked two to a cell
+                mini: t.type === "Talk" && t.host === "CCSS",
                 // CCSS talks, and any card with a portrait picture, always
                 // stay one column (a row never widens them to fill itself)
                 keep:
@@ -782,7 +784,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           : innerWidth <= 1100
             ? 3
             : 4;
-    tiles.forEach((t) => t.classList.remove("stretched"));
+    tiles.forEach((t) => t.classList.remove("stretched", "halved"));
     if (cols === 1) {
       wall.classList.remove("laid");
       wall.style.height = "";
@@ -808,6 +810,41 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     for (const t of tiles)
       if (t.classList.contains("year-mark")) years.push([]);
       else years[years.length - 1].push(t);
+    // Half-height cards are paired up front, a year at a time: CCSS talks two
+    // by two, and a last one left over with the nearest small card of that
+    // year (not a photo or a big kind). The earlier card heads the stack.
+    const stackWith = new Map<HTMLElement, HTMLElement>();
+    const stacked = new Set<HTMLElement>();
+    for (const cards of years) {
+      const minis = cards.filter((t) => t.matches(".mini"));
+      const pairs: [HTMLElement, HTMLElement][] = [];
+      for (let k = 0; k + 1 < minis.length; k += 2)
+        pairs.push([minis[k], minis[k + 1]]);
+      if (minis.length % 2) {
+        const lone = minis[minis.length - 1];
+        const at = cards.indexOf(lone);
+        const near = cards
+          .filter(
+            (z) =>
+              !z.matches(".mini, .major, .big, .wide, [data-look=photo]") &&
+              !stacked.has(z),
+          )
+          .sort(
+            (a, b) =>
+              Math.abs(cards.indexOf(a) - at) - Math.abs(cards.indexOf(b) - at),
+          )[0];
+        if (near) {
+          near.classList.add("halved");
+          pairs.push([lone, near]);
+        }
+      }
+      for (const [a, b] of pairs) {
+        const [head, tail] =
+          cards.indexOf(a) < cards.indexOf(b) ? [a, b] : [b, a];
+        stackWith.set(head, tail);
+        stacked.add(tail);
+      }
+    }
     for (const cards of years) {
       for (const t of cards)
         span.set(
@@ -817,11 +854,19 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
             !t.matches(".keep") && t.matches(".major, .big, .wide") ? 2 : 1,
           ),
         );
-      const total = cards.reduce((a, t) => a + span.get(t)!, 0);
+      const total = cards
+        .filter((t) => !stacked.has(t))
+        .reduce((a, t) => a + (stackWith.has(t) ? 1 : span.get(t)!), 0);
       const rem = total % cols;
       if (!rem) continue;
       const smalls = cards
-        .filter((t) => span.get(t) === 1 && !t.matches(".keep"))
+        .filter(
+          (t) =>
+            span.get(t) === 1 &&
+            !t.matches(".keep, .mini") &&
+            !stacked.has(t) &&
+            !stackWith.has(t),
+        )
         .sort(
           (a, b) =>
             Number(
@@ -845,11 +890,11 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         smalls.slice(0, cols - rem).forEach((t) => span.set(t, 2));
       else bigs.slice(0, rem).forEach((t) => span.set(t, 1));
     }
-    const wants = (t: HTMLElement) => span.get(t) ?? 1;
+    const wants = (t: HTMLElement) => (stackWith.has(t) ? 1 : span.get(t) ?? 1);
 
     let y = 0;
     // Lays one row of [card, span] pairs, widening them to the full width
-    const layRow = (row: [HTMLElement, number][]) => {
+    const layRow = (row: [HTMLElement, number, HTMLElement?][]) => {
       let used = row.reduce((a, [, n]) => a + n, 0);
       // Widen one column at a time: the narrowest card first, the bigger
       // kinds before the rest
@@ -864,19 +909,29 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         used++;
       }
       let x = 0;
-      for (const [t, n] of row) {
-        t.classList.add("stretched");
-        t.style.left = `${x * (col + gx)}px`;
-        t.style.top = `${y}px`;
-        t.style.width = `${col * n + gx * (n - 1)}px`;
-        t.style.height = `${rowH}px`;
+      for (const [t, n, under] of row) {
+        // A pair of half-height cards shares the cell, one above the other
+        const h = under ? (rowH - gy) / 2 : rowH;
+        for (const [k, c] of [t, under].entries()) {
+          if (!c) continue;
+          c.classList.add("stretched");
+          c.style.left = `${x * (col + gx)}px`;
+          c.style.top = `${y + k * (h + gy)}px`;
+          c.style.width = `${col * n + gx * (n - 1)}px`;
+          c.style.height = `${h}px`;
+          // Stacked cards sit square and level, so they don't overlap
+          if (under) {
+            c.style.setProperty("--nudge", "0rem");
+            c.style.setProperty("--tilt", "0deg");
+          }
+        }
         x += n;
       }
       y += rowH + gy;
     };
 
     const queue = [...tiles];
-    let row: [HTMLElement, number][] = [];
+    let row: [HTMLElement, number, HTMLElement?][] = [];
     let free = cols;
     while (queue.length) {
       const t = queue.shift()!;
@@ -891,6 +946,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         y += t.offsetHeight + gy * 0.6;
         continue;
       }
+      if (stacked.has(t)) continue;
       let n = wants(t);
       if (n > free) {
         // A small card from just after it (same year) takes the space first
@@ -899,7 +955,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           .findIndex(
             (x, i, near) =>
               !near.slice(0, i + 1).some((z) => z.matches(".year-mark")) &&
-              wants(x) <= free,
+              wants(x) <= free &&
+              !stacked.has(x),
           );
         if (k >= 0) {
           const [filler] = queue.splice(k, 1);
@@ -908,7 +965,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         }
         n = free;
       }
-      row.push([t, n]);
+      const under = stackWith.get(t);
+      row.push([t, n, under]);
       free -= n;
       if (!free) {
         layRow(row);
@@ -1503,6 +1561,10 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     align-self: start;
   }
   /* Stretched to close a gap: the art takes the extra room */
+  .tile.mini.stretched .words strong,
+  .tile.halved.stretched .words strong {
+    -webkit-line-clamp: 2;
+  }
   .tile.stretched .art {
     flex: 1;
     aspect-ratio: auto;
