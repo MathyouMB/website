@@ -983,7 +983,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
         flush();
         row = [];
         free = cols;
-        if (y) y += gy * 0.4;
+        // A clear break above each year after the first
+        if (y) y += gy * 2.5;
         t.style.left = "0px";
         t.style.top = `${y}px`;
         t.style.width = "100%";
@@ -1392,7 +1393,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: 4.75rem;
     grid-auto-flow: row;
-    gap: 1.5rem 1.4rem;
+    /* The same 1rem gap as the bento above */
+    gap: 1rem;
     width: var(--page-width);
     margin: 0 auto;
     padding: 0.5rem 0 8rem;
@@ -1401,15 +1403,17 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     grid-row: span 5;
     display: flex;
     flex-direction: column;
-    padding: 0.55rem;
-    border-radius: 22px;
+    /* Same corners and inset as the bento's picture tiles */
+    /* Padding and border sit inside the width the wall gives it */
+    box-sizing: border-box;
+    padding: 0.6rem;
+    border-radius: 24px;
+    /* The same 1px rule as the bento's tiles, so cards read apart */
+    border: 1px solid var(--line);
     background: #fff;
-    box-shadow:
-      0 0 0 1px #0f172a0f,
-      0 10px 30px -12px #0f172a2e;
+    box-shadow: 0 8px 24px -14px #0f172a33;
     color: inherit;
     text-decoration: none;
-    transform: translateY(var(--nudge)) rotate(var(--tilt));
     transition:
       transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
       box-shadow 0.5s ease;
@@ -1431,10 +1435,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   .tile:hover,
   .tile:focus-visible {
     z-index: 1;
-    transform: translateY(calc(var(--nudge) - 6px)) rotate(0deg) scale(1.02);
-    box-shadow:
-      0 0 0 1px #0f172a0f,
-      0 24px 50px -16px #0f172a4d;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -18px #0f172a4d;
   }
   .tile:focus-visible {
     outline: 2px solid var(--accent);
@@ -1583,7 +1585,6 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     width: var(--icon);
     aspect-ratio: 1;
     translate: -50% -55%;
-    rotate: calc(var(--tilt) * -2);
     padding: calc(var(--icon) * var(--padf, 0));
     border-radius: 22%;
     background: var(--bg);
@@ -1713,7 +1714,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     color: var(--ink);
   }
   .words {
-    padding: 0.75rem 0.45rem 0.35rem;
+    padding: 0.85rem 0.5rem 0.45rem;
   }
   .words small {
     display: flex;
@@ -1767,8 +1768,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   @keyframes drop {
     from {
       opacity: 0;
-      transform: translateY(calc(var(--nudge) + 28px))
-        rotate(calc(var(--tilt) * 3));
+      transform: translateY(28px);
     }
   }
   @media (max-width: 1100px) {
@@ -1794,7 +1794,6 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     .tile.wide {
       grid-column: auto;
       grid-row: auto;
-      transform: translateY(0) rotate(calc(var(--tilt) * 0.6));
     }
     .art {
       flex: none;
