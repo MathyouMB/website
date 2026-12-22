@@ -174,21 +174,29 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
           <section class="pubs" aria-labelledby={`${id}-title`}>
             <h2 id={`${id}-title`}>{title}</h2>
 
-            {years.map(({ year, works }) => (
+            {years.map(({ works }) => (
               <div class="year">
-                <h3>{year}</h3>
                 <ol>
                   {works.map((w) => (
                     <li
                       class:list={["work", { pictured: art(w, 0) }]}
                       id={w.slug}
                     >
-                      <span class:list={["tag", kinds[w.kind].tone]}>
-                        <svg viewBox="0 0 1 1" aria-hidden="true">
-                          <path d={pieces[kinds[w.kind].piece]} />
-                        </svg>
-                        {kinds[w.kind].label}
-                      </span>
+                      <div class="meta">
+                        <span class:list={["tag", kinds[w.kind].tone]}>
+                          <svg viewBox="0 0 1 1" aria-hidden="true">
+                            <path d={pieces[kinds[w.kind].piece]} />
+                          </svg>
+                          {kinds[w.kind].label}
+                        </span>
+                        <time>
+                          {w.date.toLocaleDateString("en-US", {
+                            month: "short",
+                            year: "numeric",
+                            timeZone: "UTC",
+                          })}
+                        </time>
+                      </div>
                       <div>
                         <a class="title" href={w.link} {...ext}>
                           {w.title}
@@ -542,11 +550,13 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     font-weight: 400;
     letter-spacing: -0.01em;
   }
+  /* No year column: each paper carries its own date, so the pictures get
+     the room */
   .year {
-    display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    gap: 1.5rem;
     border-bottom: 1px solid var(--line);
+  }
+  .year + .year .work:first-child {
+    border-top: 0;
   }
   .year h3 {
     padding-top: 1.6rem;
@@ -571,14 +581,24 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
      the tag above the title. A row without one keeps the space empty so the
      titles line up. */
   .work {
-    grid-template-columns: 12rem minmax(0, 1fr);
+    grid-template-columns: 16rem minmax(0, 1fr);
     grid-template-areas:
       "art tag"
       "art body";
     gap: 0.55rem 1.5rem;
   }
-  .work > .tag {
+  .work > .meta {
     grid-area: tag;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .meta time {
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
   }
   .work > div {
     grid-area: body;
