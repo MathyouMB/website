@@ -11,7 +11,7 @@ photos:
   - "/images/trips/spain-2026/portaventura.webp"
   - "/images/trips/spain-2026/salou-beach.webp"
   - "/images/trips/spain-2026/ibiza-dome.webp"
-  - "/images/trips/spain-2026/festival.webp"
+  - "/images/trips/spain-2026/festival.mp4"
 tags: ["city", "beach", "football"]
 locations:
   - name: "Barcelona"
