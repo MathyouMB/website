@@ -625,6 +625,11 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   .mark[src$="gitlab.png"] {
     transform: scale(1.45);
   }
+  /* Cohere's runs right to its edges, so it reads bigger than the rest */
+  .mark[src$="cohere.png"] {
+    transform: scale(0.86);
+    transform-origin: 0 50%;
+  }
   .places .top {
     display: flex;
     justify-content: space-between;
