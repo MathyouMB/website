@@ -7,8 +7,10 @@ interface Props {
   /** Fills its column, as on the home page, rather than centring itself at
    * the page's width */
   inline?: boolean;
+  /** Links of items to leave out, such as those the home page shows above */
+  exclude?: string[];
 }
-const { inline = false } = Astro.props;
+const { inline = false, exclude = [] } = Astro.props;
 import Mark from "../Home/Mark.astro";
 import { ext, load, month, newest, type Item } from "../Home/data";
 import { marks, pieces } from "../Home/marks";
@@ -190,6 +192,13 @@ for (const event of events.values()) {
   });
 }
 items.sort((a, b) => b.date.getTime() - a.date.getTime());
+// Leave out what the page shows elsewhere
+if (exclude.length)
+  items.splice(
+    0,
+    items.length,
+    ...items.filter((i) => !exclude.includes(i.href)),
+  );
 
 // What each kind is called here, and the layer whose mark it wears
 const kind: Record<Item["type"], string> = {

@@ -8,6 +8,7 @@ import Stack from "./Stack.astro";
 import Latest from "./Latest.astro";
 import Bento from "./Bento.astro";
 import Feed from "../Activity/Feed.astro";
+import { highlights } from "./highlights";
 import type { Spot } from "./spots";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 import { NAME, SITE, person } from "../../lib/seo.mjs";
@@ -23,6 +24,8 @@ interface Props {
   featured?: boolean;
 }
 const { galaxy, bento, spot, featured } = Astro.props;
+// What the bento shows up top, which the feed below leaves out
+const { exclude } = featured ? await highlights() : { exclude: [] };
 
 // Tells search engines who the site is about, for searches on the name
 const schema = {
@@ -92,7 +95,7 @@ const theme =
           </div>
           {featured && (
             <section id="activity" class="activity">
-              <Feed inline>
+              <Feed inline exclude={exclude}>
                 <div class="eyebrow">Activity</div>
                 <h2 class="title">
                   What I've been <span>up to.</span>
