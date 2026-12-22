@@ -793,7 +793,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
           : innerWidth <= 1100
             ? 3
             : 4;
-    tiles.forEach((t) => t.classList.remove("stretched", "halved"));
+    tiles.forEach((t) => t.classList.remove("stretched"));
     if (cols === 1) {
       wall.classList.remove("laid");
       wall.style.height = "";
@@ -820,8 +820,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       if (t.classList.contains("year-mark")) years.push([]);
       else years[years.length - 1].push(t);
     // Half-height cards are paired up front, a year at a time: CCSS talks two
-    // by two, and a last one left over with the nearest small card of that
-    // year (not a photo or a big kind). The earlier card heads the stack.
+    // by two. Only CCSS talks are ever half height, so one left over stands
+    // as an ordinary card. The earlier card heads the stack.
     const stackWith = new Map<HTMLElement, HTMLElement>();
     const stacked = new Set<HTMLElement>();
     for (const cards of years) {
@@ -829,24 +829,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
       const pairs: [HTMLElement, HTMLElement][] = [];
       for (let k = 0; k + 1 < minis.length; k += 2)
         pairs.push([minis[k], minis[k + 1]]);
-      if (minis.length % 2) {
-        const lone = minis[minis.length - 1];
-        const at = cards.indexOf(lone);
-        const near = cards
-          .filter(
-            (z) =>
-              !z.matches(".mini, .major, .big, .wide, [data-look=photo]") &&
-              !stacked.has(z),
-          )
-          .sort(
-            (a, b) =>
-              Math.abs(cards.indexOf(a) - at) - Math.abs(cards.indexOf(b) - at),
-          )[0];
-        if (near) {
-          near.classList.add("halved");
-          pairs.push([lone, near]);
-        }
-      }
+      if (minis.length % 2) minis[minis.length - 1].classList.remove("mini");
       for (const [a, b] of pairs) {
         const [head, tail] =
           cards.indexOf(a) < cards.indexOf(b) ? [a, b] : [b, a];
@@ -1624,8 +1607,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     align-self: start;
   }
   /* Stretched to close a gap: the art takes the extra room */
-  .tile.mini.stretched .words strong,
-  .tile.halved.stretched .words strong {
+  .tile.mini.stretched .words strong {
     -webkit-line-clamp: 2;
   }
   .tile.stretched .art {
