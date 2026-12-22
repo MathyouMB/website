@@ -306,18 +306,22 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
                       </div>
                       {(() => {
                         const a = art(w, works.indexOf(w) + w.title.length);
-                        return (
-                          a && (
-                            <a
-                              class="art"
-                              href={w.link}
-                              {...ext}
-                              tabindex="-1"
-                              aria-hidden="true"
-                            >
-                              <canvas data-scene={a.scene} data-seed={a.seed} />
-                            </a>
-                          )
+                        return a ? (
+                          <a
+                            class="art"
+                            href={w.link}
+                            {...ext}
+                            tabindex="-1"
+                            aria-hidden="true"
+                          >
+                            <canvas data-scene={a.scene} data-seed={a.seed} />
+                          </a>
+                        ) : (
+                          <div class="art empty" aria-hidden="true">
+                            <svg viewBox="0 0 1 1">
+                              <path d={pieces[kinds[w.kind].piece]} />
+                            </svg>
+                          </div>
                         );
                       })()}
                     </li>
@@ -624,7 +628,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     font-variant-numeric: tabular-nums;
     color: var(--muted);
   }
-  .work > div {
+  .work > div:not(.art, .meta) {
     grid-area: body;
   }
   .art {
@@ -645,6 +649,17 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     height: 100%;
     object-fit: cover;
     transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* A paper without a picture: a quiet panel with its kind's mark */
+  .art.empty {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(160deg, #eef1f8, #e3e8f4);
+  }
+  .art.empty svg {
+    width: 2.6rem;
+    height: 2.6rem;
+    fill: #c5cde3;
   }
   .work:hover .art canvas {
     transform: scale(1.05);
@@ -923,6 +938,9 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "art" "tag" "body";
       gap: 0;
+    }
+    .art.empty {
+      display: none;
     }
     .art {
       margin-bottom: 0.9rem;
