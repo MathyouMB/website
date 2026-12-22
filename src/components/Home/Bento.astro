@@ -984,7 +984,8 @@ const layer: Record<Item["type"], string> = {
       grid-template-areas: none;
       gap: 0.75rem;
     }
-    .bento.featured {
+    .bento.featured,
+    .bento.featured:not(.explore) {
       grid-template-areas: none;
     }
     .featured .intro {
