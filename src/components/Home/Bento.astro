@@ -16,6 +16,10 @@ interface Props {
   featured?: boolean;
 }
 const { spot = "links", featured = false } = Astro.props;
+// The Explore tile (the layers) is behind a flag: set HOME_EXPLORE=true to
+// show it. (Astro reads "true" as a boolean, so compare as text.)
+const explore =
+  String(import.meta.env.HOME_EXPLORE ?? process.env.HOME_EXPLORE) === "true";
 
 const { all, writing } = await load();
 const article = writing[0];
@@ -87,7 +91,7 @@ const layer: Record<Item["type"], string> = {
 };
 ---
 
-<div class:list={["bento", { featured }]}>
+<div class:list={["bento", { featured, explore }]}>
   {
     featured && (
       <section class="t feature" aria-roledescription="carousel">
@@ -219,7 +223,7 @@ const layer: Record<Item["type"], string> = {
   </a>
 
   {
-    featured && (
+    featured && explore && (
       <section class="t layers">
         <small>Explore</small>
         <Stack detailed wide />
@@ -355,6 +359,13 @@ const layer: Record<Item["type"], string> = {
       "feat    feat    photo   now"
       "feat    feat    article article"
       "layers  layers  layers  layers";
+  }
+  /* Without the Explore tile, no row is kept for it */
+  .bento.featured:not(.explore) {
+    grid-template-areas:
+      "feat    feat    photo   intro"
+      "feat    feat    photo   now"
+      "feat    feat    article article";
   }
 
   /* Featured */
@@ -940,6 +951,13 @@ const layer: Record<Item["type"], string> = {
         "photo   now"
         "article article"
         "layers  layers";
+    }
+    .bento.featured:not(.explore) {
+      grid-template-areas:
+        "feat    feat"
+        "photo   intro"
+        "photo   now"
+        "article article";
     }
     .pic {
       flex: none;

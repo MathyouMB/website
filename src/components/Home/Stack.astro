@@ -167,11 +167,12 @@ const tiles: [number, string][] = [
 
 <script>
   const links = document.querySelectorAll(".scene nav a");
-  const stack = document.querySelector<HTMLElement>(".stack")!;
+  // (none on a page whose layers are switched off)
+  const stack = document.querySelector<HTMLElement>(".stack");
   const planes = document.querySelectorAll(".plane");
   links.forEach((a, i) => {
     const set = (on: boolean) => {
-      stack.classList.toggle("busy", on);
+      stack?.classList.toggle("busy", on);
       planes.forEach((p) =>
         p.classList.toggle("on", on && p.matches(`.p${i}`)),
       );
@@ -186,7 +187,7 @@ const tiles: [number, string][] = [
 
   // Further down a page, the layers wait and drop in once they're on screen
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!still && stack.closest(".big")) {
+  if (stack && !still && stack.closest(".big")) {
     stack.classList.add("wait");
     new IntersectionObserver(
       ([e], seen) => {
