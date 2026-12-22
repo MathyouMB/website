@@ -15,8 +15,8 @@ export type Item = {
   poster?: string;
   /** A talk's event logo, where it has no poster */
   logo?: string;
-  /** The series a talk belongs to, such as workshops at one event */
-  group?: string;
+  /** The event a talk was given at, by its slug in src/content/events */
+  event?: string;
   /** A picture of an engineering project's product, or for a paper's card */
   photo?: string;
   /** A trip's own photos, best first */
@@ -81,7 +81,7 @@ export async function load() {
       venue: t.data.location,
       poster: t.data.poster,
       logo: t.data.logo,
-      group: t.data.series,
+      event: t.data.event,
     }))
     .sort(byDate);
   const projectItems: Item[] = projects

@@ -7,7 +7,7 @@ import { marks, pieces } from "../components/Home/marks";
 import { pictures, type Scene } from "../components/Home/cards";
 import covers from "../data/covers.json";
 import { companies, type Brand } from "../data/companies";
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import { inSection, posts, sections } from "../components/Writing/sections";
 import sharp from "sharp";
 import logo from "../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
@@ -83,16 +83,10 @@ const listed = [...newest(all), ...jobs, ...trips]
       : i,
   );
 
-// Photos from events where several talks were given
-// (the first shows on the card; pointing at it steps through the rest)
-const events: Record<string, { photos: string[] }> = {
-  "Hack the Tunnels 2023": {
-    photos: [1, 2, 3, 4].map(
-      (n) =>
-        `/images/presentations/series/hack-the-tunnels-2023${n > 1 ? `-${n}` : ""}.webp`,
-    ),
-  },
-};
+// Events I took part in (src/content/events), each with its own page
+const events = new Map<string, CollectionEntry<"events">>(
+  (await getCollection("events")).map((e) => [e.slug, e]),
+);
 
 // A series of posts shows as one entry that leads to its page, rather than a
 // run of posts, with their covers fanned out as its picture
@@ -111,23 +105,25 @@ for (const i of listed) {
       series.includes(s.id) &&
       allPosts.some((p) => i.href === `/blog/${p.slug}/` && inSection(s.id, p)),
   );
-  // Talks in a series show as one entry too, on a photo from the event,
-  // leading to that group on the Talks page
-  if (i.group) {
-    const id = i.group.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    const href = `/presentations/#${id}`;
+  // Talks at an event show as one entry for it, on its photos, leading to
+  // the event's page
+  const event = i.event ? events.get(i.event) : undefined;
+  if (event) {
+    const href = `/events/${event.slug}/`;
     if (items.some((x) => x.href === href)) continue;
-    const its = talks.filter((t) => t.group === i.group);
+    const its = talks.filter((t) => t.event === event.slug);
+    const photos = event.data.photos;
     items.push({
       ...i,
-      title: i.group,
+      title: event.data.name,
+      date: event.data.date,
       desc: its.map((t) => t.title).join(" · "),
       href,
       external: false,
-      venue: `Series · ${its.length} talks`,
-      ...(events[i.group] && {
-        photo: events[i.group].photos[0],
-        more: events[i.group].photos.slice(1),
+      venue: `Event · ${its.length} ${its.length === 1 ? "talk" : "talks"}`,
+      ...(photos.length && {
+        photo: photos[0],
+        more: photos.slice(1),
         poster: undefined,
       }),
     });
@@ -218,7 +214,7 @@ const carleton: Brand = {
   pad: "8%",
 };
 const badgeOf = (i: Item) =>
-  i.group
+  i.event
     ? undefined
     : i.type === "Work" && i.venue
       ? brands[i.venue]

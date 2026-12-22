@@ -22,8 +22,6 @@ const talks = (await getCollection("presentations"))
   .map(({ data }) => data)
   .sort((a, b) => b.date.getTime() - a.date.getTime());
 const ext = { target: "_blank", rel: "noopener noreferrer" };
-// Talks in a series are reached together from the Activity page
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 // A poster that isn't square shows whole in its square, on its own edge colour
 const fill = new Map<string, string>();
@@ -58,14 +56,7 @@ for (const { poster } of talks) {
     <ol class="rows">
       {
         talks.map((t) => (
-          <li
-            id={
-              t.series && t === talks.find((x) => x.series === t.series)
-                ? slug(t.series)
-                : undefined
-            }
-            class:list={{ grouped: t.series }}
-          >
+          <li>
             <a href={t.link} {...ext}>
               <span class="date">
                 {when(t.date)}
@@ -178,14 +169,6 @@ for (const { poster } of talks) {
     margin: 0;
     padding: 0;
     border-top: 1px solid var(--line);
-  }
-  /* The talks in a series the Activity page sent you to */
-  .rows li:target,
-  .rows li:target + li.grouped {
-    background: #517aff0f;
-  }
-  .rows li:target {
-    scroll-margin-top: 6rem;
   }
   .rows li {
     border-bottom: 1px solid var(--line);

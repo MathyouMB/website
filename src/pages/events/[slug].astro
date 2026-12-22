@@ -1,0 +1,256 @@
+---
+import { getCollection } from "astro:content";
+import Main from "../../layouts/Main/Main.astro";
+import Header from "../../components/Home/Header.astro";
+import Mark from "../../components/Home/Mark.astro";
+import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+
+// A page for each event I took part in (src/content/events), with what's tied
+// to it: for now, the talks that name it in their `event`
+export async function getStaticPaths() {
+  return (await getCollection("events")).map((event) => ({
+    params: { slug: event.slug },
+    props: { event },
+  }));
+}
+
+const { event } = Astro.props;
+const { Content } = await event.render();
+const { name, date, endDate, location, href, photos } = event.data;
+const hasStory = event.body.trim().length > 0;
+
+const talks = (await getCollection("presentations"))
+  .filter((t) => t.data.event === event.slug)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+// The colours and width of the Engineering page
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
+
+const month = (d: Date, how: "short" | "long" = "long") =>
+  d.toLocaleDateString("en-US", { month: how, timeZone: "UTC" });
+// "September 30, 2023", or a range "Jul 17 – 27, 2026"
+const when = !endDate
+  ? `${month(date)} ${date.getUTCDate()}, ${date.getUTCFullYear()}`
+  : date.getUTCMonth() === endDate.getUTCMonth()
+    ? `${month(date, "short")} ${date.getUTCDate()} – ${endDate.getUTCDate()}, ${endDate.getUTCFullYear()}`
+    : `${month(date, "short")} ${date.getUTCDate()} – ${month(endDate, "short")} ${endDate.getUTCDate()}, ${endDate.getUTCFullYear()}`;
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<Main
+  title={`${name} | Matthew MacRae-Bovell`}
+  description={`${name}${location ? `, ${location}` : ""}.`}
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
+>
+  <Header />
+
+  <section class="hero">
+    <a class="back" href="/activity/">← Activity</a>
+    <div class="eyebrow"><Mark kind="Talks" /> Event · {when}</div>
+    <h1>{name}<span>.</span></h1>
+    {location && <p class="where">{location}</p>}
+  </section>
+
+  <main>
+    {
+      photos.length > 0 && (
+        <div class="photos">
+          {photos.map((src, n) => (
+            <img src={src} alt="" loading={n < 2 ? "eager" : "lazy"} />
+          ))}
+        </div>
+      )
+    }
+
+    <div class="about">
+      <section class="story">
+        <h2>About</h2>
+        {
+          hasStory ? (
+            <Content />
+          ) : (
+            <p class="soon">More about this event is coming soon.</p>
+          )
+        }
+        {
+          href && (
+            <p class="link">
+              <a href={href} {...ext}>
+                Event website ↗
+              </a>
+            </p>
+          )
+        }
+      </section>
+
+      {
+        talks.length > 0 && (
+          <section class="talks">
+            <h2>My talks there</h2>
+            <ol>
+              {talks.map((t) => (
+                <li>
+                  <a href={t.data.link} {...ext}>
+                    <strong>{t.data.title}</strong>
+                    <span>{t.data.description}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+    </div>
+  </main>
+</Main>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > *,
+    main {
+      animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    main {
+      animation-delay: 0.25s;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  .hero {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .back,
+  .eyebrow,
+  h2 {
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--accent);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  h1 span {
+    color: #3f66ea;
+  }
+  .where {
+    margin-top: 0.8rem;
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
+    color: var(--muted);
+  }
+
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 0 7rem;
+  }
+
+  .photos {
+    columns: 3 18rem;
+    column-gap: 1rem;
+  }
+  .photos img {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+    break-inside: avoid;
+    border-radius: 18px;
+    box-shadow:
+      0 0 0 1px #0f172a0f,
+      0 10px 30px -14px #0f172a40;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0 0 1rem;
+  }
+  .story :global(p) {
+    max-width: 40rem;
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    line-height: 1.65;
+  }
+  .soon {
+    color: var(--muted);
+  }
+  .link a {
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .link a:hover {
+    color: var(--accent);
+  }
+  .talks ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .talks li {
+    border-bottom: 1px solid var(--line);
+  }
+  .talks a {
+    display: block;
+    padding: 1rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .talks strong {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    transition: color 0.15s ease;
+  }
+  .talks span {
+    display: block;
+    margin-top: 0.25rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .talks a:hover strong {
+    color: var(--accent);
+  }
+
+  @media (max-width: 800px) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+</style>

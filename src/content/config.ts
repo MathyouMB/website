@@ -31,8 +31,8 @@ const presentationCollection = defineCollection({
     poster: z.string().optional(),
     /** The event's logo, for a talk without a poster */
     logo: z.string().optional(),
-    /** Talks given together, such as workshops at one event, share a series */
-    series: z.string().optional(),
+    /** The event it was given at, by its file name in src/content/events */
+    event: z.string().optional(),
   }),
 });
 
@@ -134,7 +134,23 @@ const jobsCollection = defineCollection({
   }),
 });
 
+// An event I took part in, with its own page. Talks name it in `event`, and
+// show on the Activity page together as one entry for it.
+const eventsCollection = defineCollection({
+  type: "content",
+  schema: z.object({
+    name: z.string(),
+    date: z.date(),
+    endDate: z.date().optional(),
+    location: z.string().optional(),
+    href: z.string().optional(),
+    /** Photos from the event, best first */
+    photos: z.array(z.string()).default([]),
+  }),
+});
+
 export const collections = {
+  events: eventsCollection,
   jobs: jobsCollection,
   articles: articlesCollection,
   presentations: presentationCollection,
