@@ -50,37 +50,45 @@ const whole: Record<string, string> = {
   "/images/presentations/posters/fse-2026.webp": "#2f73ab",
 };
 
-// When each job started, as its own entry with the company's logo
+// When each job started, as its own entry with the company's logo. A job
+// that carried on from an earlier stint says so instead of "Joined".
 const jobs: Item[] = (
   [
-    [
-      "Cohere",
-      "2026-12-01",
-      "https://cohere.com",
-      "Member of Technical Staff on an agentic platform team.",
-    ],
-    [
-      "GitLab",
-      "2025-05-01",
-      "https://about.gitlab.com",
-      "Access control and permissions across the whole platform.",
-    ],
-    [
-      "Jobber",
-      "2023-05-01",
-      "https://www.getjobber.com",
-      "The developer platform, integrations and automations for home service businesses.",
-    ],
-    [
-      "Shopify",
-      "2022-01-01",
-      "https://www.shopify.com",
-      "Shopify Flow, the automation tool running millions of tasks for merchants.",
-    ],
-  ] as const
-).map(([company, date, href, desc]) => ({
+    {
+      company: "Cohere",
+      date: "2026-12-01",
+      href: "https://cohere.com",
+      desc: "Member of Technical Staff on an agentic platform team.",
+    },
+    {
+      company: "GitLab",
+      date: "2025-05-01",
+      href: "https://about.gitlab.com",
+      desc: "Access control and permissions across the whole platform.",
+    },
+    {
+      company: "Jobber",
+      date: "2023-05-01",
+      href: "https://www.getjobber.com",
+      desc: "The developer platform, integrations and automations for home service businesses.",
+    },
+    {
+      company: "Shopify",
+      date: "2022-01-01",
+      href: "https://www.shopify.com",
+      title: "Continued at Shopify",
+      desc: "Carried on at Shopify after starting there in fall 2021, on Shopify Flow, the automation tool running millions of tasks for merchants.",
+    },
+  ] as {
+    company: string;
+    date: string;
+    href: string;
+    desc: string;
+    title?: string;
+  }[]
+).map(({ company, date, href, desc, title }) => ({
   type: "Work",
-  title: `Joined ${company}`,
+  title: title ?? `Joined ${company}`,
   desc,
   date: new Date(date),
   href,
