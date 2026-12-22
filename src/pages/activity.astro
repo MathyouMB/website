@@ -71,7 +71,12 @@ const listed = [...newest(all), ...jobs, ...trips]
       (i.type !== "Project" || projects[i.href] || galleries[i.href]) &&
       !hidden.has(i.href),
   )
-  .map((i) => ({ ...i, poster: i.poster ?? talkPosters.get(i.title) }))
+  .map((i) => ({
+    ...i,
+    poster:
+      i.poster ??
+      (i.type === "Research" ? undefined : talkPosters.get(i.title)),
+  }))
   .map((i) =>
     galleries[i.href]
       ? {
