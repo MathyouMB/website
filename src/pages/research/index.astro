@@ -58,6 +58,24 @@ const related = (w: Work) => {
     };
 };
 
+// The venue line, without what the tag and date beside the title already
+// say (such as "Preprint · October 2026")
+const venueLine = (w: Work) =>
+  (w.venueFull ?? w.venue)
+    .split(" · ")
+    .filter(
+      (part) =>
+        part !== kinds[w.kind].label &&
+        part !== w.kind &&
+        part !==
+          w.date.toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC",
+          }),
+    )
+    .join(" · ");
+
 const byYear = (list: Work[]) =>
   [...new Set(list.map((w) => w.date.getUTCFullYear()))].map((year) => ({
     year,
@@ -209,7 +227,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
                             </>
                           ))}
                         </p>
-                        <p class="venue">{w.venueFull ?? w.venue}</p>
+                        {venueLine(w) && <p class="venue">{venueLine(w)}</p>}
                         {(() => {
                           const r = related(w);
                           return (
