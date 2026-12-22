@@ -24,6 +24,8 @@ export type Item = {
   logo?: string;
   /** The event a talk was given at, by its slug in src/content/events */
   event?: string;
+  /** Who hosted it, such as "CCSS" */
+  host?: string;
   /** A picture of an engineering project's product, or for a paper's card */
   photo?: string;
   /** A trip's own photos, best first */
@@ -90,6 +92,7 @@ export async function load() {
       poster: t.data.poster,
       logo: t.data.logo,
       event: t.data.event,
+      host: t.data.host,
     }))
     .sort(byDate);
   const projectItems: Item[] = projects

@@ -29,6 +29,12 @@ export const companies: Record<string, Brand> = {
     pad: "14%",
     panel: "linear-gradient(160deg, #f3f9e8, #d6ebb8)",
   },
+  // The Carleton Computer Science Society, host of talks and events
+  CCSS: {
+    logo: "/images/companies/ccss.png",
+    panel: "#fff",
+    pad: "6%",
+  },
   Cohere: {
     logo: "/images/companies/cohere.png",
     pad: "16%",

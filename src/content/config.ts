@@ -33,6 +33,8 @@ const presentationCollection = defineCollection({
     logo: z.string().optional(),
     /** The event it was given at, by its file name in src/content/events */
     event: z.string().optional(),
+    /** Who hosted it, such as "CCSS", for its logo on the card */
+    host: z.string().optional(),
   }),
 });
 
@@ -146,6 +148,8 @@ const eventsCollection = defineCollection({
     endDate: z.date().optional(),
     location: z.string().optional(),
     href: z.string().optional(),
+    /** Who ran it, such as "CCSS", for its logo on the card */
+    host: z.string().optional(),
     /** Photos from the event, best first */
     photos: z.array(z.string()).default([]),
   }),

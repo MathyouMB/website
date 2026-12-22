@@ -117,6 +117,7 @@ for (const i of listed) {
     items.push({
       ...i,
       type: "Event",
+      host: event.data.host,
       title: event.data.name,
       date: event.data.date,
       desc: [...new Set(its.map((t) => t.title))].join(" · "),
@@ -163,6 +164,7 @@ for (const event of events.values()) {
   const photos = event.data.photos;
   items.push({
     type: "Event",
+    host: event.data.host,
     title: event.data.name,
     desc: event.data.location ?? "",
     date: event.data.date,
@@ -239,14 +241,17 @@ const carleton: Brand = {
   panel: "#fff",
   pad: "8%",
 };
+// A talk or event run by a group (CCSS) shows the group's logo in the corner
 const badgeOf = (i: Item) =>
-  i.event || i.type === "Event"
-    ? undefined
-    : i.type === "Work" && i.venue
-      ? brands[i.venue]
-      : i.venue?.includes("Carleton")
-        ? carleton
-        : undefined;
+  i.host && brands[i.host]
+    ? brands[i.host]
+    : i.event || i.type === "Event"
+      ? undefined
+      : i.type === "Work" && i.venue
+        ? brands[i.venue]
+        : i.venue?.includes("Carleton")
+          ? carleton
+          : undefined;
 
 // A talk without a poster but with its event's logo shows that, bare on a
 // night panel
@@ -331,7 +336,7 @@ const tiles = items.map((i, n) => {
     ...(isJob(i) && { size: "tall", right: false }),
     // Shipped engineering work always gets a big card
     ...(i.type === "Work" && !isJob(i) && { size: "big" }),
-    badge: i.photo ? badgeOf(i) : undefined,
+    badge: i.photo || i.poster ? badgeOf(i) : undefined,
     brand:
       i.type === "Work" && i.venue
         ? brands[i.venue]
@@ -342,8 +347,10 @@ const tiles = items.map((i, n) => {
             : undefined,
     // A poster or product photo keeps its own shape, and its card is only as
     // tall as that needs
-    ratio:
-      shapes[i.href] === "wide"
+    // A poster cropped to its art shows a little fuller than its wide crop
+    ratio: i.poster?.endsWith("-art.webp")
+      ? 1.2
+      : shapes[i.href] === "wide"
         ? 2
         : shapes[i.href]
           ? 1
@@ -497,6 +504,14 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
             ) : t.poster ? (
               <div class="art pinned">
                 <img src={t.poster} alt="" loading="lazy" />
+                {t.badge && (
+                  <span
+                    class="badge"
+                    style={`--pad:${t.badge.pad ?? "0"};--bg:${t.badge.bg ?? "#fff"}`}
+                  >
+                    <img src={t.badge.logo} alt={t.host ?? t.venue} />
+                  </span>
+                )}
                 <time class="when">{month(t.date)}</time>
               </div>
             ) : t.cover ? (
@@ -1359,7 +1374,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     flex: none;
     aspect-ratio: var(--ratio);
   }
-  .pinned img {
+  .pinned > img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -1367,7 +1382,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     object-fit: cover;
     transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .tile:hover .pinned img {
+  .tile:hover .pinned > img {
     transform: scale(1.05);
   }
 
