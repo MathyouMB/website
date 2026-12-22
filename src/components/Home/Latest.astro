@@ -12,6 +12,7 @@ const usual: Record<Item["type"], Scene> = {
   Writing: "review",
   Talk: "review",
   Project: "code",
+  Travel: "code",
 };
 const kind = (type: string) => (type === "Work" ? "Engineering" : type);
 // The stack's layer each kind belongs to, for its mark
@@ -21,6 +22,7 @@ const layer: Record<Item["type"], string> = {
   Project: "Engineering",
   Writing: "Writing",
   Talk: "Talks",
+  Travel: "Travel",
 };
 // Each number gives a different picture
 const seeds = [8.2, 5.3, 13.6, 2.4, 9.1, 16.8, 3.7, 6.4];

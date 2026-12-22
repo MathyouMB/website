@@ -1,0 +1,208 @@
+---
+import { getCollection } from "astro:content";
+import Main from "../../layouts/Main/Main.astro";
+import Header from "../../components/Home/Header.astro";
+import Mark from "../../components/Home/Mark.astro";
+import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+
+// A page for each trip with my own photos: what I did, the photos, and the
+// places along the way
+export async function getStaticPaths() {
+  return (await getCollection("trips"))
+    .filter((t) => t.data.photos.length)
+    .map((trip) => ({ params: { slug: trip.slug }, props: { trip } }));
+}
+
+const { trip } = Astro.props;
+const { Content } = await trip.render();
+const { title, description, date, endDate, photos, locations } = trip.data;
+
+// The colours and width of the Engineering page
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--page-width:min(80rem,92%)";
+
+const month = (d: Date, how: "short" | "long" = "short") =>
+  d.toLocaleDateString("en-US", { month: how, timeZone: "UTC" });
+const year = (d: Date) => d.getUTCFullYear();
+// "Jul 17 – 27, 2026", or across months "Jul 28 – Aug 3, 2026"
+const when = !endDate
+  ? `${month(date, "long")} ${year(date)}`
+  : date.getUTCMonth() === endDate.getUTCMonth()
+    ? `${month(date)} ${date.getUTCDate()} – ${endDate.getUTCDate()}, ${year(endDate)}`
+    : `${month(date)} ${date.getUTCDate()} – ${month(endDate)} ${endDate.getUTCDate()}, ${year(endDate)}`;
+---
+
+<Main
+  title={`${title} | Trips | Matthew MacRae-Bovell`}
+  description={description}
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
+>
+  <Header />
+
+  <section class="hero">
+    <a class="back" href="/activity/">← Activity</a>
+    <div class="eyebrow"><Mark kind="Travel" /> Travel · {when}</div>
+    <h1>{title}<span>.</span></h1>
+    <p>{description}</p>
+  </section>
+
+  <main>
+    <div class="photos">
+      {
+        photos.map((src, n) => (
+          <img src={src} alt="" loading={n < 2 ? "eager" : "lazy"} />
+        ))
+      }
+    </div>
+
+    <div class="about">
+      <section class="story">
+        <h2>What I did</h2>
+        <Content />
+      </section>
+
+      <section class="places">
+        <h2>Places</h2>
+        <ol>
+          {locations.map((l) => <li>{l.name}</li>)}
+        </ol>
+      </section>
+    </div>
+  </main>
+</Main>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > *,
+    main {
+      animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    main {
+      animation-delay: 0.25s;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  /* Hero, short as on the Activity page */
+  .hero {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .back,
+  .eyebrow,
+  h2 {
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--accent);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  h1 span {
+    color: #3f66ea;
+  }
+  .hero p {
+    max-width: 40rem;
+    margin-top: 0.8rem;
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+  }
+
+  main {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 0 7rem;
+  }
+
+  /* The photos, in columns */
+  .photos {
+    columns: 3 18rem;
+    column-gap: 1rem;
+  }
+  .photos img {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+    break-inside: avoid;
+    border-radius: 18px;
+    box-shadow:
+      0 0 0 1px #0f172a0f,
+      0 10px 30px -14px #0f172a40;
+  }
+
+  /* What I did, and where */
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0 0 1rem;
+  }
+  .story :global(p) {
+    max-width: 40rem;
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+  }
+  .places ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: stop;
+  }
+  .places li {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--line);
+    counter-increment: stop;
+  }
+  .places li::before {
+    content: counter(stop, decimal-leading-zero);
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.75rem;
+    line-height: 1.6rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 800px) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+</style>

@@ -100,6 +100,11 @@ const tripsCollection = defineCollection({
     date: z.date(),
     country: z.string(),
     image: z.string(),
+    /** The last day, for a trip longer than a day or two */
+    endDate: z.date().optional(),
+    /** My own photos from the trip, best first. A trip with some shows on
+     * the Activity page and gets its own page. */
+    photos: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     locations: z.array(
       z.object({

@@ -1,7 +1,7 @@
 import { getCollection } from "astro:content";
 
 export type Item = {
-  type: "Research" | "Writing" | "Talk" | "Project" | "Work";
+  type: "Research" | "Writing" | "Talk" | "Project" | "Work" | "Travel";
   title: string;
   desc: string;
   date: Date;
@@ -19,6 +19,8 @@ export type Item = {
   group?: string;
   /** A picture of an engineering project's product, or for a paper's card */
   photo?: string;
+  /** A trip's own photos, best first */
+  photos?: string[];
   /** Full text, for comparing articles */
   body?: string;
 };
@@ -33,12 +35,13 @@ export const month = (d: Date) =>
   });
 
 export async function load() {
-  const [articles, talks, projects, research, work] = await Promise.all([
+  const [articles, talks, projects, research, work, trips] = await Promise.all([
     getCollection("articles"),
     getCollection("presentations"),
     getCollection("projects"),
     getCollection("research"),
     getCollection("engineeringProjects"),
+    getCollection("trips"),
   ]);
 
   const writing: Item[] = articles
@@ -104,7 +107,24 @@ export async function load() {
     }))
     .sort(byDate);
 
+  // Trips with my own photos, each with its page. They stay out of `all`, so
+  // the home page's recent work doesn't fill up with holidays.
+  const travel: Item[] = trips
+    .filter((t) => t.data.photos.length)
+    .map((t) => ({
+      type: "Travel" as const,
+      title: `${t.data.title} trip`,
+      desc: t.data.description,
+      date: t.data.date,
+      href: `/trips/${t.slug}/`,
+      external: false,
+      venue: t.data.locations.map((l) => l.name).join(", "),
+      photos: t.data.photos,
+    }))
+    .sort(byDate);
+
   return {
+    travel,
     writing,
     papers,
     talks: talkItems,

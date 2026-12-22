@@ -16,7 +16,7 @@ const theme =
 
 // Everything but side projects, newest first, as the home page's Recent
 // activity lists it
-const { all, talks } = await load();
+const { all, talks, travel } = await load();
 // A paper and its talk share a title, and only the paper is listed, so the
 // paper borrows the talk's poster
 const talkPosters = new Map(talks.map((t) => [t.title, t.poster]));
@@ -44,10 +44,6 @@ const galleries: Record<string, string[]> = {
     "/images/research/photos/fse-2026-3.webp",
     "/images/presentations/posters/fse-2026.webp",
   ],
-};
-// Pictures in a gallery shown whole on their own colour, not cropped
-const whole: Record<string, string> = {
-  "/images/presentations/posters/fse-2026.webp": "#2f73ab",
 };
 
 // When each job started, as its own entry with the company's logo. A job
@@ -96,7 +92,14 @@ const jobs: Item[] = (
   venue: company,
 }));
 
-const listed = [...newest(all), ...jobs]
+// A trip shows its own photos, stepping through them on hover
+const trips = travel.map((t) => ({
+  ...t,
+  photo: t.photos?.[0],
+  more: t.photos?.slice(1),
+}));
+
+const listed = [...newest(all), ...jobs, ...trips]
   .sort((a, b) => b.date.getTime() - a.date.getTime())
   .filter(
     (i) => (i.type !== "Project" || projects[i.href]) && !hidden.has(i.href),
@@ -193,6 +196,7 @@ const kind: Record<Item["type"], string> = {
   Project: "Project",
   Writing: "Writing",
   Talk: "Talk",
+  Travel: "Travel",
 };
 const layer: Record<Item["type"], string> = {
   Research: "Research",
@@ -200,6 +204,7 @@ const layer: Record<Item["type"], string> = {
   Project: "Engineering",
   Writing: "Writing",
   Talk: "Talks",
+  Travel: "Travel",
 };
 // The filters, in the order of the layers
 const filters: [label: string, types: Item["type"][]][] = [
@@ -207,6 +212,7 @@ const filters: [label: string, types: Item["type"][]][] = [
   ["Engineering", ["Work", "Project"]],
   ["Writing", ["Writing"]],
   ["Talks", ["Talk"]],
+  ["Travel", ["Travel"]],
 ];
 const group = (t: Item["type"]) =>
   filters.find(([, types]) => types.includes(t))![0];
@@ -229,6 +235,7 @@ const suits: Record<Item["type"], Scene[]> = {
   Project: ["code"],
   Writing: ["code", "review", "cap", "telemetry"],
   Talk: ["cap", "code", "review"],
+  Travel: ["code"],
 };
 // A steady jumble: the same tilt and nudge on every visit
 const jitter = (n: number, by: number) =>
@@ -325,6 +332,16 @@ const photoRatios = new Map(
       const src = i.poster ?? i.photo;
       return [src, await shapeOf(src)] as const;
     }),
+  ),
+);
+// Each slider photo's shape. One far from its card's shape (a tall photo on
+// a wide card, say) is shown whole over a blurred copy of itself, so none
+// of it is cut off.
+const slideRatios = new Map(
+  await Promise.all(
+    [...new Set(items.flatMap((i) => i.more ?? []))].map(
+      async (src) => [src, (await shapeOf(src)) ?? 1] as const,
+    ),
   ),
 );
 const tiles = items.map((i, n) => {
@@ -447,15 +464,18 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
             ) : t.photo ? (
               <div class="art product">
                 <img src={t.photo} alt="" loading="lazy" />
-                {t.more?.map((src) => (
-                  <img
-                    class:list={["more", { whole: whole[src] }]}
-                    style={whole[src] ? `--fill:${whole[src]}` : undefined}
-                    src={src}
-                    alt=""
-                    loading="lazy"
-                  />
-                ))}
+                {t.more?.map((src) =>
+                  Math.abs(
+                    Math.log((slideRatios.get(src) ?? 1) / (t.ratio ?? 1)),
+                  ) > 0.3 ? (
+                    <span class="more whole">
+                      <img class="blur" src={src} alt="" loading="lazy" />
+                      <img class="fit" src={src} alt="" loading="lazy" />
+                    </span>
+                  ) : (
+                    <img class="more" src={src} alt="" loading="lazy" />
+                  ),
+                )}
                 {t.badge && (
                   <span
                     class="badge"
@@ -759,7 +779,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
 
   // A card with several photos steps through them while pointed at
   document.querySelectorAll<HTMLElement>(".tile").forEach((tile) => {
-    const more = [...tile.querySelectorAll<HTMLElement>(".product > img.more")];
+    const more = [...tile.querySelectorAll<HTMLElement>(".product > .more")];
     if (!more.length) return;
     let n = 0;
     let timer = 0;
@@ -1052,6 +1072,7 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
   }
   main[hidden],
   .wall[hidden],
+  .wall.laid[hidden],
   .wheel[hidden] {
     display: none;
   }
@@ -1173,19 +1194,36 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     rotate: calc(var(--k) * 10deg);
   }
 
-  /* An event's other photos, faded in one after another on hover */
-  .product > img.more {
+  /* The other photos, faded in one after another on hover */
+  .product > .more {
     opacity: 0;
     transition:
       opacity 0.6s ease,
       transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .product > img.more.on {
+  .product > .more.on {
     opacity: 1;
   }
-  .product > img.whole {
+  /* A photo of another shape, whole, on a blurred copy of itself */
+  .product > .whole {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .whole img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .whole .blur {
+    object-fit: cover;
+    filter: blur(22px) brightness(0.8) saturate(1.2);
+    transform: scale(1.2);
+  }
+  .whole .fit {
     object-fit: contain;
-    background: var(--fill);
+    filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.35));
   }
   .badge {
     position: absolute;
@@ -1545,6 +1583,10 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     --bg: #517aff;
     --fg: #fff;
     --piece: #c5d3ff;
+  }
+  .travel .face {
+    --bg: #eaf0ff;
+    --piece: #517aff;
   }
   .writing .face {
     --bg: #dfe6ff;
