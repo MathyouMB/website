@@ -24,33 +24,21 @@ photos:
   - "/images/trips/europe-2026/naples.webp"
 tags: ["city", "culture", "mountains", "rail"]
 locations:
-  - name: "Paris"
+  - name: "France"
     lat: 48.8566
     lng: 2.3522
-  - name: "Amsterdam and Zaandam"
+  - name: "Netherlands"
     lat: 52.3676
     lng: 4.9041
-  - name: "Neuschwanstein"
+  - name: "Germany"
     lat: 47.5576
     lng: 10.7498
-  - name: "Lucerne and Mount Pilatus"
+  - name: "Switzerland"
     lat: 47.0502
     lng: 8.3093
-  - name: "Zermatt"
-    lat: 46.0207
-    lng: 7.7491
-  - name: "Venice"
-    lat: 45.4408
-    lng: 12.3155
-  - name: "Cinque Terre"
-    lat: 44.1461
-    lng: 9.6439
-  - name: "Rome"
+  - name: "Italy"
     lat: 41.9028
     lng: 12.4964
-  - name: "Naples"
-    lat: 40.8518
-    lng: 14.2681
 ---
 
 Twenty-six days through Europe. It started in Paris under the Eiffel Tower,
