@@ -29,7 +29,9 @@ for (const { poster } of talks) {
   if (!poster || fill.has(poster)) continue;
   const img = sharp(`public${poster}`);
   const { width = 1, height = 1 } = await img.metadata();
-  if (Math.abs(width / height - 1) < 0.02) continue;
+  // A poster cropped to its art fills the square; a whole one fits inside it
+  if (Math.abs(width / height - 1) < 0.02 || poster.endsWith("-art.webp"))
+    continue;
   const { data } = await img
     .extract({ left: 0, top: 0, width: 1, height: 1 })
     .raw()
