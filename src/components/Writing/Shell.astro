@@ -30,18 +30,21 @@ const theme =
 >
   <Header />
   <div class="writing">
-    <section class="hero">
-      <nav class="eyebrow" aria-label="Breadcrumb">
-        <Mark kind="Writing" />
-        {
-          crumbs.map(([label, href], i) => (
-            <>
-              {i > 0 && <span aria-hidden="true">/</span>}
-              {href ? <a href={href}>{label}</a> : <span>{label}</span>}
-            </>
-          ))
-        }
-      </nav>
+    <section class:list={["hero", { bare: !heading }]}>
+      {/* A page that leads with its own content needs no breadcrumb */}
+      {
+        heading && (
+          <nav class="eyebrow" aria-label="Breadcrumb">
+            <Mark kind="Writing" />
+            {crumbs.map(([label, href], i) => (
+              <>
+                {i > 0 && <span aria-hidden="true">/</span>}
+                {href ? <a href={href}>{label}</a> : <span>{label}</span>}
+              </>
+            ))}
+          </nav>
+        )
+      }
       {
         heading ? (
           <h1>
@@ -127,6 +130,9 @@ const theme =
   }
   .writing h1 span {
     color: #3f66ea;
+  }
+  .writing .hero.bare {
+    padding-bottom: 0;
   }
   .writing .hero h1.quiet {
     position: absolute;
