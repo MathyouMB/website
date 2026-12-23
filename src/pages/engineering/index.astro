@@ -11,19 +11,6 @@ const theme =
 
 const year = (d: Date) => d.getUTCFullYear();
 
-// Shipped work, newest first
-const shipped = (await getCollection("engineeringProjects"))
-  .map((p) => ({
-    title: p.data.title,
-    company: p.data.company,
-    desc: p.data.description,
-    date: p.data.date,
-    href: p.data.externalHref ?? `/engineering/${p.slug}/`,
-    external: Boolean(p.data.externalHref),
-  }))
-  .sort((a, b) => b.date.getTime() - a.date.getTime());
-const companies = ["GitLab", "Jobber", "Shopify"];
-
 // Where the work happened. Mentioned in passing, not as an identity. Each
 // company's newest job (src/content/jobs), linking to its page.
 const places = (await getCollection("jobs"))
@@ -144,12 +131,11 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
       <div class="eyebrow">Engineering</div>
       <h1>Reliable software for <span>humans and agents.</span></h1>
       <p>
-        Technical contributor with a background in building reliable software
-        that scales, from merchant automation to developer platforms to agentic
-        systems.
+        I build software that holds up at scale, and research how to make it
+        hold up better.
       </p>
       <div class="cta">
-        <a class="solid" href="#shipped">See what I've shipped</a>
+        <a class="solid" href="#where">Where I've worked</a>
         <a href="https://calendly.com/matthewmacraebovell/chats">Coffee chat</a>
       </div>
     </div>
@@ -168,7 +154,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   </section>
 
   <main>
-    <section class="places">
+    <section class="places" id="where">
       <h2>Where</h2>
       <ol>
         {
@@ -211,44 +197,6 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
           ))
         }
       </ul>
-    </section>
-
-    <section id="shipped">
-      <div class="head">
-        <h2>Shipped</h2>
-        <div class="filters" role="group" aria-label="Filter by company">
-          <button type="button" data-co="" aria-pressed="true">All</button>
-          {
-            companies.map((c) => (
-              <button type="button" data-co={c} aria-pressed="false">
-                {c}
-              </button>
-            ))
-          }
-        </div>
-      </div>
-      <ol class="rows">
-        {
-          shipped.map((p) => (
-            <li data-co={p.company}>
-              <a href={p.href} {...(p.external ? ext : {})}>
-                <span class="year">
-                  {year(p.date)}
-                  <span class="also">· {p.company}</span>
-                </span>
-                <span class="what">
-                  <strong>{p.title}</strong>
-                  <span>{p.desc}</span>
-                </span>
-                <span class="co">{p.company}</span>
-                <span class="go" aria-hidden="true">
-                  →
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
     </section>
 
     <section class="tools">
@@ -319,20 +267,6 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
   import { card } from "../../components/Home/cards";
   document.querySelectorAll<HTMLCanvasElement>(".writing canvas").forEach(card);
 
-  // Filters the shipped list by company
-  const buttons =
-    document.querySelectorAll<HTMLButtonElement>(".filters button");
-  const rows = document.querySelectorAll<HTMLElement>(".rows li");
-  buttons.forEach((b) =>
-    b.addEventListener("click", () => {
-      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      rows.forEach(
-        (r) =>
-          (r.hidden = Boolean(b.dataset.co) && r.dataset.co !== b.dataset.co),
-      );
-    }),
-  );
-
   // Turns one tile of the hero grid at a time, and the one under the pointer
   const tiles = [...document.querySelectorAll<SVGGElement>(".grid .tile")];
   const turn = (t: SVGGElement) => {
@@ -389,7 +323,6 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     align-items: center;
   }
   .eyebrow,
-  .year,
   .when,
   dt,
   small {
@@ -502,84 +435,10 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     margin-bottom: 1.4rem;
   }
 
-  /* Shipped */
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .filters button {
-    padding: 0.4rem 0.95rem;
-    border-radius: 99px;
-    border: 1px solid #0f172a26;
-    background: var(--bg);
-    color: var(--muted);
-    font: inherit;
-    font-size: 0.88rem;
-    cursor: pointer;
-  }
-  .filters button:hover {
-    color: var(--ink);
-    border-color: var(--ink);
-  }
-  .filters button[aria-pressed="true"] {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg);
-  }
   ol {
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-  .rows {
-    border-top: 1px solid var(--line);
-  }
-  .rows li {
-    border-bottom: 1px solid var(--line);
-  }
-  .rows a {
-    display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr) 7rem 1.5rem;
-    gap: 1.5rem;
-    align-items: baseline;
-    padding: 1.4rem 0;
-    color: inherit;
-    text-decoration: none;
-  }
-  .what strong {
-    display: block;
-    font-size: 1.2rem;
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    transition: color 0.15s ease;
-  }
-  .what span {
-    display: block;
-    max-width: 46rem;
-    margin-top: 0.3rem;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-  .also {
-    display: none;
-  }
-  .co {
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-  .go {
-    color: var(--muted);
-    transition:
-      transform 0.25s ease,
-      color 0.15s ease;
-  }
-  .rows a:hover strong,
-  .rows a:hover .go {
-    color: var(--accent);
-  }
-  .rows a:hover .go {
-    transform: translateX(4px);
   }
 
   /* Where */
@@ -827,27 +686,6 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
       max-width: 11rem;
       justify-self: start;
     }
-    .rows a {
-      grid-template-columns: minmax(0, 1fr) 1.2rem;
-      gap: 0.4rem 1rem;
-    }
-    .rows .year {
-      grid-column: 1;
-      order: -1;
-    }
-    .rows .co {
-      display: none;
-    }
-    .also {
-      display: inline;
-    }
-    .rows .what {
-      grid-column: 1;
-    }
-    .rows .go {
-      grid-column: 2;
-      grid-row: 2;
-    }
     .cards {
       grid-template-columns: 1fr;
       gap: 2rem;
@@ -858,9 +696,6 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     .domains ul,
     dl {
       grid-template-columns: 1fr;
-    }
-    .what strong {
-      font-size: 1.08rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {
