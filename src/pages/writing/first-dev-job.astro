@@ -4,11 +4,10 @@ import { inSection, posts, year } from "../../components/Writing/sections";
 import covers from "../../data/covers.json";
 
 // Each post's own cover, in the sky taken from its edges (see
-// `npm run covers`), oldest first so the series reads in order
+// `npm run covers`), newest first
 const sky = covers as Record<string, { img: string; sky: string }>;
 const guides = (await posts())
   .filter((p) => inSection("first-dev-job", p))
-  .reverse()
   .map((p) => ({ ...p, short: p.data.title, cover: sky[p.data.image ?? ""] }));
 ---
 
