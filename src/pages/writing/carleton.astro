@@ -1,6 +1,7 @@
 ---
 import Shell from "../../components/Writing/Shell.astro";
 import { inSection, posts, year } from "../../components/Writing/sections";
+import allCovers from "../../data/covers.json";
 
 // Each post's own illustration (Carleton's ravens), and the sky it sits in,
 // taken from the edges of the picture so the circle melts into its card
@@ -22,7 +23,12 @@ const guides = (await posts())
   .map((p) => ({
     ...p,
     short: p.data.title.replace(/^Carleton Computer Science:\s*/, ""),
-    cover: covers[p.slug],
+    // Others use their cover from the shared set (see `npm run covers`)
+    cover:
+      covers[p.slug] ??
+      (allCovers as Record<string, { img: string; sky: string }>)[
+        p.data.image ?? ""
+      ],
   }));
 ---
 
