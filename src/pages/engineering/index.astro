@@ -26,6 +26,19 @@ const places = (await getCollection("jobs"))
     what: j.data.desc,
   }));
 
+// Where the work is headed next
+const goals: [string, string, string?][] = [
+  [
+    "Grow a research side",
+    "Turn the questions that come up in industry into published research, alongside a master's at Carleton University.",
+    "/research/",
+  ],
+  [
+    "Own problems end to end",
+    "Take on more technical problems whole, from the first question to the system running in production, rather than a slice of them.",
+  ],
+];
+
 // The kinds of problems the work has been about. Each gets a corner of the
 // logo as its mark, in one of the brand inks.
 const domains: [string, string, number, string][] = [
@@ -131,9 +144,8 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
       <div class="eyebrow">Engineering</div>
       <h1>Reliable software for <span>humans and agents.</span></h1>
       <p>
-        Technical contributor with a background in building reliable software
-        that scales, from merchant automation to developer platforms to agentic
-        systems.
+        I build software that holds up at scale, and research how to make it
+        hold up better.
       </p>
       <div class="cta">
         <a class="solid" href="#where">Where I've worked</a>
@@ -175,6 +187,26 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
                 </div>
                 <p>{p.what}</p>
               </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="goals">
+      <h2>Goals</h2>
+      <ol>
+        {
+          goals.map(([name, line, href], n) => (
+            <li>
+              <span class="num">0{n + 1}</span>
+              <h3>{name}</h3>
+              <p>{line}</p>
+              {href && (
+                <a class="more" href={href}>
+                  The research so far →
+                </a>
+              )}
             </li>
           ))
         }
@@ -518,6 +550,39 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     color: var(--muted);
   }
 
+  /* Goals */
+  .goals ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .goals li {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .num {
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+  .goals h3 {
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    letter-spacing: -0.04em;
+  }
+  .goals p {
+    max-width: 32rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .goals .more {
+    margin-top: 0.4rem;
+  }
+
   /* Domain expertise */
   .domains ul {
     list-style: none;
@@ -678,6 +743,9 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     }
   }
   @media (max-width: 800px) {
+    .goals ol {
+      grid-template-columns: 1fr;
+    }
     .hero {
       grid-template-columns: 1fr;
       padding-top: 2.5rem;
