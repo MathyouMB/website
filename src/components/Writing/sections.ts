@@ -20,7 +20,7 @@ const all = [
     id: "carleton",
     name: "Carleton University",
     href: "/writing/carleton/",
-    line: "Guides for Carleton Computer Science students, from co-op to the honours project.",
+    line: "For students at Carleton: co-op, the honours project, and working while you study.",
     scene: "cap" as Scene,
     seed: 8.2,
   },
