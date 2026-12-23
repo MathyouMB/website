@@ -1,12 +1,1 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 1080 1080" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
-    <g id="Layer1" transform="matrix(1,0,0,1,-13.9066,1.19225)">
-        <g transform="matrix(1,0,0,1,13.9066,-1.19225)">
-            <path d="M1080,123.034C1080,55.13 1024.87,0 956.966,0L123.034,0C55.13,0 0,55.13 0,123.034L0,956.966C0,1024.87 55.13,1080 123.034,1080L956.966,1080C1024.87,1080 1080,1024.87 1080,956.966L1080,123.034Z" style="fill:rgb(90,121,247);"/>
-        </g>
-        <g transform="matrix(33.9721,0,0,33.9721,-8481.76,-15114)">
-            <text x="254.6px" y="469.48px" style="font-family:'Verdana-Bold', 'Verdana', sans-serif;font-weight:700;font-size:24px;fill:white;">M</text>
-        </g>
-    </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"><title>Matthew MacRae-Bovell</title><rect width="100" height="100" rx="22" fill="#517aff"/><path fill="#fff" transform="translate(18.32 19.76) scale(.72)" d="M0 0A40.5 36 0 0 1 40.5 36V63A21 21 0 0 0 19.5 84H0ZM47.5 43.5V36A40.5 36 0 0 1 88 0V29.5A14 14 0 0 1 74 43.5ZM47.5 50.5H71.25A16.75 16.75 0 0 1 71.25 84H47.5Z"/></svg>
