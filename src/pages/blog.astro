@@ -1,6 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 import BlogCategory from "../layouts/BlogCategory/BlogCategory.astro";
+import { showBlog } from "../lib/flags.mjs";
+
+// The Blog is switched off: its posts all live in Writing's groups
+if (!showBlog) return Astro.redirect("/writing/");
 
 const articles = await getCollection("articles");
 const nonDraftArticles = articles.filter((article) => !article.data.draft);

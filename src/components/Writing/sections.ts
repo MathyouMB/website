@@ -1,11 +1,13 @@
 import { getCollection } from "astro:content";
 import type { Scene } from "../Home/cards";
+import { showBlog } from "../../lib/flags.mjs";
 
 /**
  * The parts of the Writing page. A post joins a section by naming it in its
- * `sections` front matter; the Blog has every post.
+ * `sections` front matter; the Blog has every post, and shows only while
+ * `showBlog` is on.
  */
-export const sections = [
+const all = [
   {
     id: "blog",
     name: "Blog",
@@ -39,6 +41,13 @@ export const sections = [
     seed: 6.1,
   },
 ];
+export const sections = showBlog ? all : all.filter((s) => s.id !== "blog");
+
+/** Where a post with no group of its own belongs: the Blog, or while that's
+    off, Writing as a whole */
+const home = showBlog
+  ? all[0]
+  : { ...all[0], name: "Writing", href: "/writing/" };
 
 /** Published posts, newest first */
 export async function posts() {
@@ -62,7 +71,7 @@ export const pictures: Record<string, Scene> = {
 
 /** Where a post lives: its own section if it has one, else the Blog */
 export const sectionOf = (ids: string[]) =>
-  sections.find((s) => s.id !== "blog" && ids.includes(s.id)) ?? sections[0];
+  sections.find((s) => s.id !== "blog" && ids.includes(s.id)) ?? home;
 
 /** Minutes to read a post's markdown, leaving out code and markup */
 export const readMinutes = (body: string) => {

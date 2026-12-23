@@ -7,6 +7,7 @@ import {
   year,
 } from "../../components/Writing/sections";
 import covers from "../../data/covers.json";
+import { showBlog } from "../../lib/flags.mjs";
 
 const all = await posts();
 // Each section shows its posts' own covers fanned out, as a series does on
@@ -121,7 +122,13 @@ const leaf =
   <section>
     <div class="head">
       <h2>Latest</h2>
-      <a class="more" href="/blog/">All posts →</a>
+      {
+        showBlog && (
+          <a class="more" href="/blog/">
+            All posts →
+          </a>
+        )
+      }
     </div>
     <ol class="rows">
       {
@@ -177,8 +184,7 @@ const leaf =
      a light runs across it, rings ripple out, and the leaves blow away. */
   .carleton {
     container-type: size;
-    background:
-      radial-gradient(circle at 50% 45%, #f0353d 0, transparent 60%),
+    background: radial-gradient(circle at 50% 45%, #f0353d 0, transparent 60%),
       linear-gradient(160deg, #d71920, #8f0d14);
   }
   .carleton .rings,
