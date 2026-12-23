@@ -38,6 +38,15 @@ const parts: { title: string; body: string[] }[] = [
       />
     </div>
     <div class="parts">
+      <aside class="dated">
+        <strong>A note on its age</strong>
+        <p>
+          I wrote this book for the job market students faced at the time. AI
+          has moved fast since then, and a lot of its advice on learning,
+          building projects, and getting hired has fallen out of date. Read it
+          as a picture of that moment rather than a current guide.
+        </p>
+      </aside>
       {
         parts.map((p) => (
           <div>
@@ -94,6 +103,24 @@ const parts: { title: string; body: string[] }[] = [
   }
   .parts p + p {
     margin-top: 0.8rem;
+  }
+  .dated {
+    padding: 1.1rem 1.25rem;
+    border: 1px solid #f1d27a;
+    border-left: 4px solid #f7c948;
+    border-radius: 10px;
+    background: #fff8e1;
+  }
+  .dated strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .parts .dated p {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #5b4a1a;
   }
   .read {
     justify-self: start;
