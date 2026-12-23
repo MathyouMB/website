@@ -1,6 +1,7 @@
 ---
 // What fills the small tile under Now in the bento box, one of `spots`
 import { load } from "./data";
+import { showBlog } from "../../lib/flags.mjs";
 import Mark from "./Mark.astro";
 import type { Spot } from "./spots";
 
@@ -22,7 +23,7 @@ const { writing, papers, talks, work } = await load();
 const numbers: [count: number, what: string, mark: string, href: string][] = [
   [work.length, "Shipped", "Engineering", "/engineering/"],
   [papers.length, "Papers", "Research", "/research/"],
-  [writing.length, "Articles", "Writing", "/blog/"],
+  [writing.length, "Articles", "Writing", showBlog ? "/blog/" : "/writing/"],
   [talks.length, "Talks", "Talks", "/presentations/"],
 ];
 

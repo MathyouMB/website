@@ -2,6 +2,7 @@
 title: "Code Review Strategies Every Team Should Be Using"
 description: "Actual ways to make code reviews less frustrating, giving you more time to focus on the code itself"
 date: 2025-07-02
+sections: ["first-dev-job"]
 image: "/images/articles/2025/how-to-make-code-reviews-less-painful/cover.webp"
 slug: "how-to-make-code-reviews-less-painful"
 draft: false

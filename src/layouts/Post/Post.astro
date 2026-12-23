@@ -118,8 +118,14 @@ const more = [
         <nav class="post__eyebrow" aria-label="Breadcrumb">
           <Mark kind="Writing" />
           <a href="/writing/">Writing</a>
-          <span aria-hidden="true">/</span>
-          <a href={section.href}>{section.name}</a>
+          {
+            section.href !== "/writing/" && (
+              <>
+                <span aria-hidden="true">/</span>
+                <a href={section.href}>{section.name}</a>
+              </>
+            )
+          }
         </nav>
         <h1>{title}</h1>
         <p class="post__lede">{description}</p>

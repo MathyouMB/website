@@ -1,11 +1,13 @@
 import { getCollection } from "astro:content";
 import type { Scene } from "../Home/cards";
+import { showBlog } from "../../lib/flags.mjs";
 
 /**
  * The parts of the Writing page. A post joins a section by naming it in its
- * `sections` front matter; the Blog has every post.
+ * `sections` front matter; the Blog has every post, and shows only while
+ * `showBlog` is on.
  */
-export const sections = [
+const all = [
   {
     id: "blog",
     name: "Blog",
@@ -18,7 +20,7 @@ export const sections = [
     id: "carleton",
     name: "Carleton University",
     href: "/writing/carleton/",
-    line: "Guides for Carleton Computer Science students, from co-op to the honours project.",
+    line: "For students at Carleton: co-op, the honours project, and working while you study.",
     scene: "cap" as Scene,
     seed: 8.2,
   },
@@ -30,7 +32,22 @@ export const sections = [
     scene: "code" as Scene,
     seed: 3.7,
   },
+  {
+    id: "first-dev-job",
+    name: "Your First Dev Job",
+    href: "/writing/first-dev-job/",
+    line: "For new developers finding their feet: internships, code reviews, observability, and growing on a remote team.",
+    scene: "review" as Scene,
+    seed: 6.1,
+  },
 ];
+export const sections = showBlog ? all : all.filter((s) => s.id !== "blog");
+
+/** Where a post with no group of its own belongs: the Blog, or while that's
+    off, Writing as a whole */
+const home = showBlog
+  ? all[0]
+  : { ...all[0], name: "Writing", href: "/writing/" };
 
 /** Published posts, newest first */
 export async function posts() {
@@ -54,7 +71,7 @@ export const pictures: Record<string, Scene> = {
 
 /** Where a post lives: its own section if it has one, else the Blog */
 export const sectionOf = (ids: string[]) =>
-  sections.find((s) => s.id !== "blog" && ids.includes(s.id)) ?? sections[0];
+  sections.find((s) => s.id !== "blog" && ids.includes(s.id)) ?? home;
 
 /** Minutes to read a post's markdown, leaving out code and markup */
 export const readMinutes = (body: string) => {

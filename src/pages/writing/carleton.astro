@@ -1,6 +1,7 @@
 ---
 import Shell from "../../components/Writing/Shell.astro";
 import { inSection, posts, year } from "../../components/Writing/sections";
+import allCovers from "../../data/covers.json";
 
 // Each post's own illustration (Carleton's ravens), and the sky it sits in,
 // taken from the edges of the picture so the circle melts into its card
@@ -22,16 +23,21 @@ const guides = (await posts())
   .map((p) => ({
     ...p,
     short: p.data.title.replace(/^Carleton Computer Science:\s*/, ""),
-    cover: covers[p.slug],
+    // Others use their cover from the shared set (see `npm run covers`)
+    cover:
+      covers[p.slug] ??
+      (allCovers as Record<string, { img: string; sky: string }>)[
+        p.data.image ?? ""
+      ],
   }));
 ---
 
 <Shell
   title="Carleton University | Writing | Matthew MacRae-Bovell"
-  description="Guides for Carleton University Computer Science students, from co-op to the honours project."
+  description="Writing for students at Carleton University: co-op, the honours project, and working while you study."
   crumbs={[["Writing", "/writing/"], ["Carleton University"]]}
   heading={["Carleton", "Computer Science."]}
-  intro="Guides for Carleton Computer Science students, written from my own time in the program."
+  intro="For students at Carleton: co-op, the honours project, and working while you study, written from my own time in the program."
 >
   <section>
     <h2>Guides</h2>

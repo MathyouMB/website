@@ -9,9 +9,11 @@ interface Props {
   description: string;
   /** The way back up, ending with this page's name */
   crumbs: [label: string, href?: string][];
-  /** The heading, then the part of it in blue */
-  heading: [string, string];
-  intro: string;
+  /** The heading, then the part of it in blue. Without one the page's name
+      is still its heading for screen readers, and the page leads with its
+      own content instead. */
+  heading?: [string, string];
+  intro?: string;
 }
 const { title, description, crumbs, heading, intro } = Astro.props;
 
@@ -28,20 +30,31 @@ const theme =
 >
   <Header />
   <div class="writing">
-    <section class="hero">
-      <nav class="eyebrow" aria-label="Breadcrumb">
-        <Mark kind="Writing" />
-        {
-          crumbs.map(([label, href], i) => (
-            <>
-              {i > 0 && <span aria-hidden="true">/</span>}
-              {href ? <a href={href}>{label}</a> : <span>{label}</span>}
-            </>
-          ))
-        }
-      </nav>
-      <h1>{heading[0]} <span>{heading[1]}</span></h1>
-      <p>{intro}</p>
+    <section class:list={["hero", { bare: !heading }]}>
+      {/* A page that leads with its own content needs no breadcrumb */}
+      {
+        heading && (
+          <nav class="eyebrow" aria-label="Breadcrumb">
+            <Mark kind="Writing" />
+            {crumbs.map(([label, href], i) => (
+              <>
+                {i > 0 && <span aria-hidden="true">/</span>}
+                {href ? <a href={href}>{label}</a> : <span>{label}</span>}
+              </>
+            ))}
+          </nav>
+        )
+      }
+      {
+        heading ? (
+          <h1>
+            {heading[0]} <span>{heading[1]}</span>
+          </h1>
+        ) : (
+          <h1 class="quiet">{crumbs.at(-1)?.[0]}</h1>
+        )
+      }
+      {intro && <p>{intro}</p>}
     </section>
     <main>
       <slot />
@@ -117,6 +130,17 @@ const theme =
   }
   .writing h1 span {
     color: #3f66ea;
+  }
+  .writing .hero.bare {
+    padding-bottom: 0;
+  }
+  .writing .hero h1.quiet {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .writing .hero p {
     max-width: 40rem;

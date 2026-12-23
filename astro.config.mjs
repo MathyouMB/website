@@ -2,10 +2,12 @@ import rehypeImageSize from './src/lib/rehypeImageSize.mjs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { draftSlugs, isHidden } from './src/lib/seo.mjs';
+import { showBlog } from './src/lib/flags.mjs';
 
 // Draft posts and test pages stay published, but out of the sitemap
 const drafts = draftSlugs().map((slug) => `/blog/${slug}/`);
-const unlisted = (path) => isHidden(path) || drafts.includes(path);
+const unlisted = (path) =>
+  isHidden(path) || drafts.includes(path) || (!showBlog && path === '/blog/');
 
 // https://astro.build/config
 export default defineConfig({

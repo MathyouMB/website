@@ -20,7 +20,10 @@ export const GET: APIRoute<{ post: CollectionEntry<"articles"> }> = async ({
   new Response(
     await renderPostCard({
       title: post.data.title,
-      crumbs: ["Writing", sectionOf(post.data.sections).name],
+      crumbs: ((s) =>
+        s.href === "/writing/" ? ["Writing"] : ["Writing", s.name])(
+        sectionOf(post.data.sections),
+      ),
       meta: `${longDate(post.data.date)}  ·  ${readMinutes(post.body)} min read`,
       cover: post.data.image,
     }),
