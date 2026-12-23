@@ -30,6 +30,14 @@ export const sections = [
     scene: "code" as Scene,
     seed: 3.7,
   },
+  {
+    id: "first-dev-job",
+    name: "Your First Dev Job",
+    href: "/writing/first-dev-job/",
+    line: "For new developers finding their feet: internships, code reviews, observability, and growing on a remote team.",
+    scene: "review" as Scene,
+    seed: 6.1,
+  },
 ];
 
 /** Published posts, newest first */

@@ -2,6 +2,7 @@
 title: "A Beginner's Guide to Observability: Logs, Metrics, and Traces Explained"
 description: "Observability can be intimidating for developers early in their career, this guide aims to fix that"
 date: 2026-02-21
+sections: ["first-dev-job"]
 image: "/images/articles/2026/beginners-guide-to-observability/cover.webp"
 template: "ArticleV2"
 titleFontSize: "2.4rem"
