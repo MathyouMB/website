@@ -42,6 +42,12 @@ const projects: Record<string, Brand> = {
     shade: "rgb(150 100 0 / 0.28)",
   },
 };
+// Projects with a page of their own on the site, which their card opens
+// instead of the outside link
+const ownPages: Record<string, string> = {
+  "https://student-to-software-engineer.org/":
+    "/writing/student-to-software-engineer/",
+};
 // Pieces left out of the feed, by link. They stay on the site, just not here.
 const hidden = new Set([
   "https://shopify.dev/docs/apps/build/flow",
@@ -417,6 +423,7 @@ const tiles = items.map((i, n) => {
                 : "scene",
     tilt: jitter(n, 1) * 1.6,
     nudge: jitter(n, 7) * 0.7,
+    ...(ownPages[i.href] && { href: ownPages[i.href], external: false }),
   };
 });
 
