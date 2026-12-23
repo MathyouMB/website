@@ -1,0 +1,126 @@
+---
+import Shell from "../../components/Writing/Shell.astro";
+
+// The book's own site, where it's read
+const site = "https://student-to-software-engineer.org/";
+
+// TODO: fill these in. Each part shows as a heading and its paragraphs.
+const parts: { title: string; body: string[] }[] = [
+  {
+    title: "What it is",
+    body: [
+      "Student to Software Engineer is a free, 200+ page ebook on how to land your first job in tech, published in June 2025.",
+    ],
+  },
+  {
+    title: "Why I wrote it",
+    body: ["More on where the book came from is coming soon."],
+  },
+  {
+    title: "What's inside",
+    body: ["A tour of the book's chapters is coming soon."],
+  },
+];
+---
+
+<Shell
+  title="Student to Software Engineer | Writing | Matthew MacRae-Bovell"
+  description="Student to Software Engineer, a free 200+ page ebook on how to land your first job in tech."
+  crumbs={[["Writing", "/writing/"], ["Student to Software Engineer"]]}
+  heading={["Student to", "software engineer."]}
+  intro="A free 200+ page ebook on how to land your first job in tech."
+>
+  <section class="book">
+    <div class="cover">
+      <img
+        src="/images/projects/student-to-software-engineer.webp"
+        alt="The Student to Software Engineer logo: a graduation cap over a code badge"
+      />
+    </div>
+    <div class="parts">
+      {
+        parts.map((p) => (
+          <div>
+            <h2>{p.title}</h2>
+            {p.body.map((t) => (
+              <p>{t}</p>
+            ))}
+          </div>
+        ))
+      }
+      <a class="read" href={site}>
+        Read the book <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</Shell>
+
+<style>
+  .book {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .cover {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #ffe27a, #f7c948);
+  }
+  .cover img {
+    position: absolute;
+    inset: 14%;
+    width: 72%;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.2rem rgb(255 255 255 / 0.22),
+      0 0 0 2.8rem rgb(255 255 255 / 0.12),
+      0 18px 30px -14px rgb(150 100 0 / 0.5);
+  }
+  .parts {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .parts h2 {
+    margin-bottom: 0.7rem;
+  }
+  .parts p {
+    max-width: 38rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .parts p + p {
+    margin-top: 0.8rem;
+  }
+  .read {
+    justify-self: start;
+    padding: 0.75rem 1.2rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .read:hover {
+    background: var(--accent);
+  }
+  .read span {
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+  .read:hover span {
+    transform: translateX(4px);
+  }
+  @media (max-width: 800px) {
+    .book {
+      grid-template-columns: 1fr;
+    }
+    .cover {
+      max-width: 22rem;
+    }
+  }
+</style>
