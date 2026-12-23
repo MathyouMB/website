@@ -26,11 +26,6 @@ const places = (await getCollection("jobs"))
     what: j.data.desc,
   }));
 
-// The latest research, newest first; the rest is on the Research page
-const research = (await getCollection("research"))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3);
-
 // The kinds of problems the work has been about. Each gets a corner of the
 // logo as its mark, in one of the brand inks.
 const domains: [string, string, number, string][] = [
@@ -220,29 +215,6 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
           ))
         }
       </dl>
-    </section>
-
-    <section class="research">
-      <div class="head">
-        <h2>Research</h2>
-        <a class="more" href="/research/">All research →</a>
-      </div>
-      <p class="lede">
-        Alongside industry work, papers on resilience testing and AI agents.
-      </p>
-      <ol>
-        {
-          research.map((r) => (
-            <li>
-              <a href={`/research/#${r.slug}`}>
-                <small>{year(r.data.date)}</small>
-                <span>{r.data.title}</span>
-                <small>{r.data.kind}</small>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
     </section>
 
     <section class="writing">
@@ -600,35 +572,6 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     font-size: 0.92rem;
   }
 
-  /* Research */
-  .lede {
-    max-width: 40rem;
-    margin-bottom: 1.2rem;
-    line-height: 1.55;
-    color: var(--muted);
-  }
-  .research ol {
-    border-top: 1px solid var(--line);
-  }
-  .research li a {
-    display: grid;
-    grid-template-columns: 4rem minmax(0, 1fr) auto;
-    gap: 1rem;
-    align-items: baseline;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid var(--line);
-    color: inherit;
-    text-decoration: none;
-  }
-  .research span {
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    transition: color 0.15s ease;
-  }
-  .research li a:hover span {
-    color: var(--accent);
-  }
-
   /* Writing */
   .more {
     color: var(--muted);
@@ -749,12 +692,6 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     }
   }
   @media (max-width: 560px) {
-    .research li a {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-    .research li a small:first-child {
-      display: none;
-    }
     .places ol,
     .domains ul,
     dl {
