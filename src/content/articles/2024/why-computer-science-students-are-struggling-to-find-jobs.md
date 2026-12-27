@@ -7,6 +7,20 @@ slug: "why-computer-science-students-are-struggling-to-find-jobs"
 draft: true
 featured: false
 template: "ArticleV2"
+references:
+  - id: cra-cs-majors
+    title: Phenomenal Growth of CS Majors Since 2006
+    url: https://cra.org/data/generation-cs/phenomenal-growth-cs-majors-since-2006/
+    source: Computing Research Association
+  - id: gaybearres-tweet
+    title: Tweet by @gaybearres
+    url: https://x.com/gaybearres/status/1806375818718753218
+  - id: stackoverflow-2024
+    title: AI Developer Tools - Stack Overflow Survey 2024
+    url: https://survey.stackoverflow.co/2024/ai#developer-tools-ai-ben
+  - id: carleton-oirp
+    title: Carleton University Institutional Statistics Student Data
+    url: https://oirp.carleton.ca/databook/index/html/secti.htm
 ---
 
 ![Illustration of a climber hanging from a rope with a laptop dangling below](/images/articles/2024/why-computer-science-students-are-struggling-to-find-jobs/cover3.png)
@@ -35,7 +49,7 @@ At the same time, central banks worldwide slashed interest rates to near-zero le
 
 To meet the demand of the newly projected pandemic growth, companies started aggressively hiring and inflating salaries to stay competitive for talent.
 
-Despite significant online activity during the pandemic, companies like Google, Twitter (now X), and Facebook (now Meta) who heavily rely on ads for monetization did not see the increase in revenue you might expect as economic uncertainty led to many major brands slasing digital marketing budgets [[1](#sources)]
+Despite significant online activity during the pandemic, companies like Google, Twitter (now X), and Facebook (now Meta) who heavily rely on ads for monetization did not see the increase in revenue you might expect as economic uncertainty led to many major brands slasing digital marketing budgets [@cra-cs-majors]
 
 Once the pandemic waned, user growth began to decline and interest rates rose faster than the industry expected; leading to the tech sector facing a stark reversal.
 
@@ -49,7 +63,7 @@ The following is a graph showing new developer postings on Indeed. Between 2021-
 
 The tech industry has undergone massive changes over the past few years and notably quite a few significant waves of layoffs.
 
-The following is a graph showing new developer postings on Indeed [[2](#sources)]:
+The following is a graph showing new developer postings on Indeed [@gaybearres-tweet]:
 
 [![FRED chart of software development job postings on Indeed in the United States, peaking in 2022 and falling well below pre-2020 levels by 2024](/images/articles/2024/why-computer-science-students-are-struggling-to-find-jobs/indeed-jobs.jpeg)](https://x.com/gaybearres/status/1806375818718753218)
 
@@ -75,7 +89,7 @@ This further narrows the path for students and recent graduates, who rely on int
 
 The reality is that AI does not fully replace developers, at least, not yet.
 
-Today, AI is simply a tool that saves developers time, kind of like how a calculator saves time in performing complex calculations. According to the [2024 Stack Overflow survey](https://survey.stackoverflow.co/2024/ai#developer-tools-ai-ben), 81% of developers agree that AI significantly boosts productivity [[3](#sources)].
+Today, AI is simply a tool that saves developers time, kind of like how a calculator saves time in performing complex calculations. According to the [2024 Stack Overflow survey](https://survey.stackoverflow.co/2024/ai#developer-tools-ai-ben), 81% of developers agree that AI significantly boosts productivity [@stackoverflow-2024].
 
 Although it does not fully replace the duties of an entry level developer, it is able to generate code that could have previously been delegated to interns or new grad level employees.
 
@@ -87,9 +101,9 @@ While AI isn't replicating the exact work developers do, its ability to enhance 
 
 Although the pandemic, AI, and other factors have profoundly influenced the current state of universities, computer science was already on its way to becoming an overcrowded program.
 
-The average number of undergraduate CS majors at universities in the U.S. and Canada [tripled](https://cra.org/data/generation-cs/phenomenal-growth-cs-majors-since-2006/) in the decade after 2005 [[1](#sources)], and it's only continued to grow. At Carleton University, we've seen the program's population triple from 998 in 2013 to 2791 in 2023 [[4](#sources)].
+The average number of undergraduate CS majors at universities in the U.S. and Canada [tripled](https://cra.org/data/generation-cs/phenomenal-growth-cs-majors-since-2006/) in the decade after 2005 [@cra-cs-majors], and it's only continued to grow. At Carleton University, we've seen the program's population triple from 998 in 2013 to 2791 in 2023 [@carleton-oirp].
 
-Meanwhile, the increase in the number of tenure-track faculty and teaching faculty [in no way matches the growth](https://cra.org/data/generation-cs/phenomenal-growth-cs-majors-since-2006/#:~:text=The%20increase%20in%20the%20number%20of%20tenure%2Dtrack%20faculty%20and%20teaching%20faculty%20in%20no%20way%20matches%20the%20growth%20in%20the%20number%20of%20undergraduate%20CS%20majors) in the number of undergraduate CS majors [[1](#sources)].
+Meanwhile, the increase in the number of tenure-track faculty and teaching faculty [in no way matches the growth](https://cra.org/data/generation-cs/phenomenal-growth-cs-majors-since-2006/#:~:text=The%20increase%20in%20the%20number%20of%20tenure%2Dtrack%20faculty%20and%20teaching%20faculty%20in%20no%20way%20matches%20the%20growth%20in%20the%20number%20of%20undergraduate%20CS%20majors) in the number of undergraduate CS majors [@cra-cs-majors].
 
 To add more complexity, university programs must now accommodate a broader range of prior programming experience.
 
@@ -215,15 +229,7 @@ To adapt, students must recognize that just completing your degree is no longer 
 
 <hr>
 
-### Sources:
-
-1. [Phenomenal Growth of CS Majors Since 2006](https://cra.org/data/generation-cs/phenomenal-growth-cs-majors-since-2006/) - Computing Research Association
-
-2. [Tweet by @gaybearres](https://x.com/gaybearres/status/1806375818718753218).
-
-3. [AI Developer Tools - Stack Overflow Survey 2024](https://survey.stackoverflow.co/2024/ai#developer-tools-ai-ben).
-
-4. [Carleton University Institutional Statistics Student Data](https://oirp.carleton.ca/databook/index/html/secti.htm)
+### Sources
 
 ### Further Reading:
 

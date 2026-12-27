@@ -7,19 +7,78 @@ slug: "avoiding-cognitive-fatigue-from-agentic-tools"
 draft: true
 featured: false
 template: "ArticleV2"
+references:
+  - id: west-2025
+    authors: West, M.
+    date: 2025, August 1
+    title: What to know about cognitive fatigue
+    url: https://www.medicalnewstoday.com/articles/cognitive-fatigue
+    source: _Medical News Today_
+  - id: zamarreno-2024
+    authors: Zamarreño Suárez, M., Arnaldo Valdés, R. M., Pérez Moreno, F., Delgado-Aguilera Jurado, R., López de Frutos, P. M., & Gómez Comendador, V. F.
+    date: 2024
+    title: "Understanding the research on air traffic controller workload and its implications for safety: A science mapping-based analysis"
+    url: https://doi.org/10.1016/j.ssci.2024.106545
+    source: _Safety Science, 176_, 106545
+  - id: cornell-sit-stand
+    authors: Cornell Human Factors and Ergonomics Research Group
+    title: Sit-Stand Working
+    url: https://ergo.human.cornell.edu/CUESitStandPrograms.html
+    source: Cornell University Ergonomics Web
+  - id: sweller-1988
+    authors: Sweller, J.
+    date: 1988
+    title: "Cognitive Load During Problem Solving: Effects on Learning"
+    url: https://doi.org/10.1207/s15516709cog1202_4
+    source: _Cognitive Science, 12_, 257–285
+  - id: kosmyna-2025
+    authors: Kosmyna, N., Hauptmann, E., Yuan, Y. T., Situ, J., Liao, X.-H., Beresnitzky, A. V., Braunstein, I., & Maes, P.
+    date: 2025
+    title: "Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task"
+    url: https://doi.org/10.48550/arXiv.2506.08872
+    source: _arXiv preprint arXiv:2506.08872_
+  - id: willison-2026
+    authors: Willison, S.
+    date: 2026
+    title: "Anti-patterns: things to avoid"
+    url: https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/
+    source: In _Agentic Engineering Patterns_. Simon Willison’s Weblog
+  # - id: shapiro-2026
+  #   authors: Shapiro, D.
+  #   date: 2026, January 23
+  #   title: "The Five Levels: from Spicy Autocomplete to the Dark Factory"
+  #   url: https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/
+  #   source: _Dan Shapiro’s Blog_
+  - id: workplacenl-2019
+    authors: WorkplaceNL
+    date: 2019
+    title: "_A Guide to Microbreaks with Practical Exercises: What are Microbreaks?_"
+    url: https://workplacenl.ca/site/uploads/2019/09/Microbreaks-Presentation-20191118.pdf
+  - id: albulescu-2022
+    authors: Albulescu, P., Macsinga, I., Rusu, A., Sulea, C., Bodnaru, A., & Tulbure, B. T.
+    date: 2022
+    title: "“Give me a break!” A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance"
+    url: https://doi.org/10.1371/journal.pone.0272460
+    source: _PLOS ONE, 17_(8), e0272460
+  - id: mclean-2001
+    authors: McLean, L., Tingley, M., Scott, R. N., & Rickards, J.
+    date: 2001
+    title: Computer terminal work and the benefit of microbreaks
+    url: https://doi.org/10.1016/S0003-6870(00)00071-5
+    source: _Applied Ergonomics, 32_(3), 225–237
 ---
 
 ![badger-developing](/images/articles/default.png)
 
 While agentic coding tools seem to have made us more productive, more and more developers are anecdotally reporting they are more mentally drained at the end of their workdays than ever before.
 
-This drain is called ["cognitive fatigue"](https://www.medicalnewstoday.com/articles/cognitive-fatigue): the mental exhaustion that comes from sustained periods of demanding mental work. It is the deterioration in the ability to think effectively, and just like physical fatigue, prolonged mental activity can cause tiredness that affects the mind. [[0](https://www.medicalnewstoday.com/articles/cognitive-fatigue)]
+This drain is called ["cognitive fatigue"](https://www.medicalnewstoday.com/articles/cognitive-fatigue): the mental exhaustion that comes from sustained periods of demanding mental work. It is the deterioration in the ability to think effectively, and just like physical fatigue, prolonged mental activity can cause tiredness that affects the mind. [@west-2025]
 
-This problem is not entirely new. Fatigue and cognitive workload have been studied for years in professions like air traffic control [[1](https://doi.org/10.1016/j.ssci.2024.106545)]. What's different now is that AI and agentic tooling are exposing more everyday desk workers to similar high-monitoring, high-context-switching conditions.
+This problem is not entirely new. Fatigue and cognitive workload have been studied for years in professions like air traffic control [@zamarreno-2024]. What's different now is that AI and agentic tooling are exposing more everyday desk workers to similar high-monitoring, high-context-switching conditions.
 
 Having felt the drain myself, I wouldn't be surprised if in the near future the tech industry starts formally recognizing **AI-induced cognitive fatigue as a workplace wellness concern** in the same way we recognize desk ergonomics, eye strain, carpal tunnel, etc.
 
-While we've extensively studied the physical side of desk work and developed frameworks like [Hedge's sit-stand-stretch cycle](https://ergo.human.cornell.edu/CUESitStandPrograms.html) [[2](https://ergo.human.cornell.edu/CUESitStandPrograms.html)], we are only just beginning to understand how to manage cognitive fatigue in the era of AI.
+While we've extensively studied the physical side of desk work and developed frameworks like [Hedge's sit-stand-stretch cycle](https://ergo.human.cornell.edu/CUESitStandPrograms.html) [@cornell-sit-stand], we are only just beginning to understand how to manage cognitive fatigue in the era of AI.
 
 I was initially feeling overwhelmed, but having spent the past 4-5 months experimenting with different strategies, I've made adjustments to how I work that have made a real difference and even allowed me to **get more work done**.
 
@@ -39,7 +98,7 @@ However, agents can now _"just do"_ the easy lower effort work, and now the only
 
 Writing boilerplate, applying mechanical feedback from code reviews, reformatting text. That work in some ways actually gave us natural breaks in the day to recharge our mental energy before we had to do the next hard thing.
 
-In Cognitive Science, [Cognitive Load Theory](https://doi.org/10.1207/s15516709cog1202_4) [[3](https://doi.org/10.1207/s15516709cog1202_4)] describes how our working memory has limited capacity. Every decision, moment of focus, and effort to understand something draws from that limited capacity.
+In Cognitive Science, [Cognitive Load Theory](https://doi.org/10.1207/s15516709cog1202_4) [@sweller-1988] describes how our working memory has limited capacity. Every decision, moment of focus, and effort to understand something draws from that limited capacity.
 
 Applying this to our work, now that we're doing more of the hard and less of the easy, we're taking on **more cognitive load** while also removing some of the natural recovery periods that used to be built into the workday.
 
@@ -47,7 +106,7 @@ Applying this to our work, now that we're doing more of the hard and less of the
 
 Now that code is so easy to generate, we're spitting out more of it and, as a result, spending less time processing why the code is the way it is.
 
-This creates what researchers have started calling [Cognitive Debt](https://doi.org/10.48550/arXiv.2506.08872) [[4](https://doi.org/10.48550/arXiv.2506.08872)]: the deferred cost of offloading thinking to an external system, where short-term ease comes at the expense of deeper understanding, memory, ownership, and independent critical thought.
+This creates what researchers have started calling [Cognitive Debt](https://doi.org/10.48550/arXiv.2506.08872) [@kosmyna-2025]: the deferred cost of offloading thinking to an external system, where short-term ease comes at the expense of deeper understanding, memory, ownership, and independent critical thought.
 
 Similar to technical debt, where you would take on long term technical maintenance to deliver customer value in the short term, cognitive debt is the mental equivalent of that.
 
@@ -59,7 +118,7 @@ This is further compounded when your entire team is also generating mass amounts
 
 An unfortunate trend has emerged: developers are opening PRs for code they have essentially _"not written"_ themselves, shifting the burden of understanding, validating, and debugging that code onto their reviewers.
 
-[Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/) has coined the anti pattern: _"Don't file pull requests with code you haven't reviewed yourself."_ [[5](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/)]. The idea being: _"If you open a PR with hundreds (or thousands) of lines of code that an agent produced for you, and you haven't done the work to ensure that code is functional yourself, you are delegating the actual work to other people."_
+[Simon Willison](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/) has coined the anti pattern: _"Don't file pull requests with code you haven't reviewed yourself."_ [@willison-2026]. The idea being: _"If you open a PR with hundreds (or thousands) of lines of code that an agent produced for you, and you haven't done the work to ensure that code is functional yourself, you are delegating the actual work to other people."_
 
 While a review heavy culture is not necessarily a bad thing, a lot of developers are not used to doing that level of review which when compounded with the authored code not necessarily being processed by a human, can lead to high cognitive drain for reviewers.
 
@@ -113,9 +172,9 @@ A lot of people you see running dozens of Claude terminals are not working on co
 
 ### 3. Incorporate Microbreaks into Your Workflow
 
-A [microbreak](https://workplacenl.ca/site/uploads/2019/09/Microbreaks-Presentation-20191118.pdf) is a short, 1–2 minute break that you take during work [[6](https://workplacenl.ca/site/uploads/2019/09/Microbreaks-Presentation-20191118.pdf)]. I typically try to take them just before large context switches.
+A [microbreak](https://workplacenl.ca/site/uploads/2019/09/Microbreaks-Presentation-20191118.pdf) is a short, 1–2 minute break that you take during work [@workplacenl-2019]. I typically try to take them just before large context switches.
 
-Research on microbreaks suggests that short breaks can reduce fatigue and improve well-being during work [[7](https://doi.org/10.1371/journal.pone.0272460)] and have been shown to prevent the onset and progression of repetitive strain injuries in office workers [[8](<https://doi.org/10.1016/S0003-6870(00)00071-5>)].
+Research on microbreaks suggests that short breaks can reduce fatigue and improve well-being during work [@albulescu-2022] and have been shown to prevent the onset and progression of repetitive strain injuries in office workers [@mclean-2001].
 
 In other words, the goal is not just to “take a break” once you are already exhausted. The goal is to build small moments of recovery into the workflow so your cognitive stamina has a chance to recharge throughout the day.
 
@@ -156,23 +215,3 @@ By being more mindful of our cognitive load and how we schedule our work, I beli
 ---
 
 ## References
-
-[[0](https://www.medicalnewstoday.com/articles/cognitive-fatigue)] West, M. (2025, August 1). [What to know about cognitive fatigue](https://www.medicalnewstoday.com/articles/cognitive-fatigue). _Medical News Today_.
-
-[[1](https://doi.org/10.1016/j.ssci.2024.106545)] Zamarreño Suárez, M., Arnaldo Valdés, R. M., Pérez Moreno, F., Delgado-Aguilera Jurado, R., López de Frutos, P. M., & Gómez Comendador, V. F. (2024). [Understanding the research on air traffic controller workload and its implications for safety: A science mapping-based analysis](https://doi.org/10.1016/j.ssci.2024.106545). _Safety Science, 176_, 106545.
-
-[[2](https://ergo.human.cornell.edu/CUESitStandPrograms.html)] Cornell Human Factors and Ergonomics Research Group. [Sit-Stand Working](https://ergo.human.cornell.edu/CUESitStandPrograms.html). Cornell University Ergonomics Web.
-
-[[3](https://doi.org/10.1207/s15516709cog1202_4)] Sweller, J. (1988). [Cognitive Load During Problem Solving: Effects on Learning](https://doi.org/10.1207/s15516709cog1202_4). _Cognitive Science, 12_, 257–285.
-
-[[4](https://doi.org/10.48550/arXiv.2506.08872)] Kosmyna, N., Hauptmann, E., Yuan, Y. T., Situ, J., Liao, X.-H., Beresnitzky, A. V., Braunstein, I., & Maes, P. (2025). [Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task](https://doi.org/10.48550/arXiv.2506.08872). _arXiv preprint arXiv:2506.08872_.
-
-[[5](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/)] Willison, S. (2026). [Anti-patterns: things to avoid](https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/). In _Agentic Engineering Patterns_. Simon Willison’s Weblog.
-
-<!-- [[6](https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/)] Shapiro, D. (2026, January 23). [The Five Levels: from Spicy Autocomplete to the Dark Factory](https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/). *Dan Shapiro’s Blog*. -->
-
-[[6](https://workplacenl.ca/site/uploads/2019/09/Microbreaks-Presentation-20191118.pdf)] WorkplaceNL. (2019). [_A Guide to Microbreaks with Practical Exercises: What are Microbreaks?_](https://workplacenl.ca/site/uploads/2019/09/Microbreaks-Presentation-20191118.pdf).
-
-[[7](https://doi.org/10.1371/journal.pone.0272460)] Albulescu, P., Macsinga, I., Rusu, A., Sulea, C., Bodnaru, A., & Tulbure, B. T. (2022). [“Give me a break!” A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance](https://doi.org/10.1371/journal.pone.0272460). _PLOS ONE, 17_(8), e0272460.
-
-[[8](<https://doi.org/10.1016/S0003-6870(00)00071-5>)] McLean, L., Tingley, M., Scott, R. N., & Rickards, J. (2001). [Computer terminal work and the benefit of microbreaks](<https://doi.org/10.1016/S0003-6870(00)00071-5>). _Applied Ergonomics, 32_(3), 225–237.

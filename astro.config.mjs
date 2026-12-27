@@ -1,4 +1,5 @@
 import rehypeImageSize from './src/lib/rehypeImageSize.mjs';
+import remarkReferences from './src/lib/remarkReferences.mjs';
 import { defineConfig } from 'astro/config';
 import postReview from './src/integrations/post-review/index.mjs';
 import sitemap from '@astrojs/sitemap';
@@ -33,6 +34,8 @@ export default defineConfig({
     enabled: false, 
   },
   markdown: {
+    // A post's sources, from its frontmatter, cited as [@id]
+    remarkPlugins: [remarkReferences],
     rehypePlugins: [rehypeImageSize],
   },
 });

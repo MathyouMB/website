@@ -15,6 +15,34 @@ const articlesCollection = defineCollection({
     tags: z.array(z.string()).default([]),
     // Parts of the Writing page the post also belongs to, such as "carleton"
     sections: z.array(z.string()).default([]),
+    // The post's sources, cited in the text as [@id] and numbered in the
+    // order they're first cited. See src/lib/remarkReferences.mjs.
+    references: z
+      .array(
+        z
+          .object({
+            // Letters, digits and - _ . : /, cited in the text as [@id]
+            id: z
+              .string()
+              .regex(/^[\w.:/-]+$/)
+              .refine((id) => !/--|\.\.\./.test(id), {
+                message: 'An id can\'t contain "--" or "..."',
+              }),
+            authors: z.string().optional(),
+            // "2024", "2025, August 1" or a YAML date
+            date: z.union([z.string(), z.number(), z.date()]).optional(),
+            title: z.string().optional(),
+            url: z.string().url().optional(),
+            // What follows the title, in markdown: "_Journal, 12_, 257–285"
+            source: z.string().optional(),
+            // The whole reference in markdown, when the fields don't fit it
+            text: z.string().optional(),
+          })
+          .refine((r) => r.title || r.text, {
+            message: "A reference needs a title or text",
+          }),
+      )
+      .default([]),
   }),
 });
 

@@ -418,6 +418,60 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     margin: 0.3rem 0 0;
   }
 
+  // Citations, [1], from the post's frontmatter references
+  .cite {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+
+    a {
+      text-decoration: none;
+      scroll-margin-top: 7rem;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // The list they point to, numbered as they're cited
+  ol.references {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: ref;
+    font-size: 1rem;
+    line-height: 1.6;
+
+    > li {
+      counter-increment: ref;
+      position: relative;
+      margin: 0 0 0.9rem;
+      padding: 0.35rem 0.5rem 0.35rem 2.75rem;
+      border-radius: 8px;
+      scroll-margin-top: 7rem;
+      transition: background-color 0.6s ease;
+
+      &::before {
+        content: "[" counter(ref) "]";
+        position: absolute;
+        left: 0;
+        top: 0.35rem;
+        padding: 0.2em 0 0 0.35rem;
+        font-family: $mono;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      // The one just followed from the text
+      &:target {
+        background: rgba(81, 122, 255, 0.08);
+      }
+    }
+  }
+  .references__back {
+    margin-left: 0.15rem;
+    text-decoration: none;
+  }
+
   blockquote {
     margin: 2rem 0;
     padding: 0.2rem 0 0.2rem 1.4rem;
