@@ -354,6 +354,21 @@ del.rv-q {
 .rv-bar__btn--ghost {
   background: transparent;
 }
+.rv-bar__btn--outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.rv-bar__btn--light {
+  background: #fff;
+  color: var(--rv-ink);
+  font-weight: 600;
+}
+.rv-bar__btn--light:hover {
+  background: #e8edff;
+}
+.rv-bar__mode {
+  margin-right: 0.5rem;
+}
 .rv-bar__list {
   display: none;
 }

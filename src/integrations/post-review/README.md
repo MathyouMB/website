@@ -31,7 +31,7 @@ itself whenever the file changes.
 
 Other bits:
 
-- **Hide** previews the post as if every suggestion were accepted.
+- **👁 Preview** shows the post as plain text, without any suggestion marks, as it would read with every suggestion accepted. **Show suggestions** brings them back.
 - ↑ / ↓ step through the suggestions.
 - Clicking a change in the text brings up its card.
 - On phones, the cards are in a list above the bar (**List**).

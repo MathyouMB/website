@@ -775,6 +775,29 @@ function start(article: HTMLElement) {
     }
     bar.title = "";
 
+    const togglePreview = () => {
+      hidden = !hidden;
+      sessionSet(HIDDEN_KEY, hidden ? "1" : "");
+      render();
+    };
+
+    // Previewing: the post as it reads with every suggestion taken, and
+    // only a way back
+    if (hidden) {
+      const back = button(
+        "rv-bar__btn rv-bar__btn--light",
+        "",
+        "Show the suggestions again",
+      );
+      back.append(
+        text("span", `Show ${n} suggestion${n === 1 ? "" : "s"}`, "rv-long"),
+        text("span", "Show edits", "rv-short"),
+      );
+      back.addEventListener("click", togglePreview);
+      bar.append(text("span", "👁 Previewing", "rv-bar__mode"), back);
+      return;
+    }
+
     const label = el("strong");
     label.append(
       `${n} `,
@@ -785,17 +808,11 @@ function start(article: HTMLElement) {
     prev.addEventListener("click", () => step(-1));
     next.addEventListener("click", () => step(1));
     const show = button(
-      "rv-bar__btn rv-bar__btn--ghost",
-      hidden ? "Show" : "Hide",
-      hidden
-        ? "Show suggestions"
-        : "Preview the post with every suggestion accepted",
+      "rv-bar__btn rv-bar__btn--outline",
+      "👁 Preview",
+      "Read the post without the suggestions, as it would be with them all accepted",
     );
-    show.addEventListener("click", () => {
-      hidden = !hidden;
-      sessionSet(HIDDEN_KEY, hidden ? "1" : "");
-      render();
-    });
+    show.addEventListener("click", togglePreview);
     const all = button(
       "rv-bar__btn rv-bar__btn--yes",
       "",
