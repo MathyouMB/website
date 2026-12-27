@@ -27,8 +27,10 @@ interface Props {
   body: string;
   /** Drafts stay published at unlisted URLs, out of search results */
   draft?: boolean;
+  /** The post's markdown file, for reviewing its edits in `astro dev` */
+  file?: string;
 }
-const { slug, title, description, date, image, headings, body, draft } =
+const { slug, title, description, date, image, headings, body, draft, file } =
   Astro.props;
 
 const url = `${SITE}/blog/${slug}/`;
@@ -112,7 +114,10 @@ const more = [
   {hideCover && <style set:html={hideCover} />}
   <div class="post__progress" aria-hidden="true"><span></span></div>
 
-  <article class="post">
+  <article
+    class="post"
+    data-post-review={import.meta.env.DEV ? file : undefined}
+  >
     <div class:list={["post__read", { "has-art": image, "has-rail": hasRail }]}>
       <header class="post__intro">
         <nav class="post__eyebrow" aria-label="Breadcrumb">

@@ -1,5 +1,6 @@
 import rehypeImageSize from './src/lib/rehypeImageSize.mjs';
 import { defineConfig } from 'astro/config';
+import postReview from './src/integrations/post-review/index.mjs';
 import sitemap from '@astrojs/sitemap';
 import { draftSlugs, isHidden } from './src/lib/seo.mjs';
 import { showBlog } from './src/lib/flags.mjs';
@@ -25,6 +26,8 @@ export default defineConfig({
         return !unlisted(path) && path !== '/software-engineer/';
       },
     }),
+    // Shows a post's uncommitted edits as suggestions, in `astro dev` only
+    postReview(),
   ],
   devToolbar: {
     enabled: false, 
