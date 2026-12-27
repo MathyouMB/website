@@ -8,6 +8,22 @@ slug: "is-leetcode-worth-it"
 draft: false
 featured: true
 template: "ArticleV2"
+references:
+  - id: loftus-hackerrank
+    authors: Ryan Loftus
+    title: The Past, Present, and Future of the Technical Interview
+    url: https://www.hackerrank.com/blog/past-present-future-technical-interview/
+    source: _HackerRank_
+  - id: white-time
+    authors: Martha C. White
+    title: "No-Brainer: ‘Brainteaser’ Job Interview Questions Don’t Work"
+    url: https://business.time.com/2012/10/23/no-brainer-brainteaser-job-interview-questions-dont-work/
+    source: _Time_
+  - id: hn-bluehorizon2
+    authors: bluehorizon2
+    title: Hacker News Comment
+    url: https://news.ycombinator.com/item?id=37914154
+    source: _Hacker News_
 ---
 
 ![Illustration of a balance scale weighing the LeetCode logo against a clock](/images/articles/2024/is-leetcode-worth-it/cover2.png)
@@ -81,11 +97,11 @@ I personally almost see it as a red flag if a developer is only doing LeetCode q
 
 ## Where Did Algorithm Questions Come From?
 
-Before algorithm-based questions, we had **“brain teasers.”** Questions like _[“How Would You Move Mount Fuji?”](https://www.amazon.com/How-Would-Move-Mount-Fuji/dp/0316778494)_ were used to gauge candidates' creativity, problem-solving skills, adaptability, and capacity to innovate [[1]](#sources).
+Before algorithm-based questions, we had **“brain teasers.”** Questions like _[“How Would You Move Mount Fuji?”](https://www.amazon.com/How-Would-Move-Mount-Fuji/dp/0316778494)_ were used to gauge candidates' creativity, problem-solving skills, adaptability, and capacity to innovate [@loftus-hackerrank].
 
-As newer tech startups emerged, many copied interviewing styles and questions directly from pioneers like Microsoft. This had the effect of transforming somewhat niche and arcane trivia questions into the industry standard [[2]](#sources). However, these questions failed to assess any kind of true technical ability and have largely fallen out of favor [[2]](#sources).
+As newer tech startups emerged, many copied interviewing styles and questions directly from pioneers like Microsoft. This had the effect of transforming somewhat niche and arcane trivia questions into the industry standard [@white-time]. However, these questions failed to assess any kind of true technical ability and have largely fallen out of favor [@white-time].
 
-The most common narrative I’ve found online for the creation of LeetCode-style algorithm questions is that large FAANG companies _“determined through their interview research that the smartest candidates were the ones who were best at algorithms. Google wanted to hire the smartest people, not necessarily the best coders, so that’s why their interviews were mostly algorithmic_ [[3]](#sources).”
+The most common narrative I’ve found online for the creation of LeetCode-style algorithm questions is that large FAANG companies _“determined through their interview research that the smartest candidates were the ones who were best at algorithms. Google wanted to hire the smartest people, not necessarily the best coders, so that’s why their interviews were mostly algorithmic_ [@hn-bluehorizon2].”
 
 Just as the industry copied the trend of using brain teasers to hire, it has since also copy-pasted the practice of using these algorithm based questions.
 
@@ -228,13 +244,7 @@ Ultimately, a well-rounded approach will better prepare you and give you the con
 
 ---
 
-### Sources:
-
-1. Ryan Loftus, [The Past, Present, and Future of the Technical Interview](https://www.hackerrank.com/blog/past-present-future-technical-interview/), _HackerRank_.
-
-2. Martha C. White, [No-Brainer: ‘Brainteaser’ Job Interview Questions Don’t Work](https://business.time.com/2012/10/23/no-brainer-brainteaser-job-interview-questions-dont-work/), _Time_.
-
-3. bluehorizon2, [Hacker News Comment](https://news.ycombinator.com/item?id=37914154), _Hacker News_
+### Sources
 
 <hr/>
 <br/>
