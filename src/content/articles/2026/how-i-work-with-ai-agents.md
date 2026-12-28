@@ -2,36 +2,34 @@
 title: "How I'm Using AI Day to Day Heading Into 2027"
 description: My tools, how I start projects, when I still read the code, how I review it, and the rules for agents acting for me.
 date: 2026-12-27
-image: "/images/articles/default.png"
+image: "/images/articles/2026/how-i-work-with-ai-agents/cover.svg"
 slug: "how-i-work-with-ai-agents"
 draft: true
 featured: false
 template: "ArticleV2"
 ---
 
-![badger-developing](/images/articles/default.png)
+2026 has been a crazy year for AI.
 
-2026 has been a crazy year for AI, and my workflow has changed more this year than in any other.
+If it feels hard to keep up, or you don't quite get how some people are getting so much done with it, **you're not alone.**
 
-If you're feeling behind, or you still don't quite get how some people seem to be getting so much done with AI, you're not alone. It's also the question I get asked the most, how do I use AI day to day?
+Over the last year, I've gone from writing most of my code to mostly reviewing it. Agents do the typing now, and my job is more about deciding what gets built and making sure it's right.
 
-The truth is there isn't some magic one size fits all answer. How you work with AI is becoming a lot like your terminal configuration. Your shell, your aliases, your prompt, your keybindings. Nobody's setup is the same, because it's built around the work you do and the way you like to work.
+This post is a snapshot of how I work as of December 2026, from the tools I use day to day to how I think about software factories.
 
-That said, there are some table stakes things I think would benefit anyone technical working with AI.
-
-This article is a dump of everything that has worked for me so far, as of December 2026.
+None of it is a universal recipe. Like a terminal config, everyone's setup ends up shaped by the work they do. But there are some **table stakes** things in here I think would help anyone technical working with AI.
 
 <br/>
 
 ## Agent Control Planes
 
-An agent control plane is one app where you start, watch, and steer all of your agents. Instead of juggling a pile of terminal tabs or a ton of IDE windows trying to remember which agent is doing what, every thread lives side by side in one place, whether it's running Claude Code, Codex, or something else.
+An agent control plane is one app where you run and steer all of your agents. Instead of juggling a pile of terminal tabs or a ton of IDE windows trying to remember which agent is doing what, every thread lives side by side in one place, whether it's running Claude Code, Codex, or something else.
 
 ![Side by side: on the left, before, a messy stack of overlapping terminal and editor windows full of tabs and small orange and red alerts, including one asking which one was the auth fix; on the right, after, a single Agents window that lists threads by project with their status, such as running, done or needs you, next to the selected thread's diff summary and a reply box.](/images/articles/2026/how-i-work-with-ai-agents/control-plane-before-after.webp)
 
-At this point, it's where almost all of my technical work happens. I kick off tasks there, review what the agents come back with, and look at the diffs for each change right inside the thread.
+At this point, it's where almost all of my technical work happens. I kick off tasks there and review the diffs right inside the thread.
 
-My one of choice is [T3 Code](https://t3.codes), but there are plenty of other options out there like [Conductor](https://www.conductor.build) and even VS Code's own [Agents window](https://code.visualstudio.com/docs/copilot/agents/agents-window). They all have slightly different takes on it, so it's worth trying a few and seeing which one fits how you work.
+My control plane of choice is [T3 Code](https://t3.codes), but there are plenty of other options out there like [Conductor](https://www.conductor.build) and even VS Code's own [Agents window](https://code.visualstudio.com/docs/copilot/agents/agents-window). They all have slightly different takes on it, so it's worth trying a few and seeing which one fits how you work.
 
 ### From Problem to Mergeable Code
 
@@ -43,7 +41,7 @@ Here's roughly what taking a problem to a mergeable change looks like for me:
 4. If something's off, I reply in the thread and the agent makes the changes. We go back and forth until I'm happy with it, which sometimes includes breaking the change up into a few smaller PRs.
 5. Once it looks good, the agent pushes and opens the PR (or PRs) for the rest of the team.
 
-The important part is that I'm rarely writing the code myself anymore. The first time I see the code for a change is usually as a reviewer, reading the diff in the control plane.
+I'm rarely writing the code myself anymore. The first time I see the code for a change is usually as a reviewer, reading the diff in the control plane.
 
 ![A left-to-right flow of five steps: I describe the problem and context, the agent builds it by writing code and running tests, I review the diff like a PR, the agent revises until I'm happy, and the agent opens one or a few PRs. Review is highlighted as the first time I see the code, with a small loop arrow showing feedback in the thread going from Revise back to Review.](/images/articles/2026/how-i-work-with-ai-agents/problem-to-pr.webp)
 
@@ -53,9 +51,36 @@ VS Code used to be my default. If I was doing anything technical, it was open.
 
 Now I mainly look at the diffs for each change right in the control plane, the same way you would review a pull request on GitHub.
 
-Sometimes that means I'll open VS Code to get a broader sense of the code in that area, how a whole part of the system fits together, or to dig around somewhere I don't know well yet. But if I already know what's going on there, I don't bother.
+Sometimes that means I'll open VS Code to get a broader sense of the code in that area and how a whole part of the system fits together, or to dig around somewhere I don't know well yet. But if I already know what's going on there, I don't bother.
 
 ![Decision tree titled which-tool.md that starts at What am I doing? and sends starting or steering a task to the control plane (T3 Code), then splits reviewing a change on whether I know the area well: yes goes to the control plane to read the diff like a PR, no goes to VS Code to explore the code around it, with each box showing that tool's logo.](/images/articles/2026/how-i-work-with-ai-agents/control-plane-or-ide.webp)
+
+<br/>
+
+## Which Model I Use for What
+
+This part probably won't age well, since the models change every few months. But today, this is how I split things up.
+
+![Decision tree titled which-model.md, with each outcome showing its logos, that starts at What am I doing? and has three branches: learning goes to ChatGPT with Sol to explain it at my level; writing code asks whether anything is left to figure out, with yes going to Opus or Neon to plan, build and debug and no going to Claude Sonnet to fix nits; and drafting text goes to Sonnet or Haiku for first drafts.](/images/articles/2026/how-i-work-with-ai-agents/which-model.webp)
+
+### For Code
+
+- **Claude Opus and Gemini Neon** for the hard stuff, like planning a change, big features, or a bug I can't figure out.
+- **Claude Sonnet** when there's nothing left to decide, like fixing nits on my PRs.
+
+Notably, I don't use Fable or Astra much. The vibe I get is that Fable is for huge, loosely defined problems that run for days, and it's priced like it. I just don't work on many problems like that right now, so Opus handles what I need.
+
+On the problems I do think are hard, I've tried both Opus and Fable with high reasoning, and I've often found Opus does a better job for me. Most of those have been things like "make X faster", though, which maybe isn't what Fable is built for.
+
+I have been using Astra 6.3 to try out building 3D games, though.
+
+### For Learning
+
+For learning, I mostly use ChatGPT with Sol. I'm a huge fan of its [Intelligent UI](https://openai.com/index/gpt-6-for-everyone/), and I've found it's the tool my brain connects with best for picking things up quickly.
+
+I'll often ask it to explain something at whatever level matches how much I already know about it, like "explain this like I'm in junior high", "like I'm in high school", "like I'm an undergrad", or "like I'm a junior developer". If I still don't get it at that level, I take it back a level, get the foundations down, and work my way back up from there.
+
+When I'm skimming a long answer and hit something I don't understand, I stop and ask about it right away, with "what is X?" or "explain X like I'm a Y". Sometimes I branch off the thread to ask, so I don't bury the original answer I was trying to get through.
 
 <br/>
 
@@ -63,11 +88,9 @@ Sometimes that means I'll open VS Code to get a broader sense of the code in tha
 
 I give Claude, Codex, etc. access to as many of my tools as I can. Sometimes that's an MCP server, sometimes a CLI like `gh` or `kubectl`, and sometimes a small script around an internal API.
 
-This matters most in bigger organizations, where the context behind the code (and the business decisions behind it) are scattered everywhere.
+This matters most in bigger organizations. There, the story behind a change (why it was built, what was tried before, and who made the call) is spread across issues, Slack threads, design docs and incident reports, and very little of it makes it into the git history.
 
-Why something was built, what was tried before, and who decided what lives in issues, Slack threads, design docs and incident reports. Very little of it makes it into the git history.
-
-An agent that can only see the code is missing most of the story. Give it access to those tools and it can dig through them the same way it greps a codebase, finding things like:
+An agent that can only see the code is missing most of that. Give it access to those tools and it can dig through them the same way it greps a codebase, finding things like:
 
 - the issue where a feature was first proposed
 - the thread where the team picked an approach
@@ -84,10 +107,10 @@ An agent that can only see the code is missing most of the story. Give it access
 
 I also have a Slack workspace that's just for my agents.
 
-I don't think everyone needs this, but I've found it really useful for long-running tasks, for example:
+I don't think everyone needs this, but I've found it useful for long-running tasks, for example:
 
 - **Feature flag rollouts.** The agent bumps the flag from 1% to 10% to 50%, watches the error rates and dashboards between each step, and posts what it saw before moving on. If something looks off, it stops and pings me instead of pushing ahead.
-- **Long running research experiments.** Training runs, evals and benchmarks that go overnight post a progress update every so often with what finished, what's running now and a rough ETA, so I wake up to a summary instead of a terminal I have to scroll back through.
+- **Long-running research experiments.** Training runs and evals that go overnight post a progress update every so often with where things are at and a rough ETA, so I wake up to a summary of what happened.
 
 It's also useful when you want [multiplayer](https://www.figma.com/blog/multiplayer-editing-in-figma/) but a tool doesn't have it yet. A lot of agent tools still don't, so there's no good way to send a coworker a link to a session. A channel, though, I can just invite them to. They can follow along with a rollout, see why an experiment was stopped, or jump into a thread and answer a question the agent is blocked on, without needing access to my machine or my agent setup.
 
@@ -101,9 +124,7 @@ The same way developers have kept their editor and shell config in a [dotfiles](
 
 The repo holds the skills that aren't tied to any one project, like what to include in my PR descriptions, how I want code reviewed, and how I want reports written.
 
-Any time I catch myself explaining the same thing to an agent twice, I turn it into a skill. I don't even have to remember to save it, because my agents are instructed to copy any new skill that isn't project-specific into my Agentdotfiles repo automatically.
-
-So whenever I set up a new machine or start a new project, my agents already know how I work.
+Any time I catch myself explaining the same thing to an agent twice, I turn it into a skill. I don't even have to remember to save it, because my agents are instructed to copy any new skill that isn't project-specific into my Agentdotfiles repo automatically, and every new machine or project picks them up from there.
 
 <br/>
 
@@ -124,13 +145,15 @@ Building your own tool used to be the expensive option. Now it's often faster to
 
 For my personal projects, before I write a single prompt for code, I chat with ChatGPT for a while to flesh out the mental picture of what I want.
 
+You could think of it as a weird, chatty version of [spec-driven development](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/).
+
 I start by laying out my requirements, like what it needs to do, who it's for, where it needs to run, and anything I already know I want or don't want. Then I probe it on the limitations ahead of me and what precedent already exists. What do similar projects do? What usually goes wrong? What's harder than it looks?
 
 This is where I find most of the pain points I'm going to hit, and it's way cheaper to find them in a conversation than three days into building.
 
 Once I'm done chatting and feel like I've got a plan that covers everything I want, I ask it to write the prompt for my coding agent.
 
-These prompts end up really thorough, often 40 to 100 KB of text, and I use one to kick off the first session in T3 Code. That way the coding agent starts with the whole picture, instead of me trying to retype the entire conversation from memory.
+These prompts end up thorough, often 40 to 100 KB of text, and I use one to kick off the first session in T3 Code. That way the coding agent starts with the whole picture, instead of me trying to retype the entire conversation from memory.
 
 ![A chat window where a request for a browser-based co-op puzzle game surfaces highlighted pain points (real-time netcode, desyncs and reconnects), with an arrow labelled 'turn it into a prompt' leading to a prompt.md file that lists running in the browser as a must, the same highlighted pain points under 'Watch out for', and everything else as the agent's call, with a Send to agent button.](/images/articles/2026/how-i-work-with-ai-agents/start-project.webp)
 
@@ -146,7 +169,7 @@ You'll see a lot of people online say they hardly look at the code anymore. That
 
 Whether I read it comes down to how risky the change is, and I ask myself two questions to figure that out:
 
-1. **Could it break live behavior that customers rely on?** Bugs happen everywhere, but the ones that matter are the ones that cost real money or trust. A bug in a payments platform can double charge thousands of customers. A bug in my personal utility software only ever hits me.
+1. **Could it break live behavior that customers rely on?** Bugs happen everywhere, but the ones that matter are the ones that cost real money or trust. A bug in a payments platform can double-charge thousands of customers. A bug in my personal utility software only ever hits me.
 2. **Will it spread bad patterns?** Agents copy whatever is already in the codebase. If a messy workaround gets merged, it can show up in ten more places before anyone notices.
 
 For personal utility software, like the [window layout manager or work scheduler](#if-i-need-a-tool-i-just-build-it) from earlier, both risks are low, so I don't look at the code.
@@ -155,13 +178,13 @@ Anthropic's talk [Vibe coding in prod](https://www.youtube.com/watch?v=fHWFF_pnq
 
 A good example of a trunk would be Auth. Almost every other feature depends on it, and if it's wrong, it's wrong for everything at once. The agent can still write it, but that's where I slow down, actually read the diff, and make sure someone who knows that system reviews it too.
 
-![A codebase drawn as a tree: a trunk of Database, Auth and Core API at the bottom, labelled 'Everything depends on these' and 'Changes here break everything', branches into Users, Reports and Admin, which end in blue leaf dots labelled Settings page, Onboarding tips, Export CSV, Admin dashboard and Usage charts. A legend reads 'Leaf: Vibe code it — nothing depends on it' and 'Trunk: Read every line'.](/images/articles/2026/how-i-work-with-ai-agents/leaf-nodes.webp)
+![A codebase drawn as a tree: a trunk of Database, Auth and Core API at the bottom, labelled 'Everything depends on these' and 'Changes here break everything', branches into Users, Reports and Admin, which end in blue leaf dots labelled Settings page, Onboarding tips, Export CSV, Admin dashboard and Usage charts. A legend reads 'Leaf: Lighter review — little depends on it' and 'Trunk: Slow down and review it closely'.](/images/articles/2026/how-i-work-with-ai-agents/leaf-nodes.webp)
 
-Another key place I really slow down is any interface that acts as a contract with someone else. Public APIs, SDKs, database schemas, event formats, and the APIs my internal platform exposes to other teams.
+Another place I slow down is any interface that acts as a contract with someone else, like public APIs, SDKs, database schemas, event formats, and the APIs my internal platform exposes to other teams.
 
-The code behind an interface is easy to change later. The interface itself isn't, because other people build on top of it. Change a public API carelessly and you might be stuck with a six month deprecation window while customers migrate off the old version.
+You can change the code behind an interface whenever you want, but once other people build on the interface itself, changing it gets expensive. Change a public API carelessly and you might be stuck with a six-month deprecation window while customers migrate off the old version.
 
-It goes the other way too. If an agent makes an internal platform API more powerful than it needs to be, other teams will happily use that power, and you end up supporting patterns you never wanted. Once they depend on it, taking it back means another migration.
+If an agent makes an internal platform API more powerful than it needs to be, other teams will happily use that power, and you end up supporting patterns you never wanted. Once they depend on it, taking it back means another migration.
 
 So when an agent touches an interface, I review the shape of it myself, even if I barely skim the implementation underneath.
 
@@ -181,15 +204,15 @@ As [Simon Willison](https://simonwillison.net/guides/agentic-engineering-pattern
 
 ### Have Your Agent Break It Up
 
-The thing is, it's just as easy to tell your agent to break the work up as it is to let it dump everything into one PR.
+It's just as easy to tell your agent to break the work up as it is to let it dump everything into one PR.
 
 Ask it to split the change into small, focused PRs that each make sense on their own, and it will. I still review each one myself before anyone else sees it.
 
-Sure, there's a time and a place for dropping 10,000 lines in at once, like when a project is brand new and most of it is boilerplate. But if you're changing something with customer or platform impact, merging incrementally is about reducing risk. Small PRs are easier to review properly, easier to roll back, and when something breaks, it's much easier to tell which change did it.
+Sure, there's a time and a place for dropping 10,000 lines in at once, like when a project is brand new and most of it is boilerplate. But if you're changing something with customer or platform impact, merging incrementally is about reducing risk. Small PRs are easier to review and way easier to roll back when something breaks.
 
-Agents have made writing code cheap, but they haven't made reviewing it cheap. Small PRs (or [stacked pull requests](https://www.stacking.dev/)) are still the most respectful thing you can do for the people reviewing your work.
+Agents have made writing code cheap, but they haven't made reviewing it cheap. Small PRs (or [stacked pull requests](https://www.stacking.dev/)) keep that cost down for whoever's reviewing.
 
-Ultimately, how big your PRs can be should come down to your business's risk tolerance. If it's my own project and I'm the only one who has to deal with it? Then sure, merge the giant PR. Nobody else is paying for it.
+How big your PRs can be should come down to your business's risk tolerance. If it's my own project and I'm the only one who has to deal with it? Then sure, merge the giant PR.
 
 ![Side by side: one mega PR, 'Add multiplayer', +4,812 −1,209 across 87 files, with a review requested 6 days ago still waiting; next to a stack of four small PRs (Add lobby model, Lobby API, Lobby UI, Wire up matchmaking), each a couple hundred lines, two merged and two approved.](/images/articles/2026/how-i-work-with-ai-agents/mega-vs-stacked.webp)
 
@@ -203,13 +226,13 @@ My agent skills add these to my PRs automatically:
 - **A video of the change** when the agent thinks it makes sense, like for an animation or a multi-step flow.
 - **Local validation steps**, the scripts or commands a reviewer needs to check the change themselves.
 
-All of this runs from a skill I call `/prepare-draft-for-review`. It adds the verification to the PR, and it also runs my personal `/code-review` skill, which has a lot of the preferences I still check for when someone asks me to review their code. That way most of what I'd flag on someone else's PR gets caught on mine before anyone else sees it.
+All of this runs from a skill I call `/prepare-draft-for-review`. It adds the verification to the PR, and it also runs my personal `/code-review` skill, which has a lot of the preferences I still check for when someone asks me to review their code.
 
 ### Letting an LLM Decide What Needs a Human Review
 
 Another trend I'm seeing is using an LLM as a judge to rate how risky a PR is, and using that rating to decide whether it needs a human reviewer at all.
 
-If I'm just fixing a typo, I don't want to be blocked waiting on someone to approve it. But if I changed something in our auth system that the whole company depends on, I should want someone with real domain expertise in that system looking at it before it merges.
+If I'm just fixing a typo, I don't want to be blocked waiting on someone to approve it. But if I'm changing something in our auth system that the whole company depends on, I should want someone with real domain expertise in that system looking at it before it merges.
 
 It's the same risk question from earlier, just automated. I think it's a good idea as long as the judge only gets to say "this is safe to skip review" for genuinely low-risk changes, and anything it's unsure about defaults to a human.
 
@@ -217,9 +240,7 @@ It's the same risk question from earlier, just automated. I think it's a good id
 
 ## Reviewing Other People's Code
 
-First, what even is code review anymore?
-
-When a human wrote every line, reviews caught a bit of everything: typos, naming, style, bugs, design. Now that agents write most of the code, I think a lot of that list doesn't belong in a review anymore.
+When a human wrote every line, reviews caught a bit of everything, from typos and naming to bugs and design. Now that agents write most of the code, I think a lot of that doesn't belong in a review anymore.
 
 ### I Don't Care About Nits Anymore
 
@@ -240,7 +261,9 @@ Now I only care about two things:
 
 By weeds, I mean patterns I don't want spreading. Agents learn from whatever is already in the codebase, so I'm always asking myself, will other agents see something in this change and replicate a bad pattern? One weird workaround that gets merged today can show up in ten more PRs next month, because an agent found it and assumed that's how we do things.
 
-Lauren Tan covers this in her talk [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g). She describes the codebase as a garden, and since it's the biggest input your agents have, any anti-patterns in it get copied. Her advice is to keep it pristine, and to turn the corrections you keep making into deterministic checks like lint rules instead of more lines in a rules file.
+![Two panels: on the left, today, PR #412 to api/user.ts is merged with a highlighted line returning res as any, a small weed sprouting beside it, to skip the types and get CI green; on the right, next month, a search for as any finds 10 new copies across files like orders.ts, billing.ts and cart.ts, each with its own weed, because agents assumed that's how we do it.](/images/articles/2026/how-i-work-with-ai-agents/weeds.webp)
+
+Lauren Tan covers this in her talk [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g). She describes the codebase as a garden, and since it's the biggest input your agents have, any anti-patterns in it get copied. Her advice is to keep it pristine, and to turn the corrections you keep making into automated checks like lint rules instead of more lines in a rules file.
 
 The hard part is knowing what counts as a weed. A lot of a team's direction is still undecided or only lives vaguely in people's heads, which makes it hard to validate, and even harder to get agents to stick to.
 
@@ -250,11 +273,11 @@ If a pattern matters enough to block a PR over, it matters enough to write down.
 
 ### Turn Repeated Feedback Into Rules
 
-If you're on a platform team, or anyone who looks after a codebase as a whole, your old code reviews are full of rules waiting to be written.
+If you're on a platform team, or you look after a codebase as a whole, your old code reviews are full of rules waiting to be written.
 
 Have an agent go through your team's past reviews and look for feedback that keeps coming up. If the same comment shows up on PR after PR, it probably never needed a human in the first place.
 
-Each of those repeated comments can become something deterministic, like a lint rule, a CI check, or an instruction your agents follow. Once it's a rule, nobody has to leave that comment again, and agents stop making the mistake before the PR even exists.
+Each of those repeated comments can become an automated check, like a lint rule or CI check, or an instruction your agents follow. Once it's a rule, nobody has to leave that comment again, and agents stop making the mistake before the PR even exists.
 
 ### Big Decisions Shouldn't Be Made in Code Review
 
@@ -266,11 +289,11 @@ On a team, a big new decision shouldn't show up for the first time in a PR that'
 
 A PR usually has one author and a reviewer or two, which isn't enough people to sign off on decisions like these. They should be agreed on first, in a proposal, design doc or issue with sign-off from the people affected, and the PR just links back to it.
 
-It's not just about getting approval either. Everyone else on the team needs to know about the decision too, because they'll be the ones reviewing and building on code shaped by it later. If it only ever lived in one PR thread, they'll be reviewing changes that follow a decision they never knew was made.
+Everyone else on the team needs to know about the decision too, because they'll be the ones reviewing and building on code shaped by it later. If it only ever lived in one PR thread, they'll be reviewing changes that follow a decision they never knew was made.
 
-It saves the author pain too. Once the code exists, a review comment saying _"we should do this completely differently"_ means a painful rewrite.
+And once the code exists, a review comment saying _"we should do this completely differently"_ means a painful rewrite for the author.
 
-A draft PR meant as a demo is different. Code is cheap now, so a quick proof of concept is often the fastest way to kick off that design conversation. Just make it clear it's a demo, not something you're asking people to approve.
+A draft PR meant as a demo is different. Code is cheap now, so a quick proof of concept is often the fastest way to kick off that design conversation. Just make it clear it's a demo so nobody thinks you want it approved.
 
 <br/>
 
@@ -278,7 +301,7 @@ A draft PR meant as a demo is different. Code is cheap now, so a quick proof of 
 
 How much I let an agent do on its own comes down to two questions: who is on the other end, and what can go wrong.
 
-Here are the rules I give my agents:
+My agents follow these rules:
 
 ![Flowchart: an incoming message splits into two questions. For a reply, 'Who is on the other end?' sends real humans to 'Agent drafts, Matthew approves' and agents or AI-marked messages to 'Agent replies on its own' with a robot disclosure. For a code suggestion, 'Does it change behaviour?' sends Yes to 'Needs Matthew's explicit approval' and No (a nit) to 'Agent auto-fixes'.](/images/articles/2026/how-i-work-with-ai-agents/reply-rules.webp)
 
@@ -286,7 +309,7 @@ Here are the rules I give my agents:
 
 When replying directly to a real human, the agent drafts the message and it needs my explicit approval before it gets sent.
 
-If someone took the time to write to me personally, they deserve an actual response from me, not something my agent decided to say.
+If someone took the time to write to me personally, they deserve a response that actually came from me.
 
 ### 2. Agents Can Talk to Agents
 
@@ -299,9 +322,7 @@ If the other side isn't personally reviewing every message, it doesn't make much
 If it's a code suggestion, I have the agent categorize the risk first:
 
 - If it's a nit (i.e. no behavior impact), the agent can fix it.
-- If it's not a nit, it must get my explicit approval before applying the change.
-
-This keeps the boring stuff from ever reaching me, while anything that can change how the code behaves still goes through me.
+- If it's not a nit, it needs my explicit approval before the agent applies it.
 
 ### 4. Always Disclose It
 
@@ -311,7 +332,7 @@ When my agents reply on my behalf without my approval, they are explicitly instr
 - 🤖 posted without human review
 ```
 
-I think this is basic honesty. People deserve to know whether they're talking to me or my agent, so they can decide how much weight to give it, and whether they want to ping me directly.
+People deserve to know whether they're talking to me or my agent, so they can decide how much weight to give it and whether to ping me directly.
 
 ![A code review thread where Sam asks to rename fetchAll to fetchUsers, and Matthew's agent, tagged 'written by an agent', replies that it renamed it in commit 3f2a9c1 and signs off with '- 🤖 posted without human review'.](/images/articles/2026/how-i-work-with-ai-agents/disclosure-comment.webp)
 
@@ -331,25 +352,42 @@ My agents now use that as a reference whenever they write something for me. The 
 
 You'll probably hear the term "software factory" a lot heading into 2027.
 
-To me, a software factory is a setup that can take a problem all the way to a finished change without a human stepping in to modify the code.
+To me, a software factory is a system that can take a problem all the way to a finished change without a human stepping in to modify the code.
 
 I'll probably write a dedicated post on software factories at some point. It's a loaded topic, and "software factory" has been thrown around so much that everyone seems to have their own definition of it.
 
+### Before You Can Use a Factory
+
+For agents to finish changes without a human stepping in, they need to be able to fully verify their own work. That takes things like:
+
+- Reliable tests with real coverage
+- Type checking and linting that fail loudly
+- A way to run and click through the app, and capture screenshots
+- One-command setup and isolated environments
+- CI that blocks merges when anything fails
+- Access to logs and errors
+- Written-down conventions (e.g. rules files and skills)
+- Scoped permissions and an easy way to roll back
+
+Without those, the codebase will slowly break down under the hood as you send more requests through it.
+
+With personal projects, this is easy to have from day one. But at a larger company with decades of tech debt and systems built around humans verifying changes, you probably can't fully automate changes end to end tomorrow.
+
 ### What My Factory Has
 
-Here are a few things my factory does that have worked well for me:
+I've tried to make my factory feel like an actual factory line. These are the parts that have worked well for me:
 
 - **It pulls from a backlog.** Each work item gets assessed for what it needs before it runs, like whether a human has to verify the result (e.g. UI changes) or whether it needs my machine's hardware (e.g. benchmarks and ML experiments). Work items can also depend on each other, so the scheduler won't start one until the work it depends on is done. I can prioritize items, and I can keep adding work even after I hit my token limit, so it's queued up and ready to go once my usage resets. My backlog lives in a local SQLite database, but it could just as easily be hooked up to something like GitHub Issues or Linear.
 - **It schedules around my limits.** The scheduler takes all of those needs into account when deciding what to run next. For example, it won't run two benchmarks at the same time, since they'd skew each other's results. It also balances work against my Anthropic usage, so long jobs run overnight and I'm making the most of my five-hour usage resets while I'm asleep. Over the week, it paces work to keep me on track with my weekly token usage, so I don't run out early or leave usage on the table.
 - **It forces estimates.** It wraps T3 Code so every long-running thread has to report progress and an estimate of when it'll finish, every 30 minutes. Those estimates also feed back into the scheduler, so it knows when the GPU or my usage will free up for the next job.
 
-Here's a look at what my factory's dashboard has going on right now:
+This is my factory's dashboard right now:
 
 ![My factory dashboard in Agent Manager: 3 active sessions across 3 projects and 31 completed today, a 'Finishing next' timeline that places each running session by its estimated completion time, an empty 'Needs attention' panel reading 'All clear', and a table of active sessions with their status, latest activity, remaining-time estimate, and CPU and memory use.](/images/articles/2026/how-i-work-with-ai-agents/factory-dashboard.webp)
 
 ### My Factory Workflow
 
-Here's what happens when I hand it work:
+Every work item goes through the same steps:
 
 1. I add a work item to the backlog.
 2. The factory schedules it based on what it needs and what else is running.
@@ -358,6 +396,14 @@ Here's what happens when I hand it work:
 5. If it isn't marked for verification, it merges on its own without me ever seeing the code.
 
 ![My software factory: I add a work item, the factory schedules it, and T3 Code builds it, then a decision on whether it is marked for human verification sends it either to a phone notification and my review of auto-shown screenshots before merging, or straight to auto-merge where I never see the code.](/images/articles/2026/how-i-work-with-ai-agents/my-factory.webp)
+
+### Using a Factory vs. a Control Plane
+
+My factory doesn't replace my control plane. It runs on top of it, since every work item ends up as a T3 Code thread anyway. The difference is how involved I am.
+
+I use the control plane when I need to be in the loop. If the work is ambiguous or risky, or I don't know what the right answer is yet, I want to be steering the agent, reading the diff, and going back and forth with it until it's right.
+
+I use the factory when I already know exactly what done looks like. If a work item is clear enough that I could hand it off and walk away, it goes into the backlog and runs whenever the scheduler gets to it. That's usually lower-risk work, like the [leaf nodes](#do-i-look-at-the-code) from earlier, or changes that are easy to check from a screenshot.
 
 <br/>
 

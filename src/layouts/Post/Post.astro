@@ -43,7 +43,8 @@ const schema = {
   description,
   image: [
     `${SITE}/og/blog/${slug}.jpg`,
-    ...(image ? [new URL(image, SITE).href] : []),
+    // Search engines get the still .webp beside an animated SVG cover
+    ...(image ? [new URL(image.replace(/\.svg$/, ".webp"), SITE).href] : []),
   ],
   datePublished: date.toISOString(),
   author: {
@@ -86,6 +87,9 @@ const cover =
     .metadata()
     .then(({ width, height }) => ({ width, height }))
     .catch(() => ({})));
+
+// An animated SVG cover is a full scene, shown plain without the rings
+const isScene = image?.endsWith(".svg");
 
 // Most posts open with their cover; the hero shows it, so the body doesn't
 const hideCover = image
@@ -149,7 +153,7 @@ const more = [
 
       {
         image && (
-          <div class="post__art">
+          <div class:list={["post__art", { "post__art--scene": isScene }]}>
             <img src={image} alt="" {...cover} fetchpriority="high" />
           </div>
         )
