@@ -168,6 +168,21 @@ $ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
 
+.post__art--scene {
+  aspect-ratio: auto;
+  margin-block: clamp(3rem, 6vw, 4.5rem);
+
+  &::before,
+  &::after {
+    content: none;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
 /* Rail: in the left margin beside the body, staying in view to the end */
 
 .post__rail {

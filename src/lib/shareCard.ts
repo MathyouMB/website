@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import satori, { type Font } from "satori";
@@ -95,7 +96,11 @@ const circleImage = async ({ src, crop }: CardArt, radius: number) => {
     `<svg width="${size}" height="${size}"><circle cx="${radius}" cy="${radius}" r="${radius}"/></svg>`,
   );
 
-  let image = sharp(fromRoot("public", src));
+  // An animated SVG cover can ship a still .webp beside it for the card
+  const still = src.replace(/\.svg$/, ".webp");
+  const file =
+    still !== src && existsSync(fromRoot("public", still)) ? still : src;
+  let image = sharp(fromRoot("public", file));
   if (crop) image = image.extract(crop);
 
   return image
