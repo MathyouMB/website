@@ -4,6 +4,7 @@ import sharp from "sharp";
 import Main from "../Main/Main.astro";
 import Header from "../../components/Home/Header.astro";
 import Mark from "../../components/Home/Mark.astro";
+import ImageZoom from "../../components/ImageZoom/ImageZoom.astro";
 import {
   posts,
   inSection,
@@ -245,6 +246,7 @@ const more = [
       }
     </footer>
   </article>
+  <ImageZoom root="[data-post-body]" />
 </Main>
 
 <script>
