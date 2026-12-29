@@ -4,7 +4,7 @@ description: My tools, how I start projects, when I still read the code, how I r
 date: 2026-12-27
 image: "/images/articles/2026/how-i-work-with-ai-agents/cover.svg"
 slug: "how-i-work-with-ai-agents"
-draft: true
+draft: false
 featured: false
 template: "ArticleV2"
 ---
