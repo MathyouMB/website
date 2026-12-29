@@ -1,0 +1,197 @@
+---
+/**
+ * Click a picture in an article to see it large. Pictures inside a link keep
+ * their link, and anything hidden (like a cover the hero already shows) is
+ * left alone.
+ */
+interface Props {
+  /** The element holding the article's pictures */
+  root: string;
+}
+const { root } = Astro.props;
+---
+
+<dialog
+  class="zoom"
+  aria-label="Enlarged image"
+  data-zoom-root={root}
+  tabindex="-1"
+>
+  <figure>
+    <img alt="" />
+    <figcaption></figcaption>
+  </figure>
+  <button type="button" class="zoom__close" aria-label="Close">
+    <span aria-hidden="true">×</span>
+  </button>
+</dialog>
+
+<style is:global>
+  [data-zoomable] {
+    cursor: zoom-in;
+  }
+  [data-zoomable]:focus-visible {
+    outline: 2px solid var(--accent, #517aff);
+    outline-offset: 4px;
+  }
+
+  .zoom {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+    outline: none;
+    cursor: zoom-out;
+  }
+  .zoom::backdrop {
+    background: rgba(249, 250, 252, 0.94);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .zoom[open],
+  .zoom[open]::backdrop {
+    animation: zoom-fade 0.2s ease-out;
+  }
+
+  .zoom figure {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.9rem;
+    height: 100%;
+    margin: 0;
+    padding: clamp(1rem, 4vw, 3rem);
+    box-sizing: border-box;
+  }
+  .zoom img {
+    display: block;
+    max-width: min(100%, 1600px);
+    max-height: calc(100dvh - 2 * clamp(1rem, 4vw, 3rem) - 3rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.06),
+      0 24px 60px -20px rgba(15, 23, 42, 0.28);
+  }
+  .zoom[open] img {
+    animation: zoom-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .zoom figcaption {
+    max-width: 42rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--muted, #5b6880);
+    text-align: center;
+  }
+  .zoom figcaption:empty {
+    display: none;
+  }
+
+  .zoom__close {
+    position: absolute;
+    top: clamp(0.5rem, 2vw, 1.25rem);
+    right: clamp(0.5rem, 2vw, 1.25rem);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--line, rgba(15, 23, 42, 0.13));
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink, #0f172a);
+    font:
+      400 1.6rem/1 system-ui,
+      sans-serif;
+    cursor: pointer;
+  }
+  .zoom__close:hover {
+    border-color: var(--accent, #517aff);
+    color: var(--accent, #517aff);
+  }
+
+  @keyframes zoom-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes zoom-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zoom[open],
+    .zoom[open]::backdrop,
+    .zoom[open] img {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("dialog.zoom");
+  const root = dialog && document.querySelector(dialog.dataset.zoomRoot!);
+
+  if (dialog && root) {
+    const big = dialog.querySelector("img")!;
+    const caption = dialog.querySelector("figcaption")!;
+    let opener: HTMLElement | null = null;
+
+    const open = (img: HTMLImageElement) => {
+      opener = img;
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      // Alt text that is just a file name isn't worth showing
+      const alt = img.alt.trim();
+      caption.textContent = /\s/.test(alt) ? alt : "";
+      dialog.showModal();
+      // Focus the viewer itself, so the close button doesn't light up
+      dialog.focus();
+    };
+
+    for (const img of root.querySelectorAll<HTMLImageElement>("img")) {
+      if (img.closest("a, button")) continue;
+      img.dataset.zoomable = "";
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute(
+        "aria-label",
+        img.alt ? `Enlarge image: ${img.alt}` : "Enlarge image",
+      );
+    }
+
+    root.addEventListener("click", (e) => {
+      const img = (e.target as Element).closest<HTMLImageElement>(
+        "img[data-zoomable]",
+      );
+      if (img) open(img);
+    });
+    root.addEventListener("keydown", (e) => {
+      const ev = e as KeyboardEvent;
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      const img = (ev.target as Element).closest<HTMLImageElement>(
+        "img[data-zoomable]",
+      );
+      if (!img) return;
+      ev.preventDefault();
+      open(img);
+    });
+
+    // Any click closes it, on the picture or around it
+    dialog.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => {
+      big.removeAttribute("src");
+      opener?.focus({ preventScroll: true });
+    });
+  }
+</script>

@@ -1,6 +1,7 @@
 ---
 import { default as Layout } from "../../layouts/Thin/Thin.astro";
 import Main from "../Main/Main.astro";
+import ImageZoom from "../../components/ImageZoom/ImageZoom.astro";
 import "./ArticleV2.scss";
 
 interface Props {
@@ -54,6 +55,7 @@ const { title, description, date, imageUrl, titleFontSize } = Astro.props;
       <ol class="ArticleV2__toc__list"></ol>
     </nav>
   </div> -->
+  <ImageZoom root="[data-article-content]" />
 </Main>
 
 <!-- <script is:inline>
