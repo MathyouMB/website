@@ -1,4 +1,4 @@
-const b=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;function x(t,c,e){let i=0;const a=o=>{e(o/1e3+20),i=requestAnimationFrame(a)};new ResizeObserver(()=>{c(),e(performance.now()/1e3+20)}).observe(t),!b()&&new IntersectionObserver(([o])=>{cancelAnimationFrame(i),o.isIntersecting&&(i=requestAnimationFrame(a))}).observe(t)}function h(t,c=2){const e=Math.min(devicePixelRatio||1,c);return t.width=Math.max(1,t.clientWidth*e),t.height=Math.max(1,t.clientHeight*e),e}function g(t,c){const e=t.getContext("webgl",{preserveDrawingBuffer:!0});if(!e)return;const i=e.createProgram(),a=(n,u)=>{const s=e.createShader(n);e.shaderSource(s,u),e.compileShader(s),e.attachShader(i,s)};a(e.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"),a(e.FRAGMENT_SHADER,c),e.linkProgram(i),e.useProgram(i),e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW),e.enableVertexAttribArray(0),e.bindAttribLocation(i,0,"p"),e.vertexAttribPointer(e.getAttribLocation(i,"p"),2,e.FLOAT,!1,0,0);const o=n=>e.getUniformLocation(i,n),[r,v,m]=[o("r"),o("t"),o("s")],d=Number(t.dataset.seed??1);x(t,()=>{h(t,2),e.viewport(0,0,t.width,t.height)},n=>{e.uniform2f(r,t.width,t.height),e.uniform1f(v,n),e.uniform1f(m,d),e.drawArrays(e.TRIANGLES,0,3)})}const p=["agent","code","fault","key","emoji","telemetry","cap","review","pitch"],w=`precision highp float;
+const g=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;function w(t,a,e){let c=0;const n=o=>{e(o/1e3+20),c=requestAnimationFrame(n)};new ResizeObserver(()=>{a(),e(performance.now()/1e3+20)}).observe(t),!g()&&new IntersectionObserver(([o])=>{cancelAnimationFrame(c),o.isIntersecting&&(c=requestAnimationFrame(n))}).observe(t)}function k(t,a=2){const e=Math.min(devicePixelRatio||1,a);return t.width=Math.max(1,t.clientWidth*e),t.height=Math.max(1,t.clientHeight*e),e}function E(t,a){const e=t.getContext("webgl",{preserveDrawingBuffer:!0});if(!e)return;const c=Number(t.dataset.seed??1);let n=null,o=null,r=null,s=!1;const v=()=>{const i=e.createProgram(),m=(p,h)=>{const f=e.createShader(p);e.shaderSource(f,h),e.compileShader(f),e.attachShader(i,f)};m(e.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}"),m(e.FRAGMENT_SHADER,a),e.bindAttribLocation(i,0,"p"),e.linkProgram(i),e.useProgram(i),e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW),e.enableVertexAttribArray(0),e.vertexAttribPointer(0,2,e.FLOAT,!1,0,0);const l=p=>e.getUniformLocation(i,p);[n,o,r]=[l("r"),l("t"),l("s")],e.viewport(0,0,t.width,t.height)},d=i=>{s||(e.uniform2f(n,t.width,t.height),e.uniform1f(o,i),e.uniform1f(r,c),e.drawArrays(e.TRIANGLES,0,3))};t.addEventListener("webglcontextlost",i=>{i.preventDefault(),s=!0,t.style.visibility="hidden"}),t.addEventListener("webglcontextrestored",()=>{s=!1,t.style.visibility="",v(),d(performance.now()/1e3+20)}),v(),w(t,()=>{k(t,2),s||e.viewport(0,0,t.width,t.height)},d)}const u=["agent","code","fault","key","emoji","telemetry","cap","review","pitch"],T=`precision highp float;
 uniform vec2 r; uniform float t, s;
 float px;
 const vec3 PAPER=vec3(.918,.932,.960), WHITE=vec3(.995), NAVY=vec3(.066,.100,.262), BLUE=vec3(.302,.463,1.), TINT=vec3(.765,.806,.895);
@@ -38,7 +38,7 @@ void rings(inout vec3 c,vec2 p,float a,vec3 one,vec3 two,vec3 three){
   if(a<.002) return;
   put(c,disc(p,a),one); put(c,disc(p,a*.55),two); put(c,disc(p,a*.26),three);
 }
-`,f=[`
+`,b=[`
   vec2 o=vec2(-.4,0.);
   vec2 f[3]; f[0]=vec2(.1875,.3125); f[1]=vec2(.5625,.0625); f[2]=vec2(.1875,-.3125);
   vec2 g=floor(p/.125), q=p-(g+.5)*.125, m=(g+.5)*.125;
@@ -298,7 +298,7 @@ void rings(inout vec3 c,vec2 p,float a,vec3 one,vec3 two,vec3 three){
   float leg=floor(go), f=fract(go);
   vec2 at=w[0];
   for(int i=0;i<4;i++) if(float(i)==leg) at=mix(w[i],w[i+1],smoothstep(0.,1.,f));
-  put(c,disc(p-at,.034+.006*sin(t*3.)),BLUE); put(c,disc(p-at,.022),WHITE);`],l=t=>`${w}
+  put(c,disc(p-at,.034+.006*sin(t*3.)),BLUE); put(c,disc(p-at,.022),WHITE);`],x=t=>`${T}
 void main(){
   // The middle always fits, and wider cards show more at the sides
   float fit=max(1.,1.55*r.y/r.x)/r.y;
@@ -307,4 +307,4 @@ void main(){
   vec3 c=PAPER;
   ${t}
   gl_FragColor=vec4(c,1.);
-}`,k=t=>g(t,l(f[Math.max(0,p.indexOf(t.dataset.scene))])),T=t=>l(f[Math.max(0,p.indexOf(t))]);export{k as c,T as f};
+}`,y=t=>E(t,x(b[Math.max(0,u.indexOf(t.dataset.scene))])),A=t=>x(b[Math.max(0,u.indexOf(t))]);export{y as c,A as f};
