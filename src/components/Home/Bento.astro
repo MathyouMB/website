@@ -206,7 +206,10 @@ const layer: Record<Item["type"], string> = {
   }
 
   <a class="t article" href={article.href}>
-    <div class="sky" style={`--sky:${cover.sky}`}>
+    <div
+      class:list={["sky", { scene: cover.img?.endsWith(".svg") }]}
+      style={`--sky:${cover.sky}`}
+    >
       {cover.img && <img src={cover.img} alt="" />}
     </div>
     <div class="words">
@@ -845,6 +848,19 @@ const layer: Record<Item["type"], string> = {
       0 0 0 1.6rem rgb(255 255 255 / 0.14),
       0 0 0 3.6rem rgb(255 255 255 / 0.08),
       0 0 0 6rem rgb(255 255 255 / 0.05);
+  }
+  /* A full scene (an animated SVG cover) is shown whole, not cut into a circle */
+  .sky.scene {
+    background: #eef2ff;
+  }
+  .sky.scene img {
+    width: min(90%, 18rem);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .article:hover .sky.scene img {
+    transform: scale(1.03);
+    box-shadow: none;
   }
   /* With featured work on the left, the picture sits on the right to
      balance it */

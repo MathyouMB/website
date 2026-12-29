@@ -58,5 +58,9 @@
   "/images/articles/2026/making-the-most-of-honours-project/cover.webp": {
     "img": "/images/writing/carleton/honours.webp",
     "sky": "linear-gradient(160deg, #202642, #3f52a6 70%, #8aa6de)"
+  },
+  "/images/articles/2026/how-i-work-with-ai-agents/cover.svg": {
+    "img": "/images/articles/2026/how-i-work-with-ai-agents/cover.svg",
+    "sky": "linear-gradient(180deg, #c3d1f6, #6f8ee6)"
   }
 }
