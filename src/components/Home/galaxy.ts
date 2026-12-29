@@ -542,7 +542,12 @@ export function snapshot(name: string, w: number, h: number, t: number) {
 /** Only the first galaxy on the page opens with a spin */
 let opening = true;
 
-export function galaxy(c: HTMLCanvasElement, name: string) {
+export function galaxy(
+  c: HTMLCanvasElement,
+  name: string,
+  /** Runs after each frame is drawn, to fade parts of it out */
+  fade?: (g: CanvasRenderingContext2D, w: number, h: number) => void,
+) {
   // Spins up from the middle, with the stars sweeping out along the arms
   const intro = opening && !still();
   opening = false;
@@ -676,6 +681,7 @@ export function galaxy(c: HTMLCanvasElement, name: string) {
         shaped?.done();
       }
       g.globalAlpha = 1;
+      fade?.(g, w, canvasH);
     },
   }));
 }
