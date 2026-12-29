@@ -15,7 +15,7 @@ If it feels hard to keep up, or you don't quite get how some people are getting 
 
 Over the last year, I've gone from writing most of my code to mostly reviewing it. Agents do the typing now, and my job is more about deciding what gets built and making sure it's right.
 
-This post is a snapshot of how I work as of December 2026, from the tools I use day to day to how I think about software factories.
+This post is a snapshot of how I work as of December 2026, from the tools I use day to day to how I think about [software factories](#software-factories).
 
 None of it is a universal recipe. Like a terminal config, everyone's setup ends up shaped by the work they do. But there are some **table stakes** things in here I think would help anyone technical working with AI.
 
@@ -373,7 +373,7 @@ Without those, the codebase will slowly break down under the hood as you send mo
 
 With personal projects, this is easy to have from day one. But at a larger company with decades of tech debt and systems built around humans verifying changes, you probably can't fully automate changes end to end tomorrow.
 
-### What My Factory Has
+### How My Factory Works
 
 I've tried to make my factory feel like an actual factory line. These are the parts that have worked well for me:
 
@@ -381,9 +381,18 @@ I've tried to make my factory feel like an actual factory line. These are the pa
 - **It schedules around my limits.** The scheduler takes all of those needs into account when deciding what to run next. For example, it won't run two benchmarks at the same time, since they'd skew each other's results. It also balances work against my Anthropic usage, so long jobs run overnight and I'm making the most of my five-hour usage resets while I'm asleep. Over the week, it paces work to keep me on track with my weekly token usage, so I don't run out early or leave usage on the table.
 - **It forces estimates.** It wraps T3 Code so every long-running thread has to report progress and an estimate of when it'll finish, every 30 minutes. Those estimates also feed back into the scheduler, so it knows when the GPU or my usage will free up for the next job.
 
-This is my factory's dashboard right now:
+This might all sound like a lot, but honestly it only took me a few hours of playing around with Claude to build.
+
+Here's a simplified version of what my factory's dashboard looks like right now:
+
+![A simplified sketch of my factory dashboard: an Add work item button; the scheduler switched on, with 3 running, 1 queued, 31 finished today and an All clear badge; a 'Finishing next' timeline placing a literature refresh at about 38 minutes, a just-added usage charts work item queued for about an hour, an Android sync app at 2 to 5 hours and an RLVR eval queue, a background job, at about a day; an Allowance panel showing how much of my Claude and Codex usage limits is used; and a This Mac panel showing CPU, memory and a GPU at 99% busy from the eval queue.](/images/articles/2026/how-i-work-with-ai-agents/factory-dashboard-simple.webp)
+
+<details>
+<summary>See the real screenshot</summary>
 
 ![My factory dashboard in Agent Manager: 3 active sessions across 3 projects and 31 completed today, a 'Finishing next' timeline that places each running session by its estimated completion time, an empty 'Needs attention' panel reading 'All clear', and a table of active sessions with their status, latest activity, remaining-time estimate, and CPU and memory use.](/images/articles/2026/how-i-work-with-ai-agents/factory-dashboard.webp)
+
+</details>
 
 ### My Factory Workflow
 
@@ -400,6 +409,8 @@ Every work item goes through the same steps:
 ### Using a Factory vs. a Control Plane
 
 My factory doesn't replace my control plane. It runs on top of it, since every work item ends up as a T3 Code thread anyway. The difference is how involved I am.
+
+![Three nested boxes: my factory, labelled hands off, holds a backlog of work items and wraps T3 Code; T3 Code, the control plane labelled in the loop, lists each work item as a thread and wraps VS Code; VS Code, the editor labelled hands on, shows a few lines of code. A strip along the bottom reads 'Less involved as you go out', from VS Code to T3 Code to Factory.](/images/articles/2026/how-i-work-with-ai-agents/factory-layers.webp)
 
 I use the control plane when I need to be in the loop. If the work is ambiguous or risky, or I don't know what the right answer is yet, I want to be steering the agent, reading the diff, and going back and forth with it until it's right.
 
