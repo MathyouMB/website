@@ -375,7 +375,7 @@ export const renderShareCard = async ({
 
 export interface PostCard {
   title: string;
-  /** "Writing / Carleton University" */
+  /** "Blog / Carleton University" */
   crumbs: string[];
   /** "January 1, 2026 · 17 min read" */
   meta: string;

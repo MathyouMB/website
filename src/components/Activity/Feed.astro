@@ -214,7 +214,7 @@ const kind: Record<Item["type"], string> = {
   Research: "Research",
   Work: "Engineering",
   Project: "Project",
-  Writing: "Writing",
+  Writing: "Blog",
   Talk: "Talk",
   Travel: "Travel",
   Event: "Event",
@@ -232,7 +232,7 @@ const layer: Record<Item["type"], string> = {
 const filters: [label: string, types: Item["type"][]][] = [
   ["Research", ["Research"]],
   ["Engineering", ["Work", "Project"]],
-  ["Writing", ["Writing"]],
+  ["Blog", ["Writing"]],
   ["Talks", ["Talk"]],
   ["Events", ["Event"]],
   ["Travel", ["Travel"]],
