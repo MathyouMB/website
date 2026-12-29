@@ -15,7 +15,8 @@ const usual: Record<Item["type"], Scene> = {
   Travel: "code",
   Event: "cap",
 };
-const kind = (type: string) => (type === "Work" ? "Engineering" : type);
+const kind = (type: string) =>
+  type === "Work" ? "Engineering" : type === "Writing" ? "Blog" : type;
 // The stack's layer each kind belongs to, for its mark
 const layer: Record<Item["type"], string> = {
   Research: "Research",

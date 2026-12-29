@@ -44,10 +44,10 @@ const all = [
 export const sections = showBlog ? all : all.filter((s) => s.id !== "blog");
 
 /** Where a post with no group of its own belongs: the Blog, or while that's
-    off, Writing as a whole */
+    off, the whole Blog (/writing/) */
 const home = showBlog
   ? all[0]
-  : { ...all[0], name: "Writing", href: "/writing/" };
+  : { ...all[0], name: "Blog", href: "/writing/" };
 
 /** Published posts, newest first */
 export async function posts() {

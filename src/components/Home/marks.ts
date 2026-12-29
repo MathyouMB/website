@@ -27,6 +27,7 @@ export const marks: Record<string, [piece: number, ink: Ink]> = {
   Engineering: [3, "navy"],
   Research: [1, "blue"],
   Writing: [2, "blue"],
+  Blog: [2, "blue"], // the label Writing goes by
   Talks: [0, "navy"],
   Games: [1, "tint"],
   Travel: [0, "blue"],
