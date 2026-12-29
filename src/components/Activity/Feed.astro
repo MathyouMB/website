@@ -751,7 +751,8 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     programs.set(scene, prog);
     return prog;
   };
-  if (gl) {
+  const setup = () => {
+    if (!gl) return;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(
       gl.ARRAY_BUFFER,
@@ -760,8 +761,26 @@ const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))].map(
     );
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  }
+  };
+  setup();
+  // Phones take WebGL contexts away from pages left in the background. The
+  // cards keep their still copies meanwhile, and nothing draws over them
+  // until the context is back, when the programs are built again and every
+  // card is drawn afresh (a card resized while it was gone is blank)
+  let lost = false;
+  const glCanvas = gl?.canvas as HTMLCanvasElement | undefined;
+  glCanvas?.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault(); // so the browser gives it back
+    lost = true;
+  });
+  glCanvas?.addEventListener("webglcontextrestored", () => {
+    lost = false;
+    programs.clear();
+    setup();
+    wallArt.forEach((c) => render(c, still0(c)));
+  });
   const render = (c: HTMLCanvasElement, t: number) => {
+    if (lost) return;
     const prog = program(c.dataset.scene ?? "");
     if (!gl || !prog || !c.width || !c.height) return;
     const g = gl.canvas as HTMLCanvasElement;
