@@ -158,13 +158,14 @@ const jobsCollection = defineCollection({
     company: z.string(),
     date: z.date(),
     href: z.string(),
-    team: z.string().optional(),
+    /** The teams I was on there, in order, each its own entry on About */
+    teams: z.array(z.string()).optional(),
     role: z.string().optional(),
     /** In place of "Joined <company>", such as for a return */
     title: z.string().optional(),
-    /** One line for the Activity page's list and the Engineering page */
+    /** One line for the Activity page's list and the About page */
     desc: z.string(),
-    /** How long I was there, as the Engineering page shows it */
+    /** How long I was there, as the About page shows it */
     period: z.string(),
   }),
 });

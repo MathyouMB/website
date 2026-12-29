@@ -21,7 +21,7 @@ const elsewhere: [name: string, what: string, href: string][] = [
 
 const { writing, papers, talks, work } = await load();
 const numbers: [count: number, what: string, mark: string, href: string][] = [
-  [work.length, "Shipped", "Engineering", "/engineering/"],
+  [work.length, "Shipped", "About", "/about/"],
   [papers.length, "Papers", "Research", "/research/"],
   [writing.length, "Articles", "Writing", showBlog ? "/blog/" : "/writing/"],
   [talks.length, "Talks", "Talks", "/presentations/"],

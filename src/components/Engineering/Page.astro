@@ -1,0 +1,727 @@
+---
+import { getCollection } from "astro:content";
+import covers from "../../data/covers.json";
+import Main from "../../layouts/Main/Main.astro";
+import Header from "../../components/Home/Header.astro";
+import Profile from "./Profile.astro";
+import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
+
+// Drafts of the hero pass their own into the "hero" slot, unlisted
+const { noindex = false } = Astro.props as { noindex?: boolean };
+
+// Laid out like the Research page: the profile held on the left, and the
+// sections scrolling beside it
+const theme =
+  "--bg:#f9fafc;--ink:#0f172a;--muted:#5b6880;--line:rgba(15,23,42,.13);--accent:#517aff;--text-blue:#3f66ea;--page-width:min(80rem,92%)";
+
+const year = (d: Date) => d.getUTCFullYear();
+
+// Experience. Each company's newest job (src/content/jobs), linking to its
+// page
+const places = (await getCollection("jobs"))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .filter(
+    (j, n, all) =>
+      all.findIndex((x) => x.data.company === j.data.company) === n,
+  )
+  .map((j) => ({
+    name: j.data.company,
+    href: `/jobs/${j.slug}/`,
+    when: j.data.period,
+    what: j.data.desc,
+  }));
+
+// The kinds of problems the work has been about. Each gets a corner of the
+// logo as its mark, in one of the brand inks.
+const domains: [string, string, number, string][] = [
+  [
+    "Identity and Access Management",
+    "Who someone is, and exactly what each person, token and agent is allowed to do.",
+    0,
+    "blue",
+  ],
+  [
+    "Developer Platforms",
+    "A platform mindset: building the foundations other teams and developers build on.",
+    2,
+    "navy",
+  ],
+  [
+    "Anti-Abuse",
+    "Keeping platforms and the people on them safe from misuse.",
+    3,
+    "blue",
+  ],
+  [
+    "Business Automation",
+    "Workflows that run millions of tasks for merchants and small businesses.",
+    1,
+    "tint",
+  ],
+  [
+    "Multi-tenant Systems",
+    "One platform serving many businesses, and groups of them, at once.",
+    0,
+    "navy",
+  ],
+  [
+    "Agentic Systems",
+    "The platforms agents run on, and how they act safely.",
+    1,
+    "blue",
+  ],
+];
+
+const skills: [string, string[]][] = [
+  ["Languages", ["TypeScript", "Python", "Ruby", "Go", "Rust"]],
+  ["Agents", ["Claude Code", "Codex", "MCP"]],
+  ["Frontend", ["React", "Vue", "Next.js", "Svelte"]],
+  ["Backend", ["Rails", "Django", "Spring", "GraphQL"]],
+  ["Infrastructure", ["Docker", "Kubernetes", "Terraform", "Redis"]],
+  ["Observability", ["Datadog", "Grafana", "Elastic"]],
+];
+
+// Writing about the craft, each on its cover in its sky (see
+// `npm run covers`), as on the Blog page. Three across.
+const picks = [
+  "how-i-work-with-ai-agents",
+  "beginners-guide-to-observability",
+  "how-to-make-code-reviews-less-painful",
+  "hidden-cost-of-remote-work-on-developer-growth",
+].slice(0, 3);
+const sky = covers as Record<string, { img: string; sky: string }>;
+const articles = await getCollection("articles");
+const writing = picks
+  .map((slug) => articles.find((x) => x.slug === slug))
+  .filter((a) => a !== undefined)
+  .map((a) => ({
+    slug: a.slug,
+    title: a.data.title,
+    date: a.data.date,
+    cover: sky[a.data.image ?? ""],
+  }));
+
+// The logo's corners, each domain's mark
+const pieces = [
+  "M0 0A1 1 0 0 1 1 1H0Z",
+  "M0 1V.5A.5 .5 0 0 1 .5 0H1V.5A.5 .5 0 0 1 .5 1Z",
+  "M0 0H.5A.5 .5 0 0 1 .5 1H0Z",
+  "M0 0H1V1H0Z",
+];
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<Main
+  noindex={noindex}
+  title="About | Matthew MacRae-Bovell"
+  description="Matthew MacRae-Bovell, a technical contributor in Ottawa, Canada. Where I've worked: Cohere, GitLab, Jobber and Shopify."
+  hideNav
+  styleOverride={`--logo:url("${logo}");${theme};background:var(--bg);color:var(--ink)`}
+>
+  <Header />
+
+  <div class="page">
+    <slot name="hero"><Profile /></slot>
+
+    <main>
+      <section class="intro">
+        <small>Technical contributor</small>
+        <h1>About me.</h1>
+        <p>
+          A technical contributor with experience building reliable platforms:
+          access control, integrations, automation, and lately the
+          infrastructure AI agents run on.
+        </p>
+      </section>
+
+      <section class="places" id="where">
+        <div class="head">
+          <h2>Experience</h2>
+          <a
+            class="more"
+            href="https://linkedin.com/in/matthewmacraebovell"
+            {...ext}>See more <span>→</span></a
+          >
+        </div>
+        <ol>
+          {
+            places.map((p) => (
+              <li class="t">
+                <span class="mark">
+                  <img
+                    src={`/images/companies/${p.name.toLowerCase()}.png`}
+                    alt=""
+                    width="44"
+                    height="44"
+                  />
+                </span>
+                <div>
+                  <div class="top">
+                    <a href={p.href}>{p.name}</a>
+                    <span class="when">{p.when}</span>
+                  </div>
+                  <p>{p.what}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="domains">
+        <div class="head"><h2>Domain expertise</h2></div>
+        <ul class="t">
+          {
+            domains.map(([name, line, piece, ink]) => (
+              <li>
+                <svg viewBox="0 0 1 1" aria-hidden="true">
+                  <path d={pieces[piece]} class={ink} />
+                </svg>
+                <div>
+                  <h3>{name}</h3>
+                  <p>{line}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="tools">
+        <div class="head"><h2>Skills</h2></div>
+        <dl class="t">
+          {
+            skills.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>
+                  {v.map((t) => (
+                    <span>{t}</span>
+                  ))}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="writing">
+        <div class="head">
+          <h2>Writing</h2>
+          <a class="more" href="/writing/">All writing <span>→</span></a>
+        </div>
+        <div class="posts">
+          {
+            writing.map((w) => (
+              <a class="t" href={`/blog/${w.slug}/`}>
+                <div class="art" style={w.cover && `--sky:${w.cover.sky}`}>
+                  {w.cover && <img src={w.cover.img} alt="" loading="lazy" />}
+                  <span class="chip">{year(w.date)}</span>
+                </div>
+                <small>Blog</small>
+                <h3>{w.title}</h3>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="t talk">
+        <h2>Building something? <span>Let's talk.</span></h2>
+        <div class="cta">
+          <a class="solid" href="https://calendly.com/matthewmacraebovell/chats"
+            >Coffee chat</a
+          >
+          <a href="mailto:matthewmacraebovell@outlook.com">Email</a>
+          <a href="https://github.com/MathyouMB" {...ext}>GitHub</a>
+          <a href="https://linkedin.com/in/matthewmacraebovell" {...ext}
+            >LinkedIn</a
+          >
+        </div>
+      </section>
+    </main>
+  </div>
+  <slot name="after" />
+</Main>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    main > * {
+      animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    main > :nth-child(n + 2) {
+      animation-delay: 0.15s;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  /* A bento of the home page's tiles: the profile across the top, then
+     Experience beside Skills, Focus, the posts, and the closing card */
+  .page {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(3rem, 7vw, 5.5rem) 0 5rem;
+    display: grid;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+  main {
+    --gap: clamp(3rem, 6vw, 4.5rem);
+    display: grid;
+    gap: var(--gap);
+    min-width: 0;
+  }
+  /* The page's own title, as Research's "My research." */
+  .intro h1 {
+    margin: 0.9rem 0 0;
+    font-size: clamp(2.4rem, 5vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 450;
+  }
+  .intro p {
+    max-width: 38rem;
+    margin-top: 1.25rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.55;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  /* A barely-there line between sections, halfway across each gap */
+  main > section {
+    position: relative;
+    min-width: 0;
+  }
+  main > section + section::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--gap) / -2);
+    border-top: 1px solid rgb(15 23 42 / 0.06);
+  }
+  main > * {
+    min-width: 0;
+  }
+  /* No boxes or rules: whitespace does the grouping */
+  .t {
+    color: inherit;
+    text-decoration: none;
+  }
+  small,
+  .when,
+  dt {
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  small {
+    display: block;
+  }
+  /* Section titles in the home page's card-title type; the small mono
+     labels are for what's inside */
+  h2 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+  }
+  ol,
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  p {
+    margin: 0;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+
+  /* Experience: a timeline, newest first, a faint line joining the logos */
+  .places ol {
+    display: grid;
+    gap: 2rem;
+  }
+  .places li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  /* Down from each logo to the next */
+  .places li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 1.375rem;
+    top: 3.25rem;
+    bottom: -1.5rem;
+    border-left: 1px solid rgb(15 23 42 / 0.1);
+  }
+  /* The whole entry leads to the job's page */
+  .places .top a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .mark {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+  }
+  .mark img {
+    display: block;
+    width: 62%;
+    height: 62%;
+    object-fit: contain;
+  }
+  /* GitLab's image has more empty space around the fox than the others;
+     Jobber's is a filled square, so it fills its tile */
+  .mark img[src$="gitlab.png"] {
+    transform: scale(1.4);
+  }
+  .mark img[src$="jobber.png"] {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .places .top {
+    padding-top: 0.15rem;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .top a {
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  .places li:hover .top a {
+    color: var(--text-blue);
+  }
+  .when {
+    white-space: nowrap;
+  }
+  .places li:first-child .when {
+    color: var(--text-blue);
+  }
+  .places p {
+    margin-top: 0.4rem;
+    line-height: 1.5;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .more {
+    display: inline-block;
+    font-size: 0.95rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .more:hover {
+    color: var(--text-blue);
+  }
+
+  /* Skills: one row per kind, its label on the left and the tools in a
+     single line of pills beside it */
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+  }
+  dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  dd span {
+    padding: 0.3rem 0.75rem;
+    border-radius: 99px;
+    background: #e8eeff;
+    color: #131c46;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  /* Domain expertise: two across, each with a corner of the logo as its
+     mark */
+  .domains ul {
+    --across: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+    gap: 2.25rem 2.5rem;
+  }
+  .domains li {
+    display: grid;
+    grid-template-columns: 1.35rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .domains svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.1rem;
+  }
+  .domains h3 {
+    font-size: 1.15rem;
+  }
+  .domains p {
+    margin-top: 0.35rem;
+    line-height: 1.5;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .navy {
+    fill: #131c46;
+  }
+  .blue {
+    fill: #517aff;
+  }
+  .tint {
+    fill: #c5d3ff;
+  }
+
+  /* Writing: the Activity wall's cards, art inset with a date chip */
+  /* A label above a row of cards, a link at its right */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 clamp(1.75rem, 3vw, 2.25rem);
+  }
+  .posts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+  .posts .t {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .art {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+    margin-bottom: 0.6rem;
+    border-radius: 16px;
+    isolation: isolate;
+    container-type: size;
+    background: var(--sky, #517aff);
+  }
+  .art img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(80cqw, 80cqh);
+    height: min(80cqw, 80cqh);
+    object-fit: contain;
+    translate: -50% -50%;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.1rem rgb(255 255 255 / 0.14),
+      0 0 0 2.6rem rgb(255 255 255 / 0.08),
+      0 0 0 4.4rem rgb(255 255 255 / 0.05);
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .posts a:hover img {
+    transform: scale(1.05) rotate(-3deg);
+  }
+  .chip {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    z-index: 1;
+    padding: 0.3rem 0.65rem;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 1px 6px -1px #0f172a2e;
+    font-family: GeistMonovf, "Geist Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink);
+  }
+  .posts h3 {
+    transition: color 0.15s ease;
+  }
+  .posts a:hover h3 {
+    color: var(--text-blue);
+  }
+
+  /* Closing */
+  .talk {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .talk h2 span {
+    color: var(--text-blue);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .cta a {
+    padding: 0.55rem 1.15rem;
+    border-radius: 99px;
+    border: 1px solid #0f172a33;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .cta a:hover {
+    border-color: var(--ink);
+  }
+  .cta .solid {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .cta .solid:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Hover: things lift, turn and fill a little under the pointer */
+  .more span {
+    display: inline-block;
+    transition: translate 0.2s ease;
+  }
+  .more:hover span {
+    translate: 3px 0;
+  }
+  .mark {
+    transition: translate 0.3s cubic-bezier(0.3, 1.3, 0.4, 1);
+  }
+  .places li:hover .mark {
+    translate: 0 -4px;
+  }
+  .top a {
+    transition: color 0.15s ease;
+  }
+  /* Each domain's corner of the logo turns, as the old hero's tiles did */
+  .domains svg {
+    transition:
+      rotate 0.6s cubic-bezier(0.3, 1.3, 0.4, 1),
+      scale 0.3s ease;
+  }
+  .domains li:hover svg {
+    rotate: 90deg;
+    scale: 1.1;
+  }
+  .domains h3 {
+    transition: color 0.15s ease;
+  }
+  .domains li:hover h3 {
+    color: var(--text-blue);
+  }
+  dd span {
+    transition:
+      background 0.15s ease,
+      color 0.15s ease,
+      translate 0.2s ease;
+  }
+  dd span:hover {
+    background: var(--accent);
+    color: #fff;
+    translate: 0 -2px;
+  }
+  .art {
+    transition:
+      translate 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .posts a:hover .art {
+    translate: 0 -4px;
+    box-shadow: 0 18px 34px -20px #0f172a73;
+  }
+  .cta a {
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease,
+      translate 0.2s ease;
+  }
+  .cta a:hover {
+    translate: 0 -2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .more span,
+    .mark,
+    .domains svg,
+    dd span,
+    .art,
+    .cta a {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+      padding-top: 2.5rem;
+    }
+  }
+  @media (max-width: 800px) {
+    .posts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .posts .t:nth-child(3) {
+      display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .places ol,
+    .posts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .domains ul {
+      --across: 1;
+    }
+    .posts .t:nth-child(3) {
+      display: flex;
+    }
+  }
+</style>
