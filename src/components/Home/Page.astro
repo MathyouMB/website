@@ -151,7 +151,8 @@ const theme =
     :global(header.top) {
       animation: show 0.9s 1s both;
     }
-    .hero :global(canvas) {
+    /* On the art's box, so nothing but the drawing itself is on the canvas */
+    .hero :global(.art) {
       animation: show 1.2s both;
     }
   }

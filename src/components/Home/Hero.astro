@@ -42,7 +42,29 @@ const code =
       ? "galaxy close"
       : "galaxy";
   box.append(c);
-  galaxy(c, name);
+  // On phones the fade is drawn into the canvas rather than put on it with a
+  // CSS mask. Some Android phones draw a masked canvas wrong, cutting it off
+  // part way across and squashing the rest into a thin strip.
+  const narrow = matchMedia("(max-width: 800px)");
+  galaxy(c, name, (g, w, h) => {
+    if (!narrow.matches) return;
+    // Strong above and below the text, soft behind it
+    const at = (px: number) => Math.min(1, Math.max(0, px / h));
+    const rem = 16;
+    const f = g.createLinearGradient(0, 0, 0, h);
+    f.addColorStop(at(3 * rem), "rgba(0,0,0,.33)");
+    f.addColorStop(at(7 * rem), "#000");
+    f.addColorStop(at(h / 2 - 10.5 * rem), "#000");
+    f.addColorStop(at(h / 2 - 6.5 * rem), "rgba(0,0,0,.4)");
+    f.addColorStop(at(h / 2 + 5 * rem), "rgba(0,0,0,.33)");
+    f.addColorStop(at(h / 2 + 11 * rem), "#000");
+    f.addColorStop(at(h - 6 * rem), "#000");
+    f.addColorStop(1, "rgba(0,0,0,0)");
+    g.globalCompositeOperation = "destination-in";
+    g.fillStyle = f;
+    g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = "source-over";
+  });
 </script>
 
 <style>
@@ -73,18 +95,9 @@ const code =
     mask-composite: intersect;
   }
   @media (max-width: 800px) {
-    /* Strong above and below the text, soft behind it */
+    /* Faded in the canvas itself instead, see above */
     .art :global(canvas.galaxy) {
-      mask: linear-gradient(
-        #0005 3rem,
-        #000 7rem,
-        #000 calc(50% - 10.5rem),
-        #0006 calc(50% - 6.5rem),
-        #0005 calc(50% + 5rem),
-        #000 calc(50% + 11rem),
-        #000 calc(100% - 6rem),
-        #0000
-      );
+      mask: none;
     }
   }
 </style>
