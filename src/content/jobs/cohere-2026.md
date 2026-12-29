@@ -3,7 +3,8 @@ company: Cohere
 date: 2026-12-01
 period: "Now"
 href: https://cohere.com
-team: Agentic Platform
+teams:
+  - Agentic Platform
 role: Member of Technical Staff
 desc: Member of Technical Staff on an agentic platform team.
 ---

@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 
 const { job } = Astro.props;
 const { Content } = await job.render();
-const { company, date, href, team, role } = job.data;
+const { company, date, href, teams, role } = job.data;
 // The page is named for the company; the Activity card says "Joined"
 const title = company;
 const brand = companies[company];
@@ -77,10 +77,10 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
         <dd><a href={href} {...ext}>{company} ↗</a></dd>
       </div>
       {
-        team && (
+        teams?.length && (
           <div>
-            <dt>Team</dt>
-            <dd>{team}</dd>
+            <dt>{teams.length > 1 ? "Teams" : "Team"}</dt>
+            <dd>{teams.join(", ")}</dd>
           </div>
         )
       }
@@ -106,7 +106,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
             {shipped.map((p) => (
               <li>
                 <a
-                  href={p.data.externalHref ?? "/engineering/"}
+                  href={p.data.externalHref ?? "/about/"}
                   {...(p.data.externalHref ? ext : {})}
                 >
                   <span class="what">

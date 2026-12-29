@@ -120,7 +120,7 @@ export async function load() {
       title: w.data.title,
       desc: w.data.description,
       date: w.data.date,
-      href: w.data.externalHref ?? "/engineering/",
+      href: w.data.externalHref ?? "/about/",
       external: Boolean(w.data.externalHref),
       venue: w.data.company,
       photo: w.data.photo,

@@ -14,9 +14,10 @@ const unlisted = (path) =>
 // https://astro.build/config
 export default defineConfig({
   site: 'https://matthewmacraebovell.com',
-  // The engineering page used to live here
   redirects: {
-    '/software-engineer': '/engineering/',
+    // The about page used to be the engineering page, at both of these
+    '/software-engineer': '/about/',
+    '/engineering': '/about/',
     // The activity feed moved onto the home page
     '/activity': '/#activity',
   },
@@ -24,7 +25,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname;
-        return !unlisted(path) && path !== '/software-engineer/';
+        return !unlisted(path) && path !== '/software-engineer/' && path !== '/engineering/';
       },
     }),
     // Shows a post's uncommitted edits as suggestions, in `astro dev` only
