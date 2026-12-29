@@ -174,30 +174,68 @@ const links = [
   }
 
   /* Narrower: the profile becomes the top of the page, as on Research */
+  /* Narrower: the profile's pieces join the page's intro (laid out in
+     Page.astro): the photo beside the name and "About me.", the round
+     icon buttons and Coffee chat under the bio */
   @media (max-width: 960px) {
     .profile {
       position: static;
-      display: grid;
-      grid-template-columns: 8.5rem minmax(0, 1fr);
-      gap: 0 1.25rem;
-      align-items: center;
+    }
+    .photo {
+      border-radius: 1rem;
     }
     .photo figcaption {
       display: none;
     }
     .name {
       margin: 0;
-      font-size: clamp(1.5rem, 5vw, 2rem);
-      line-height: 1.1;
-      letter-spacing: -0.035em;
+      font-family: GeistMonovf, "Geist Mono", monospace;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
-    .links,
-    .chat {
-      grid-column: 1 / -1;
+    .links {
+      display: flex;
+      gap: 0.45rem;
+      margin: 0;
+      border: 0;
+    }
+    .links li {
+      border: 0;
+    }
+    .links a {
+      display: grid;
+      grid-template-columns: none;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #fff;
+    }
+    .links svg {
+      width: 0.95rem;
+      height: 0.95rem;
+      fill: var(--ink);
+    }
+    /* Icons only; the names stay for screen readers */
+    .links .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .links .detail {
+      display: none;
     }
     .chat {
-      justify-self: start;
-      padding-inline: 1.4rem;
+      margin: 0;
+      padding: 0.55rem 1.2rem;
     }
   }
 </style>
