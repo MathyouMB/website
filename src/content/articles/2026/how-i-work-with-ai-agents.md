@@ -161,6 +161,34 @@ At work, it looks pretty similar, except you're hopefully not starting from just
 
 <br/>
 
+## Managing Cognitive Load
+
+Running agents in parallel can get mentally draining fast. When agents handle the easy work, what's left for me is mostly the hard stuff.
+
+When I used to write all of my own code, the writing part often acted as a breather. I'd think really hard about how to solve something, but actually typing out the code gave my brain time to reset instead of being under constant strain.
+
+![Before agents, one task at a time: a workday from 9 AM to 6 PM where I do everything myself. Hard thinking like solving a bug or doing a review is followed by writing the fix or the tests myself, so writing code is a breather and my stamina line only dips gently, staying well above the wall, with 5 tasks done.](/images/articles/2026/how-i-work-with-ai-agents/stamina-before.webp)
+
+Now agents do the coding, so my brain is spending almost all of its time on the more cognitively demanding work, like deciding what to build, steering the agent and reviewing what it wrote.
+
+I think of it like a stamina bar. Every task costs some of it, and hard tasks cost a lot more than easy ones. When the bar runs out, I hit a wall and can't do any more demanding work until I recharge. It does refill a little at a time throughout the day, especially when I take a break or work on something easier.
+
+![A workday from 9 AM to 6 PM labelled Crash: three hard tasks at once. In the morning I work on a data model while also steering two agents on hard tasks, a tricky migration and a flaky prod bug, so my stamina drops steeply and hits the wall by noon with nothing finished. Lunch barely refills it, going back to hard work drops it to the wall again, and after a recovery break only easy work like my inbox and Slack is left for the rest of the afternoon.](/images/articles/2026/how-i-work-with-ai-agents/stamina-crash.webp)
+
+So I've changed how I prioritize what I work on. I roughly sort each task as either high or low cognitive load, and I stick to this rule of thumb:
+
+> I only focus on **one, or at most two,** cognitively demanding tasks at a time, with as many small ones running in the background as I want.
+
+For example, my one high-demand task for the morning might be restructuring the data model for a new feature, which takes real thought about how the whole system fits together. While I work through that, other agents handle smaller things in the background. Then, while I'm waiting for my main agent to think, I'll go check on them, like glancing at screenshots of a UI tweak or confirming a small bug fix works.
+
+Some tasks need no input from me at all, like applying review nits, fixing lint errors or the work items my [factory](#software-factories) runs on its own, so they don't cost anything.
+
+![Now, one hard task with the rest in parallel: a workday from 9 AM to 6 PM where I work on a data model, a review and a design with short breaks between them, one agent lane runs easy tasks that need a little input like a UI tweak, a small bug fix and a copy change, and another agent lane plus a factory lane run tasks that need no input from me, like review nits, lint fixes, a dependency bump, a CSV export and an overnight eval. My stamina dips lower but real breaks refill it and it stays above the wall, with 15 tasks done.](/images/articles/2026/how-i-work-with-ai-agents/stamina-now.webp)
+
+Over the past year, I've gotten a lot better at managing parallel threads as they come in. But there's still a context switching tax every time I jump between them, and it's a lot higher when both of them need real thought.
+
+<br/>
+
 ## Do I Look at the Code?
 
 It depends.
