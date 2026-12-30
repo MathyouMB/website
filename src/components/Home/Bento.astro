@@ -9,7 +9,7 @@ import sky from "../../data/covers.json";
 import Spot from "./Spot.astro";
 import Stack from "./Stack.astro";
 import type { Spot as SpotKind } from "./spots";
-import { cards, type Lean } from "./lean";
+import { tiles, type Lean } from "./lean";
 
 interface Props {
   /** What fills the small tile under Now, which only the big-About layout
@@ -24,7 +24,7 @@ interface Props {
   lean?: Lean;
 }
 const { spot = "links", featured = false, lean } = Astro.props;
-const card = lean ? cards.includes(lean) : false;
+const tile = lean ? tiles[lean] : undefined;
 // The Explore tile (the layers) is behind a flag: set HOME_EXPLORE=true to
 // show it. (Astro reads "true" as a boolean, so compare as text.)
 const explore =
@@ -166,35 +166,31 @@ const layer: Record<Item["type"], string> = {
 
   {
     lean ? (
-      <a class:list={["t photo", { card }]} href="/about/">
-        {card ? (
-          <>
-            <div class="face">
-              <img src="/images/me2.jpeg" alt="Matthew MacRae-Bovell" />
-            </div>
-            <h2>Hey, I'm Matthew.</h2>
+      <>
+        <a class="t photo" href="/about/">
+          <img src="/images/me2.jpeg" alt="Matthew MacRae-Bovell" />
+          {tile !== "wave" && (
+            <span class="chip">
+              About me <span aria-hidden="true">→</span>
+            </span>
+          )}
+        </a>
+        {tile === "wave" ? (
+          <a class="t hello" href="/about/">
+            <span class="wave" role="img" aria-label="Waving hand">
+              👋
+            </span>
+            <strong>Hey, I'm Matthew.</strong>
             <span class="go">
               About me <span aria-hidden="true">→</span>
             </span>
-          </>
+          </a>
         ) : (
-          <>
-            <img src="/images/me2.jpeg" alt="Matthew MacRae-Bovell" />
-            {lean === "corner" ? (
-              <span class="over">
-                <strong>Hey, I'm Matthew.</strong>
-                <span class="go">
-                  More about me <span aria-hidden="true">→</span>
-                </span>
-              </span>
-            ) : (
-              <span class="chip">
-                About me <span aria-hidden="true">→</span>
-              </span>
-            )}
-          </>
+          <div class="t spot">
+            <Spot kind={tile!} />
+          </div>
         )}
-      </a>
+      </>
     ) : (
   <div class="me">
     {
@@ -1222,17 +1218,37 @@ const layer: Record<Item["type"], string> = {
       display: block;
     }
   }
-  /* Lean layouts: less about me, now that the About page has it. The photo
-     is the way to About, with no hello or job tiles beside it. It's always
-     square, as the picture is, so none of it is cut off. */
+  /* Lean layouts: less about me, now that the About page has it. The
+     bento keeps its mix of shapes (Featured tall, the article wide) with the
+     square photo, linking to About, beside one small square tile. The photo
+     is square, as the picture is, so none of it is cut off. */
   .bento.bento.lean {
     grid-auto-rows: auto;
+    grid-template-areas:
+      "feat feat photo   hi"
+      "feat feat article article";
+  }
+  .bento.bento.lean-flip {
+    grid-template-areas:
+      "feat feat article article"
+      "feat feat photo   hi";
+  }
+  .bento.bento.lean-mirror {
+    grid-template-areas:
+      "photo   hi      feat feat"
+      "article article feat feat";
   }
   /* Its own height, so the row can't stretch it out of square */
-  .bento.bento.lean .photo:not(.card) {
+  .bento.bento.lean .photo {
     display: block;
     align-self: start;
     aspect-ratio: 1;
+    min-height: 0;
+  }
+  .bento.bento.lean .spot,
+  .bento.bento.lean .hello {
+    grid-area: hi;
+    background: #fff;
   }
   .lean .chip {
     position: absolute;
@@ -1250,8 +1266,8 @@ const layer: Record<Item["type"], string> = {
       background 0.15s ease,
       color 0.15s ease;
   }
-  .lean .photo .go span,
-  .lean .chip span {
+  .lean .chip span,
+  .lean .hello .go span {
     display: inline-block;
     transition: transform 0.25s ease;
   }
@@ -1260,221 +1276,79 @@ const layer: Record<Item["type"], string> = {
     color: #fff;
   }
   .lean .photo:hover .chip span,
-  .lean .photo:hover .go span {
+  .lean .hello:hover .go span {
     transform: translateX(4px);
   }
-  /* A hello written across the bottom of the photo */
-  .lean .over {
-    position: absolute;
-    inset: auto 0 0;
+  /* The hello, cut down to a wave and the way to About */
+  .lean .hello {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
-    padding: 5rem 1.35rem 1.2rem;
-    background: linear-gradient(#0f172a00, #0f172ab3);
-    color: #fff;
+    gap: 0.3rem;
   }
-  .lean .over strong {
+  .lean .hello strong {
+    margin-top: auto;
     font-size: clamp(1.15rem, 1.45vw, 1.35rem);
     font-weight: 500;
     letter-spacing: -0.03em;
   }
-  .bento.bento.lean .over .go {
+  .bento.bento.lean .hello .go {
     margin: 0;
-    color: #ffffffd9;
   }
-
-  /* The photo as a card like the article: the square photo, then a hello
-     and the way to About */
-  .bento.bento.lean .photo.card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    aspect-ratio: auto;
-    overflow: visible;
-    padding: 0.6rem 0.6rem 0.9rem;
-  }
-  .lean .photo.card:hover {
-    transform: none;
-    box-shadow: none;
-  }
-  .lean .face {
-    position: relative;
-    aspect-ratio: 1;
-    margin-bottom: 0.4rem;
-    overflow: hidden;
-    border-radius: 12px;
-    isolation: isolate;
-  }
-  .lean .card h2,
-  .lean .card .go {
-    margin: 0;
-    padding: 0 0.65rem;
-  }
-  .lean .card h2,
-  .bento.bento.lean .article h2 {
-    font-size: clamp(1.15rem, 1.45vw, 1.35rem);
-  }
-  .lean .card .go {
-    margin-top: auto;
-  }
-  .lean .card:hover h2,
-  .lean .card:hover .go {
+  .lean .hello:hover .go {
     color: var(--accent);
   }
-
-  /* Beside the photo card, the article is a card alike: a square picture,
-     then its words, so the two pictures line up */
-  .bento.bento.lean-mid .article,
-  .bento.bento.lean-edge .article,
-  .bento.bento.lean-left .article,
-  .bento.bento.lean-three .article {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+  /* With Featured on the right, the article's picture goes left */
+  .bento.bento.lean-mirror .article {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
   }
-  .bento.bento.lean-mid .sky,
-  .bento.bento.lean-edge .sky,
-  .bento.bento.lean-left .sky,
-  .bento.bento.lean-three .sky {
+  .bento.bento.lean-mirror .sky {
     order: 0;
-    flex: none;
-    min-height: 0;
-    aspect-ratio: 1;
   }
-  .bento.bento.lean-mid .words,
-  .bento.bento.lean-edge .words,
-  .bento.bento.lean-left .words,
-  .bento.bento.lean-three .words {
-    flex: 1;
-    gap: 0.5rem;
-    padding: 0.9rem 0.65rem 0.3rem;
-  }
-  .bento.bento.lean-mid .words p,
-  .bento.bento.lean-edge .words p,
-  .bento.bento.lean-left .words p,
-  .bento.bento.lean-three .words p {
-    display: none;
-  }
-  .bento.bento.lean .words .go {
-    margin-top: auto;
-  }
-
-  .bento.bento.lean-mid {
-    grid-template-areas: "feat feat photo article";
-  }
-  .bento.bento.lean-edge {
-    grid-template-areas: "feat feat article photo";
-  }
-  .bento.bento.lean-left {
-    grid-template-areas: "photo feat feat article";
-  }
-  /* Featured, the photo and the article as three cards alike */
-  .bento.bento.lean-three {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas: "feat photo article";
-  }
-  .lean-three .feature .pic {
-    flex: none;
-    aspect-ratio: 1;
-  }
-
-  /* Featured across the whole width, its picture beside its words, and the
-     square photo beside the article underneath */
-  .bento.bento.lean-banner {
-    grid-template-areas:
-      "feat  feat    feat    feat"
-      "photo article article article";
-  }
-  .bento.bento.lean-corner {
-    grid-template-areas:
-      "feat    feat    feat    feat"
-      "article article article photo";
-  }
-  .lean-banner .slide,
-  .lean-corner .slide {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    grid-template-rows: 1fr auto auto 1fr;
-    column-gap: clamp(1.25rem, 3vw, 2.5rem);
-  }
-  .lean-banner .pic,
-  .lean-corner .pic {
-    grid-row: 1 / -1;
-    aspect-ratio: 16 / 9;
-    margin: 0;
-  }
-  .lean-banner .slide h2,
-  .lean-corner .slide h2 {
-    grid-row: 2;
-    font-size: clamp(1.4rem, 2.1vw, 1.85rem);
-  }
-  .lean-banner .slide p,
-  .lean-corner .slide p {
-    grid-row: 3;
-    -webkit-line-clamp: 3;
-  }
-  /* The article's picture takes the photo's height, not its own */
-  .bento.bento.lean-banner .sky,
-  .bento.bento.lean-corner .sky {
-    min-height: 0;
+  .bento.bento.lean-mirror .words {
+    padding-left: 0;
+    padding-right: clamp(0.65rem, 1.6vw, 1.15rem);
   }
 
   @media (max-width: 1000px) {
     .bento.bento.lean,
-    .bento.bento.lean-three {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas:
-        "feat  feat"
-        "photo article";
-    }
-    .bento.bento.lean-banner,
-    .bento.bento.lean-corner {
+    .bento.bento.lean-flip,
+    .bento.bento.lean-mirror {
       grid-template-areas:
         "feat    feat"
-        "photo   photo"
+        "photo   hi"
         "article article";
     }
-    .bento.bento.lean-banner .photo,
-    .bento.bento.lean-corner .photo {
-      justify-self: center;
-      width: min(100%, 24rem);
-    }
-    .lean-banner .slide,
-    .lean-corner .slide {
-      display: flex;
-    }
-    .lean-banner .pic,
-    .lean-corner .pic,
-    .lean-three .feature .pic {
-      aspect-ratio: 2.4;
-      margin-bottom: 0.75rem;
-    }
   }
+  /* On phones the photo and the small tile still sit side by side */
   @media (max-width: 640px) {
-    .bento.bento.lean,
-    .bento.bento.lean-three,
-    .bento.bento.lean-banner,
-    .bento.bento.lean-corner {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: none;
+    .bento.bento.lean {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bento.bento.lean > .feature,
+    .bento.bento.lean > .article {
+      /* Over the phone rule that puts every tile back in auto place */
+      grid-column: 1 / -1 !important;
     }
     .bento.bento.lean .photo {
       order: 0;
-      min-height: 0;
-      width: 100%;
-      aspect-ratio: 1;
     }
-    .bento.bento.lean .photo.card {
-      aspect-ratio: auto;
+    .lean .hello {
+      padding: 1rem;
     }
-    .lean-banner .pic,
-    .lean-corner .pic,
-    .lean-three .feature .pic {
-      aspect-ratio: 16 / 9;
+    .lean .hello strong {
+      font-size: 1.05rem;
     }
-    .bento.bento.lean .sky {
-      aspect-ratio: 4 / 3;
+    .lean .chip {
+      left: 0.5rem;
+      bottom: 0.5rem;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.75rem;
+    }
+    .bento.bento.lean-mirror .sky {
+      order: 0;
+    }
+    .bento.bento.lean-mirror .words {
+      padding: 0.4rem 0.65rem 0.9rem;
     }
   }
 

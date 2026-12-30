@@ -4,7 +4,7 @@
 import Page from "../../../components/Home/Page.astro";
 import type { Lean } from "../../../components/Home/lean";
 
-const looks: Lean[] = ["mid", "edge", "left", "three", "banner", "corner"];
+const looks: Lean[] = ["wave", "chat", "games", "clock", "flip", "mirror"];
 export const getStaticPaths = () =>
   ["1", "2", "3", "4", "5", "6"].map((n) => ({ params: { n } }));
 
