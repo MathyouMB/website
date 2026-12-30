@@ -28,10 +28,9 @@ $m: "main.modern.modern.modern";
     transform: none;
   }
 
-  // Featured and the latest article: the picture is the card, the words
-  // sit on the page
-  .feature,
-  .article {
+  // Featured, the lead: the picture is the card and the words sit on the
+  // page, like the blog's lead
+  .feature {
     padding: 0;
     background: none;
   }
@@ -64,32 +63,20 @@ $m: "main.modern.modern.modern";
   .arrows button {
     background: #ffffffe6;
   }
-  // The article in two halves on the bento's own columns: the words under
-  // the photo, the picture under the hello and job tiles
-  .article {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 1.25rem;
-  }
   .pic {
-    border-radius: 18px;
-  }
-  .sky {
     border-radius: 18px;
   }
   .slide h2 {
     margin-top: 0.15rem;
   }
-  .article .words {
-    padding: 0;
-    justify-content: center;
-  }
-
-  // The two text tiles keep a soft, flat fill so they read as tiles, but
-  // with no line around them
+  // The hello, job and article tiles keep a soft, flat fill so each reads
+  // as its own tile (the article's words would otherwise look like the
+  // photo's caption), but with no line around them
   .intro {
     background: #eef2ff;
   }
-  .now {
+  .now,
+  .article {
     background: #fff;
   }
   .now:hover strong {
@@ -131,17 +118,6 @@ $m: "main.modern.modern.modern";
     }
     .me > .now {
       background: none;
-    }
-    // One column again: the picture over its words
-    .article {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .featured .words,
-    .words {
-      padding: 0.35rem 0 0;
-    }
-    .featured .words {
-      padding-left: 0;
     }
   }
 }
