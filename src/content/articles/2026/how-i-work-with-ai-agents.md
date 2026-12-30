@@ -422,6 +422,8 @@ Here's a simplified version of what my factory's dashboard looks like right now:
 
 </details>
 
+It's worth noting that I stopped using my [agent Slack workspace](#agent-slack-workspaces) after I built the factory. Long-running work already reports its progress and ETA to the dashboard, so the channel stopped telling me anything new.
+
 ### My Factory Workflow
 
 Every work item goes through the same steps:
