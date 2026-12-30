@@ -11,6 +11,7 @@ import Feed from "../Activity/Feed.astro";
 import "./modern.scss";
 import { highlights } from "./highlights";
 import type { Spot } from "./spots";
+import type { Lean } from "./lean";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 import { NAME, SITE, person } from "../../lib/seo.mjs";
 
@@ -26,8 +27,10 @@ interface Props {
   /** Borderless cards, like the blog's: pictures with their words on the
    * page, no boxes around them (see modern.scss) */
   modern?: boolean;
+  /** A leaner bento with less about me (see Bento.astro) */
+  lean?: Lean;
 }
-const { galaxy, bento, spot, featured, modern } = Astro.props;
+const { galaxy, bento, spot, featured, modern, lean } = Astro.props;
 // What the bento shows up top, which the feed below leaves out
 const { exclude } = featured ? await highlights() : { exclude: [] };
 
@@ -95,7 +98,7 @@ const theme =
       bento ? (
         <>
           <div id="work">
-            <Bento spot={spot} featured={featured} />
+            <Bento spot={spot} featured={featured} lean={lean} />
           </div>
           {featured && (
             <section id="activity" class="activity">

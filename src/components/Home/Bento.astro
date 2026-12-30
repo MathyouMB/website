@@ -9,6 +9,7 @@ import sky from "../../data/covers.json";
 import Spot from "./Spot.astro";
 import Stack from "./Stack.astro";
 import type { Spot as SpotKind } from "./spots";
+import { tiles, type Lean } from "./lean";
 
 interface Props {
   /** What fills the small tile under Now, which only the big-About layout
@@ -16,8 +17,14 @@ interface Props {
   spot?: SpotKind;
   /** Leads with featured work, with About in a small tile */
   featured?: boolean;
+  /** A leaner layout with less about me (the About page has it all): no
+   * hello or job tiles, just the photo, linking to About, beside the
+   * featured work and the latest article. Each value is one arrangement,
+   * to compare at /test/lean/N. */
+  lean?: Lean;
 }
-const { spot = "links", featured = false } = Astro.props;
+const { spot = "links", featured = false, lean } = Astro.props;
+const tile = lean ? tiles[lean] : undefined;
 // The Explore tile (the layers) is behind a flag: set HOME_EXPLORE=true to
 // show it. (Astro reads "true" as a boolean, so compare as text.)
 const explore =
@@ -93,7 +100,13 @@ const layer: Record<Item["type"], string> = {
 };
 ---
 
-<div class:list={["bento", { featured, explore }]}>
+<div
+  class:list={[
+    "bento",
+    { featured, explore, lean: !!lean },
+    lean && `lean-${lean}`,
+  ]}
+>
   {
     featured && (
       <section class="t feature" aria-roledescription="carousel">
@@ -151,6 +164,34 @@ const layer: Record<Item["type"], string> = {
     )
   }
 
+  {
+    lean ? (
+      <>
+        <a class="t photo" href="/about/">
+          <img src="/images/me2.jpeg" alt="Matthew MacRae-Bovell" />
+          {tile !== "wave" && (
+            <span class="chip">
+              About me <span aria-hidden="true">→</span>
+            </span>
+          )}
+        </a>
+        {tile === "wave" ? (
+          <a class="t hello" href="/about/">
+            <span class="wave" role="img" aria-label="Waving hand">
+              👋
+            </span>
+            <strong>Hey, I'm Matthew.</strong>
+            <span class="go">
+              About me <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ) : (
+          <div class="t spot">
+            <Spot kind={tile!} />
+          </div>
+        )}
+      </>
+    ) : (
   <div class="me">
     {
       featured ? (
@@ -196,6 +237,8 @@ const layer: Record<Item["type"], string> = {
       <span>Agentic Platform Team</span>
     </a>
   </div>
+    )
+  }
 
   {
     !featured && (
@@ -1175,6 +1218,160 @@ const layer: Record<Item["type"], string> = {
       display: block;
     }
   }
+  /* Lean layouts: less about me, now that the About page has it. The
+     bento keeps its mix of shapes (Featured tall, the article wide) with the
+     square photo, linking to About, beside one small square tile. The photo
+     is square, as the picture is, so none of it is cut off. */
+  .bento.bento.lean {
+    grid-auto-rows: auto;
+    grid-template-areas:
+      "feat feat photo   hi"
+      "feat feat article article";
+  }
+  .bento.bento.lean-flip {
+    grid-template-areas:
+      "feat feat article article"
+      "feat feat photo   hi";
+  }
+  .bento.bento.lean-mirror {
+    grid-template-areas:
+      "photo   hi      feat feat"
+      "article article feat feat";
+  }
+  /* Its own height, so the row can't stretch it out of square */
+  .bento.bento.lean .photo {
+    display: block;
+    align-self: start;
+    aspect-ratio: 1;
+    min-height: 0;
+  }
+  .bento.bento.lean .spot,
+  .bento.bento.lean .hello {
+    grid-area: hi;
+    background: #fff;
+  }
+  .lean .chip {
+    position: absolute;
+    left: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 99px;
+    background: #ffffffe6;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+  }
+  .lean .chip span,
+  .lean .hello .go span {
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+  .lean .photo:hover .chip {
+    background: var(--accent);
+    color: #fff;
+  }
+  .lean .photo:hover .chip span,
+  .lean .hello:hover .go span {
+    transform: translateX(4px);
+  }
+  /* The hello, cut down to a wave and the way to About */
+  .lean .hello {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .lean .hello strong {
+    margin-top: auto;
+    font-size: clamp(1.15rem, 1.45vw, 1.35rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .bento.bento.lean .hello .go {
+    margin: 0;
+  }
+  .lean .hello:hover .go {
+    color: var(--accent);
+  }
+  /* With Featured on the right, the article's picture goes left */
+  .bento.bento.lean-mirror .article {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  }
+  .bento.bento.lean-mirror .sky {
+    order: 0;
+  }
+  .bento.bento.lean-mirror .words {
+    padding-left: 0;
+    padding-right: clamp(0.65rem, 1.6vw, 1.15rem);
+  }
+
+  @media (max-width: 1000px) {
+    .bento.bento.lean,
+    .bento.bento.lean-flip,
+    .bento.bento.lean-mirror {
+      grid-template-areas:
+        "feat    feat"
+        "photo   hi"
+        "article article";
+    }
+  }
+  /* On phones the photo and the small tile still sit side by side */
+  @media (max-width: 640px) {
+    .bento.bento.lean {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bento.bento.lean > .feature,
+    .bento.bento.lean > .article {
+      /* Over the phone rule that puts every tile back in auto place */
+      grid-column: 1 / -1 !important;
+    }
+    .bento.bento.lean .photo {
+      order: 0;
+    }
+    .lean .hello {
+      padding: 1rem;
+    }
+    .lean .hello strong {
+      font-size: 1.05rem;
+    }
+    /* Featured matches the article under it: the same 4:3 picture and
+       room for the same three lines of words */
+    .bento.bento.lean .pic {
+      aspect-ratio: 4 / 3;
+    }
+    .bento.bento.lean .slide p {
+      -webkit-line-clamp: 3;
+    }
+    /* The small tile, cut down to the square photo's height */
+    .lean .spot :global(.in) {
+      min-height: 0;
+      padding: 1rem;
+    }
+    .lean .spot :global(.chat strong) {
+      font-size: 1.1rem;
+    }
+    .lean .spot :global(.chat em) {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+    }
+    .lean .chip {
+      left: 0.5rem;
+      bottom: 0.5rem;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.75rem;
+    }
+    .bento.bento.lean-mirror .sky {
+      order: 0;
+    }
+    .bento.bento.lean-mirror .words {
+      padding: 0.4rem 0.65rem 0.9rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .photo,
     .photo img,

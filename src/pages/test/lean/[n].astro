@@ -1,0 +1,14 @@
+---
+// Leaner home bentos with less about me, now that the About page has it,
+// numbered to compare. Nothing links here.
+import Page from "../../../components/Home/Page.astro";
+import type { Lean } from "../../../components/Home/lean";
+
+const looks: Lean[] = ["wave", "chat", "games", "clock", "flip", "mirror"];
+export const getStaticPaths = () =>
+  ["1", "2", "3", "4", "5", "6"].map((n) => ({ params: { n } }));
+
+const lean = looks[Number(Astro.params.n) - 1];
+---
+
+<Page galaxy="Close up shapes" bento featured modern lean={lean} />
