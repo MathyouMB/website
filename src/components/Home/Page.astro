@@ -8,6 +8,7 @@ import Stack from "./Stack.astro";
 import Latest from "./Latest.astro";
 import Bento from "./Bento.astro";
 import Feed from "../Activity/Feed.astro";
+import "./modern.scss";
 import { highlights } from "./highlights";
 import type { Spot } from "./spots";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
@@ -22,8 +23,11 @@ interface Props {
   spot?: Spot;
   /** Leads the bento with featured work, with About in a small tile */
   featured?: boolean;
+  /** Borderless cards, like the blog's: pictures with their words on the
+   * page, no boxes around them (see modern.scss) */
+  modern?: boolean;
 }
-const { galaxy, bento, spot, featured } = Astro.props;
+const { galaxy, bento, spot, featured, modern } = Astro.props;
 // What the bento shows up top, which the feed below leaves out
 const { exclude } = featured ? await highlights() : { exclude: [] };
 
@@ -86,7 +90,7 @@ const theme =
     </div>
   </section>
 
-  <main class:list={{ bento }}>
+  <main class:list={{ bento, modern }}>
     {
       bento ? (
         <>
