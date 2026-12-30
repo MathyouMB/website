@@ -11,7 +11,7 @@ import Feed from "../Activity/Feed.astro";
 import "./modern.scss";
 import { highlights } from "./highlights";
 import type { Spot } from "./spots";
-import type { Lean } from "./lean";
+import type { Coffee, Lean } from "./lean";
 import logo from "../../../brand/svg/logo-horizontal/logo-horizontal-blue.svg?url";
 import { NAME, SITE, person } from "../../lib/seo.mjs";
 
@@ -29,8 +29,10 @@ interface Props {
   modern?: boolean;
   /** A leaner bento with less about me (see Bento.astro) */
   lean?: Lean;
+  /** A look for the bento's coffee chat tile, to compare */
+  coffee?: Coffee;
 }
-const { galaxy, bento, spot, featured, modern, lean } = Astro.props;
+const { galaxy, bento, spot, featured, modern, lean, coffee } = Astro.props;
 // What the bento shows up top, which the feed below leaves out
 const { exclude } = featured ? await highlights() : { exclude: [] };
 
@@ -98,7 +100,7 @@ const theme =
       bento ? (
         <>
           <div id="work">
-            <Bento spot={spot} featured={featured} lean={lean} />
+            <Bento spot={spot} featured={featured} lean={lean} coffee={coffee} />
           </div>
           {featured && (
             <section id="activity" class="activity">
