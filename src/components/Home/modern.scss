@@ -1,0 +1,137 @@
+// Borderless cards for the home page, in the blog's style: flat tiles and
+// pictures with soft round corners, with no border, glass rim or shadow.
+// On the activity wall the words sit on the page under each picture. Only
+// applies under <Page modern />, so dropping the prop brings the boxed cards
+// back.
+//
+// The components' own styles are scoped (each class carries Astro's
+// attribute too), and the bento's glass rule is five classes deep, so every
+// rule here starts with main.modern repeated to win over them.
+
+$m: "main.modern.modern.modern";
+
+/* Bento */
+#{$m} .bento {
+  column-gap: 1.25rem;
+  row-gap: 1.75rem;
+
+  // No tile draws a frame: no border, rim, sheen or shadow
+  .t {
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .t::before {
+    display: none;
+  }
+  a.t:hover {
+    transform: none;
+  }
+
+  // Every tile keeps a soft, flat fill so each reads as its own (without
+  // one, the article's words looked like the photo's caption), but with no
+  // line, rim or shadow around it
+  // All the same white, the hello tile included (its old blue tint stood
+  // out once the rest were flat)
+  .intro,
+  .feature,
+  .now,
+  .article {
+    background: #fff;
+  }
+  .now:hover strong {
+    color: var(--accent);
+  }
+  .now strong {
+    transition: color 0.15s ease;
+  }
+
+  // The photo zooms in on hover, as the blog's pictures do, without lifting
+  .photo {
+    border-radius: 18px;
+  }
+  .photo:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  // Round arrow buttons as soft filled circles, not outlined ones
+  .arrows button {
+    border: 0;
+    background: #0f172a0f;
+  }
+  .arrows button:hover {
+    background: var(--accent);
+  }
+}
+
+@media (max-width: 640px) {
+  #{$m} .bento {
+    row-gap: 1.5rem;
+
+    // The photo, hello and job card on phones: a flat white card, no rim
+    .me {
+      border: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: #fff;
+    }
+    .me > .now {
+      background: none;
+    }
+  }
+}
+
+/* Activity wall */
+#{$m} .wall {
+  gap: 2rem 1.25rem;
+
+  .tile {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .tile:hover,
+  .tile:focus-visible {
+    transform: none;
+    box-shadow: none;
+  }
+  .tile:focus-visible .art {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .tile:focus-visible {
+    outline: 0;
+  }
+  .art {
+    border-radius: 14px;
+  }
+  // No hairline drawn inside product pictures either
+  .product::after {
+    display: none;
+  }
+  .words {
+    padding: 0.8rem 0 0;
+  }
+}
+
+@media (max-width: 800px) {
+  #{$m} .wall {
+    gap: 1.75rem 1rem;
+  }
+}
+@media (max-width: 560px) {
+  #{$m} .wall {
+    gap: 1.75rem;
+  }
+}
+
+/* The Wall / List switch: a soft filled pill instead of an outlined one */
+#{$m} .views {
+  border: 0;
+  background: #0f172a0d;
+}
