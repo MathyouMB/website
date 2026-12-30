@@ -35,8 +35,40 @@ $m: "main.modern.modern.modern";
     padding: 0;
     background: none;
   }
+  // The label (and arrows) ride on the picture as pills, like the date
+  // does, so the picture's top lines up with the photo's
+  .feature {
+    position: relative;
+  }
   .feature .head {
-    min-height: 1.75rem;
+    position: absolute;
+    z-index: 2;
+    top: 0.7rem;
+    left: 0.7rem;
+    right: 0.7rem;
+    pointer-events: none;
+  }
+  .feature .head > * {
+    pointer-events: auto;
+  }
+  .feature .head small {
+    padding: 0.3rem 0.65rem;
+    border-radius: 99px;
+    background: #ffffffe6;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+  .arrows button {
+    background: #ffffffe6;
+  }
+  // The article in two halves on the bento's own columns: the words under
+  // the photo, the picture under the hello and job tiles
+  .article {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.25rem;
   }
   .pic {
     border-radius: 18px;
@@ -79,7 +111,6 @@ $m: "main.modern.modern.modern";
   // Round arrow buttons as soft filled circles, not outlined ones
   .arrows button {
     border: 0;
-    background: #0f172a0f;
   }
   .arrows button:hover {
     background: var(--accent);
