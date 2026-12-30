@@ -132,6 +132,10 @@ $m: "main.modern.modern.modern";
     .me > .now {
       background: none;
     }
+    // One column again: the picture over its words
+    .article {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .featured .words,
     .words {
       padding: 0.35rem 0 0;
