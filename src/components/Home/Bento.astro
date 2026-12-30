@@ -9,7 +9,8 @@ import sky from "../../data/covers.json";
 import Spot from "./Spot.astro";
 import Stack from "./Stack.astro";
 import type { Spot as SpotKind } from "./spots";
-import { tiles, type Lean } from "./lean";
+import { tiles, type Coffee as CoffeeKind, type Lean } from "./lean";
+import Coffee from "./Coffee.astro";
 
 interface Props {
   /** What fills the small tile under Now, which only the big-About layout
@@ -22,8 +23,10 @@ interface Props {
    * featured work and the latest article. Each value is one arrangement,
    * to compare at /test/lean/N. */
   lean?: Lean;
+  /** A look for the coffee chat tile, to compare (Coffee.astro) */
+  coffee?: CoffeeKind;
 }
-const { spot = "links", featured = false, lean } = Astro.props;
+const { spot = "links", featured = false, lean, coffee } = Astro.props;
 const tile = lean ? tiles[lean] : undefined;
 // The Explore tile (the layers) is behind a flag: set HOME_EXPLORE=true to
 // show it. (Astro reads "true" as a boolean, so compare as text.)
@@ -187,7 +190,11 @@ const layer: Record<Item["type"], string> = {
           </a>
         ) : (
           <div class="t spot">
-            <Spot kind={tile!} />
+            {tile === "chat" && coffee ? (
+              <Coffee kind={coffee} />
+            ) : (
+              <Spot kind={tile!} />
+            )}
           </div>
         )}
       </>

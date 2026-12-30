@@ -1,0 +1,23 @@
+---
+// The home page with each look for the coffee chat tile, numbered to
+// compare. Nothing links here.
+import Page from "../../../components/Home/Page.astro";
+import type { Coffee } from "../../../components/Home/lean";
+
+const looks: Coffee[] = [
+  "navy",
+  "light",
+  "blue",
+  "cup",
+  "bubbles",
+  "calendar",
+  "ticket",
+  "dots",
+];
+export const getStaticPaths = () =>
+  ["1", "2", "3", "4", "5", "6", "7", "8"].map((n) => ({ params: { n } }));
+
+const coffee = looks[Number(Astro.params.n) - 1];
+---
+
+<Page galaxy="Close up shapes" bento featured modern lean="chat" coffee={coffee} />

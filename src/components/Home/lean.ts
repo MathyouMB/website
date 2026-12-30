@@ -15,3 +15,15 @@ export const tiles: Record<Lean, "wave" | Spot> = {
   flip: "links",
   mirror: "wave",
 };
+
+/** Looks for the coffee chat tile (Coffee.astro), to compare at
+ * /test/coffee/N */
+export type Coffee =
+  | "navy"
+  | "light"
+  | "blue"
+  | "cup"
+  | "bubbles"
+  | "calendar"
+  | "ticket"
+  | "dots";
