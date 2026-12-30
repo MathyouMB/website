@@ -4,8 +4,16 @@
 // layers. Without the bento setting it shows the old Latest row and About.
 // The modern setting draws the cards flat, with no borders (modern.scss),
 // and lean says less about me: a square photo linking to About beside a
-// coffee chat tile, in place of the hello and job tiles.
+// coffee chat tile, in place of the hello and job tiles. The coffee chat
+// tile is navy with dots twinkling behind its words (Coffee.astro).
 import Page from "../components/Home/Page.astro";
 ---
 
-<Page galaxy="Close up shapes" bento featured modern lean="chat" />
+<Page
+  galaxy="Close up shapes"
+  bento
+  featured
+  modern
+  lean="chat"
+  coffee="dots"
+/>

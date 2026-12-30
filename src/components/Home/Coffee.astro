@@ -469,6 +469,31 @@ const mon = today.toLocaleDateString("en-CA", {
   .calendar em {
     color: #3f66ea;
   }
+  /* In the phone's small square, a smaller page and tighter words, so the
+     tile stays as tall as the photo beside it */
+  @container (max-width: 15rem) {
+    .calendar {
+      padding: 0.8rem;
+      gap: 0.25rem;
+    }
+    .calendar .page {
+      width: 30%;
+      border-radius: 9px;
+    }
+    .calendar .num {
+      font-size: 1.25rem;
+    }
+    .calendar .day {
+      margin-bottom: 0.3em;
+    }
+    .calendar strong {
+      font-size: 0.95rem;
+    }
+    .calendar em {
+      margin-top: 0.2rem;
+      font-size: 0.78rem;
+    }
+  }
 
   /* 7 Ticket: an invite with a tear-off line */
   .ticket {
@@ -569,5 +594,11 @@ const mon = today.toLocaleDateString("en-CA", {
   }
   .dots strong {
     text-shadow: 0 0 12px #131c46;
+  }
+  /* In the phone's small square the dots stop above the words */
+  @container (max-width: 15rem) {
+    .field {
+      height: 38%;
+    }
   }
 </style>
