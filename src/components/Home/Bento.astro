@@ -1338,6 +1338,26 @@ const layer: Record<Item["type"], string> = {
     .lean .hello strong {
       font-size: 1.05rem;
     }
+    /* Featured matches the article under it: the same 4:3 picture and
+       room for the same three lines of words */
+    .bento.bento.lean .pic {
+      aspect-ratio: 4 / 3;
+    }
+    .bento.bento.lean .slide p {
+      -webkit-line-clamp: 3;
+    }
+    /* The small tile, cut down to the square photo's height */
+    .lean .spot :global(.in) {
+      min-height: 0;
+      padding: 1rem;
+    }
+    .lean .spot :global(.chat strong) {
+      font-size: 1.1rem;
+    }
+    .lean .spot :global(.chat em) {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+    }
     .lean .chip {
       left: 0.5rem;
       bottom: 0.5rem;

@@ -2,8 +2,10 @@
 // The header galaxy is made of the Engineering page's shapes, and below it
 // the bento box: featured work, about me, the latest article and the
 // layers. Without the bento setting it shows the old Latest row and About.
-// The modern setting draws the cards flat, with no borders (modern.scss).
+// The modern setting draws the cards flat, with no borders (modern.scss),
+// and lean says less about me: a square photo linking to About beside a
+// coffee chat tile, in place of the hello and job tiles.
 import Page from "../components/Home/Page.astro";
 ---
 
-<Page galaxy="Close up shapes" bento featured modern />
+<Page galaxy="Close up shapes" bento featured modern lean="chat" />
