@@ -14,7 +14,7 @@ sections: ["carleton"]
 
 In today's job market, large tech layoffs, early-talent program closures, and declines in new grad hiring are more prevalent than ever.
 
-For computer science students, having real work experience before you graduate is now an absolute necessity and therefore the quality of a university's co-op program is a key factor in picking where you go to school.
+For computer science students, having real work experience before you graduate is now an absolute necessity, and therefore the quality of a university's co-op program is a key factor in picking where you go to school.
 
 Enrolling in an accredited university co-op program not only provides exclusive opportunities, but also allows your employer to benefit from a [25%-30% refundable tax credit](https://www.ontario.ca/page/co-operative-education-tax-credit#:~:text=The%2025%2D30%25%20refundable%20tax,each%20work%20placement%20is%20%243%2C000.) on your salary (with a maximum of $3,000 per work placement).
 
@@ -30,9 +30,9 @@ Although it's possible to find an internship on your own, access to the co-op ex
 
 However, you should go into the program with the expectation that its provided resources are NOT going to be enough to get a job or be tailored to the tech industry.
 
-Additionally, it's important you're aware that Carleton University's [Co-op Participation Agreement](https://carleton.ca/co-op/rules-regulations/co-op-participation-agreement/) heavily prioritizes retaining employer partnerships over doing what's in the best interests of students.
+You should also be aware that Carleton University's [Co-op Participation Agreement](https://carleton.ca/co-op/rules-regulations/co-op-participation-agreement/) heavily prioritizes retaining employer partnerships over doing what's in the best interests of students.
 
-The "One Decline Policy" coupled with the unreasonable 48-hour acceptance window prevent students from taking full advantage of the advertised "hundreds of Carleton exclusive opportunities" they're paying to access.
+The "One Decline Policy" coupled with the unreasonable 48-hour acceptance window prevents students from taking full advantage of the advertised "hundreds of Carleton exclusive opportunities" they're paying to access.
 
 ## The One Decline Policy
 
@@ -46,11 +46,11 @@ From my point of view, this policy effectively **scams** students or (at the ver
 
 The justification for this policy is that it keeps partnered employers happy. Companies do not want to invest time filtering and interviewing candidates only for those candidates to decline offers. The policy reduces the likelihood of students applying indiscriminately, backing out, and wasting employer time and resources.
 
-It is worth noting that this policy was also designed to prevent certain students from monopolizing interview slots and opportunities. Although at face value this seems like it's in the best interest of students, it's ultimately a byproduct of catering to companies by reducing the number of hours companies need to spend interviewing students.
+This policy was also designed to prevent certain students from monopolizing interview slots and opportunities. Although at face value this seems like it's in the best interest of students, it's ultimately a byproduct of catering to companies by reducing the number of hours companies need to spend interviewing students.
 
 ### Conservative Applying
 
-The policy's elicited "conservative applying" is especially harmful to students early in their careers, who are uncertain about how many applications they need to submit to secure a job.
+The "conservative applying" this policy elicits is especially harmful to students early in their careers, who are uncertain about how many applications they need to submit to secure a job.
 
 They are caught in a dilemma: _avoid applying to roles that aren't "exactly what they want" or risk wasting their co-op fee and being unemployed._
 
@@ -64,13 +64,13 @@ In the real world, job seekers never have to think twice before applying to a po
 
 ### Change of Mind After Interviews
 
-Another reason the policy is a detriment to students is because it makes the assumption that a student is able to identify that a job is one "they are certain they want" before they've actually had the interview.
+Another reason the policy is a detriment to students is that it makes the assumption that a student is able to identify that a job is one "they are certain they want" before they've actually had the interview.
 
-If after an interview a student realizes they wouldn't want to work on the project or team they interviewed for, but receive an offer of employment, they either have to use their "one decline" and risk unemployment or take an offer for a **job they don't want**.
+If after an interview a student realizes they wouldn't want to work on the project or team they interviewed for, but receives an offer of employment, they either have to use their "one decline" and risk unemployment or take an offer for a **job they don't want**.
 
 _Let's take a look at a problematic edge case:_
 
-You interview with _company (a)_ and _company (b)_ and realize you'd hate to work for both of them after the interviews.
+You interview with _company (a)_ and _company (b)_ and realize you'd hate to work for either of them after the interviews.
 
 However, both companies make you offers of employment.
 
@@ -84,13 +84,13 @@ It's very common for one employer to have multiple roles. However, you have to b
 
 It's possible an employer will set up one interview to verify your qualifications for many roles at the same time, meaning one interview could lead to several offers.
 
-If that company wants to hire you, they can offer you two offers (one for each role) and abuse the "One Decline Policy" to **force you to work for them.**
+If that company wants to hire you, they can make you two offers (one for each role) and abuse the "One Decline Policy" to **force you to work for them.**
 
-This means that if after this one interview you realize you'd hate to work at this company, you may have no choice in working there unless you want to be kicked out of the program and lose all the money you've already spent in co-op fees.
+This means that if after this one interview you realize you'd hate to work at this company, you may have no choice but to work there unless you want to be kicked out of the program and lose all the money you've already spent in co-op fees.
 
 ## 48 Hour Acceptance Window
 
-What furthers the negative impact of "one decline policy" is the tight [**48 hour acceptance window**](https://carleton.ca/co-op/rules-regulations/co-op-participation-agreement/#:~:text=Acceptance%20of%20a%20Co%2Dop%20Work%20Term&text=I%20am%20allowed%20up%20to,will%20count%20as%20a%20decline.). Upon receiving an offer, students are only given 2 business days to accept or decline the offer.
+What furthers the negative impact of the "One Decline Policy" is the tight [**48 hour acceptance window**](https://carleton.ca/co-op/rules-regulations/co-op-participation-agreement/#:~:text=Acceptance%20of%20a%20Co%2Dop%20Work%20Term&text=I%20am%20allowed%20up%20to,will%20count%20as%20a%20decline.). Upon receiving an offer, students are only given 2 business days to accept or decline the offer.
 
 This short time frame is unreasonable and **verges on being predatory**.
 
@@ -106,7 +106,7 @@ The co-op program's choice to cater to employers essentially denies students the
 
 In the real world, candidates can easily communicate with recruiters to request additional time or inform them of other pending offers. Many of my own internships (outside the co-op program) have allowed much longer than 48 hours for decision-making. Based on personal experience, 5 business days to a week feels reasonable.
 
-The decision to enforce a 48-hour acceptance window ultimately caters to employers rather than advocating for students, who deserve (the time they would have had otherwise) to make informed decisions.
+The decision to enforce a 48-hour acceptance window ultimately caters to employers rather than advocating for students, who deserve the time they would have had otherwise to make informed decisions.
 
 As a student, I can't access the employer "participation agreement" equivalent, but I would be curious to know whether companies also have a maximum window of time they have to adhere to in communicating with students.
 
@@ -114,7 +114,7 @@ As a student, I can't access the employer "participation agreement" equivalent, 
 
 Ultimately, employer / university partnerships are the key to the existence of co-op programs, so inevitably employers will be prioritized over students. Every university does this to some extent. However, Carleton's bias towards employers is particularly egregious and goes beyond the practices happening at other universities.
 
-Carleton's co-op program is the only co-op program I am aware of that has a "One Decline Policy" and after looking at the co-op participation agreements of other Canadian universities, you'll realize that Carleton caters to employers more than any other university in Canada.
+Carleton's co-op program is the only co-op program I am aware of that has a "One Decline Policy", and after looking at the co-op participation agreements of other Canadian universities, you'll realize that Carleton caters to employers more than any other university in Canada.
 
 ### Waterloo & uOttawa - "Rank / Match System"
 
@@ -124,7 +124,7 @@ At Waterloo, students and employers rank each other by preference after intervie
 
 Waterloo students can rank up to five jobs as "not interested", effectively declining the job (since ranking an employer last can still get you matched with that employer). In contrast, Carleton's co-op policies (in the worst case) give employers the ability to force desired candidates to work for them.
 
-It's worth noting that Waterloo students are not able to see how employers rank them unless they are an employer's first ranked choice. If a student is an employer's first choice, then the student **IS** told they've received an offer and can then rank that employer as their first choice if they want to accept.
+Waterloo students are not able to see how employers rank them unless they are an employer's first ranked choice. If a student is an employer's first choice, then the student **IS** told they've received an offer and can then rank that employer as their first choice if they want to accept.
 
 Waterloo is also more transparent and allows students to view how many applications a job has received or how many other students are being interviewed for the same job.
 
@@ -132,7 +132,7 @@ If you Google "Waterloo Co-op Reddit", you will definitely be hit with a wall of
 
 ### University of British Columbia
 
-UBC expects students to respond to employers [within 2 business days](https://sciencecoop.ubc.ca/students/terms#:~:text=To%20respond%20to%20a%20Co%2Dop%20job%20offer%2C%20indicating%20whether%20I%20will%20accept%20or%20decline%20the%20offer%20within%202%20business%20days%2C%20unless%20a%20shorter%20period%20is%20specified%20by%20the%20employer.), however this requirement is not coupled with a "One Decline Policy". Meaning students can decline offers without the fear of being penalized or being forced to accept the next offer they receive.
+UBC expects students to respond to employers [within 2 business days](https://sciencecoop.ubc.ca/students/terms#:~:text=To%20respond%20to%20a%20Co%2Dop%20job%20offer%2C%20indicating%20whether%20I%20will%20accept%20or%20decline%20the%20offer%20within%202%20business%20days%2C%20unless%20a%20shorter%20period%20is%20specified%20by%20the%20employer.). However, this requirement is not coupled with a "One Decline Policy", meaning students can decline offers without the fear of being penalized or being forced to accept the next offer they receive.
 
 ### University of Toronto
 
@@ -146,7 +146,7 @@ York expects you to accept offers [within 48 hours](https://www.yorku.ca/co-op/s
 
 ### McMaster University
 
-There is nothing of note about their co-op policy, I couldn't even find a "you need to accept offers within x time frame" equivalent for them. Here is their [participation agreement](https://www.eng.mcmaster.ca//app/uploads/2024/04/FINAL-ECCS-Policies-Co-op-Work-Terms-External-Document-Updated-April-2024-1.pdf) equivalent.
+There is nothing of note about their co-op policy; I couldn't even find a "you need to accept offers within x time frame" equivalent for them. Here is their [participation agreement](https://www.eng.mcmaster.ca//app/uploads/2024/04/FINAL-ECCS-Policies-Co-op-Work-Terms-External-Document-Updated-April-2024-1.pdf) equivalent.
 
 <hr/>
 
@@ -158,9 +158,9 @@ Co-op offers some additional services, but other than the job board, the only on
 
 Although these services exist, do not use them for anything tech related. The staff providing these services are great for "general advice" related to job searching and how to best present yourself. However, they do not have technical backgrounds and you should not assume their understanding of how to present technical skills, projects, etc is accurate to the expectations of the tech industry.
 
-The "networking events" they list as a service for co-op students are open to everyone 90% of the time, however some previous events I've attended have had a "resume bank" where only co-op students could submit.
+The "networking events" they list as a service for co-op students are open to everyone 90% of the time, but some previous events I've attended have had a "resume bank" where only co-op students could submit.
 
-As someone who has been around since before COVID, I can unfortunately say that the quality of networking events that Carleton has been organizing recently are nowhere near as good as they used to be.
+As someone who has been around since before COVID, I can unfortunately say that the quality of networking events that Carleton has been organizing recently is nowhere near as good as it used to be.
 
 Events that were annual before COVID like ["Net Night"](https://carleton.ca/employers/sent-emails/winter-net-night/) (a networking event dedicated to tech and STEM) no longer exist and all we get now is Carleton's [termly career fair](https://carleton.ca/career/cu-events/fall-career-and-networking-fair/).
 
@@ -188,7 +188,7 @@ If you're an incoming student at Carleton, I'd say the course is comparable to O
 
 Many students will comment on the "lack of tailoring" in the course.
 
-It's worth noting that there is no public facing mention that the COOP 1000 course is intended to be tailored.
+There is no public-facing mention that the COOP 1000 course is intended to be tailored.
 
 Regardless, please do not assume this course is going to be tailored to the tech industry.
 
@@ -214,13 +214,13 @@ _Want to learn more? I do a presentation each year on how to find your first tec
 
 A lot of the "templated" co-op resume advice does not align well with the expectations of modern tech resumes.
 
-It's worth noting that I've heard from students this year that there have been some improvements like recommending to students to use [Jake's Resume](https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs), but I still see students make poor choices on their resumes that I know stem from co-op program recommendations.
+It's worth noting that I've heard from students this year that there have been some improvements like recommending students use [Jake's Resume](https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs), but I still see students make poor choices on their resumes that I know stem from co-op program recommendations.
 
 Here is some surface level advice for students who build their resumes only using the co-op department's advice:
 
 - If you are an undergrad with zero / little work experience, you don't need a two page resume. Don't duplicate points just to force two pages. I highly recommend you start with a one page resume. Even with my 4-5 years of experience, I still use a one page resume.
 
-- Do not use the ["combined" resume template](https://carleton.ca/career/wp-content/uploads/Combined-Resume-Template.pdf). I dislike the idea of not putting experience at the top of a resume. I find that many students using this template stretch out their resume to two pages by having duplicate points between the skills section and experience section. I'm aware that co-op recommends using this template when you have little experience, _but wouldn't that mean that by virtue of you using this template that you're essentially telling employers you don't actually have any experience?_
+- Do not use the ["combined" resume template](https://carleton.ca/career/wp-content/uploads/Combined-Resume-Template.pdf). I dislike the idea of not putting experience at the top of a resume. I find that many students using this template stretch out their resume to two pages by having duplicate points between the skills section and experience section. I'm aware that co-op recommends using this template when you have little experience, _but wouldn't that mean that by virtue of you using this template, you're essentially telling employers you don't actually have any experience?_
 
 - Do not waste space with a career objective section. If you're applying to a position, the objective is obviously that you want the job you applied to. This is wasted resume space.
 
@@ -234,7 +234,7 @@ _Someday I want to write a proper full article on how best to sell yourself as a
 
 Students who are already on the hook for large tuition payments are obviously going to criticize additional fees.
 
-It's worth highlighting that you are paying for more than just the job board. Most students (like most aspects of university) do not take advantage of the services offered and there are many services of varying quality that you gain access to by being in the co-op program.
+It's worth highlighting that you are paying for more than just the job board. Most students (as with most aspects of university) do not take advantage of the services offered and there are many services of varying quality that you gain access to by being in the co-op program.
 
 The approximate total cost of co-op fees (so the fees for all 5 years of the program) for a Carleton computer science student to graduate with co-op distinction (in 2024) is **just under $4500**, and the cost of acquiring a 4 month placement is about $1000 (one admin fee + one work term fee).
 
@@ -248,7 +248,7 @@ So on paper the return on investment of paying co-op fees is **worthwhile.** It'
 
 At the time of writing this article, both "co-op admin fees" and "co-op work term fees" cost [$484.25](https://carleton.ca/co-op/program-cost/) each.
 
-It's worth noting that these fees will likely increase during your time in the program. In 2019-2020, both admin and work term fees were **$405.50** each.
+These fees will likely increase during your time in the program. In 2019-2020, both admin and work term fees were **$405.50** each.
 
 Let's assume you're in computer science and follow the recommended [work study sequence](https://carleton.ca/co-op/work-study-sequences/):
 
@@ -271,7 +271,7 @@ Five co-op work term fees (**Today: $2421.25**)
 - Winter 4th Year
 - Summer 4th Year
 
-_Note_: This assumes you complete two 8-month internships. If you decide you wanted to break one of the 8-month internships into two 4-month internships instead, this would add **additional admin fees** for any term you also require access to the job board.
+_Note_: This assumes you complete two 8-month internships. If you decide you want to break one of the 8-month internships into two 4-month internships instead, this would add **additional admin fees** for any term you also require access to the job board.
 
 ### Paying To Find Your Own Placement
 
@@ -283,9 +283,9 @@ The whole point of being in co-op is to help you find work. If you can find work
 
 The only reason to pay the fees despite not actually using the job board is to maintain your accredited co-op program status.
 
-However, at the point where you're willing to put in the time of doing your own self-directed search, you're probably going to start subconsciously filtering companies you know won't hire you without co-op accreditation anyways.
+However, at the point where you're willing to put in the time to do your own self-directed search, you're probably going to start subconsciously filtering companies you know won't hire you without co-op accreditation anyways.
 
-As time goes on, you'll also realize that the reality is that "bigger" companies can afford to value talent over the tax break associated with the co-op accreditation.
+As time goes on, you'll also realize that "bigger" companies can afford to value talent over the tax break associated with the co-op accreditation.
 
 <hr/>
 
@@ -321,7 +321,7 @@ This year, a significantly higher percentage of students were struggling to find
 
 Despite the fact that I've implied students are encouraged to limit their applications on the co-op board, I'm 100% sure there are students who absolutely do apply to every single one of the jobs on the co-op board and still struggle to find an interview or job.
 
-If you're one of these students, the first thing I'd say is that you, more than anyone, should be upset with the co-op department because ultimately they took your money and their resources and advice didn't work.
+If you're one of these students, the first thing I'd say is that you, more than anyone, should be upset with the co-op department because ultimately they took your money, and their resources and advice didn't work.
 
 I'd also say (in the nicest way possible) that unfortunately, **you're probably doing something wrong**.
 
@@ -341,21 +341,21 @@ _Note:_ This goes against the [co-op participation agreement](https://carleton.c
 
 By not informing the co-op office, you won't have to pay the "co-op work term fee", but also will not receive credit, and you will not be considered a full-time student for that term.
 
-By losing full-time student status, this may impact eligibility for scholarships, insurance, student benefits, etc. However, if you've done the math and saving the cost of the "co-op work term fee" makes sense, then go for it.
+Losing full-time student status may impact eligibility for scholarships, insurance, student benefits, etc. However, if you've done the math and saving the cost of the "co-op work term fee" makes sense, then go for it.
 
-In regards to graduating with "co-op designation", no employer is going to care about it if you have tangible work experience.
+As for graduating with "co-op designation", no employer is going to care about it if you have tangible work experience.
 
 If you found a placement on your own, but are in a job search term, you've likely already paid your "co-op admin fee" for that term and won't be able to get that back.
 
 ## Concluding Thoughts
 
-Carleton's co-op program prioritizes partnered employers over student well being. This approach contradicts the primary goal of an educational institution: to support and nurture its students' careers.
+Carleton's co-op program prioritizes partnered employers over student well-being. This approach contradicts the primary goal of an educational institution: to support its students' careers.
 
 The "One Decline Policy" and the narrow 48-hour acceptance window create a restrictive and stressful environment, pushing students to limit the number of applications they make on a job board they pay to access while sometimes even forcing them to accept roles they don't want.
 
 Carleton's co-op program could greatly improve its student experience by revising its participation agreement to better balance the needs of students and employers.
 
-Despite these criticisms, in the current challenging job market, computer science students with no work experience should still consider starting with the co-op program to gain initial industry exposure. However, they should be prepared to navigate the system strategically and consider transitioning to independent job searches as they gain experience and confidence.
+Despite these criticisms, in the current job market, computer science students with no work experience should still consider starting with the co-op program to gain initial industry exposure. However, they should be strategic about how they use the system and consider transitioning to independent job searches as they gain experience and confidence.
 
 <hr/>
 

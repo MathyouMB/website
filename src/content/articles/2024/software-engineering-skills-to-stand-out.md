@@ -30,8 +30,8 @@ If you’re too busy to read the article, here is a checklist of the skills I be
 - **Observability**: Does your resume reflect an understanding of monitoring and observability concepts to resolve bugs in your deployed system?
 - **Docker**: Does your resume demonstrate experience with Docker? Have you highlighted projects where you containerized applications or demonstrated an understanding of cloud orchestration?
 - **MVC Web Frameworks**: Does your resume include experience with a large MVC web framework like Django, Ruby on Rails, Spring, or ASP.NET?
-- **Architecture**: Does your resume showcase an understanding of at least one architectural pattern such as microservices, serverless architecture, service-oriented architecture etc.?
-- **Cloud Services**: Does your resume demonstrate familiarity with beginner-friendly cloud services like AWS S3, EC2, or equivalent offerings from Azure or GCP? Have you mentioned deploying applications or utilizing these services in projects?
+- **Architecture**: Does your resume showcase an understanding of at least one architectural pattern such as microservices, serverless architecture, service-oriented architecture, etc.?
+- **Cloud Services**: Does your resume demonstrate familiarity with beginner-friendly cloud services like AWS S3, EC2, or equivalent offerings from Azure or GCP? Have you mentioned deploying applications or using these services in projects?
 - **CI/CD**: Does your resume highlight experience with Continuous Integration and Deployment (CI/CD)? Have you configured pipelines using tools like GitHub Actions, Jenkins, or GitLab CI to automate testing, build, and deployment workflows?
 - **Concurrency and Parallelism**: Does your resume reflect knowledge of concurrency and parallelism concepts?
 
@@ -41,7 +41,7 @@ If you’re too busy to read the article, here is a checklist of the skills I be
 
 A strong foundation in automated testing is one of the most essential yet often overlooked skill sets for aspiring software engineers. While many students don’t learn these skills in school, new grad software engineers are almost always expected to write automated tests.
 
-You should be familiar with different kinds of tests like unit tests, integration tests, and end-to-end (E2E) tests as well as with the concepts of the **test pyramid** and **code coverage**.
+You should be familiar with different kinds of tests like unit tests, integration tests, and end-to-end (E2E) tests, as well as with the concepts of the **test pyramid** and **code coverage**.
 
 Including at least one bullet point on your resume about automated testing signals to an engineering manager that you can function closer to a regular full-time developer.
 
@@ -63,7 +63,7 @@ On resumes, many students want to highlight their familiarity with Git, but I re
 
 Git is such a foundational skill for software development that it’s often assumed you know it. Simply including a link to your GitHub profile at the top of your resume is enough for an engineering manager to infer your Git proficiency.
 
-Instead of stating the obvious, focus on highlighting experiences like **code reviews** and **pair programming** as these not only imply your Git knowledge but also emphasize your teamwork and leadership. For example, a bullet point like:
+Instead of stating the obvious, focus on highlighting experiences like **code reviews** and **pair programming**, as these not only imply your Git knowledge but also emphasize your teamwork and leadership. For example, a bullet point like:
 
 - _Leveraged a deep understanding of the codebase to support team members through pair programming and code reviews._
 
@@ -77,7 +77,7 @@ If you’re unsure how to build this kind of experience, consider starting a **s
 
 **TL;DR**: At minimum, your resume should highlight that you’re capable of building simple full-stack applications.
 
-If you’re applying to software developer internships, you need to demonstrate that you have the ability to build real software. The simplest kind of software you can cobble together is what is sarcastically referred to as a **“CRUD App.”**
+If you’re applying to software developer internships, you need to demonstrate that you can build real software. The simplest kind of software you can cobble together is what is sarcastically referred to as a **“CRUD App.”**
 
 **CRUD** stands for **Create, Read, Update, and Delete**, the four basic operations for managing data in any software application. The term “CRUD App” is typically used for software projects that only need this functionality, like simple to-do lists, inventory management systems, contact managers, basic blogs, etc.
 
@@ -109,7 +109,7 @@ Another critical skill often overlooked in academic settings is **database migra
 
 While it is not essential to be familiar with frontend development to become a software engineer, many jobs look for candidates with full-stack experience.
 
-If you want to make yourself slightly more hireable, I’d recommend learning at least one modern frontend library. I'd personally recommend learning **React**. You should learn enough React to be able to create reusable components and utilize the **useState**, **useEffect**, and **useContext** hooks.
+If you want to make yourself slightly more hireable, I’d recommend learning at least one modern frontend library. I'd personally recommend learning **React**. You should learn enough React to be able to create reusable components and use the **useState**, **useEffect**, and **useContext** hooks.
 
 While **Angular** and **Vue** are also common, I recommend starting with React because it is simpler and more bare-bones. All three have the same core concepts, so you're not missing out on anything by choosing to learn React over Angular or Vue. In terms of complexity, React is comparable to Express.js, whereas Angular and Vue are full-fledged frameworks like Django, Ruby on Rails, or Spring.
 
@@ -128,17 +128,17 @@ Learning observability as a student can feel daunting, but there are simple ways
 - **Add logs** (fancier print statements) to your application to track key events and errors.
 - **Create a monitor** to notify you when errors occur in your project.
 
-A feature as simple as "getting an email or discord message" when an error occurs in an application demonstrates awareness of how critical observability is in maintaining system reliability and user trust.
+A feature as simple as "getting an email or Discord message" when an error occurs in an application demonstrates awareness of how critical observability is in maintaining system reliability and user trust.
 
 ---
 
 ## Docker
 
-Having Docker on your resume signals a higher level of technical maturity as a student. It shows that you understand how to create consistent development and deployment environments and alludes to you having an understanding of modern cloud orchestration practices, such as containerization and the use of tools like Kubernetes for scaling and managing applications.
+Having Docker on your resume signals a higher level of technical maturity as a student. It shows that you understand how to create consistent development and deployment environments and suggests an understanding of modern cloud orchestration practices, such as containerization and the use of tools like Kubernetes for scaling and managing applications.
 
 If you're unsure where to start, create a simple **Dockerfile** for one of your existing projects.
 
-If you’re familiar with node and npm, a Dockerfile is similar to a package.json in that it defines everything needed to set up your project. However, while package.json focuses on managing dependencies for a JavaScript application, a Dockerfile configures the entire environment required to run your application, including the operating system, software dependencies, and runtime configurations. Essentially, it ensures your project can run consistently across different machines.
+If you’re familiar with Node and npm, a Dockerfile is similar to a package.json in that it defines everything needed to set up your project. However, while package.json focuses on managing dependencies for a JavaScript application, a Dockerfile configures the entire environment required to run your application, including the operating system, software dependencies, and runtime configurations. Essentially, it ensures your project can run consistently across different machines.
 
 If your project includes a database or another external service, use Docker Compose to define and manage multi-container environments. This tool simplifies the process of running multiple services, such as your application and its database, in separate containers.
 
@@ -148,7 +148,7 @@ While tools like Kubernetes (K8s) are popular in industry, I personally believe 
 
 ## MVC Web Frameworks
 
-While lightweight frameworks like Express.js are great for learning, many production systems rely on large MVC Web frameworks such as **Django**, **Ruby on Rails**, **Spring**, or **ASP.NET Core**. These frameworks are designed to minimize the decision-making process by following best practices and conventions, making development faster and more structured.
+While lightweight frameworks like Express.js are great for learning, many production systems rely on large MVC web frameworks such as **Django**, **Ruby on Rails**, **Spring**, or **ASP.NET Core**. These frameworks are designed to minimize the decision-making process by following best practices and conventions, making development faster and more structured.
 
 Using one of these frameworks in a project demonstrates your ability to work with opinionated tools that enforce patterns like **MVC (Model-View-Controller)** and promote clean separation of concerns. This implies familiarity with advanced concepts like:
 
@@ -161,13 +161,13 @@ Using one of these frameworks in a project demonstrates your ability to work wit
 
 ## System Design & Architecture
 
-While you may not be expected to design complex systems as a new grad, demonstrating familiarity with patterns like microservices, serverless architectures, and service-oriented architecture (SOA) will set you apart from other students and demonstrate a deeper understanding of how scalable, maintainable systems are structured.
+While you may not be expected to design complex systems as a new grad, demonstrating familiarity with patterns like microservices, serverless architectures, and service-oriented architecture (SOA) will set you apart from other students and show a deeper understanding of how scalable, maintainable systems are structured.
 
-Being able to include a resume point that speaks to additional system components production systems use like load balancers, job queues & workers, backend caching, etc. will also make you seem like a strong candidate.
+Being able to include a resume point that speaks to additional system components production systems use, like load balancers, job queues & workers, backend caching, etc., will also make you seem like a strong candidate.
 
-Additionally you should ensure you have an understanding of concepts like Fault Tolerance, Horizontal vs Vertical Scaling, as well as Replication & Sharding.
+Additionally, you should ensure you have an understanding of concepts like Fault Tolerance, Horizontal vs Vertical Scaling, as well as Replication & Sharding.
 
-If you are new to system design, I recommend going on Youtube and searching "system design interview" and you'll find a ton of videos that will guide you in the right direction.
+If you are new to system design, I recommend going on YouTube and searching "system design interview", and you'll find a ton of videos that will guide you in the right direction.
 
 ---
 
@@ -187,7 +187,7 @@ If you're new to cloud platforms, start with small projects to highlight on your
 - Create a serverless function with **AWS Lambda** to handle a background task like sending an email.
 - Set up a simple database using **AWS RDS** (or its equivalent).
 
-Scared of putting your credit card into AWS? Instead just play with the services using [LocalStack](https://www.localstack.cloud/) as a drop-in replacement for AWS in your dev and testing environments.
+Scared of putting your credit card into AWS? Instead, just play with the services using [LocalStack](https://www.localstack.cloud/) as a drop-in replacement for AWS in your dev and testing environments.
 
 ---
 
@@ -209,11 +209,11 @@ Here are some easy projects to get started with:
 
 ## Conclusion: Build Real Software
 
-The best way to learn is to build real projects, not just projects that run on your localhost. Fully deployed pieces of software that make use of the skills I’ve mentioned above.
+The best way to learn is to build real projects, not just projects that run on your localhost. I mean fully deployed pieces of software that make use of the skills I’ve mentioned above.
 
 Whether it’s a personal website, a small side hustle, or a fun tool for your friends, the process of deploying an application will teach you more about software engineering than any classroom or tutorial ever could.
 
-By building software while embracing concepts like automated testing, observability, CI/CD, and cloud services, you’ll not only sharpen your technical skills but also set yourself apart as a candidate who can tackle real-world challenges. So, don’t wait, start building and shipping today!
+By building software while applying concepts like automated testing, observability, CI/CD, and cloud services, you’ll sharpen your technical skills and set yourself apart as a candidate who can tackle real-world challenges. So don’t wait. Start building and shipping today!
 
 <hr/>
 <br/>

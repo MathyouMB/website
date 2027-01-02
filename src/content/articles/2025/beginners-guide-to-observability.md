@@ -1,6 +1,6 @@
 ---
 title: "A Beginner's Guide to Observability: Logs, Metrics, and Traces Explained"
-description: "Observability can be intimidating for developers early in their career, this guide aims to fix that"
+description: "Observability can be intimidating for developers early in their career, and this guide aims to fix that"
 date: 2026-02-21
 sections: ["first-dev-job"]
 image: "/images/articles/2026/beginners-guide-to-observability/cover.webp"
@@ -214,7 +214,7 @@ You pull up a trace and see:
 
 ![Trace of a slow checkout request: 12,000 ms in total, with spans for the frontend (200 ms), checkout API (400 ms), payment API (2,500 ms) and third-party API (8,900 ms)](/images/articles/2026/beginners-guide-to-observability/trace.png)
 
-It turns out the bottleneck wasn’t in your code at all, it was a slow response from a third-party payment provider. And now you know **exactly where** the time is going.
+It turns out the bottleneck wasn’t in your code at all. It was a slow response from a third-party payment provider. And now you know **exactly where** the time is going.
 
 Without traces, you'd be guessing.
 
@@ -240,7 +240,7 @@ To really understand what’s going on in a complex system, you need all three. 
 
 ## Cost Is a Trade-Off
 
-Logs, metrics, and traces all generate **data** and that data has to go **somewhere**. Whether you’re self-hosting or using a cloud platform, storing and querying observability data can get expensive.
+Logs, metrics, and traces all generate **data**, and that data has to go **somewhere**. Whether you’re self-hosting or using a cloud platform, storing and querying observability data can get expensive.
 
 In general:
 
@@ -320,7 +320,7 @@ Your application doesn’t automatically emit logs, metrics, or traces. You have
 
 **Instrumentation** is just a fancy word for how your code talks to your observability tools.
 
-There are two main types of Instrumentation:
+There are two main types of instrumentation:
 
 ### 1. **Manual Instrumentation**
 
@@ -343,7 +343,7 @@ const span = tracer.startSpan("render_dashboard");
 span.end();
 ```
 
-Manual instrumentation gives you fine-grained control, but takes more effort and if you're not careful, you might miss important signals or introduce noise.
+Manual instrumentation gives you fine-grained control, but takes more effort, and if you're not careful, you might miss important signals or introduce noise.
 
 ### 2. **Automatic Instrumentation**
 
@@ -367,7 +367,7 @@ Auto-instrumentation is great for getting started fast, but it won’t capture *
 Once you have logs, metrics, and traces flowing into your observability tools, you can start to make sense of it all.
 
 1. **Monitoring**: Set up monitors to watch for anomalies and alert you when something in your system goes wrong.
-2. **Dashboards**: Visualize key metrics and logs in real-time.
+2. **Dashboards**: Visualize key metrics and logs in real time.
 3. **Search**: Use full-text search to find specific log entries or trace spans.
 
 Using these three tools together, you can quickly answer questions like:
@@ -427,7 +427,7 @@ Let's imagine a simple web application with a frontend, backend, and a database.
 
 Your application is an online store and you have a dashboard that shows common statistics like total sales, active users, and recent orders.
 
-Your app is simple enough you do not have traces for the dashboard endpoint, but you do have logs and metrics.
+Your app is simple enough that you do not have traces for the dashboard endpoint, but you do have logs and metrics.
 
 Your users report that the dashboard is taking too long to load. You even receive an alert in Slack from one of your monitors that the average response time for the dashboard endpoint has exceeded 3 seconds.
 
@@ -515,11 +515,11 @@ Observability is a powerful tool for diagnosing and fixing issues in your softwa
 
 It's definitely not one that is easily learned by just "following a tutorial" or "reading a book". It requires a significant amount of context with both the tools you're using and the systems you're working with to be effective.
 
-It's a skill I struggled to learn and I find many early in their career shy away from because they feel overwhelmed by the context needed to complete these kinds of tasks.
+It's a skill I struggled to learn, and I find many people early in their career shy away from because they feel overwhelmed by the context needed to complete these kinds of tasks.
 
 I hope this guide has helped you understand the basics of observability and how to use it to diagnose system issues.
 
-If you want to learn more about observability, I personally found reading the [OpenTelemetry Documentation](https://opentelemetry.io/docs/) to be a great resource. It covers the concepts in more detail and presents it in an order that made sense to my brain.
+If you want to learn more about observability, I personally found reading the [OpenTelemetry Documentation](https://opentelemetry.io/docs/) to be a great resource. It covers the concepts in more detail and presents them in an order that made sense to my brain.
 
 <hr/>
 <br/>

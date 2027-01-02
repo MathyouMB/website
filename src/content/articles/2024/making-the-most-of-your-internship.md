@@ -16,13 +16,13 @@ Starting your first internship or job can be both exciting and overwhelming, esp
 
 Having completed several internships myself, I’ve experienced firsthand the challenges of figuring things out on the go—missing opportunities, making mistakes, and learning lessons the hard way.
 
-In this guide, I’ll share everything I wish I had known before starting my first internship. From understanding your role within a team to advocating for meaningful work.
+In this guide, I’ll share everything I wish I had known before starting my first internship, from understanding your role within a team to advocating for meaningful work.
 
 ---
 
 ## Internships are Extended Interviews
 
-Before laying out my advice for making the most of internships, it’s important to first understand the true purpose of an internship.
+Before laying out my advice for making the most of internships, it helps to first understand the true purpose of an internship.
 
 At its core, an internship is an extended interview.
 
@@ -44,13 +44,13 @@ This person should help you onboard onto your team’s project, meaning they sho
 - Pair with you on environment setup if you need it.
 - Give you an overview of the codebase.
 
-Not every workplace will assign you a mentor. I have had internships where I’ve not had an assigned mentor and “dealing with onboarding the intern” has been left as a “tragedy of the commons" exercise amongst the development team and a “how much initiative are you willing to take" test for the intern.
+Not every workplace will assign you a mentor. I have had internships where I’ve not had an assigned mentor and “dealing with onboarding the intern” has been left as a “tragedy of the commons” exercise amongst the development team and a “how much initiative are you willing to take” test for the intern.
 
-Situations like this are not only less than ideal for you, but a sign that your workplace is not making the most of the opportunity of having interns.
+Situations like this are not only less than ideal for you, but also a sign that your workplace is not making the most of the opportunity of having interns.
 
 Interns are a great way to give full-time employees the opportunity to hone mentorship and leadership skills. They can later use having you as their assigned intern as leverage for promotions to management.
 
-If you feel that by the third week of your internship that you're receiving a lack of support, you should discuss it with your manager.
+If you feel that by the third week of your internship you're receiving a lack of support, you should discuss it with your manager.
 
 ---
 
@@ -76,11 +76,11 @@ Your manager or mentor can help you answer these questions. Take notes and revis
 
 Once you’ve completed the initial onboarding process and have begun embedding yourself within your team, it’s a great idea to schedule one-on-one (1:1) meetings with each team member and stakeholder you’ll be working closely with.
 
-This is a great way to introduce yourself and get a better idea of what everyone on your team actually does and who to direct questions to on the team. Maybe one team member wrote a specific module or subsystem of the codebase while another is the resident frontend expert.
+This is a great way to introduce yourself and get a better idea of what everyone on your team actually does and who to direct questions to. Maybe one team member wrote a specific module or subsystem of the codebase while another is the resident frontend expert.
 
 Most importantly, properly introducing yourself will make it easier to reach out to them when you inevitably have a question or have to ask for a favor.
 
-The longer you delay, the harder it can feel to introduce yourself properly. It’s easy to fall into the mindset that the "window has passed," but early 1:1s are crucial for building strong connections and gaining the context you need to work effectively.
+The longer you delay, the harder it can feel to introduce yourself properly. It’s easy to fall into the mindset that the "window has passed," but early 1:1s are important for building strong connections and gaining the context you need to work effectively.
 
 ---
 
@@ -129,7 +129,7 @@ Not every team has a list of curated tasks ready for new members. If that’s th
 
 If you're new to a codebase, it’s easy to get pigeonholed into working on similar tasks or focusing on a specific area, especially as an intern who hasn’t yet built trust with your team members.
 
-During most software engineering internships, you’ll likely have time to complete only a handful of tasks, making it crucial to advocate for opportunities that allow you to work on diverse tasks and interact with different technologies across your team’s system.
+During most software engineering internships, you’ll likely have time to complete only a handful of tasks, making it important to advocate for opportunities that allow you to work on diverse tasks and interact with different technologies across your team’s system.
 
 For example, if your team is building an app with both frontend and backend components, try not to limit yourself to just backend work.
 
@@ -145,7 +145,7 @@ If your workplace doesn’t naturally offer opportunities to explore different a
 
 One of the most common pitfalls for interns, junior developers, and even seasoned programmers is diving into implementation before fully understanding the requirements or assumptions behind a task. Instead, you should take ownership and work to fully understand a ticket's scope and ensure that all requirements are met when it's delivered.
 
-You do not want to tell your team your ticket is almost done, only for your entire approach to be questioned once you submit your first draft of the code for review. You also don't want to mark a ticket complete while missing a part of an acceptance criteria and potentially derail future dependent tickets in your team's backlog.
+You do not want to tell your team your ticket is almost done, only for your entire approach to be questioned once you submit your first draft of the code for review. You also don't want to mark a ticket complete while missing a part of the acceptance criteria and potentially derail future dependent tickets in your team's backlog.
 
 If a ticket has ambiguous requirements, hop in a call with the developer, designer, or product manager who wrote the ticket to clarify when you have a question.
 
@@ -159,7 +159,7 @@ By seeking clarification early and staying aligned with your team, you’ll buil
 
 As an intern, you’re going to see tickets that you just don’t feel you have the experience to take on.
 
-It’s tempting to avoid these tickets to avoid slowing down the team or making mistakes. However, these tickets often provide the most valuable learning opportunities and can accelerate your growth as a developer.
+It’s tempting to skip these tickets to avoid slowing down the team or making mistakes. However, these tickets often provide the most valuable learning opportunities and can accelerate your growth as a developer.
 
 Instead of shying away, consider taking a proactive approach: while continuing to work on tickets within your comfort zone, ask your teammates if it’s possible to pair program on the more challenging tickets.
 
@@ -171,7 +171,7 @@ Especially for tickets like research tasks or spikes, it’s great to pair with 
 
 Aim to keep no more than two tickets in progress at a time.
 
-The final 5–10% of a ticket can often be the most challenging, requiring extra effort to address edge cases, resolve loose ends, or finalize documentation. Additionally, once a ticket reaches the code review stage, it may go through several iterations of feedback, potentially adding days of additional work.
+The final 5–10% of a ticket can often be the most challenging, requiring extra effort to address edge cases, resolve loose ends, or finalize documentation. Additionally, once a ticket reaches the code review stage, it may go through several iterations of feedback, potentially adding days of work.
 
 Start by focusing on one ticket. Only take on a second if:
 
@@ -189,7 +189,7 @@ If you know a ticket is going to be blocked for an extended period (e.g., over a
 
 ## Participate in Code Reviews
 
-As an intern, you might not feel comfortable or ready to contribute to code reviews. It’s natural to worry about saying the wrong thing or not understanding enough to provide valuable feedback. But remember, no one expects you to be an expert as a newcomer. Code reviews are not just about spotting issues, they’re also an excellent learning opportunity for you.
+As an intern, you might not feel comfortable or ready to contribute to code reviews. It’s natural to worry about saying the wrong thing or not understanding enough to provide valuable feedback. But remember, no one expects you to be an expert as a newcomer. Code reviews are not just about spotting issues; they’re also an excellent learning opportunity for you.
 
 A great way to get involved in code reviews is simply by asking thoughtful questions. If you’re unsure about why something was implemented a certain way, ask for clarification.
 
@@ -199,7 +199,7 @@ If you’re struggling to think of questions, start small. Look for areas in the
 - A logic flow that feels complex or unfamiliar.
 - A new pattern you don’t fully understand.
 
-At the very least, just read code reviews. Pay attention to how other team members provide feedback during reviews. Notice the types of comments they leave and over time, you’ll gain confidence and start contributing more meaningfully.
+At the very least, just read code reviews. Pay attention to how other team members provide feedback during reviews. Notice the types of comments they leave, and over time you’ll gain confidence and start contributing more meaningfully.
 
 ---
 
@@ -213,7 +213,7 @@ If you’re expected to speak (even for a brief update), take the time to organi
 
 If you’re organizing a meeting (even a brief one), make sure you've created an agenda with clearly identified questions or outcomes you need from the meeting.
 
-Meetings aren’t just about exchanging information; they’re moments to leave a positive impression, establish yourself as a valuable team member, and build trust with your team.
+Beyond exchanging information, meetings are moments to leave a positive impression, establish yourself as a valuable team member, and build trust with your team.
 
 ---
 
@@ -221,13 +221,13 @@ Meetings aren’t just about exchanging information; they’re moments to leave 
 
 An impact log is a record of your contributions and accomplishments throughout your career.
 
-After a long time, you're going to inevitably forget what you worked on, which makes it harder to recall your achievements when updating your resume, writing a performance review, or preparing for interviews. By keeping an impact log, you create a detailed account of your work that you can refer back to whenever needed.
+Over time, you're inevitably going to forget what you worked on, which makes it harder to recall your achievements when updating your resume, writing a performance review, or preparing for interviews. By keeping an impact log, you create a detailed account of your work that you can refer back to whenever needed.
 
 ---
 
 ## Conclusion
 
-Making the most of your software developer internship requires more than just completing assigned tasks, it’s about taking initiative, building relationships, and continuously learning. By asking thoughtful questions, seeking out diverse opportunities, and engaging with your team, you can turn your internship into a valuable stepping stone toward a successful tech career. Remember, an internship isn’t just about proving yourself to a company; it’s also about discovering what you want from your career and setting the foundation for your future growth.
+Making the most of your software developer internship requires more than just completing assigned tasks. It’s about taking initiative, building relationships, and continuously learning. By asking thoughtful questions, seeking out diverse opportunities, and engaging with your team, you can turn your internship into a valuable stepping stone toward a successful tech career. Remember, an internship isn’t just about proving yourself to a company; it’s also about discovering what you want from your career and setting the foundation for your future growth.
 
 <hr/>
 <br/>
