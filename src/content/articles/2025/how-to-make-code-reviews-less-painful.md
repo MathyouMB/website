@@ -14,7 +14,7 @@ template: "ArticleV2"
 
 After working with dozens of teams across all kinds of organizations, I’m still surprised by how wildly **inconsistent** code review practices can be.
 
-Over the years, I’ve picked up a handful of techniques that make reviews faster, clearer, and far less painful and honestly, some of them feel so obvious that I’m baffled they’re not standard everywhere.
+Over the years, I’ve picked up a handful of techniques that make reviews faster, clearer, and far less painful. Honestly, some of them feel so obvious that I’m baffled they’re not standard everywhere.
 
 I’m not talking about the usual tips you see in every article like:
 
@@ -29,7 +29,7 @@ Those are all important, but I want to go deeper. Here are my tips in no particu
 
 ## 1. Resolve Comments with Isolated Commits
 
-When you update your code in response to feedback, put that fix in its own separate commit with ideally one per resolved comment or one per logical change.
+When you update your code in response to feedback, put that fix in its own separate commit, ideally one per resolved comment or one per logical change.
 
 Here is an example of how this might look in practice:
 
@@ -91,7 +91,7 @@ thought: This helper feels a bit awkward, but I couldn’t think of a better pla
 
 <br/>
 
-Especially on drafts where you're looking for feedback on structure, design, or approach rather than specific implementation details, explicitly say what kind of feedback you’re looking for.
+Especially on drafts where you're looking for feedback on structure, design, or approach rather than specific implementation details, be explicit about it.
 
 In your PR description, clearly state what kind of feedback you’re looking for:
 
@@ -99,7 +99,7 @@ In your PR description, clearly state what kind of feedback you’re looking for
 This PR is still a work in progress, but I’d love your thoughts on the structure I've chosen and whether the abstractions make sense. I’ll add tests once we agree on the approach.
 ```
 
-Additionally, don't just add your reviewer to the PR, **use @mentions to guide reviewers** to the relevant parts of the code.
+Additionally, don't just add your reviewer to the PR; **use @mentions to guide reviewers** to the relevant parts of the code.
 
 Example:
 
@@ -115,17 +115,17 @@ Always mark your PRs as **drafts** if they are still in progress.
 
 ## 4. Use a Git Patch for Complex Suggestions
 
-If you as the reviewer have a strong opinion about how a piece of code should be written, **don’t** just leave a comment, suggest the change directly using a Git patch.
+If you as the reviewer have a strong opinion about how a piece of code should be written, **don’t** just leave a comment; suggest the change directly using a Git patch.
 
 Everyone **hates** comments where a reviewer borderline asks them to rewrite the entire PR.
 
 While it is the author's responsibility to avoid getting to that kind of situation through early communication and drafts, it brings code reviews to a grinding halt when a reviewer suggests a change that is not only complex but also requires a lot of back-and-forth discussion.
 
-Instead of back and forth comments, create a Git patch that implements your suggestion directly.
+Instead of back-and-forth comments, create a Git patch that implements your suggestion directly.
 
 Creating a Git patch is also a great **sanity check**. It forces you to think through whether your suggestion is practical or whether it would require the author to rewrite half the codebase.
 
-In-line `suggestion` comments are great, but they don't work for situations where the change is more complex or requires multiple files to be updated. A Git patch on the other hand, is a complete, self-contained change that the author can apply directly to their branch.
+In-line `suggestion` comments are great, but they don't work for situations where the change is more complex or requires multiple files to be updated. A Git patch, on the other hand, is a complete, self-contained change that the author can apply directly to their branch.
 
 Is it **too much effort** to create a Git patch? Then maybe your suggestion isn't as important as you think it is. Or maybe you should just pair program with the author to implement the change together.
 
@@ -133,7 +133,7 @@ Is it **too much effort** to create a Git patch? Then maybe your suggestion isn'
 
 ## 5. Include Real Testing Instructions
 
-When you submit a PR, **don’t assume** the reviewer knows how to test your changes. Unclear or missing testing instructions are only going to make your reviewer’s job more frustrating and slow down the time it takes to get your PR approved.
+When you submit a PR, **don’t assume** the reviewer knows how to test your changes. Unclear or missing testing instructions are only going to make your reviewer’s job more frustrating and drag out the time it takes to get your PR approved.
 
 It would be great if text-based step-by-step instructions were enough, but in more complicated apps, your text instructions won't show "where to click" or "what to look for" in the UI.
 
@@ -161,7 +161,7 @@ This reduces frustration and helps the reviewer see the same behavior you’re s
 
 ### Example: Seeding Local Test Data
 
-If your feature requires specific data to be present, provide a script that sets it up. For example, if you’re working with a Python app, you might include script like this in your PR:
+If your feature requires specific data to be present, provide a script that sets it up. For example, if you’re working with a Python app, you might include a script like this in your PR:
 
 ```python
 from myapp.models import User, Project, Task

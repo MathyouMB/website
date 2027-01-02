@@ -14,7 +14,7 @@ template: "ArticleV2"
 
 Career fairs are a great chance to get an edge over other candidates and avoid the frustrating process of "black box applying".
 
-Relying solely on submitting resumes through online portals is rarely enough to secure a job and usually leads to the experience of applying to hundreds of jobs, but receiving only a handful of interviews.
+Relying solely on submitting resumes through online portals is rarely enough to secure a job and usually leads to applying to hundreds of jobs, but receiving only a handful of interviews.
 
 To maximize your chances of success, here’s my advice on how to make the most of career fairs if you're a student in tech.
 
@@ -40,9 +40,9 @@ The same goes for each of the questions above.
 
 Instead of asking "are you hiring students?", you should already have found their careers page and seen if they do or do not have public postings.
 
-If they don't have public postings, this is a great conversation point. You can say "hey I checked out the career page and couldn't find anything for students" which signals that you genuinely did make an effort and showed interest.
+If they don't have public postings, this is a great conversation point. You can say "hey I checked out the career page and couldn't find anything for students," which signals that you genuinely did make an effort and showed interest.
 
-Instead create a list of prepared questions that show you did your research. Asking informed questions is one of the best ways to demonstrate that you care.
+Instead, create a list of prepared questions that show you did your research. Asking informed questions is one of the best ways to demonstrate that you care.
 
 ---
 
@@ -50,11 +50,11 @@ Instead create a list of prepared questions that show you did your research. Ask
 
 Commonly used resume templates like Jake's and Awesome CV are optimized for resume scanning and applicant tracking systems.
 
-However, ATS does not matter in situations you can guarantee a human will actually look at it.
+However, ATS does not matter in situations where you can guarantee a human will actually look at it.
 
 Resumes that use these templates are so common that HR employees and even developers will likely have seen them thousands of times before. If you want to have a leg up on others at a career fair, make sure your resume catches the eye of recruiters.
 
-One easy trick to do this is to print your resume on high-quality paper. Thicker paper or cardstock leaves a strong impression. This simple trick will help you stand out, especially amongst a stack of resumes printed on regular paper.
+One easy trick to do this is to print your resume on high-quality paper. Thicker paper or cardstock leaves a strong impression. This will help you stand out, especially amongst a stack of resumes printed on regular paper.
 
 ---
 
@@ -62,7 +62,7 @@ One easy trick to do this is to print your resume on high-quality paper. Thicker
 
 If you’re a student and you know a company has come to your school or a recurring career event in the past, search for early-talent or general recruiters for that company on LinkedIn and see if you can connect with them in advance.
 
-Connecting with them beforehand is one possible way you might be able to stand out amongst career fair attendees and is a fun conversation point you can mention when you meet them.
+Connecting with them beforehand is one way you can stand out amongst career fair attendees and is a fun conversation point you can mention when you meet them.
 
 ---
 
@@ -72,7 +72,7 @@ If there’s a company you’re especially excited about, avoid making them your
 
 Instead, start by approaching a different company as a warm-up. This gives you a chance to refine your introduction, practice answering common questions, and build confidence in a lower-stakes setting.
 
-By the time you approach your top choice, you’ll be more polished, prepared, and ready to make a strong impression.
+By the time you approach your top choice, you’ll be more polished and ready to make a strong impression.
 
 ---
 
@@ -111,7 +111,7 @@ You need to adapt the way you communicate at networking events depending on who 
 
 ### Talking With Recruiters
 
-Recruiters are a valuable resource for learning about the company, its hiring process, and gaining general advice for candidates.
+Recruiters are a valuable resource for learning about the company and its hiring process, and for getting general advice.
 
 When speaking with a recruiter, avoid using overly technical jargon. While recruiters may not have an in-depth technical background, they are usually familiar with the key technologies and tools their company uses (at least by name).
 
@@ -140,11 +140,11 @@ Use their answers as a springboard to connect with their work and demonstrate ho
 
 Starting a conversation by asking, “Are you hiring?” can make the interaction feel rushed and overly transactional. It shifts the focus away from building a genuine connection and may cut the conversation short before you have a chance to leave a positive impression.
 
-Career fairs are opportunities to showcase your personality and recruiters are looking to assess whether candidates would be a good cultural fit for their teams.
+Career fairs are opportunities to showcase your personality, and recruiters are looking to assess whether candidates would be a good cultural fit for their teams.
 
 Instead of focusing solely on "getting a job," take the time to engage in real conversation.
 
-Additionally, not everyone you speak to may be directly involved in hiring decisions. Asking about job openings right away could put them in an uncomfortable position.
+Also, not everyone you speak to is directly involved in hiring decisions. Asking about job openings right away could put them in an uncomfortable position.
 
 ---
 
@@ -176,7 +176,7 @@ If you’re a first- or second-year student, avoid explicitly mentioning your ye
 
 Many companies prioritize hiring new graduates or students in their final year of study for internships and entry-level roles. Revealing that you’re an underclassman early in the conversation may lead recruiters or hiring managers to assume you’re not yet qualified or ready for their roles, even if your skills and experiences say otherwise.
 
-If your year standing becomes an issue later in the hiring process, at least you’ll have gained the experience of having had some practice interviews. Plus, you can always follow up with the company when you do meet their year standing requirement down the road.
+If your year standing becomes an issue later in the hiring process, at least you’ll have gotten some practice interviews out of it. Plus, you can always follow up with the company when you do meet their year standing requirement down the road.
 
 ---
 

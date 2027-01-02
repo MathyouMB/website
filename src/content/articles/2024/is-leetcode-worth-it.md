@@ -44,9 +44,9 @@ Regardless of how much LeetCode you feel you need, it's also important to recogn
 
 - You should practice code problems on a variety of platforms instead of just LeetCode to avoid becoming overly comfortable with the LeetCode question style.
 
-- Most students need to practice technical communication. While algorithm-based questions (like those on LeetCode) will be present in **SOME** technical interviews, your ability to communicate technical concepts, will be assessed in **ALL** technical hiring processes.
+- Most students need to practice technical communication. While algorithm-based questions (like those on LeetCode) will be present in **SOME** technical interviews, your ability to communicate technical concepts will be assessed in **ALL** technical hiring processes.
 
-- Additionally, algorithm-based questions are just one type of coding assessment. You will eventually encounter less common formats that you should familiarize yourself with such as debugging tasks, take-home projects, and system design exercises.
+- Additionally, algorithm-based questions are just one type of coding assessment. You will eventually encounter less common formats that you should familiarize yourself with, such as debugging tasks, take-home projects, and system design exercises.
 
 The goal of this article is to give you a deeper understanding of why LeetCode is emphasized in technical interview preparation and to help you determine how much focus it deserves in your own journey.
 
@@ -77,7 +77,7 @@ While they test your ability to solve algorithmic problems under pressure, inter
 - Do you ask thoughtful clarifying questions?
 - Are you able to identify and address edge cases?
 
-Your problem-solving skills, communication abilities, and attention to detail all play a crucial role in these evaluations.
+Your problem-solving skills, communication abilities, and attention to detail all matter in these evaluations.
 
 ---
 
@@ -89,7 +89,7 @@ If you really think about it, questions focused on optimizing time and space com
 
 While they do help assess a candidate’s knowledge of computer science concepts, the reality is that candidates, driven by the desire to ace interviews, turn to **pattern recognition-based studying** to memorize solutions and guarantee success.
 
-The reality is that if you were to ask a candidate if they could solve a LeetCode hard and they actually knew the answer instantly, they probably memorized the solution.
+If you were to ask a candidate if they could solve a LeetCode hard and they actually knew the answer instantly, they probably memorized the solution.
 
 I personally almost see it as a red flag if a developer is only doing LeetCode questions instead of working on real projects.
 
@@ -103,7 +103,7 @@ As newer tech startups emerged, many copied interviewing styles and questions di
 
 The most common narrative I’ve found online for the creation of LeetCode-style algorithm questions is that large FAANG companies _“determined through their interview research that the smartest candidates were the ones who were best at algorithms. Google wanted to hire the smartest people, not necessarily the best coders, so that’s why their interviews were mostly algorithmic_ [@hn-bluehorizon2].”
 
-Just as the industry copied the trend of using brain teasers to hire, it has since also copy-pasted the practice of using these algorithm based questions.
+Just as the industry copied the trend of using brain teasers to hire, it has since also copy-pasted the practice of using these algorithm-based questions.
 
 Although LeetCode style questions will probably permeate the industry forever, the reality is that there is enough recognition that these questions are lacking in assessing true software development skills.
 
@@ -123,13 +123,13 @@ These challenges assess a candidate's ability to integrate various systems or mo
 
 _"Using this provided API, retrieve and calculate the necessary data to solve the given problem."_
 
-I can anecdotally say I’ve completed many internship interviews that use this style, however they tend to be less common than LeetCode and tend to be more popular with smaller and startup companies.
+I can anecdotally say I’ve completed many internship interviews that use this style; however, they tend to be less common than LeetCode and tend to be more popular with smaller and startup companies.
 
 ### "Find the Bug" Style Assessments
 
 In these assessments, candidates are given pre-written code containing flaws and tasked with identifying and fixing the issues. This approach emphasizes debugging and code comprehension skills.
 
-Anecdotally, I’ve only seen this approach used twice as a student, but I’ve seen it multiple times now in interviewing for full time roles.
+Anecdotally, I’ve only seen this approach used twice as a student, but I’ve seen it multiple times now in interviewing for full-time roles.
 
 During an OA for an intern position with Amazon in 2021, I was presented with five bugged pieces of code and given 20 minutes to resolve each of the bugs. The bugs were straightforward, such as a loop iterating one index too far, where the solution was to change the <= operator in the for loop to a <.
 
@@ -164,7 +164,7 @@ While these questions can be challenging, demonstrating a clear thought process 
 
 ## The Recent Impact of AI
 
-A recent trend in hiring is that some companies are shifting away from straightforward algorithm-based questions because AI tools have made it way easier to cheat or easily solve these questions.
+A recent trend in hiring is that some companies are shifting away from straightforward algorithm-based questions because AI tools have made it way easier to cheat on or solve these questions.
 
 To counter this, companies are designing coding problems that are intentionally challenging for AI to tackle. For example, some use overly complex or “wordy” prompts to confuse AI, while others require strong visual problem-solving skills (an area where AI still falls short).
 
@@ -196,7 +196,7 @@ I’ve found videos [like the following](https://www.youtube.com/watch?v=hU6BVxt
 
 While practicing coding problems is important, it’s not enough to develop the well-rounded skills you’ll need to thrive in a real-world tech environment.
 
-Some day you are going to be asked: “Tell me about something you’ve built,” and if the best example you have is a school assignment, it isn’t going to leave a strong impression.
+Someday you are going to be asked: “Tell me about something you’ve built,” and if the best example you have is a school assignment, it isn’t going to leave a strong impression.
 
 Building projects shouldn’t feel like a chore to you if you are trying to get hired as a software developer. If it does, that’s a red flag.
 
@@ -206,13 +206,13 @@ Building projects shouldn’t feel like a chore to you if you are trying to get 
 
 If you read my article [“4 Years of Work Experience Before Graduation: Working and Studying At The Same Time”](/blog/working-and-studying-at-the-same-time/), you’ll know I’ve done quite a few internships, and in doing so have done exponentially more job applications and interviews.
 
-As context, it’s important to understand that I’m Canadian, do not apply often to American companies, and have never worked in the United States. I also live in Ottawa, which is a less major city than Toronto, Vancouver, or Montreal. I don’t have numerical records of every interview I’ve done, but I just wanted to include these gut feelings so you have some basis of how I’d answer how much LeetCode feels relevant to me personally.
+As context, it’s important to understand that I’m Canadian, do not apply often to American companies, and have never worked in the United States. I also live in Ottawa, which is a less major city than Toronto, Vancouver, or Montreal. I don’t have numerical records of every interview I’ve done, but I just wanted to include these gut feelings so you have some basis for how I’d answer how much LeetCode feels relevant to me personally.
 
-As a second year student applying to positions mainly in Ottawa, I’d say maybe 50% of hiring processes I experienced had some kind of LeetCode adjacent element. However, I can also tell you that I received multiple internship offers after just having 30 minute phone conversations with no LeetCode element being involved whatsoever.
+As a second year student applying to positions mainly in Ottawa, I’d say maybe 50% of hiring processes I experienced had some kind of LeetCode-adjacent element. However, I can also tell you that I received multiple internship offers after just having 30-minute phone conversations with no LeetCode element being involved whatsoever.
 
 In applying to more competitive and American internship positions, I definitely felt there was an uptick in the number of OAs that had LeetCode medium+ level questions. I would go as far as to say that at the time of being a third year student, it felt like 2 out of 3 hiring processes had LeetCode.
 
-During my last job search, when I was applying primarily to junior and intermediate roles, I noticed there was a much lower number of traditional LeetCode-style questions. Instead, I encountered a much higher number of take-home assignments, and online assessments built around problems you’d actually face in a real-world job environment.
+During my last job search, when I was applying primarily to junior and intermediate roles, I noticed there was a much lower number of traditional LeetCode-style questions. Instead, I encountered a much higher number of take-home assignments and online assessments built around problems you’d actually face in a real-world job environment.
 
 ---
 
@@ -232,7 +232,7 @@ Much of the backlash against LeetCode in the broader developer community is vali
 
 LeetCode should be a part of your interview preparation, but it shouldn’t be your only focus.
 
-You are going to see LeetCode style questions throughout your career, but excelling in technical interviews requires more than just memorizing solutions, it requires showcasing strong communication skills and practical experience.
+You are going to see LeetCode style questions throughout your career, but excelling in technical interviews requires more than just memorizing solutions; it requires showcasing strong communication skills and practical experience.
 
 In summary:
 

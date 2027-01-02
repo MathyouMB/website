@@ -12,7 +12,7 @@ sections: ["carleton"]
 
 ![Illustration of a raven professor at a chalkboard guiding a younger raven who is taking notes](/images/articles/2026/making-the-most-of-honours-project/cover.webp)
 
-In Carleton's Computer Science program, the [Honours Project / Thesis](https://carleton.ca/scs/current-students/undergraduate-students/courses-and-registration/#UG_thesis_project) has the potential to be one of the most rewarding and enriching experiences of your undergraduate degree.
+In Carleton's Computer Science program, the [Honours Project / Thesis](https://carleton.ca/scs/current-students/undergraduate-students/courses-and-registration/#UG_thesis_project) has the potential to be one of the most rewarding experiences of your undergraduate degree.
 
 Having just completed my own honours project, I wanted to share some insights and strategies as well as all of the **REAL** documents, emails, and deliverables I actually submitted to give you an example of how I made the most of the opportunity.
 
@@ -89,7 +89,7 @@ Once you have a clear idea of what you want to get out of the project, you can s
 
 ### Before Brainstorming Ideas
 
-Before you overthink this, it's important to know that your project topic will evolve and change as you discuss it with your supervisor. They may have suggestions that lead you in a different direction, or have more interesting ideas that they believe would align with your interests.
+Before you overthink this, know that your project topic will evolve and change as you discuss it with your supervisor. They may have suggestions that lead you in a different direction, or have more interesting ideas that they believe would align with your interests.
 
 For this reason, try not to get too attached to any one idea during your brainstorming phase. Instead, focus on generating a variety of ideas that align with your interests and goals.
 
@@ -111,7 +111,7 @@ I'd also recommend [thinking about your goals](#first-decide-what-you-want-out-o
 
 Before I reached out to my eventual supervisor, I privately brainstormed a few ideas that I thought would be interesting.
 
-For each idea I'd brainstormed, I made a one page document for myself with a brief description of the problem I was trying to solve and what my solution might look like.
+For each idea I'd brainstormed, I made a one-page document for myself with a brief description of the problem I was trying to solve and what my solution might look like.
 
 Some of these ideas kind of sucked, but that’s okay! The goal of this exercise was to get my brain thinking about potential topics and solutions.
 
@@ -133,7 +133,7 @@ During one of my internships, I was tasked with verifying that when one of our s
 
 For example, say your system had a backend service that relied on a database. You might want to verify that if the database became unavailable, your backend service would still be able to handle requests gracefully without crashing or timing out.
 
-However, simulating these kinds of failures and network conditions in a controlled manner was quite difficult. My team at the time was using a tedious and error-prone manual process and I thought to myself: "There has to be a better way to do this."
+However, simulating these kinds of failures and network conditions in a controlled manner was quite difficult. My team at the time was using a tedious and error-prone manual process, and I thought to myself: "There has to be a better way to do this."
 
 What I found was that while there were existing testing tools for this kind of problem, they mostly seemed tailored for large-scale enterprise systems, and were not very accessible for smaller teams or individual developers.
 
@@ -143,7 +143,7 @@ This led me to the idea of building a more lightweight and developer-friendly te
 
 ## Contacting Potential Supervisors
 
-Once you have a clear goal and some ideas in mind, visit the "Finding a Supervisor" [page](https://carleton.ca/scs/current-students/undergraduate-students/honours-project-and-directed-studies/honours-project-finding-a-supervisor/), which has a list of faculty members who are open to supervising honours projects and narrow down a few that align with your interests.
+Once you have a clear goal and some ideas in mind, visit the "Finding a Supervisor" [page](https://carleton.ca/scs/current-students/undergraduate-students/honours-project-and-directed-studies/honours-project-finding-a-supervisor/), which has a list of faculty members who are open to supervising honours projects, and narrow down a few that align with your interests.
 
 In the case that you do not have a pre-established relationship with one of the professors you believe would be a good fit, you will need to reach out to them **via email** or possibly in person during **office hours**.
 
@@ -157,7 +157,7 @@ If you're still a year or more away from starting your honours project, I'd reco
 
 You may have to reach out to multiple professors before finding one who is interested and available, so give yourself plenty of time.
 
-Another piece of advice my supervisor gave me is that for teaching faculty members, months especially near the end of the term can be particularly busy, so try to send your inquiries at times when they may be less busy, such as early in the term or during breaks.
+Another piece of advice my supervisor gave me is that for teaching faculty members, the months near the end of the term can be especially busy, so try to send your inquiries at times when they may be less busy, such as early in the term or during breaks.
 
 ### Don't Be Too Specific (At First)
 
@@ -175,7 +175,7 @@ Plenty of students will reach out to professors with one idea, but work with the
 
 ### How I Approached My Supervisor ⭐
 
-I reached out to my eventual supervisor, Dr. Jean-Pierre Corriveau at the end of July 2025 with the goal of starting my honours project in the Fall 2025 term (about 1 month in advance).
+I reached out to my eventual supervisor, Dr. Jean-Pierre Corriveau, at the end of July 2025 with the goal of starting my honours project in the Fall 2025 term (about 1 month in advance).
 
 Here is a _very slightly trimmed down version_ of the email I sent him:
 
@@ -217,7 +217,7 @@ These were the main outcomes of this meeting:
 
 - Validate that there was mutual interest in working together
 
-- To align on the project idea that I would pursue
+- Align on the project idea that I would pursue
 
 - Determine the project scope and deliverables
 
@@ -235,11 +235,11 @@ Once you and your supervisor have aligned on a project idea, the next step is to
 
 ### What To Include in Your Proposal
 
-The [provided guide](https://carleton.ca/scs/current-students/undergraduate-students/honours-project-and-directed-studies/honours-project-getting-started/) says the following _"The proposal should give a clear and concise overview of the project, indicating the motivation, main objectives, equipment requirements, a description of what will be implemented, what will be tested, and what analysis will be performed on the results. It must be clear as to what is expected at the end of the project, including the deliverables."_
+The [provided guide](https://carleton.ca/scs/current-students/undergraduate-students/honours-project-and-directed-studies/honours-project-getting-started/) says the following: _"The proposal should give a clear and concise overview of the project, indicating the motivation, main objectives, equipment requirements, a description of what will be implemented, what will be tested, and what analysis will be performed on the results. It must be clear as to what is expected at the end of the project, including the deliverables."_
 
-Overall, I found this description to be fairly accurate. However there are a few additional points I'd like to emphasize:
+Overall, I found this description to be fairly accurate. However, there are a few additional points I'd like to emphasize:
 
-**Use References**: In the motivation / problem description, it's expected that if your proposal makes any claims, that references be used to back up those claims. This should really go without saying, but a lot of students in our program have never read an academic paper before. This might not apply to you if your project is more applied, but if you're proposing something novel, it's important to situate your work in the context of existing literature.
+**Use References**: In the motivation / problem description, it's expected that if your proposal makes any claims, references be used to back up those claims. This should really go without saying, but a lot of students in our program have never read an academic paper before. This might not apply to you if your project is more applied, but if you're proposing something novel, it's important to situate your work in the context of existing literature.
 
 **Clearly Define Your Project Scope**: One of the most important aspects of your proposal is clearly defining what you will and will not be doing. I would suggest intentionally lowballing your scope to ensure that you can complete the project within the given timeframe. It's better to have a smaller, well-defined project than an overly ambitious one that you can't finish. I would go as far as to explicitly say what **WILL** and what **WON'T** be included in your project.
 
@@ -247,7 +247,7 @@ Overall, I found this description to be fairly accurate. However there are a few
 
 ### The Proposal Length
 
-The [provided guide](https://carleton.ca/scs/current-students/undergraduate-students/honours-project-and-directed-studies/honours-project-getting-started/) says that _"The proposal is usually a two-page document"_. However, my proposal that I made in Google Docs with size 11 font, pictures, tables, and code examples ended up being 6 pages long. However, I believe that if I'd made the same proposal in LaTeX with a small font, I'd probably be able to fit it into 2 pages.
+The [provided guide](https://carleton.ca/scs/current-students/undergraduate-students/honours-project-and-directed-studies/honours-project-getting-started/) says that _"The proposal is usually a two-page document"_. However, my proposal that I made in Google Docs with size 11 font, pictures, tables, and code examples ended up being 6 pages long. That said, I believe that if I'd made the same proposal in LaTeX with a small font, I'd probably be able to fit it into 2 pages.
 
 The truth is that the proposal is ultimately more an exercise for you to clarify your own understanding of the project and its goals rather than a strict document that must adhere to a specific length.
 
@@ -263,9 +263,9 @@ You can find the **REAL** proof of concept implementation I created on GitHub [h
 
 This proof of concept was a minimal implementation that demonstrated the technologies I was specifying in my proposal would actually work together as intended. In my case, that was validating that I could manage the orchestration of Docker containers and network fault injection using [Testcontainers](https://testcontainers.com/) in the Jest testing framework.
 
-I completed my first draft of the proposal on August 9th, 2025 and went through 2 rounds of asynchronous feedback over email with my supervisor before submitting the final version on August 27th, 2025.
+I completed my first draft of the proposal on August 9th, 2025, and went through 2 rounds of asynchronous feedback over email with my supervisor before submitting the final version on August 27th, 2025.
 
-The feedback I received was mostly focused on clarifying the scope of the project and to include specific features my supervisor wanted to see in the final deliverables.
+The feedback I received was mostly focused on clarifying the scope of the project and including specific features my supervisor wanted to see in the final deliverables.
 
 ### My Project "Schedule" ⭐
 
@@ -281,7 +281,7 @@ This pivot meant that my original schedule became mostly irrelevant, but that's 
 
 Once your proposal is approved, it's time to actually start working on your project!
 
-I would say that on average I put in about 5 hours per week. With some weeks having 0 hours, and other weeks having 10+ hours. Additionally, I spent more time in the writing phase than needed because I was aiming to create a report that could be converted into a conference paper. This was my first time trying to write something of that quality, so it took me longer than it would normally take.
+I would say that on average I put in about 5 hours per week, with some weeks having 0 hours, and other weeks having 10+ hours. Additionally, I spent more time in the writing phase than needed because I was aiming to create a report that could be converted into a conference paper. This was my first time trying to write something of that quality, so it took me longer than it would normally take.
 
 The reality is that since every project is different, there is no one-size-fits-all approach to managing your time and work, so I don't really have any concrete advice that applies to everyone.
 
@@ -289,13 +289,13 @@ However, here is how I approached my project, as well as the key deliverables I 
 
 ### My Supervisor Meetings ⭐
 
-I had roughly bi-weekly 1 hour meetings with my supervisor throughout the term.
+I had roughly bi-weekly 1-hour meetings with my supervisor throughout the term.
 
-I treated the meetings the same way you might treat a 1-on-1 with a manager at a job. Going into these meetings, I would always come with an agenda and a list of questions to discuss. Meaning it was very driven by my needs rather than just a status update.
+I treated the meetings the same way you might treat a 1-on-1 with a manager at a job. Going into these meetings, I would always come with an agenda and a list of questions to discuss, meaning it was very driven by my needs rather than just a status update.
 
-The kinds of questions I would ask would NOT focus on implementation details (as a supervisor should not be expected to know your code inside and out), but rather on higher level questions about design decisions, paper structure, evaluation strategies, and research directions.
+The kinds of questions I would ask would NOT focus on implementation details (as a supervisor should not be expected to know your code inside and out), but rather on higher-level questions about design decisions, paper structure, evaluation strategies, and research directions.
 
-I also was able to get a lot of mentorship and advice regarding graduate school, research, publishing papers, etc from these meetings which was definitely an invaluable bonus for anyone considering doing a Master's.
+I also was able to get a lot of mentorship and advice regarding graduate school, research, publishing papers, etc. from these meetings, which was definitely an invaluable bonus for anyone considering doing a Master's.
 
 ### Pivoting My Project Focus ⭐
 
@@ -305,7 +305,7 @@ This occurred around early October, so I thankfully still had enough time to adj
 
 The main difference this pivot made was that instead of just building a specific tool, I focused on establishing a pattern for a new software engineering technique. This meant that the evaluation of my project also shifted towards demonstrating the effectiveness of this technique instead of just showcasing a single tool.
 
-While the tool I was building would still be part of the final deliverables, it came secondary to the broader research question I was exploring.
+While the tool I was building would still be part of the final deliverables, it became secondary to the broader research question I was exploring.
 
 The original problem I had been trying to solve was simplifying "network resilience testing", but after the pivot, my project evolved to researching whether a broader pattern could be used to simplify any kind of resilience testing.
 
@@ -325,7 +325,7 @@ I intentionally wrote my report to be of _"publishable intent"_ using the [IEEE 
 
 A very good piece of advice I was given early on was to "always be writing". While you won't have your results right away, forcing yourself to write early will help you clarify your thoughts and identify gaps in your understanding that you can then go and fill through research and experimentation.
 
-I would also recommend NOT writing your report in a linear fashion. Meaning don't start with the introduction, just start writing whatever section you feel most ready to write and then piece it together later. I probably rewrote my introduction at least a dozen times as I kept changing the direction of my project and refining my understanding of the problem space.
+I would also recommend NOT writing your report in a linear fashion, meaning don't start with the introduction. Just start writing whatever section you feel most ready to write and then piece it together later. I probably rewrote my introduction at least a dozen times as I kept changing the direction of my project and refining my understanding of the problem space.
 
 A few odd things you might notice about my report:
 
@@ -341,7 +341,7 @@ A few odd things you might notice about my report:
 
 You can find the **REAL** repository for my honours project on GitHub [here](https://github.com/MathyouMB/chaos-spec/tree/master).
 
-There isn't anything super special about the repository structure, but it's worth noting that it contains three key folders:
+There isn't anything super special about the repository structure, but it contains three key folders:
 
 - `/chaos-spec-lib`: The actual "tool" implemented for this project
 - `/evaluation`: All the logs and scripts used for evaluating the tool

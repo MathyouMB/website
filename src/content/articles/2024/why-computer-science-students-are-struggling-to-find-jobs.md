@@ -35,7 +35,7 @@ Though these factors might seem remote and out of students' hands, there's an un
 
 From my experience as a student at Carleton University, I believe it’s more than just the changing job market that has made the journey from student to software engineer more challenging. Overcrowded university classrooms, weakened student communities, and the impact of AI on education have all contributed to this decline.
 
-Additionally, many computer science students misunderstand how computer science actually connects to the tech industry, confusing it with applications like software engineering or data science. This disconnect leaves them unprepared for industry demands and confused at why having only a computer science background may not be enough to find a job.
+Additionally, many computer science students misunderstand how computer science actually connects to the tech industry, confusing it with applications like software engineering or data science. This disconnect leaves them unprepared for industry demands and confused about why having only a computer science background may not be enough to find a job.
 
 <hr>
 
@@ -87,7 +87,7 @@ This further narrows the path for students and recent graduates, who rely on int
 
 ### AI's Impact on Entry Level Developer Jobs
 
-The reality is that AI does not fully replace developers, at least, not yet.
+The reality is that AI does not fully replace developers, at least not yet.
 
 Today, AI is simply a tool that saves developers time, kind of like how a calculator saves time in performing complex calculations. According to the [2024 Stack Overflow survey](https://survey.stackoverflow.co/2024/ai#developer-tools-ai-ben), 81% of developers agree that AI significantly boosts productivity [@stackoverflow-2024].
 
@@ -125,7 +125,7 @@ On the other hand, students who are drawn to computer science primarily for lucr
 
 ### Increasing Lack of Tech Literacy
 
-Although we are seeing students with increasingly more prior programming experience enter university, what you might not expect is that we are also seeing students with increasingly less experience join these programs as well; some who have **never even written a line of code.**
+Although we are seeing students with increasingly more prior programming experience enter university, what you might not expect is that we are also seeing students with increasingly less experience join these programs as well, some who have **never even written a line of code.**
 
 As technology has become more widespread, it’s also gotten **simpler.**
 
@@ -133,7 +133,7 @@ At Carleton University, I now meet incoming students who have never used Windows
 
 It would not be an exaggeration to say students with this level of experience are a year or even two behind the average student being admitted.
 
-Students who have to spend their first year catching up on base knowledge will opt for less demanding course loads, will not have as much time to participate in student leadership roles, work on side projects, or many of the activities that can be leveraged in internship applications.
+Students who have to spend their first year catching up on base knowledge will opt for less demanding course loads and will not have as much time to participate in student leadership roles, work on side projects, or do many of the other activities that can be used in internship applications.
 
 Although university computer science programs have always been structured under the assumption that students have near zero incoming programming experience due to a lack of standard programming education in secondary schools, many universities have not yet pivoted so far as to accommodate these low levels of experience.
 
@@ -149,21 +149,21 @@ Unfortunately, very few programs offer pathways for students to advance beyond t
 
 ### Impact of Rising Enrollment on Education Quality
 
-It is widely recognized that smaller class sizes enable more individualized support, foster stronger connections with faculty and peers, and offer enhanced opportunities for hands-on learning.
+It is widely recognized that smaller class sizes enable more individualized support, build stronger connections with faculty and peers, and offer more opportunities for hands-on learning.
 
 As computer science enrollment has grown without a corresponding increase in faculty, the surge has strained resources, particularly in first- and second-year courses, where large class sizes have become the norm.
 
-At Carleton University, all required computer science courses from first to third year have anywhere from 75-100 students to register per section, with multiple sections for most courses.
+At Carleton University, all required computer science courses from first to third year have anywhere from 75-100 students registered per section, with multiple sections for most courses.
 
 In my first year, the mandatory course "COMP 1405: Introduction to Computer Science" had three sections of over 100 students each; as of 2024, it has expanded to five sections. **At Carleton, most students won’t attend a computer science class with fewer than 100 students until third or even fourth year of a four-year program.**
 
-In response to these pressures, the nature of assignments and exams for these classes have continued to become increasingly prescriptive. To handle the sheer volume of students, faculty design tasks that are straightforward for teaching assistants to grade and require giving students limited feedback; sacrificing the quality of learning for the sake of manageability.
+In response to these pressures, the nature of assignments and exams for these classes has become increasingly prescriptive. To handle the sheer volume of students, faculty design tasks that are straightforward for teaching assistants to grade and require giving students limited feedback, sacrificing the quality of learning for the sake of manageability.
 
 To patch over the shortage of faculty, Carleton resorts to letting undergraduates, some as early as their second year, become teaching assistants purely based on grades, without any interviews to gauge their teaching ability or communication skills.
 
 The result of rigid assessments is that students not only miss out on developing critical thinking skills and original ideas about computer science, but they also struggle to distinguish their university education from their high school experience or what they are able to access for free online.
 
-Especially with the pandemic leading to more recorded lectures, the reality is that for introductory level courses, there are hundreds of free better produced pieces of educational content already accessible online. A great example of this would be [Harvard's CS50](https://www.youtube.com/playlist?list=PLhQjrBD2T380F_inVRXMIHCqLaNUd7bN4), a free online introductory computer science course.
+Especially with the pandemic leading to more recorded lectures, the reality is that for introductory level courses, there are hundreds of free, better-produced pieces of educational content already accessible online. A great example of this would be [Harvard's CS50](https://www.youtube.com/playlist?list=PLhQjrBD2T380F_inVRXMIHCqLaNUd7bN4), a free online introductory computer science course.
 
 The lack of depth and engagement in coursework leaves students unable to fully appreciate the value of higher education, diminishing their ability to make the most of their university years.
 
@@ -177,19 +177,19 @@ Tools like AI-powered code generators can produce correct solutions with minimal
 
 This poses a serious challenge for educators who rely on assignments that prioritize marking speed to assess students' grasp of fundamental concepts. The traditional approaches to grading and evaluation are becoming increasingly ineffective, as it’s harder to distinguish between students who genuinely understand the material and those who simply know how to prompt an AI for the right answers.
 
-In the coming years, it will be pivotal that educators rethink how they design assignments and assessments, emphasizing critical thinking, creativity, and problem-solving over rote memorization or standard solution patterns.
+In the coming years, it will be important for educators to rethink how they design assignments and assessments, emphasizing critical thinking, creativity, and problem-solving over rote memorization or standard solution patterns.
 
 ### Damaged Student Community
 
-The impact of COVID-19 on the student community extends far beyond just missing out on social gatherings or in-person classes; it disrupted one of the most vital aspects of university life: the informal networks and relationships that form the backbone of career development. In many ways, the student community is as crucial, if not more so, than the courses themselves.
+The impact of COVID-19 on the student community extends far beyond just missing out on social gatherings or in-person classes; it disrupted one of the most valuable aspects of university life: the informal networks and relationships that form the backbone of career development. In many ways, the student community is as important as the courses themselves, if not more so.
 
-Upper-year students serve as mentors, offering job and career advice that goes beyond textbooks. They provide insights into navigating the job market, tips on acing interviews, and even guidance on which faculty to target or avoid. Without these connections, underclassmen miss out on a wealth of knowledge that can be pivotal in securing internships and job offers.
+Upper-year students serve as mentors, offering job and career advice that goes beyond textbooks. They provide insights into navigating the job market, tips on acing interviews, and even guidance on which faculty to target or avoid. Without these connections, underclassmen miss out on a lot of knowledge that can make the difference in securing internships and job offers.
 
-Moreover, fellow students are not just classmates; they are potential future coworkers, business partners, or even the key to your next job opportunity. The value of referrals in the tech industry, for instance, cannot be overstated. Many students find their first roles through peer recommendations, and these relationships can lead to lifelong professional networks.
+Fellow students are also potential future coworkers, business partners, or even the key to your next job opportunity. Referrals in particular are a big deal in the tech industry. Many students find their first roles through peer recommendations, and these relationships can lead to lifelong professional networks.
 
-I would not personally be as successful as I am today without the help and mentorship of those I had around me in first year. When asked “what I’d be doing that upcoming summer” in my first year, I’d initially replied that all I was hoping for was some kind of “unpaid volunteer tech position”. It wasn't until upper year students made it clear that I could achieve more that I did secure a legitimately paid software job that summer.
+I would not personally be as successful as I am today without the help and mentorship of those I had around me in first year. When asked “what I’d be doing that upcoming summer” in my first year, I initially replied that all I was hoping for was some kind of “unpaid volunteer tech position”. It wasn't until upper year students made it clear that I could achieve more that I did secure a legitimately paid software job that summer.
 
-Students who started in the Fall 2020 and Fall 2021 COVID years had significantly less chance or ability to meet upper year students the way I did, and as a consequence, they have not inherited the generationally transferred advice one would expect by partaking in a university program. When we returned back to in-person in Fall 2022, most of the students who had this generational advice were nearing or had graduated. There was a significant demographic of students from Fall 2020 and 2021 that had never heard advice about “adding personal projects to your resume” or other essential strategies that can make or break a job application.
+Students who started in the Fall 2020 and Fall 2021 COVID years had significantly less chance or ability to meet upper year students the way I did, and as a consequence, they have not inherited the generationally transferred advice one would expect by partaking in a university program. When we returned to in-person in Fall 2022, most of the students who had this generational advice were nearing graduation or had graduated. There was a significant demographic of students from Fall 2020 and 2021 that had never heard advice about “adding personal projects to your resume” or other essential strategies that can make or break a job application.
 
 This gap in knowledge has left many students unprepared to compete in a job market that increasingly demands not just academic excellence but also practical experience and a well-rounded skill set.
 
@@ -199,9 +199,9 @@ This gap in knowledge has left many students unprepared to compete in a job mark
 
 Many computer science students misunderstand how computer science actually connects to the tech industry and don't understand why having only a computer science background may not be enough to find a job.
 
-While a computer science degree provides a crucial foundation, the theoretical knowledge of a CS degree does not give students the industry-specific skills needed in the current job market.
+While a computer science degree provides a solid foundation, the theoretical knowledge of a CS degree does not give students the industry-specific skills needed in the current job market.
 
-Although there are jobs in tech, the majority of these jobs are for Software Developers, Data Scientists, Security Analysts, etc. **_not "computer scientists"._**
+Although there are jobs in tech, the majority of these jobs are for Software Developers, Data Scientists, Security Analysts, etc., **_not "computer scientists"._**
 
 Computer science is merely the foundation for these fields in the same way math is the foundation for physics and physics is the foundation for chemistry.
 
@@ -211,11 +211,11 @@ As a software developer, the way I describe my position is that I'm essentially 
 
 Just as a mechanic builds and repairs a car with various components like wheels, engines, and brakes, software developers build software by writing code that combines components like user interfaces, databases, and payment systems.
 
-A computer scientist on the other hand would be the one to develop new optimized algorithms or techniques to improve or create new underlying components and technologies software developers use.
+A computer scientist, on the other hand, would be the one to develop new optimized algorithms or techniques to improve or create new underlying components and technologies software developers use.
 
 Today's computer science students are graduating with very little knowledge of what "components" make up software.
 
-You could think of it kind of like this: _A software developer who doesn't know the components of software is like a mechanic who doesn't know what parts make up a car._ The same can be applied for other domains like AI, Networking, Security, etc.
+You could think of it kind of like this: _A software developer who doesn't know the components of software is like a mechanic who doesn't know what parts make up a car._ The same can be applied to other domains like AI, Networking, Security, etc.
 
 For computer science students to thrive in today’s job market, **they must recognize that their degree is a starting point, not a destination.** Gaining hands-on experience through internships, side projects, and industry-relevant coursework is essential.
 
@@ -223,9 +223,9 @@ For computer science students to thrive in today’s job market, **they must rec
 
 ## Conclusion
 
-The landscape for computer science students and recent graduates has changed dramatically over the past few years. The once straightforward path to securing internships and full-time roles in tech has become increasingly challenging due to a confluence of factors: the pandemic’s long-lasting effects, the explosive growth in student enrollment, the evolving demands of the tech industry, and the rapid integration of AI into education and development.
+The landscape for computer science students and recent graduates has changed dramatically over the past few years. The once straightforward path to securing internships and full-time roles in tech has become increasingly challenging due to a mix of factors: the pandemic’s long-lasting effects, the explosive growth in student enrollment, the evolving demands of the tech industry, and the rapid integration of AI into education and development.
 
-To adapt, students must recognize that just completing your degree is no longer enough to find employment. They must proactively seek out opportunities to gain experience, build connections, and develop a deeper understanding of their field. Universities, too, need to reassess their approaches, ensuring that their programs are not just accessible but also rigorous and relevant in a rapidly changing world. Ultimately, those who can navigate these complexities and evolve with the industry will be the ones who succeed in the tech job market of tomorrow.
+To adapt, students must recognize that just completing their degree is no longer enough to find employment. They must proactively seek out opportunities to gain experience, build connections, and develop a deeper understanding of their field. Universities, too, need to reassess their approaches, making sure their programs are not just accessible but also rigorous and relevant. Ultimately, those who can navigate these complexities and evolve with the industry will be the ones who succeed in the tech job market of tomorrow.
 
 <hr>
 

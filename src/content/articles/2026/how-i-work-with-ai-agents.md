@@ -51,7 +51,7 @@ VS Code used to be my default. If I was doing anything technical, it was open.
 
 Now I mainly look at the diffs for each change right in the control plane, the same way you would review a pull request on GitHub.
 
-Sometimes that means I'll open VS Code to get a broader sense of the code in that area and how a whole part of the system fits together, or to dig around somewhere I don't know well yet. But if I already know what's going on there, I don't bother.
+Sometimes I'll still open VS Code to get a broader sense of the code in that area and how a whole part of the system fits together, or to dig around somewhere I don't know well yet. But if I already know what's going on there, I don't bother.
 
 ![Decision tree titled which-tool.md that starts at What am I doing? and sends starting or steering a task to the control plane (T3 Code), then splits reviewing a change on whether I know the area well: yes goes to the control plane to read the diff like a PR, no goes to VS Code to explore the code around it, with each box showing that tool's logo.](/images/articles/2026/how-i-work-with-ai-agents/control-plane-or-ide.webp)
 
@@ -185,7 +185,7 @@ Some tasks need no input from me at all, like applying review nits, fixing lint 
 
 ![Now, one hard task with the rest in parallel: a workday from 9 AM to 6 PM where I work on a data model, a review and a design with short breaks between them, one agent lane runs easy tasks that need a little input like a UI tweak, a small bug fix and a copy change, and another agent lane plus a factory lane run tasks that need no input from me, like review nits, lint fixes, a dependency bump, a CSV export and an overnight eval. My stamina dips lower but real breaks refill it and it stays above the wall, with 15 tasks done.](/images/articles/2026/how-i-work-with-ai-agents/stamina-now.webp)
 
-Over the past year, I've gotten a lot better at managing parallel threads as they come in. But there's still a context switching tax every time I jump between them, and it's a lot higher when both of them need real thought.
+Over the past year, I've gotten a lot better at managing parallel threads as they come in. But there's still a context-switching tax every time I jump between them, and it's a lot higher when both of them need real thought.
 
 <br/>
 
@@ -287,7 +287,7 @@ Now I only care about two things:
 - Verifying that the behavior is correct
 - Making sure the change doesn't plant any weeds
 
-By weeds, I mean patterns I don't want spreading. Agents learn from whatever is already in the codebase, so I'm always asking myself, will other agents see something in this change and replicate a bad pattern? One weird workaround that gets merged today can show up in ten more PRs next month, because an agent found it and assumed that's how we do things.
+By weeds, I mean patterns I don't want spreading. Agents learn from whatever is already in the codebase, so I'm always asking myself: will other agents see something in this change and replicate a bad pattern? One weird workaround that gets merged today can show up in ten more PRs next month, because an agent found it and assumed that's how we do things.
 
 ![Two panels: on the left, today, PR #412 to api/user.ts is merged with a highlighted line returning res as any, a small weed sprouting beside it, to skip the types and get CI green; on the right, next month, a search for as any finds 10 new copies across files like orders.ts, billing.ts and cart.ts, each with its own weed, because agents assumed that's how we do it.](/images/articles/2026/how-i-work-with-ai-agents/weeds.webp)
 
@@ -422,7 +422,7 @@ Here's a simplified version of what my factory's dashboard looks like right now:
 
 </details>
 
-It's worth noting that I stopped using my [agent Slack workspace](#agent-slack-workspaces) after I built the factory. Long-running work already reports its progress and ETA to the dashboard, so the channel stopped telling me anything new.
+I actually stopped using my [agent Slack workspace](#agent-slack-workspaces) after I built the factory. Long-running work already reports its progress and ETA to the dashboard, so the channel stopped telling me anything new.
 
 ### My Factory Workflow
 

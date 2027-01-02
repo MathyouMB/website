@@ -21,7 +21,7 @@ I was asked to present three "career day" style presentations talking about what
 
 The first of the three would be for a group of 3rd-5th graders, and the latter two would be for 6th-8th graders.
 
-Inevitably, I came to the conclusion to Google: _"How to present to third graders"_ in an effort to create something that would actually resonate with the kids.
+Inevitably, I decided to Google: _"How to present to third graders"_ in an effort to create something that would actually resonate with the kids.
 
 Here is what I learned.
 
@@ -39,11 +39,11 @@ What had gotten me into programming as a kid was trying to make my own video gam
 
 The kids really responded well to seeing these more visual demos and would even ask where they could download or try the games (which made me happy).
 
-I hope that in seeing some of these demos and what I was able to create at a young age could inspire the kids to know that age isn't a restriction to building a cool project.
+I hope that seeing some of these demos and what I was able to create at a young age could inspire the kids to know that age isn't a restriction to building a cool project.
 
 ## Connecting To Their Lives
 
-The second search result I found is ["How to Crush Your Elementary School Career Day Presentation" by Jeff Perkins.](https://singlemindedproposition.com/2018/07/02/how-to-crush-your-elementary-school-career-day-presentation/)
+The second search result I found was ["How to Crush Your Elementary School Career Day Presentation" by Jeff Perkins.](https://singlemindedproposition.com/2018/07/02/how-to-crush-your-elementary-school-career-day-presentation/)
 
 The first piece of advice I took away from this article was the advice to "Make it Relevant to Their World".
 
